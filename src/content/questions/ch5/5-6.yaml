@@ -1,379 +1,348 @@
-# Lesson 5.6 — the mean value theorem (Lagrange and Cauchy).
+# Lesson 5.6 — the exponential and the logarithm.
 # Objectives (src/course.ts):
-#   OBJ-5.6-1  state and prove Lagrange's theorem and Cauchy's theorem
-#   OBJ-5.6-2  use Lagrange's theorem to prove inequalities and estimate differences
-#   OBJ-5.6-3  zero derivative on an interval ⇒ constant; bounded derivative ⇒ Lipschitz
+#   OBJ-5.6-1  define the exponential function and prove its properties: power laws, monotonicity, continuity
+#   OBJ-5.6-2  define the logarithm as the inverse function and deduce its properties
+#   OBJ-5.6-3  compute limits with powers and logarithms, including forms like one to the power infinity
+# The definition used here (as in lesson 1.7): for a > 1 and real x, a^x = sup{ a^r : r rational, r ≤ x };
+# for 0 < a < 1, a^x = (1/a)^(-x); exp(x) = e^x with e from lesson 2.7. No derivatives (chapter 6).
 chapter: 5
 questions:
-  - id: Q-5.6-statement
+  - id: Q-5.6-def-sup
     type: mc
     objectives: [OBJ-5.6-1]
     qualitative: true
     level: basic
     prompt: >-
-      איזה מהניסוחים הבאים הוא משפט לגרנז' (משפט הערך הממוצע)?
+      עבור $a>1$ ו-$x$ ממשי מגדירים $a^x=\sup\{a^r:\ r\in\mathbb{Q},\ r\le x\}$. למה הסופרמום הזה קיים?
     choices:
-      - text: >-
-          אם $f$ רציפה ב-$[a,b]$ וגזירה ב-$(a,b)$, אז קיימת $c\in(a,b)$ כך ש-$f'(c)=\frac{f(b)-f(a)}{b-a}$.
+      - text: 'הקבוצה אינה ריקה, ולכל רציונלי $q>x$ המספר $a^q$ חסם מלעיל שלה, כי חזקות רציונליות של $a>1$ עולות'
         correct: true
         feedback: >-
-          נכון. השיפוע של המיתר בין שתי הקצוות שווה לשיפוע המשיק בנקודה פנימית אחת לפחות.
-      - text: >-
-          אם $f$ רציפה ב-$[a,b]$ וגזירה ב-$(a,b)$, אז לכל $c\in(a,b)$ מתקיים $f'(c)=\frac{f(b)-f(a)}{b-a}$.
+          נכון. אקסיומת השלמות נותנת סופרמום לכל קבוצה לא ריקה וחסומה מלעיל. המונוטוניות של $a^r$ ברציונליים
+          (שיעור 1.7) היא שנותנת את החסם.
+      - text: 'כי $a^r\le a^x$ לכל $r\le x$'
         feedback: >-
-          המשפט מבטיח נקודה **אחת** לפחות, לא את כולן. עבור $f(x)=x^2$ ב-$[0,2]$ שיפוע המיתר הוא $2$, ו-$f'(c)=2c$
-          שווה לו רק ב-$c=1$.
-        misconception: MC-mvt-for-all-c
-      - text: >-
-          אם $f$ רציפה ב-$(a,b)$ וגזירה ב-$(a,b)$, אז קיימת $c\in(a,b)$ כך ש-$f'(c)=\frac{f(b)-f(a)}{b-a}$.
+          זה מעגלי: $a^x$ הוא בדיוק מה שמגדירים כאן, ואי אפשר להשתמש בו כחסם לפני שהוא קיים. צריך חסם שכבר
+          ידוע, כמו $a^q$ עם $q$ רציונלי גדול מ-$x$.
+      - text: לכל קבוצה של מספרים חיוביים יש סופרמום
         feedback: >-
-          בלי רציפות בקצוות הערכים $f(a)$, $f(b)$ לא קשורים לפונקציה שבפנים. דוגמה נגדית: $f(x)=x$ ב-$(0,1]$
-          ו-$f(0)=1$. אז שיפוע המיתר הוא $0$, ו-$f'(c)=1$ לכל $c\in(0,1)$.
-        misconception: MC-rolle-open-continuity
-      - text: >-
-          אם $f$ רציפה ב-$[a,b]$, אז קיימת $c\in(a,b)$ כך ש-$f'(c)=\frac{f(b)-f(a)}{b-a}$.
+          לא נכון: ל-$\mathbb{N}$ אין סופרמום (ממשי). צריך גם שהקבוצה תהיה חסומה מלעיל.
+      - text: הקבוצה סופית, ולכן יש לה מקסימום
         feedback: >-
-          בלי גזירות אין משפט. $f(x)=|x|$ רציפה ב-$[-1,1]$ ושיפוע המיתר הוא $0$, אבל $f'(c)=\pm1$ בכל נקודה שבה
-          הנגזרת קיימת.
-        misconception: MC-mvt-no-differentiability
-    explanation: >-
-      משפט לגרנז' הוא משפט רול "מוטה": מחסירים מ-$f$ את הישר שעובר דרך שתי הקצוות, ומקבלים פונקציה ששווה
-      בקצוות. לכן הוא דורש בדיוק את ההנחות של רול: רציפות בקטע הסגור וגזירות בקטע הפתוח.
+          יש אינסוף רציונליים $r\le x$, ולכן הקבוצה אינסופית. אם $x$ אי-רציונלי, אין לה גם מקסימום.
 
-  - id: Q-5.6-proof
+  - id: Q-5.6-monotone
+    type: twotier
+    objectives: [OBJ-5.6-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $0<a<1$. האם הפונקציה $x\mapsto a^x$ יורדת ממש ב-$\mathbb{R}$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: נכון. למשל $(\frac12)^x$ יורדת מ-$\infty$ ל-0.
+      - text: לא, היא עולה
+        feedback: >-
+          פונקציה מעריכית עולה ממש רק כשהבסיס גדול מ-1. $(\frac12)^1=\frac12<1=(\frac12)^0$.
+        misconception: MC-exp-always-increasing
+    reasons:
+      - text: '$a^x=(\frac1a)^{-x}$ עם $\frac1a>1$: $x\mapsto -x$ יורדת, ו-$(\frac1a)^y$ עולה, וההרכבה יורדת'
+        correct: true
+        feedback: >-
+          בדיוק. מקרה $0<a<1$ מוחזר למקרה $a>1$, ואז כל התכונות עוברות (עם היפוך הכיוון).
+      - text: כל פונקציה מעריכית עולה
+        feedback: >-
+          רק כשהבסיס לפחות 1: בבסיס 1 היא קבועה (עולה, אבל לא ממש), ובבסיס בין 0 ל-1 היא יורדת ממש.
+        misconception: MC-exp-always-increasing
+      - text: '$a^x<1$ לכל $x$'
+        feedback: >-
+          לא נכון: $(\frac12)^{-1}=2$. וגם אילו זה היה נכון, פונקציה קטנה מ-1 אינה בהכרח יורדת.
+
+  - id: Q-5.6-cont-proof
     type: rank
     objectives: [OBJ-5.6-1]
-    level: mid
-    prompt: >-
-      הוכחת משפט לגרנז': $f$ רציפה ב-$[a,b]$ וגזירה ב-$(a,b)$, ונסמן $m=\frac{f(b)-f(a)}{b-a}$.
+    level: exam
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    prompt: >-
+      הטענה: עבור $a>1$ הפונקציה $a^x$ רציפה בכל $\mathbb{R}$. נתון שהיא עולה ממש ושמקיימת $a^{x+y}=a^xa^y$.
+      סדרו את שלבי ההוכחה.
     items:
-      - id: g
-        label: 'מגדירים $g(x)=f(x)-f(a)-m(x-a)$.'
-      - id: hyp
-        label: '$g$ רציפה ב-$[a,b]$ וגזירה ב-$(a,b)$, כי היא הפרש של $f$ ושל פולינום.'
-      - id: ends
-        label: 'מציבים: $g(a)=0$ וגם $g(b)=f(b)-f(a)-m(b-a)=0$.'
-      - id: rolle
-        label: 'לפי משפט רול קיימת $c\in(a,b)$ כך ש-$g''(c)=0$.'
-      - id: done
-        label: 'אבל $g''(c)=f''(c)-m$, ולכן $f''(c)=m$.'
-    order: [g, hyp, ends, rolle, done]
+      - id: s1
+        label: 'רציפות ב-0: יהי $\varepsilon>0$. מכיוון ש-$a^{1/n}\to1$ ו-$a^{-1/n}\to1$ (שיעור 2.8), יש $n$ עם $1-\varepsilon<a^{-1/n}$ ו-$a^{1/n}<1+\varepsilon$.'
+      - id: s2
+        label: 'נבחר $\delta=\frac1n$. לכל $|x|<\delta$, מהמונוטוניות $a^{-1/n}<a^x<a^{1/n}$, ולכן $|a^x-1|<\varepsilon$.'
+      - id: s3
+        label: 'בנקודה כללית $x_0$ כותבים $a^x-a^{x_0}=a^{x_0}\left(a^{x-x_0}-1\right)$.'
+      - id: s4
+        label: 'כש-$x\to x_0$, $x-x_0\to 0$, ולכן מהרציפות ב-0 $a^{x-x_0}\to1$, כלומר $a^x\to a^{x_0}$.'
+    order: [s1, s2, s3, s4]
     correctFeedback: >-
-      נכון. הרעיון כולו בשלב הראשון: מחסירים את המיתר כדי לקבל פונקציה ששווה בקצוות, ואז רול עושה את השאר.
+      נכון. המונוטוניות "לוכדת" את $a^x$ בין שתי חזקות ידועות ליד 0, וחוק החזקות מעביר את הרציפות מ-0 לכל
+      נקודה.
     wrongFeedback: >-
-      כדי להפעיל את רול צריך פונקציה, ואז לבדוק את שלוש ההנחות שלו: רציפות, גזירות ושוויון בקצוות. רק אחרי
-      שרול נתן את $c$ אפשר לחשב את $g'(c)$.
+      ההוכחה בנויה בשני שלבים: קודם רציפות ב-0 (אפסילון ואחריו דלתא), ורק אחר כך מעבר לנקודה כללית בעזרת חוק
+      החזקות.
 
-  - id: Q-5.6-cauchy-c
-    type: numeric
+  - id: Q-5.6-image
+    type: mc
     objectives: [OBJ-5.6-1]
     level: mid
     prompt: >-
-      משפט קושי: אם $f,g$ רציפות ב-$[a,b]$ וגזירות ב-$(a,b)$, קיימת $c\in(a,b)$ כך ש-
-      $$\bigl(f(b)-f(a)\bigr)\,g'(c)=\bigl(g(b)-g(a)\bigr)\,f'(c).$$
-      עבור $f(x)=x^2$, $g(x)=x^3$ בקטע $[1,2]$, מצאו את $c$.
-    answer: 1.5555555556
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $f(2)-f(1)=3$ ו-$g(2)-g(1)=7$, ולכן $3\cdot 3c^2=7\cdot 2c$, כלומר $9c^2=14c$. הפתרון $c=0$ אינו
-      בקטע, ונשאר $c=\frac{14}{9}\approx1.556$.
-    wrongFeedback: >-
-      הציבו במשוואה של קושי: $f(2)-f(1)$, $g(2)-g(1)$, $f'(c)=2c$, $g'(c)=3c^2$. חלקו ב-$c\neq0$.
-    commonWrong:
-      - value: 0.2857142857
-        feedback: >-
-          $\frac27$ מתקבל כשהופכים את היחס: $\frac{f'(c)}{g'(c)}=\frac{g(2)-g(1)}{f(2)-f(1)}$. שימו לב גם ש-$\frac27$
-          בכלל אינו בקטע $(1,2)$, וזה כבר סימן לטעות.
-      - value: 1.5
-        feedback: >-
-          $1.5$ הוא ה-$c$ של לגרנז' עבור $f$ לבדה ($2c=3$). במשפט קושי מחפשים $c$ **אחד** שמתאים לשתי הפונקציות
-          יחד, והוא בדרך כלל שונה מה-$c$ של כל אחת מהן.
-        misconception: MC-cauchy-from-two-lagrange
-      - value: 1.5275252317
-        feedback: >-
-          $\sqrt{7/3}\approx1.528$ הוא ה-$c$ של לגרנז' עבור $g$ לבדה ($3c^2=7$). משפט קושי מחפש $c$ משותף אחד.
-        misconception: MC-cauchy-from-two-lagrange
-
-  - id: Q-5.6-cauchy-why
-    type: twotier
-    objectives: [OBJ-5.6-1]
-    qualitative: true
-    level: exam
-    prompt: >-
-      מישהו "מוכיח" את משפט קושי כך: מפעילים את לגרנז' על $f$ ועל $g$, מקבלים
-      $f(b)-f(a)=f'(c)(b-a)$ ו-$g(b)-g(a)=g'(c)(b-a)$, ומחלקים. האם ההוכחה נכונה?
+      למה כל מספר $y>0$ הוא $e^x$ עבור $x$ ממשי כלשהו, כלומר למה התמונה של $e^x$ היא כל $(0,\infty)$?
     choices:
-      - text: לא
+      - text: '$e^n\to\infty$ ו-$e^{-n}\to0$, ולכן יש $n$ עם $e^{-n}<y<e^n$; $e^x$ רציפה ב-$[-n,n]$, ולפי ערך הביניים מקבלת את $y$'
         correct: true
         feedback: >-
-          נכון. לגרנז' נותן לכל פונקציה נקודה משלה, ואין סיבה שהן יהיו אותה נקודה.
-      - text: כן
+          נכון. זה מה שמאפשר להגדיר את $\ln y$ לכל $y>0$: יש $x$ (יחיד, כי $e^x$ עולה ממש) עם $e^x=y$.
+      - text: '$e^x$ עולה ממש, ולכן היא על $(0,\infty)$'
         feedback: >-
-          ההוכחה משתמשת באותה אות $c$ לשתי נקודות שונות. עבור $f(x)=x^2$, $g(x)=x^3$ ב-$[0,1]$: לגרנז' נותן
-          $c=\frac12$ ל-$f$ ו-$c=\frac{1}{\sqrt3}$ ל-$g$, ואילו ה-$c$ של קושי הוא $\frac23$.
-        misconception: MC-cauchy-from-two-lagrange
-    reasons:
-      - text: 'לגרנז'' נותן $c_1$ עבור $f$ ו-$c_2$ עבור $g$, ובדרך כלל $c_1\neq c_2$'
-        correct: true
+          פונקציה עולה ממש אינה בהכרח על: $\arctan$ עולה ממש והתמונה שלה רק $(-\frac\pi2,\frac\pi2)$. צריך גם
+          רציפות וגם לדעת לאן הערכים מגיעים בקצוות.
+      - text: '$e^x>0$ לכל $x$'
         feedback: >-
-          בדיוק. ההוכחה הנכונה מפעילה את רול על פונקציה אחת שבנויה משתיהן,
-          $h(x)=\bigl(f(b)-f(a)\bigr)g(x)-\bigl(g(b)-g(a)\bigr)f(x)$, ששווה בשתי הקצוות.
-      - text: 'החלוקה אסורה כי ייתכן ש-$g''(c)=0$'
+          זה מראה רק שהתמונה **מוכלת** ב-$(0,\infty)$. השאלה היא על הכיוון השני: שכל $y>0$ מתקבל.
+      - text: '$\ln y$ מוגדר לכל $y>0$, ו-$e^{\ln y}=y$'
         feedback: >-
-          זו בעיה אמיתית בניסוח עם המנה, אבל היא לא הטעות המרכזית: גם כש-$g'$ לא מתאפסת בכלל, שתי הנקודות
-          שלגרנז' נותן שונות זו מזו.
-        misconception: MC-cauchy-from-two-lagrange
-      - text: 'ההוכחה נכונה, כי החלוקה ב-$b-a$ מותרת: $b-a>0$'
-        feedback: >-
-          החלוקה ב-$b-a$ אכן מותרת, אבל זו לא הבעיה. הבעיה היא שהאות $c$ מסמנת בשתי המשוואות שתי נקודות שונות.
-        misconception: MC-cauchy-from-two-lagrange
+          זה מעגלי: את $\ln$ מגדירים כהפוכה של $e^x$, וזה אפשרי רק אחרי שיודעים שכל $y>0$ מתקבל.
 
-  - id: Q-5.6-sin
-    type: twotier
-    objectives: [OBJ-5.6-2]
-    qualitative: true
-    level: mid
-    prompt: >-
-      האם לכל $a,b\in\mathbb{R}$ מתקיים $|\sin a-\sin b|\le|a-b|$?
-    choices:
-      - text: כן
-        correct: true
-        feedback: נכון. זה אחד השימושים הקלאסיים במשפט לגרנז'.
-      - text: לא
-        feedback: >-
-          נסו לחפש דוגמה נגדית ותראו שאין: לפי לגרנז' ההפרש $\sin a-\sin b$ הוא $\cos c\cdot(a-b)$, ו-$|\cos c|\le1$.
-        misconception: MC-mvt-bound-values-instead
-    reasons:
-      - text: 'לפי לגרנז'' קיימת $c$ בין $a$ ל-$b$ עם $\sin a-\sin b=\cos c\,(a-b)$, ו-$|\cos c|\le 1$'
-        correct: true
-        feedback: >-
-          בדיוק. (כש-$a=b$ אין מה להוכיח, ואחרת מפעילים את המשפט בקטע שבין $a$ ל-$b$.)
-      - text: 'כי $|\sin x|\le1$ לכל $x$'
-        feedback: >-
-          חסם על הערכים נותן רק $|\sin a-\sin b|\le2$, שאינו קשור ל-$|a-b|$. כש-$a$ ו-$b$ קרובים זה חסם חלש מאוד.
-          מה שחוסם הפרשים הוא חסם על **הנגזרת**.
-        misconception: MC-mvt-bound-values-instead
-      - text: 'כי $\sin x<x$ לכל $x>0$'
-        feedback: >-
-          אי-השוויון הזה (משיעור 3.2) מטפל רק במקרה $b=0$, $a>0$. בשביל זוג כללי $a,b$ צריך כלי שמשווה הפרשים:
-          משפט לגרנז'.
-        misconception: MC-mvt-bound-values-instead
-
-  - id: Q-5.6-ln
+  - id: Q-5.6-ln-cont
     type: mc
     objectives: [OBJ-5.6-2]
-    level: mid
+    qualitative: true
+    level: basic
     prompt: >-
-      מפעילים את משפט לגרנז' על $f(t)=\ln(1+t)$ בקטע $[0,x]$, כאשר $x>0$. מה מקבלים?
+      למה $\ln$ רציפה ב-$(0,\infty)$?
     choices:
-      - text: '$\frac{x}{1+x}<\ln(1+x)<x$'
+      - text: 'היא ההפוכה של $e^x$, שרציפה ועולה ממש על הקטע $\mathbb{R}$'
         correct: true
         feedback: >-
-          נכון. $\ln(1+x)-\ln1=\frac{x}{1+c}$ עם $0<c<x$, ולכן $\frac{1}{1+x}<\frac{1}{1+c}<1$. כופלים ב-$x>0$.
-      - text: '$\ln(1+x)=\frac{x}{1+x/2}$'
+          נכון. זה משפט ההפוכה משיעור 5.5: על קטע, ההפוכה של פונקציה רציפה ועולה ממש רציפה.
+      - text: ההפוכה של כל פונקציה רציפה וחד-חד-ערכית רציפה
         feedback: >-
-          המשפט לא אומר איפה $c$, ובפרט לא שהוא אמצע הקטע. עבור $x=1$ צד ימין הוא $\frac23\approx0.667$, ואילו
-          $\ln2\approx0.693$.
-        misconception: MC-mvt-c-midpoint
-      - text: '$x<\ln(1+x)<\frac{x}{1+x}$'
+          לא על כל תחום (שיעור 5.5). מה שמציל כאן הוא שהתחום של $e^x$ הוא **קטע**, $\mathbb{R}$.
+        misconception: MC-inverse-always-continuous
+      - text: 'כי $\ln(xy)=\ln x+\ln y$'
         feedback: >-
-          הכיוונים התהפכו: $\frac{x}{1+x}<x$ לכל $x>0$, כך שהשרשרת הזו לא יכולה להתקיים. מ-$0<c<x$ נובע
-          $\frac{1}{1+c}<1$, ולכן $\ln(1+x)<x$.
-        misconception: MC-mvt-bound-direction
-      - text: '$0<\ln(1+x)<1$'
+          המשוואה לבדה לא נותנת רציפות. בעזרתה אפשר להעביר רציפות מהנקודה 1 לכל נקודה, אבל את הרציפות ב-1 עדיין
+          צריך להוכיח.
+      - text: '$\ln$ היא פונקציה אלמנטרית, וכל הפונקציות האלמנטריות רציפות'
         feedback: >-
-          זה לא נכון לכל $x>0$: $\ln(1+e^2)>2$. משפט לגרנז' נותן חסם שתלוי ב-$x$, כי ההפרש $\ln(1+x)-\ln 1$
-          שווה לנגזרת **כפול אורך הקטע**.
-        misconception: MC-mvt-bound-values-instead
+          זו לא הוכחה: "אלמנטרית" היא רשימה של פונקציות, ואת הרציפות של כל אחת מהן צריך להוכיח. עבור $\ln$
+          ההוכחה היא משפט ההפוכה.
+
+  - id: Q-5.6-ln-prop
+    type: multi
+    objectives: [OBJ-5.6-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אילו מהשוויונות הבאים נכונים לכל $x,y>0$ ולכל $r$ ממשי? סמנו את כולם.
+    choices:
+      - text: '$\ln(xy)=\ln x+\ln y$'
+        correct: true
+        feedback: נכון. זה חוק החזקות $e^{a+b}=e^ae^b$, דרך ההפוכה.
+      - text: '$\ln(x^r)=r\ln x$'
+        correct: true
+        feedback: 'נכון. $x^r=e^{r\ln x}$, וזו אפילו דרך טובה להגדיר $x^r$ לכל $r$ ממשי.'
+      - text: '$\ln 1=0$'
+        correct: true
+        feedback: נכון, כי $e^0=1$.
+      - text: '$\ln(x+y)=\ln x\cdot\ln y$'
+        feedback: >-
+          אין חוק כזה. עם $x=y=1$: $\ln 2\approx0.69$, ואילו $\ln1\cdot\ln1=0$.
+        misconception: MC-log-rules-invented
+      - text: '$\ln\frac xy=\frac{\ln x}{\ln y}$'
+        feedback: >-
+          הלוגריתם הופך מנה להפרש: $\ln\frac xy=\ln x-\ln y$. עם $x=y=e$: $\ln 1=0$, ואילו $\frac{1}{1}=1$.
+        misconception: MC-log-rules-invented
+
+  - id: Q-5.6-ln-increasing
+    type: twotier
+    objectives: [OBJ-5.6-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      האם $\ln$ עולה ממש ב-$(0,\infty)$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: נכון.
+      - text: רק ב-$(1,\infty)$, שם היא חיובית
+        feedback: >-
+          סימן ומונוטוניות הם שני דברים שונים. $\ln\frac14<\ln\frac12<0$: היא עולה גם היכן שהיא שלילית.
+    reasons:
+      - text: 'אם $x<y$ ו-$\ln x\ge\ln y$, אז $x=e^{\ln x}\ge e^{\ln y}=y$, סתירה; זה נכון להפוכה של כל פונקציה עולה ממש'
+        correct: true
+        feedback: >-
+          בדיוק. המונוטוניות עוברת להפוכה ישירות מההגדרה, בלי שום חשבון.
+      - text: '$\ln x>0$ לכל $x$'
+        feedback: >-
+          לא נכון: $\ln\frac12<0$, כי $e^0=1>\frac12$. וחיוביות גם לא הייתה גוררת מונוטוניות.
+      - text: '$\ln$ רציפה, ולכן מונוטונית'
+        feedback: >-
+          רציפות לא גוררת מונוטוניות: $\sin$ רציפה ואינה מונוטונית. (רציפה **וחד-חד-ערכית** על קטע כן גוררת,
+          שיעור 5.5.)
+
+  - id: Q-5.6-ln-proof
+    type: rank
+    objectives: [OBJ-5.6-2]
+    level: mid
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    prompt: >-
+      הטענה: $\ln(xy)=\ln x+\ln y$ לכל $x,y>0$. סדרו את שלבי ההוכחה.
+    items:
+      - id: s1
+        label: 'נסמן $a=\ln x$ ו-$b=\ln y$; לפי הגדרת $\ln$, $e^a=x$ ו-$e^b=y$.'
+      - id: s2
+        label: 'לפי חוק החזקות, $e^{a+b}=e^a\,e^b=xy$.'
+      - id: s3
+        label: 'מפעילים את $\ln$, ההפוכה של $e^x$, על שני הצדדים: $a+b=\ln(xy)$.'
+      - id: s4
+        label: 'כלומר $\ln(xy)=\ln x+\ln y$.'
+    order: [s1, s2, s3, s4]
+    correctFeedback: >-
+      נכון. כל תכונה של $\ln$ מתקבלת כך: מתרגמים לשפה של $e^x$, משתמשים בתכונה המתאימה שם, וחוזרים עם $\ln$.
+    wrongFeedback: >-
+      קודם עוברים לשפה של $e^x$ (מה הם $x$ ו-$y$ במונחי $e$), שם משתמשים בחוק החזקות, ורק בסוף חוזרים עם $\ln$.
+
+  - id: Q-5.6-lim-e3
+    type: mc
+    objectives: [OBJ-5.6-3]
+    level: basic
+    prompt: >-
+      מהו $\lim_{n\to\infty}\left(1+\frac3n\right)^n$?
+    choices:
+      - text: '$e^3$'
+        correct: true
+        feedback: >-
+          נכון. $\left(1+\frac an\right)^n\to e^a$ לכל $a$ ממשי; כאן $a=3$, והגבול בערך $20.09$.
+      - text: '$1$'
+        feedback: >-
+          הבסיס שואף ל-1, אבל המעריך שואף לאינסוף: זו צורה לא מוגדרת. ואכן $\left(1+\frac3n\right)^n\ge 1+3=4$
+          לכל $n$ (ברנולי).
+        misconception: MC-one-power-infinity-is-one
+      - text: '$e$'
+        feedback: >-
+          $e$ הוא הגבול של $\left(1+\frac1n\right)^n$. הקבוע 3 במונה משנה את הגבול ל-$e^3$.
+        misconception: MC-e-limit-pattern-misapplied
+      - text: '$3e$'
+        feedback: >-
+          הקבוע נכנס למעריך, לא כמקדם: $\left(1+\frac3n\right)^n\to e^3\approx20.09$, ואילו $3e\approx8.15$.
+        misconception: MC-e-limit-pattern-misapplied
+
+  - id: Q-5.6-lim-1inf
+    type: twotier
+    objectives: [OBJ-5.6-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מהו $\lim_{n\to\infty}\left(1+\frac1n\right)^{n^2}$?
+    choices:
+      - text: '$\infty$'
+        correct: true
+        feedback: נכון. המעריך גדל מהר מדי בשביל גבול סופי.
+      - text: '$1$'
+        feedback: >-
+          "בסיס ששואף ל-1 בחזקת מעריך ששואף לאינסוף" היא צורה לא מוגדרת. כאן החזקה גדלה בלי חסם.
+        misconception: MC-one-power-infinity-is-one
+      - text: '$e$'
+        feedback: >-
+          $e$ הוא הגבול כשהמעריך הוא $n$. כאן המעריך $n^2$, כלומר מעלים את $\left(1+\frac1n\right)^n$ עוד בחזקת
+          $n$.
+        misconception: MC-e-limit-pattern-misapplied
+    reasons:
+      - text: '$\left(1+\frac1n\right)^{n^2}=\left(\left(1+\frac1n\right)^n\right)^n\ge 2^n$, כי $\left(1+\frac1n\right)^n\ge2$ (ברנולי)'
+        correct: true
+        feedback: >-
+          בדיוק. $2^n\to\infty$, ולכן גם הסדרה הגדולה ממנה.
+      - text: הבסיס שואף ל-1, ו-1 בכל חזקה הוא 1
+        feedback: >-
+          הבסיס אינו 1, הוא רק שואף ל-1, והמעריך גדל בינתיים. אי אפשר לקחת גבול של הבסיס בנפרד כשהמעריך שואף
+          לאינסוף.
+        misconception: MC-one-power-infinity-is-one
+      - text: '$\left(1+\frac1n\right)^n\to e$, ולכן כל חזקה שלה שואפת ל-$e$'
+        feedback: >-
+          מעלים אותה בחזקת $n$, שמשתנה עם $n$. חזקה קבועה $k$ הייתה נותנת $e^k$; חזקה שגדלה נותנת אינסוף.
+        misconception: MC-e-limit-pattern-misapplied
+
+  - id: Q-5.6-lim-neg
+    type: numeric
+    objectives: [OBJ-5.6-3]
+    level: mid
+    prompt: >-
+      חשבו את $\lim_{n\to\infty}\left(1-\frac2n\right)^{3n}$ ותנו את התשובה בארבע ספרות משמעותיות.
+    answer: 0.0024788
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\left(1-\frac2n\right)^{3n}=\left(\left(1-\frac2n\right)^n\right)^3\to\left(e^{-2}\right)^3=e^{-6}\approx0.002479$.
+      המעבר האחרון הוא רציפות של $t\mapsto t^3$.
+    wrongFeedback: >-
+      כתבו $\left(1-\frac2n\right)^{3n}=\left(\left(1-\frac2n\right)^n\right)^3$, והשתמשו ב-$\left(1+\frac an\right)^n\to e^a$
+      עם $a=-2$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          הבסיס שואף ל-1 והמעריך לאינסוף: זו צורה לא מוגדרת, לא 1.
+        misconception: MC-one-power-infinity-is-one
+      - value: 0.135335
+        feedback: >-
+          זה $e^{-2}$, הגבול של $\left(1-\frac2n\right)^n$. המעריך כאן הוא $3n$, ולכן צריך עוד להעלות בחזקת 3.
+        misconception: MC-e-limit-pattern-misapplied
+      - value: 403.4288
+        feedback: >-
+          זה $e^{6}$: הסימן אבד. כאן $a=-2$, כי הבסיס $1-\frac2n$ קטן מ-1.
+      - value: 0.513417
+        feedback: >-
+          זה $e^{-2/3}$: חילקו במקום להכפיל. $\left(\left(1-\frac2n\right)^n\right)^3$ נותן $e^{-2\cdot 3}$.
+        misconception: MC-e-limit-pattern-misapplied
+
+  - id: Q-5.6-lim-log
+    type: numeric
+    objectives: [OBJ-5.6-3]
+    level: mid
+    prompt: >-
+      חשבו את $\lim_{x\to0}\frac{\ln(1+3x)}{2x}$. (מותר להשתמש ב-$(1+t)^{1/t}\to e$ כש-$t\to0$.)
+    answer: 1.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac{\ln(1+t)}{t}=\ln\left((1+t)^{1/t}\right)\to\ln e=1$, מהרציפות של $\ln$. עם $t=3x$:
+      $\frac{\ln(1+3x)}{2x}=\frac32\cdot\frac{\ln(1+3x)}{3x}\to\frac32$.
+    wrongFeedback: >-
+      הראו קודם ש-$\frac{\ln(1+t)}{t}\to 1$ (כתבו אותו כ-$\ln$ של חזקה), ואז התאימו את המכנה לארגומנט:
+      $\frac{\ln(1+3x)}{2x}=\frac32\cdot\frac{\ln(1+3x)}{3x}$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $\frac{\ln(1+t)}{t}\to1$ רק כשהמכנה שווה ל-$t$. כאן $t=3x$ והמכנה $2x$.
+        misconception: MC-e-limit-pattern-misapplied
+      - value: 0.6666667
+        feedback: 'זה $\frac23$: המקדמים התהפכו.'
+      - value: 3
+        feedback: '$\frac{\ln(1+3x)}{x}\to3$, אבל המכנה הוא $2x$.'
+
+  - id: Q-5.6-lim-root
+    type: numeric
+    objectives: [OBJ-5.6-3]
+    level: exam
+    prompt: >-
+      חשבו את $\lim_{n\to\infty} n\left(2^{1/n}-1\right)$ ותנו את התשובה בארבע ספרות משמעותיות.
+    answer: 0.693147
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, הגבול הוא $\ln 2\approx0.6931$. נסמן $t_n=2^{1/n}-1\to0$. אז $\frac1n\ln 2=\ln(1+t_n)$, ולכן
+      $n\,t_n=\ln2\cdot\frac{t_n}{\ln(1+t_n)}$. מכיוון ש-$\frac{\ln(1+t)}{t}\to1$ כש-$t\to0$ (והיינה), $n\,t_n\to\ln 2$.
+    wrongFeedback: >-
+      זו צורה מסוג "אינסוף כפול אפס". סמנו $t_n=2^{1/n}-1$, בטאו את $\frac1n$ בעזרת $\ln(1+t_n)$, והשתמשו
+      ב-$\frac{\ln(1+t)}{t}\to1$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $2^{1/n}-1\to0$, אבל הוא מוכפל ב-$n\to\infty$: "אפס כפול אינסוף" היא צורה לא מוגדרת, לא אפס.
+        misconception: MC-indeterminate-form-value
+      - value: 1
+        feedback: >-
+          זה היה נכון אילו $2^{1/n}-1$ היה בערך $\frac1n$. אבל $2^{1/n}=e^{\frac{\ln2}{n}}$, ולכן ההפרש בערך
+          $\frac{\ln2}{n}$.
     hints:
-      - 'כתבו את מסקנת המשפט עם $f''(t)=\frac{1}{1+t}$, ואחר כך השתמשו רק בכך ש-$0<c<x$.'
-
-  - id: Q-5.6-sqrt
-    type: numeric
-    objectives: [OBJ-5.6-2]
-    level: basic
-    prompt: >-
-      לפי משפט לגרנז' עבור $f(x)=\sqrt x$ בקטע $[100,101]$ מתקיים $\sqrt{101}-10=\frac{1}{2\sqrt c}$ עבור $c\in(100,101)$
-      כלשהו. איזה חסם עליון על $\sqrt{101}-10$ מקבלים כשמשתמשים רק בכך ש-$c>100$?
-    answer: 0.05
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $c>100$ גורר $\sqrt c>10$, ולכן $\frac{1}{2\sqrt c}<\frac{1}{20}=0.05$. (הערך האמיתי הוא $0.04988$.)
-    wrongFeedback: >-
-      $\frac{1}{2\sqrt c}$ יורד כש-$c$ עולה, ולכן חוסמים אותו מלמעלה בעזרת הקצה השמאלי $c=100$.
-    commonWrong:
-      - value: 0.1
-        feedback: >-
-          $0.1=\frac{1}{\sqrt{100}}$: שכחתם את ה-$2$ בנגזרת $\frac{1}{2\sqrt x}$.
-      - value: 0.0497518595
-        feedback: >-
-          זה $\frac{1}{2\sqrt{101}}$, החסם **התחתון**: הקצה הימני נותן את הערך הקטן ביותר של $\frac{1}{2\sqrt c}$.
-        misconception: MC-mvt-bound-direction
-
-  - id: Q-5.6-exp
-    type: twotier
-    objectives: [OBJ-5.6-2]
-    level: exam
-    prompt: >-
-      ל-$x>0$ הוכיחו בעזרת לגרנז' ש-$e^x>1+x$: $e^x-1=e^c\,x$ עם $0<c<x$, ו-$e^c>1$. האם אותו טיעון מוכיח
-      את $e^x>1+x$ גם ל-$x<0$?
-    choices:
-      - text: כן, עם תיקון קטן
-        correct: true
-        feedback: >-
-          נכון. ל-$x<0$ הנקודה $c$ נמצאת ב-$(x,0)$ ולכן $e^c<1$, אבל גם $x<0$: שני ההיפוכים מבטלים זה את זה.
-      - text: לא, ל-$x<0$ הטיעון נותן את אי-השוויון ההפוך
-        feedback: >-
-          נכון ש-$e^c<1$, אבל כשכופלים אי-שוויון במספר שלילי הכיוון מתהפך: מ-$e^c<1$ ומ-$x<0$ נובע $e^c x>x$.
-        misconception: MC-mvt-bound-direction
-    reasons:
-      - text: 'ל-$x<0$: $e^x-1=e^c x$ עם $x<c<0$, ומ-$e^c<1$ ו-$x<0$ נובע $e^c x>x$'
-        correct: true
-        feedback: >-
-          בדיוק. לכן $e^x>1+x$ לכל $x\neq0$, ושוויון רק ב-$x=0$.
-      - text: 'ל-$x<0$: $e^c<1$, ולכן $e^c x<x$'
-        feedback: >-
-          זו כפל של אי-שוויון במספר שלילי בלי להפוך את הכיוון. דוגמה: $\frac12<1$, אבל $\frac12\cdot(-2)=-1>-2$.
-        misconception: MC-mvt-bound-direction
-      - text: 'ל-$x<0$: גם כאן $c>0$, ולכן $e^c>1$ ו-$e^c x>x$'
-        feedback: >-
-          המסקנה נכונה אבל הנימוק לא: ל-$x<0$ המשפט מופעל בקטע $[x,0]$, ולכן $x<c<0$ ו-$e^c<1$. מה שמציל את
-          הטיעון הוא שגם $x$ שלילי.
-        misconception: MC-mvt-bound-direction
-
-  - id: Q-5.6-const-where
-    type: mc
-    objectives: [OBJ-5.6-3]
-    qualitative: true
-    level: basic
-    prompt: >-
-      הוכחה: "$f$ גזירה בקטע $I$ ו-$f'=0$ בו. יהיו $x<y$ ב-$I$. לפי לגרנז' $f(y)-f(x)=f'(c)(y-x)=0$, ולכן $f$ קבועה."
-      באיזה מקום בהוכחה משתמשים בכך ש-$I$ הוא **קטע**?
-    choices:
-      - text: 'כדי ש-$[x,y]$ יהיה מוכל ב-$I$, כך ש-$f$ רציפה וגזירה בכל $[x,y]$ ואפשר להפעיל את לגרנז'''
-        correct: true
-        feedback: >-
-          נכון. קטע מכיל כל נקודה שבין שתיים מנקודותיו. בלי זה אין שום מידע על $f$ בין $x$ ל-$y$.
-      - text: 'כדי ש-$f''(c)=0$'
-        feedback: >-
-          $f'(c)=0$ נובע מכך ש-$c\in I$, וזה עצמו נובע מכך ש-$[x,y]\subseteq I$. השאלה היא למה $[x,y]\subseteq I$.
-        misconception: MC-derivative-theorems-on-union
-      - text: 'לא משתמשים בזה: הטענה נכונה בכל תחום'
-        feedback: >-
-          הטענה נכשלת בלי קטע: $f=0$ ב-$(0,1)$ ו-$f=1$ ב-$(2,3)$ מקיימת $f'=0$ בכל התחום שלה ואינה קבועה.
-        misconception: MC-derivative-theorems-on-union
-      - text: 'כדי ש-$y-x>0$'
-        feedback: >-
-          $y-x>0$ נובע מכך שבחרנו $x<y$, בלי קשר לצורת התחום.
-        misconception: MC-derivative-theorems-on-union
-
-  - id: Q-5.6-const-union
-    type: twotier
-    objectives: [OBJ-5.6-3]
-    qualitative: true
-    level: mid
-    prompt: >-
-      $f(x)=\arctan x+\arctan\frac1x$ מוגדרת וגזירה לכל $x\neq0$, ומחשבים ש-$f'(x)=\frac{1}{1+x^2}-\frac{1}{1+x^2}=0$.
-      האם $f$ קבועה בתחום הגדרתה?
-    choices:
-      - text: לא
-        correct: true
-        feedback: >-
-          נכון. $f(1)=\frac\pi4+\frac\pi4=\frac\pi2$, ואילו $f(-1)=-\frac\pi2$. היא קבועה בכל אחד משני הקטעים בנפרד.
-      - text: כן
-        feedback: >-
-          חשבו: $f(1)=\frac\pi2$ ו-$f(-1)=-\frac\pi2$. המשפט "נגזרת אפס גוררת קבועה" נכון רק **בקטע**.
-        misconception: MC-derivative-theorems-on-union
-    reasons:
-      - text: 'התחום $\mathbb{R}\setminus\{0\}$ אינו קטע, ואין קטע שמכיל את $-1$ ואת $1$ ונמצא בתוך התחום'
-        correct: true
-        feedback: >-
-          בדיוק. המשפט נותן קבוע אחד ב-$(0,\infty)$ וקבוע אחר, אולי שונה, ב-$(-\infty,0)$.
-      - text: 'הנגזרת אפס, ולכן $f$ קבועה'
-        feedback: >-
-          זה נכון בקטע ולא באיחוד של קטעים. ההוכחה מפעילה את לגרנז' על $[x,y]$, וכאן $[-1,1]$ מכיל את $0$, שאינו בתחום.
-        misconception: MC-derivative-theorems-on-union
-      - text: 'החישוב של $f''$ שגוי'
-        feedback: >-
-          החישוב נכון: לפי כלל השרשרת $\bigl(\arctan\frac1x\bigr)'=\frac{1}{1+1/x^2}\cdot\bigl(-\frac{1}{x^2}\bigr)=-\frac{1}{1+x^2}$.
-        misconception: MC-derivative-theorems-on-union
-
-  - id: Q-5.6-lip-const
-    type: numeric
-    objectives: [OBJ-5.6-3]
-    level: mid
-    prompt: >-
-      עבור $f(x)=3\sin x-4\cos x$, מהו המספר הקטן ביותר $M$ כך ש-$|f'(x)|\le M$ לכל $x$? (לפי לגרנז' זה גם
-      קבוע ליפשיץ: $|f(x)-f(y)|\le M|x-y|$.)
-    answer: 5
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $f'(x)=3\cos x+4\sin x=5\cos(x-\varphi)$ עבור זווית $\varphi$ מתאימה, ולכן $\max|f'|=\sqrt{3^2+4^2}=5$.
-    wrongFeedback: >-
-      גזרו, וכתבו את $a\cos x+b\sin x$ בצורה $R\cos(x-\varphi)$ עם $R=\sqrt{a^2+b^2}$.
-    commonWrong:
-      - value: 7
-        feedback: >-
-          $7=3+4$ מאי-שוויון המשולש. זה חסם נכון על $|f'|$, ולכן גם קבוע ליפשיץ תקף, אבל לא הקטן ביותר:
-          $3\cos x$ ו-$4\sin x$ לא מגיעים למקסימום באותה נקודה.
-
-  - id: Q-5.6-lip-multi
-    type: multi
-    objectives: [OBJ-5.6-3]
-    qualitative: true
-    level: exam
-    prompt: >-
-      $f$ מקיימת **תנאי ליפשיץ** בקבוצה $A$ אם קיים $M$ כך ש-$|f(x)-f(y)|\le M|x-y|$ לכל $x,y\in A$.
-      אילו מהטענות נכונות? סמנו את כולן.
-    choices:
-      - text: 'אם $f$ גזירה בקטע $I$ ו-$|f''|\le M$ בו, אז $f$ מקיימת תנאי ליפשיץ עם הקבוע $M$ ב-$I$'
-        correct: true
-        feedback: >-
-          נכון: $|f(x)-f(y)|=|f'(c)|\,|x-y|\le M|x-y|$ לפי לגרנז' בקטע שבין $x$ ל-$y$.
-      - text: 'אם $f$ מקיימת תנאי ליפשיץ ב-$\mathbb{R}$, אז היא גזירה'
-        feedback: >-
-          לא. $|x|$ מקיימת $\bigl||x|-|y|\bigr|\le|x-y|$ (אי-השוויון ההפוך של המשולש), ואינה גזירה ב-$0$.
-        misconception: MC-lipschitz-implies-differentiable
-      - text: 'אם $f$ גזירה ב-$\mathbb{R}$ ומקיימת תנאי ליפשיץ עם קבוע $M$, אז $|f''(x)|\le M$ לכל $x$'
-        correct: true
-        feedback: >-
-          נכון: $\left|\frac{f(x+h)-f(x)}{h}\right|\le M$ לכל $h\neq0$, וגבולות שומרים על אי-שוויון חלש.
-      - text: 'אם $f$ גזירה ב-$\mathbb{R}$ ו-$f''$ חסומה, אז $f$ חסומה'
-        feedback: >-
-          לא. $f(x)=x$ היא דוגמה נגדית: $f'=1$ חסומה, ו-$f$ אינה חסומה. נגזרת חסומה חוסמת את **קצב** הגדילה,
-          לא את הערכים.
-        misconception: MC-bounded-derivative-bounded-function
-      - text: '$\sqrt x$ מקיימת תנאי ליפשיץ ב-$[0,1]$'
-        feedback: >-
-          לא. עם $y=0$: $\frac{|\sqrt x-0|}{|x-0|}=\frac{1}{\sqrt x}$, שאינו חסום כש-$x\to0^+$. הנגזרת
-          $\frac{1}{2\sqrt x}$ אינה חסומה ליד $0$, וזה בדיוק מה שמשתבש.
-        misconception: MC-continuous-implies-lipschitz
-
-  - id: Q-5.6-deriv-limit
-    type: multi
-    objectives: [OBJ-5.6-1]
-    qualitative: true
-    level: mid
-    prompt: >-
-      $f$ מוגדרת בסביבה של $0$ וגזירה בכל נקודה $x\neq0$ של הסביבה. אילו מהטענות נכונות? סמנו את כולן.
-    choices:
-      - text: 'אם $f$ רציפה ב-$0$ ו-$\lim_{x\to0}f''(x)=3$, אז $f$ גזירה ב-$0$ ו-$f''(0)=3$'
-        correct: true
-        feedback: >-
-          נכון: זה משפט גבול הנגזרת. לגרנז' בקטע $[0,h]$ (או $[h,0]$) נותן $\frac{f(h)-f(0)}{h}=f'(c_h)$ עם $c_h$ בין
-          $0$ ל-$h$, וכש-$h\to0$ גם $c_h\to0$.
-      - text: 'אם $f$ גזירה ב-$0$, אז הגבול $\lim_{x\to0}f''(x)$ קיים ושווה ל-$f''(0)$'
-        feedback: >-
-          לא. $x^2\sin\frac1x$ (עם $0$ ב-$0$) גזירה ב-$0$ עם נגזרת $0$, אבל $f'(x)=2x\sin\frac1x-\cos\frac1x$ אין לה גבול
-          ב-$0$. המשפט הולך רק בכיוון אחד.
-        misconception: MC-derivative-via-limit-of-derivative
-      - text: 'אם $\lim_{x\to0}f''(x)=1$, אז $f$ גזירה ב-$0$, גם בלי לדעת דבר על $f(0)$'
-        feedback: >-
-          לא. $f(x)=x$ כש-$x\neq0$ ו-$f(0)=1$: $f'(x)=1$ לכל $x\neq0$, אבל $f$ אינה רציפה ב-$0$, ולכן אינה גזירה בו.
-          הרציפות ב-$0$ היא הנחה של המשפט.
-        misconception: MC-derivative-limit-without-continuity
-      - text: 'אם $f$ רציפה ב-$0$, $f''(x)\to1$ כש-$x\to0^+$ ו-$f''(x)\to-1$ כש-$x\to0^-$, אז $f$ אינה גזירה ב-$0$'
-        correct: true
-        feedback: >-
-          נכון. לפי הגרסה החד-צדדית של המשפט $f'_+(0)=1$ ו-$f'_-(0)=-1$, והנגזרות החד-צדדיות שונות. דוגמה: $|x|$.
+      - '$\frac1n\ln2=\ln\left(2^{1/n}\right)=\ln(1+t_n)$.'

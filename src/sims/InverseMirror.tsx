@@ -1,6 +1,6 @@
 /**
- * InverseMirror: lesson 4.5's figure. The graph of a strictly monotone f and its mirror image in the line y = x, which
- * is the graph of f⁻¹ (טענה 4.5.5); a point P = (x, f(x)) that the student moves along the graph of f, with its mirror
+ * InverseMirror: lesson 5.5's figure. The graph of a strictly monotone f and its mirror image in the line y = x, which
+ * is the graph of f⁻¹ (טענה 5.5.5); a point P = (x, f(x)) that the student moves along the graph of f, with its mirror
  * P′ = (f(x), x) on the graph of f⁻¹; the image f(I) drawn on the y axis as intervals (cool) with its gaps (warm,
  * dashed); the domain I drawn on the x axis the same way; and a level line y = c that the student moves, with the
  * preimage of c when it exists. Mathematics: src/math/inverse.ts (f⁻¹ by bisection, images and gaps from the preset
@@ -9,7 +9,7 @@
  *
  * Use:   <Spread figure={InverseMirror} figureProps={{ preset: 'cubic', presets: ['cubic', 'jump', 'twopiece'],
  *                                                       x: 0.5, y: 1, tasks: ['mirror-point', 'find-gap', 'inverse-jump'] }}>
- *        <Step fig="fig-4-5a" set={{ preset: 'jump', x: 0.5, y: 1.5 }}>
+ *        <Step fig="fig-5-5a" set={{ preset: 'jump', x: 0.5, y: 1.5 }}>
  * The canvas is math space (LTR, x grows to the right, same scale on both axes); Hebrew text stays outside it.
  *
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)

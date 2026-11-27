@@ -1,7 +1,7 @@
 /**
- * ContinuityLens: lesson 4.1's figure, continuity at a point (הגדרה 4.1.1) and Heine's form (טענה 4.1.2). The graph of
+ * ContinuityLens: lesson 5.1's figure, continuity at a point (הגדרה 5.1.1) and Heine's form (טענה 5.1.2). The graph of
  * f near a ∈ D; the ε-band around the value f(a) (horizontal, warm) and the δ-band around a (vertical, cool). Unlike the
- * limit of lesson 3.3, the band is centred on f(a) and x = a is not excluded. Graph points over the δ-band are drawn
+ * limit of lesson 4.3, the band is centred on f(a) and x = a is not excluded. Graph points over the δ-band are drawn
  * filled (--point-in) when inside the ε-band and hollow (--point-out) when outside: shape and colour. The value
  * (a, f(a)) is a filled dot; a limit at a that differs from it is a hollow ring in --limit (the removable preset shows
  * both). In Heine's mode a sequence xₙ → a is drawn: triangles on the x-axis, and squares (filled inside the ε-band,
@@ -12,7 +12,7 @@
  *
  * Use:   <Spread figure={ContinuityLens} figureProps={{ preset: 'sq', presets: ['sq', 'removable', 'sign'], eps: 0.3,
  *                                                       delta: 0.5, tasks: ['find-delta', 'no-delta'] }}>
- *        <Step fig="fig-4-1a" set={{ preset: 'sq', eps: 0.1, delta: 0.0488 }}>
+ *        <Step fig="fig-5-1a" set={{ preset: 'sq', eps: 0.1, delta: 0.0488 }}>
  *
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)
  *   preset    'sq' (x² at 1) | 'xsin' (x sin(1/x), f(0) = 0) | 'sign' (sgn at 0) | 'removable' (x² off 1, f(1) = 3)
@@ -149,9 +149,9 @@ function applyStep(prev: State, st: Record<string, unknown>): State {
 function heineText(p: LensPreset, s: SeqId): string {
   const L = p.seqLimit[s];
   const fa = fmt(p.fa);
-  if (L === null || L === undefined) return `אינם מתכנסים, ובפרט אינם שואפים ל-⁦f(a) = ${fa}⁩: לפי טענה 4.1.2 f אינה רציפה ב-a.`;
-  if (L === p.fa) return `שואפים ל-⁦${fmt(L)} = f(a)⁩: הסדרה הזו לבדה אינה מכריעה, כי טענה 4.1.2 דורשת זאת לכל סדרה.`;
-  return `שואפים ל-⁦${fmt(L)}⁩ ולא ל-⁦f(a) = ${fa}⁩: לפי טענה 4.1.2 f אינה רציפה ב-a.`;
+  if (L === null || L === undefined) return `אינם מתכנסים, ובפרט אינם שואפים ל-⁦f(a) = ${fa}⁩: לפי טענה 5.1.2 f אינה רציפה ב-a.`;
+  if (L === p.fa) return `שואפים ל-⁦${fmt(L)} = f(a)⁩: הסדרה הזו לבדה אינה מכריעה, כי טענה 5.1.2 דורשת זאת לכל סדרה.`;
+  return `שואפים ל-⁦${fmt(L)}⁩ ולא ל-⁦f(a) = ${fa}⁩: לפי טענה 5.1.2 f אינה רציפה ב-a.`;
 }
 
 const keyOf = (s: State) => JSON.stringify([s.preset, s.ei, s.di, s.heine, s.seq, s.zoom]);

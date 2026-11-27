@@ -1,50 +1,93 @@
-# Terms first defined in lesson 4.2 (points of discontinuity).
-- id: discontinuity-point
-  term: נקודת אי-רציפות
-  en: point of discontinuity
+# Terms first defined in lesson 4.2 (polynomial and rational function are first used in 2.4).
+- id: polynomial
+  term: פולינום
+  en: polynomial
   definition: >-
-    נקודה $x_0$ **בתחום** של $f$ שבה $f$ אינה רציפה. נקודת אי-רציפות היא סליקה, קפיצה או מסוג שני.
+    פונקציה מהצורה $p(x)=a_nx^n+\dots+a_1x+a_0$ עם מקדמים ממשיים. אם $a_n\neq0$, המעלה של $p$ היא $n$, ולפולינום
+    ממעלה $n\ge1$ יש לכל היותר $n$ שורשים ממשיים.
+  reject: [פולינם]
+  lesson: '2.4'
+- id: rational-function
+  term: פונקציה רציונלית
+  en: rational function
+  definition: >-
+    מנה $\frac{p(x)}{q(x)}$ של שני פולינומים, כש-$q$ אינו פולינום האפס. תחום ההגדרה הטבעי שלה הוא כל
+    הנקודות שבהן $q(x)\neq0$.
+  lesson: '2.4'
+- id: inverse-trig-function
+  term: פונקציה טריגונומטרית הפוכה
+  en: inverse trigonometric function
+  definition: >-
+    ההפוכה של פונקציה טריגונומטרית שתחומה צומצם כך שתהיה חד-חד-ערכית: $\arcsin:[-1,1]\to[-\frac{\pi}{2},\frac{\pi}{2}]$,
+    $\arccos:[-1,1]\to[0,\pi]$ ו-$\arctan:\mathbb{R}\to(-\frac{\pi}{2},\frac{\pi}{2})$.
   lesson: '4.2'
-- id: removable-discontinuity
-  term: אי-רציפות סליקה
-  en: removable discontinuity
+- id: dirichlet-function
+  term: פונקציית דיריכלה
+  en: Dirichlet function
+  symbol: 'D(x)'
   definition: >-
-    הגבול $\lim_{x\to x_0}f(x)$ קיים (כמספר) ושונה מ-$f(x_0)$. שינוי הערך בנקודה אחת, לערך הגבול, הופך את $f$
-    לרציפה ב-$x_0$.
+    $D(x)=1$ כש-$x$ רציונלי ו-$D(x)=0$ כש-$x$ אי-רציונלי. בכל קטע, קטן ככל שיהיה, היא מקבלת את שני הערכים, ולכן
+    אין לה גבול באף נקודה.
+  reject: [דירכלה, דיריכלט]
   lesson: '4.2'
-- id: jump-discontinuity
-  term: אי-רציפות מסוג קפיצה
-  en: jump discontinuity
+- id: riemann-function
+  term: פונקציית רימן
+  en: Riemann (Thomae) function
+  symbol: 'R(x)'
   definition: >-
-    שני הגבולות החד-צדדיים ב-$x_0$ קיימים (כמספרים) ושונים זה מזה. סליקה וקפיצה נקראות יחד אי-רציפות מסוג
-    ראשון.
+    $R\left(\frac{p}{q}\right)=\frac1q$ כש-$\frac{p}{q}$ שבר מצומצם עם $q>0$, $R(0)=1$, ו-$R(x)=0$ כש-$x$
+    אי-רציונלי. בספרים באנגלית היא נקראת גם על שם תומה.
+  reject: [רימאן]
   lesson: '4.2'
-- id: second-kind-discontinuity
-  term: אי-רציפות מסוג שני
-  en: discontinuity of the second kind
+- id: polynomial-root
+  term: שורש של פולינום
+  en: root (zero) of a polynomial
   definition: >-
-    לפחות אחד מהגבולות החד-צדדיים ב-$x_0$ אינו קיים כמספר ממשי: למשל $\sin\frac1x$ ב-0 (תנודה), או $\frac1x$ ב-0
-    עם ערך כלשהו שם (גבול אינסופי).
+    מספר $a$ שמקיים $p(a)=0$. זה מושג אחר מהשורש $\sqrt[n]{x}$ של שיעור 1.7: למשל $\sqrt2$ הוא שורש של הפולינום
+    $x^2-2$, אבל ל-$x^2+1$ אין שורש ממשי. לפולינום ממעלה $n$ יש לכל היותר $n$ שורשים.
   lesson: '4.2'
-- id: first-kind-discontinuity
-  term: אי-רציפות מסוג ראשון
-  en: discontinuity of the first kind
+- id: unit-circle
+  term: מעגל היחידה
+  en: unit circle
   definition: >-
-    נקודת אי-רציפות שבה שני הגבולות החד-צדדיים קיימים כמספרים: אי-רציפות סליקה או קפיצה. כל נקודת אי-רציפות
-    שאינה מסוג ראשון היא מסוג שני.
+    המעגל שמרכזו בראשית ורדיוסו 1: כל הנקודות $(a,b)$ במישור עם $a^2+b^2=1$. אורך חצי ממנו הוא $\pi$.
   lesson: '4.2'
-- id: continuous-extension
-  term: הרחבה רציפה
-  en: continuous extension
+- id: radian
+  term: רדיאן
+  en: radian
   definition: >-
-    כש-$f$ מוגדרת בסביבה מנוקבת של $x_0$ ו-$\lim_{x\to x_0}f(x)=L$ קיים, הפונקציה שווה ל-$f$ מחוץ ל-$x_0$ ול-$L$
-    בנקודה $x_0$ רציפה ב-$x_0$, ו-$L$ הוא הערך היחיד שעושה זאת. אם $x_0$ אינו בתחום של $f$, אומרים ש-$f$ ניתנת
-    להרחבה רציפה ל-$x_0$.
+    מידת זווית לפי אורך הקשת שהיא חותכת ממעגל היחידה: זווית ישרה היא $\frac{\pi}{2}$, וסיבוב שלם $2\pi$. בקורס
+    הזוויות תמיד ברדיאנים.
   lesson: '4.2'
-- id: piecewise-seam
-  term: נקודת תפר
-  en: seam point (of a piecewise function)
+- id: sine
+  term: סינוס
+  en: sine
+  symbol: '\sin x'
   definition: >-
-    נקודה שבה פונקציה מוגדרת למקוטעין עוברת מביטוי אחד לאחר. רציפות בנקודת תפר בודקים בגבולות החד-צדדיים
-    (טענה 4.2.3); גזירות בה בודקים בפרק 5, אחרי הרציפות.
+    הקואורדינטה השנייה של הנקודה במעגל היחידה שמגיעים אליה מ-$(1,0)$ בקשת באורך $|x|$, נגד כיוון השעון כש-$x>0$
+    ועם כיוון השעון כש-$x<0$. הקואורדינטה הראשונה היא הקוסינוס.
+  lesson: '4.2'
+- id: cosine
+  term: קוסינוס
+  en: cosine
+  symbol: '\cos x'
+  definition: >-
+    הקואורדינטה הראשונה של הנקודה במעגל היחידה שמגיעים אליה מ-$(1,0)$ בקשת באורך $|x|$; הקואורדינטה השנייה היא
+    הסינוס.
+  lesson: '4.2'
+- id: tangent-function
+  term: טנגנס
+  en: tangent
+  symbol: '\tan x'
+  definition: >-
+    $\tan x=\frac{\sin x}{\cos x}$, מוגדר בכל נקודה שבה $\cos x\neq0$, כלומר פרט ל-$x=\frac{\pi}{2}+k\pi$ עם $k$ שלם.
+    באותו אופן $\cot x=\frac{\cos x}{\sin x}$ כש-$\sin x\neq0$.
+  reject: [טנג'נס]
+  lesson: '4.2'
+- id: circular-sector
+  term: גזרה
+  en: circular sector
+  definition: >-
+    החלק של עיגול שבין שני רדיוסים לבין הקשת שביניהם. בעיגול היחידה, שטח הגזרה של זווית $x$ (ברדיאנים) הוא
+    $\frac{x}{2}$.
   lesson: '4.2'

@@ -1,318 +1,337 @@
-# Chapter 3 exam questions — original, in the style of an 80131 final (not taken from a real exam).
-# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution and a rubric.
+# Chapter 3 — exam questions in the style of a final exam (original questions, not from a real exam).
+# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# Keys recomputed in screens/tools/recompute-ch3.py.
 chapter: 3
 questions:
   - id: Q-3-exam-1
     type: exam
-    title: גבול מהגדרת קושי
+    title: התכנסות בהחלט ובתנאי של משפחת טורים
     prompt: >-
-      נתונה הפונקציה $f(x)=\frac1x$, המוגדרת לכל $x\neq0$.
+      לכל $p\in\mathbb{R}$ נתבונן בטור
+      $$\sum_{n=2}^{\infty}\frac{(-1)^n}{n^p\ln n}.$$
+    parts:
+      - label: א
+        points: 5
+        type: mc
+        objectives: [OBJ-3.8-1, OBJ-3.5-2]
+        prompt: >-
+          סווגו את הטור עבור $p=2$.
+        choices:
+          - text: מתכנס בהחלט
+            correct: true
+            feedback: >-
+              נכון. ל-$n\ge3$ מתקיים $\ln n\ge1$, ולכן $\left|\frac{(-1)^n}{n^2\ln n}\right|\le\frac1{n^2}$, ו-$\sum\frac1{n^2}$ מתכנס.
+          - text: מתכנס בתנאי
+            feedback: >-
+              הטור של הערכים המוחלטים חסום על ידי $\sum\frac1{n^2}$ (מ-$n=3$), ולכן מתכנס: ההתכנסות בהחלט.
+            misconception: MC-c3-convergent-implies-absolute
+          - text: מתבדר
+            feedback: >-
+              האיברים קטנים מ-$\frac1{n^2}$ בערך מוחלט, והטור מתכנס אפילו בהחלט.
+            misconception: MC-c3-comparison-wrong-direction
+
+      - label: ב
+        points: 12
+        type: open
+        objectives: [OBJ-3.8-1, OBJ-3.7-1, OBJ-3.5-3]
+        prompt: >-
+          הוכיחו שלכל $0<p\le1$ הטור מתכנס בתנאי.
+        solution:
+          - kind: given
+            text: '$0<p\le1$, ו-$b_n=\frac{1}{n^p\ln n}$ לכל $n\ge2$; הטור הוא $\sum_{n=2}^{\infty}(-1)^nb_n$.'
+          - kind: goal
+            text: 'הטור מתכנס, ו-$\sum_{n=2}^{\infty}b_n$ מתבדר.'
+          - kind: idea
+            text: >-
+              את ההתכנסות נותן משפט לייבניץ, אחרי שנראה ש-$b_n$ יורדת לאפס. את ההתבדרות של הערכים המוחלטים נותן מבחן
+              ההשוואה עם $\frac{1}{n\ln n}$, שהטור שלו מתבדר לפי מבחן העיבוי.
+          - kind: step
+            text: >-
+              $n^p$ עולה ב-$n$ (כי $p>0$) וחיובית, ו-$\ln n$ עולה וחיובית ל-$n\ge2$. מכפלה של שתי סדרות חיוביות עולות
+              עולה, ולכן $n^p\ln n$ עולה ו-$b_n$ יורדת.
+          - kind: step
+            text: >-
+              $n^p\ln n\ge\ln n\to\infty$ (ל-$n\ge2$ מתקיים $n^p\ge1$), ולכן $n^p\ln n\to\infty$ ו-$b_n\to0$.
+          - kind: theorem
+            text: >-
+              לפי משפט לייבניץ, טור מתחלף שאיבריו יורדים לאפס מתכנס. לכן $\sum_{n=2}^{\infty}(-1)^nb_n$ מתכנס.
+          - kind: step
+            text: >-
+              כי $p\le1$, לכל $n\ge2$ מתקיים $n^p\le n$, ולכן $b_n=\frac{1}{n^p\ln n}\ge\frac{1}{n\ln n}>0$.
+          - kind: computation
+            text: >-
+              $c_n=\frac1{n\ln n}$ חיובית ויורדת. הטור המעובה שלה (מ-$k=1$) הוא
+              $\sum_{k=1}^{\infty}2^kc_{2^k}=\sum_{k=1}^{\infty}\frac{2^k}{2^k\cdot k\ln2}=\frac1{\ln2}\sum_{k=1}^{\infty}\frac1k$, שמתבדר.
+              לפי מבחן העיבוי $\sum_{n=2}^{\infty}\frac1{n\ln n}$ מתבדר.
+          - kind: theorem
+            text: >-
+              לפי מבחן ההשוואה ($0<c_n\le b_n$, והטור של $c_n$ מתבדר) הטור $\sum_{n=2}^{\infty}b_n=\sum\left|\frac{(-1)^n}{n^p\ln n}\right|$
+              מתבדר.
+          - kind: result
+            text: 'לכל $0<p\le1$ הטור מתכנס, ואינו מתכנס בהחלט: הוא מתכנס בתנאי.'
+        rubric:
+          - text: מוכיחים ש-b_n יורדת (עם נימוק) ושואפת לאפס
+            weight: 3
+          - text: מפעילים את משפט לייבניץ ומציינים את שתי ההנחות שלו
+            weight: 2
+          - text: משווים את הערך המוחלט לאחד חלקי n כפול לוגריתם n, ומשתמשים ב-p קטן או שווה לאחת
+            weight: 3
+          - text: מוכיחים במבחן העיבוי (או בדרך שקולה) שהטור של אחד חלקי n כפול לוגריתם n מתבדר
+            weight: 3
+          - text: מסיקים התכנסות בתנאי, ומבדילים אותה מהתכנסות בהחלט
+            weight: 1
+
+      - label: ג
+        points: 4
+        type: mc
+        objectives: [OBJ-3.2-2]
+        prompt: >-
+          מה קורה עבור $p=-1$?
+        choices:
+          - text: 'הטור מתבדר, כי $\frac{n}{\ln n}\to\infty$ והאיברים אינם שואפים ל-$0$'
+            correct: true
+            feedback: >-
+              נכון. $|a_n|=\frac{n}{\ln n}\to\infty$ (שיעור 2.8), והתנאי ההכרחי נכשל.
+          - text: 'הטור מתכנס לפי לייבניץ, כי הוא מתחלף'
+            feedback: >-
+              לייבניץ דורש איברים ששואפים ל-$0$. כאן $\frac{n}{\ln n}\to\infty$.
+            misconception: MC-c3-alternating-converges
+          - text: 'הטור מתכנס בתנאי, כמו במקרה $0<p\le1$'
+            feedback: >-
+              עם $p<0$ החזקה עוברת למונה: $\frac{n}{\ln n}$ גדל, ואין התכנסות.
+            misconception: MC-c3-alternating-converges
+
+      - label: ד
+        points: 4
+        type: numeric
+        objectives: [OBJ-3.7-2]
+        prompt: >-
+          עבור $p=1$ נסמן $S_N=\sum_{n=2}^{N}\frac{(-1)^n}{n\ln n}$. מהו ה-$N$ הקטן ביותר שעבורו הערכת השגיאה של לייבניץ
+          מבטיחה $|S-S_N|<\frac1{100}$?
+        answer: 29
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. צריך $\frac{1}{(N+1)\ln(N+1)}<\frac1{100}$, כלומר $(N+1)\ln(N+1)>100$: $29\ln29\approx97.7$ ו-$30\ln30\approx102.0$,
+          ולכן $N+1=30$.
+        wrongFeedback: >-
+          החסם הוא האיבר הראשון שהושמט, $\frac{1}{(N+1)\ln(N+1)}$. חפשו את $N+1$ הקטן ביותר עם $(N+1)\ln(N+1)>100$.
+        commonWrong:
+          - value: 30
+            feedback: >-
+              חסמתם באיבר האחרון שנסכם, $\frac{1}{N\ln N}$. החסם הוא האיבר הבא, ולכן $N=29$ מספיק.
+            misconception: MC-c3-leibniz-error-wrong-term
+
+  - id: Q-3-exam-2
+    type: exam
+    title: מכפלת קושי ומשפט מרטנס
+    prompt: >-
+      כל הטורים בשאלה מתחילים ב-$n=0$. מכפלת קושי של $\sum a_n$ ו-$\sum b_n$ היא $\sum c_n$ עם $c_n=\sum_{k=0}^{n}a_kb_{n-k}$.
+    parts:
+      - label: א
+        points: 6
+        type: expr
+        objectives: [OBJ-3.10-1]
+        prompt: >-
+          עבור $a_n=\left(\frac23\right)^n$ ו-$b_n=\left(\frac13\right)^n$, כתבו ביטוי סגור ל-$c_n$ (במשתנה n).
+        answer: '(2^(n+1) - 1)/3^n'
+        answerTex: '$c_n=\frac{2^{n+1}-1}{3^n}$'
+        variables: [n]
+        domain: [0, 12]
+        correctFeedback: >-
+          נכון. $a_kb_{n-k}=\frac{2^k}{3^k}\cdot\frac{1}{3^{n-k}}=\frac{2^k}{3^n}$, ולכן $c_n=\frac{1+2+\dots+2^n}{3^n}=\frac{2^{n+1}-1}{3^n}$.
+        wrongFeedback: >-
+          כתבו את $a_kb_{n-k}$: המכנה $3^n$ לא תלוי ב-$k$. נשאר סכום סופי של חזקות של $2$.
+        commonWrong:
+          - expr: '2^n/9^n'
+            feedback: >-
+              $\frac{2^n}{9^n}=a_nb_n$ היא מכפלה איבר באיבר. $c_n$ סוכם את כל הזוגות עם $k+j=n$.
+            misconception: MC-c3-cauchy-product-termwise
+          - expr: '2^n/3^n'
+            feedback: >-
+              לקחתם רק את המחובר $k=n$. $c_n$ סוכם את כל ה-$k$ מ-$0$ עד $n$.
+            misconception: MC-c3-cauchy-product-termwise
+
+      - label: ב
+        points: 4
+        type: numeric
+        standalone: false
+        objectives: [OBJ-3.10-2]
+        prompt: >-
+          חשבו את $\sum_{n=0}^{\infty}c_n$ מסעיף א. תשובה מדויקת (אפשר שבר).
+        answer: 4.5
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac92$. שני הטורים הנדסיים ומתכנסים בהחלט, ולפי משפט מרטנס הסכום $3\cdot\frac32$. בדיקה ישירה:
+          $\sum\frac{2^{n+1}-1}{3^n}=2\cdot3-\frac32=\frac92$.
+        wrongFeedback: >-
+          לפי משפט מרטנס הסכום הוא מכפלת הסכומים של שני הטורים ההנדסיים.
+        commonWrong:
+          - value: 1.285714285714
+            feedback: >-
+              $\frac97=\sum\left(\frac29\right)^n$ הוא הטור של המכפלות איבר באיבר.
+            misconception: MC-c3-cauchy-product-termwise
+
+      - label: ג
+        points: 12
+        type: open
+        objectives: [OBJ-3.10-3, OBJ-3.7-1]
+        prompt: >-
+          יהי $a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$. הוכיחו ש-$\sum a_n$ מתכנס, ושמכפלת קושי של $\sum a_n$ עם עצמו מתבדרת.
+        solution:
+          - kind: given
+            text: '$a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$ לכל $n\ge0$, ו-$c_n=\sum_{k=0}^{n}a_ka_{n-k}$.'
+          - kind: goal
+            text: '$\sum a_n$ מתכנס, ו-$\sum c_n$ מתבדר.'
+          - kind: idea
+            text: >-
+              את ההתכנסות נותן לייבניץ. להתבדרות נראה ש-$c_n$ אינו שואף ל-$0$: בתוך כל $c_n$ כל המחוברים באותו סימן,
+              וכל אחד מהם חסום מלרע בעזרת אי-שוויון הממוצעים.
+          - kind: step
+            text: >-
+              $\frac1{\sqrt{n+1}}$ יורדת (כי $\sqrt{n+1}$ עולה) ושואפת ל-$0$. לפי משפט לייבניץ $\sum a_n$ מתכנס.
+          - kind: computation
+            text: >-
+              $a_ka_{n-k}=\frac{(-1)^k(-1)^{n-k}}{\sqrt{(k+1)(n-k+1)}}=\frac{(-1)^n}{\sqrt{(k+1)(n-k+1)}}$, ולכן
+              $|c_n|=\sum_{k=0}^{n}\frac1{\sqrt{(k+1)(n-k+1)}}$.
+          - kind: theorem
+            text: >-
+              לפי אי-שוויון הממוצעים, $\sqrt{(k+1)(n-k+1)}\le\frac{(k+1)+(n-k+1)}{2}=\frac{n+2}{2}$ לכל $0\le k\le n$.
+          - kind: computation
+            text: >-
+              לכן כל אחד מ-$n+1$ המחוברים לפחות $\frac2{n+2}$, ו-$|c_n|\ge\frac{2(n+1)}{n+2}\ge1$ לכל $n\ge0$.
+          - kind: step
+            text: >-
+              $c_n$ אינו שואף ל-$0$ (כל איבריו בערך מוחלט לפחות $1$). לפי התנאי ההכרחי, אילו $\sum c_n$ היה מתכנס, היה
+              $c_n\to0$. לכן $\sum c_n$ מתבדר.
+          - kind: result
+            text: '$\sum a_n$ מתכנס, ומכפלת קושי שלו עם עצמו מתבדרת.'
+        rubric:
+          - text: מוכיחים את התכנסות הטור בעזרת לייבניץ, עם שתי ההנחות
+            weight: 2
+          - text: מחשבים את הסימן של כל מחובר ב-c_n ומראים שכולם באותו סימן
+            weight: 3
+          - text: חוסמים כל מחובר מלרע באי-שוויון הממוצעים (או בדרך שקולה)
+            weight: 4
+          - text: מסיקים ש-c_n אינו שואף לאפס ומשתמשים בתנאי ההכרחי
+            weight: 3
+
+      - label: ד
+        points: 3
+        type: mc
+        standalone: false
+        objectives: [OBJ-3.10-2]
+        prompt: >-
+          למה סעיף ג אינו סותר את משפט מרטנס?
+        choices:
+          - text: 'כי $\sum a_n$ אינו מתכנס בהחלט: $\sum\frac1{\sqrt{n+1}}$ מתבדר'
+            correct: true
+            feedback: >-
+              נכון. מרטנס דורש שלפחות אחד הטורים יתכנס בהחלט, ושני הטורים כאן זהים ומתכנסים בתנאי.
+          - text: 'כי $\sum a_n$ מתבדר'
+            feedback: >-
+              הוא מתכנס, לפי לייבניץ (סעיף ג). מה שחסר הוא התכנסות **בהחלט**.
+            misconception: MC-c3-convergent-implies-absolute
+          - text: 'הוא כן סותר: מכפלת קושי של טורים מתכנסים תמיד מתכנסת'
+            feedback: >-
+              זו בדיוק הטענה שסעיף ג מפריך.
+            misconception: MC-c3-cauchy-product-always-converges
+
+  - id: Q-3-exam-3
+    type: exam
+    title: סידור מחדש
+    prompt: >-
+      סידור מחדש של טור $\sum a_n$ הוא טור $\sum a_{\sigma(n)}$, כאשר $\sigma:\mathbb{N}\to\mathbb{N}$ חד-חד-ערכית ועל.
     parts:
       - label: א
         points: 12
         type: open
-        objectives: [OBJ-3.3-2, OBJ-3.3-1]
+        objectives: [OBJ-3.9-1]
         prompt: >-
-          הוכיחו מהגדרת קושי (אפסילון-דלתא) ש-$\lim_{x\to2}\frac1x=\frac12$.
+          הוכיחו: אם $\sum a_n$ מתכנס בהחלט וסכומו $S$, אז כל סידור מחדש שלו מתכנס ל-$S$.
         solution:
           - kind: given
-            text: '$f(x)=\frac1x$ מוגדרת בסביבה מנוקבת של 2.'
+            text: '$\sum|a_n|$ מתכנס, $S_N=\sum_{n=1}^{N}a_n\to S$, ו-$\sigma$ חד-חד-ערכית ועל. נסמן $T_m=\sum_{k=1}^{m}a_{\sigma(k)}$.'
           - kind: goal
-            text: 'לכל $\varepsilon>0$ קיים $\delta>0$ כך שלכל $x$ עם $0<|x-2|<\delta$ מתקיים $\left|\frac1x-\frac12\right|<\varepsilon$.'
+            text: '$T_m\to S$.'
           - kind: idea
             text: >-
-              מביאים למכנה משותף ומקבלים את $|x-2|$ כפול גורם $\frac{1}{2|x|}$. הגורם הזה גדל ליד 0, ולכן מרחיקים
-              את $x$ מ-0 בעזרת $\delta\le1$, ומקבלים חסם קבוע.
+              אחרי מספיק צעדים הסידור החדש כבר כולל את כל האיברים הראשונים של הטור. מה שנשאר הוא איברים מהזנב, וסכום
+              כלשהו של איברים מהזנב קטן, כי הזנב של $\sum|a_n|$ קטן.
+          - kind: step
+            text: >-
+              יהי $\varepsilon>0$. הזנבות של טור מתכנס שואפים ל-$0$, ולכן יש $N$ כך ש-$\sum_{n>N}|a_n|<\frac\varepsilon2$.
+              מאי-שוויון המשולש $|S-S_N|=\left|\sum_{n>N}a_n\right|\le\sum_{n>N}|a_n|<\frac\varepsilon2$.
+          - kind: step
+            text: >-
+              $\sigma$ על, ולכן לכל $j\in\{1,\dots,N\}$ יש $k_j$ עם $\sigma(k_j)=j$. נגדיר $M=\max(k_1,\dots,k_N)$; אז
+              $\{1,\dots,N\}\subseteq\{\sigma(1),\dots,\sigma(M)\}$.
+          - kind: step
+            text: >-
+              יהי $m\ge M$. הסכום $T_m$ כולל את $a_1,\dots,a_N$, כל אחד פעם אחת ($\sigma$ חד-חד-ערכית), ולכן
+              $T_m-S_N=\sum_{k\in F}a_{\sigma(k)}$, כאשר $F$ קבוצה סופית של אינדקסים $k\le m$ עם $\sigma(k)>N$, וכל
+              $\sigma(k)$ מופיע פעם אחת.
           - kind: computation
-            text: '$\left|\frac1x-\frac12\right|=\frac{|2-x|}{2|x|}=\frac{|x-2|}{2|x|}$.'
-          - kind: step
             text: >-
-              אם $|x-2|<1$ אז $1<x<3$, ובפרט $|x|>1$, ולכן $\frac{1}{2|x|}<\frac12$ ו-$\left|\frac1x-\frac12\right|<\frac{|x-2|}{2}$.
-          - kind: step
-            text: >-
-              יהי $\varepsilon>0$, ונבחר $\delta=\min(1,2\varepsilon)>0$. לכל $x$ עם $0<|x-2|<\delta$: כי $\delta\le1$
-              החסם מהצעד הקודם חל, ולכן $\left|\frac1x-\frac12\right|<\frac{|x-2|}{2}<\frac{\delta}{2}\le\varepsilon$.
+              לכן $|T_m-S_N|\le\sum_{k\in F}|a_{\sigma(k)}|\le\sum_{n>N}|a_n|<\frac\varepsilon2$, ולפי אי-שוויון המשולש
+              $|T_m-S|\le|T_m-S_N|+|S_N-S|<\varepsilon$.
           - kind: result
-            text: 'לכל $\varepsilon>0$ מצאנו $\delta$ מתאים, ולכן לפי הגדרת קושי $\lim_{x\to2}\frac1x=\frac12$.'
+            text: 'לכל $\varepsilon>0$ יש $M$ כך ש-$|T_m-S|<\varepsilon$ לכל $m\ge M$: הסידור מחדש מתכנס ל-$S$.'
         rubric:
-          - text: 'הביטוי $\left|\frac1x-\frac12\right|$ נכתב כ-$\frac{|x-2|}{2|x|}$'
-            weight: 2
-          - text: 'חסם מקומי מוצדק על $\frac{1}{|x|}$ (למשל: $|x-2|<1$ גורר $|x|>1$)'
+          - text: בוחרים N כך שזנב הטור של הערכים המוחלטים קטן, ומסיקים ש-S_N קרוב ל-S
             weight: 3
-          - text: '$\delta$ נבחר כפונקציה של $\varepsilon$ בלבד (לא של $x$), חיובי, ומבטיח גם את החסם המקומי'
+          - text: בוחרים M שאחריו הסידור כולל את כל האיברים עד N, ומנמקים בכך ש-σ על
             weight: 3
-          - text: 'שרשרת אי-שוויונות שמראה $\left|\frac1x-\frac12\right|<\varepsilon$ לכל $x$ עם $0<|x-2|<\delta$'
-            weight: 2
-          - text: 'סדר הכמתים נכון: $\varepsilon$ נתון, $\delta$ נבחר, ורק אז $x$ כלשהו'
-            weight: 1
+          - text: מראים שההפרש T_m פחות S_N הוא סכום של איברים מהזנב, כל אחד פעם אחת (σ חד-חד-ערכית)
+            weight: 3
+          - text: חוסמים את ההפרש בזנב של הערכים המוחלטים ומסיימים באי-שוויון המשולש
+            weight: 3
 
       - label: ב
-        points: 6
+        points: 5
         type: numeric
-        objectives: [OBJ-3.3-2]
+        objectives: [OBJ-3.9-3]
         prompt: >-
-          עבור $\varepsilon=0.1$: מהו ה-$\delta$ **הגדול ביותר** כך שלכל $x$ עם $0<|x-2|<\delta$ מתקיים
-          $\left|\frac1x-\frac12\right|<0.1$?
-        answer: 0.3333333333333333
+          ידוע ש-$1-\frac12+\frac13-\frac14+\dots=\ln2$. חשבו את סכום הסידור מחדש
+          $1+\frac13-\frac12+\frac15+\frac17-\frac14+\dots$ (שני חיוביים ואחריהם שלילי אחד). תשובה מדויקת (אפשר לכתוב ln).
+        answer: 1.03972077084
         tolerance: 0.001
         correctFeedback: >-
-          נכון, $\delta=\frac13$. התנאי הוא $0.4<\frac1x<0.6$, כלומר $\frac53<x<\frac52$. המרחק מ-2 לקצה השמאלי
-          $\frac13$ ולימני $\frac12$, ו-$\delta$ צריך להתאים לשני הצדדים.
+          נכון, $\frac32\ln2$. אחרי $3k$ איברים הסכום $H_{4k}-\frac12H_{2k}-\frac12H_k$, ועם $H_n=\ln n+c+o(1)$ הוא שואף
+          ל-$\ln4-\frac12\ln2$.
         wrongFeedback: >-
-          פתרו את $\left|\frac1x-\frac12\right|<0.1$ כקטע של $x$ סביב 2, ומדדו את המרחק מ-2 לכל קצה.
+          בטאו את הסכום אחרי $3k$ איברים בעזרת $H_n=1+\frac12+\dots+\frac1n$, והשתמשו בכך ש-$H_n-\ln n$ מתכנסת.
         commonWrong:
-          - value: 0.5
+          - value: 0.69314718056
             feedback: >-
-              זה המרחק לקצה הימני $\frac52$. אבל משמאל הקצה הוא $\frac53$, במרחק $\frac13$ בלבד: עם $\delta=0.5$ הנקודה
-              $x=1.6$ נכללת, ו-$\frac{1}{1.6}-\frac12=0.125>0.1$.
-          - value: 0.2
-            feedback: >-
-              זה ה-$\delta$ מסעיף א, $\min(1,2\varepsilon)$. הוא מתאים, ובהוכחה הוא מספיק, אבל הוא לא הגדול ביותר.
+              הטור מתכנס בתנאי, ולכן סידור מחדש יכול לשנות את הסכום, וכאן הוא משנה.
+            misconception: MC-c3-rearrangement-preserves-sum
 
       - label: ג
-        points: 7
-        type: twotier
-        objectives: [OBJ-3.3-3]
-        qualitative: true
-        prompt: >-
-          מגדירים $g(x)=\frac1x$ לכל $x\neq0$, $x\neq2$, ו-$g(2)=5$. האם $\lim_{x\to2}g(x)=\frac12$?
-        choices:
-          - text: כן
-            correct: true
-            feedback: נכון. ההוכחה מסעיף א עובדת מילה במילה עבור $g$.
-          - text: 'לא, הגבול הוא 5'
-            feedback: >-
-              5 הוא הערך $g(2)$, והגבול לא מסתכל עליו. ליד 2, ובלי 2 עצמו, $g$ ו-$f$ שוות.
-            misconception: MC-function-limit-is-value
-          - text: 'לא, כי $g$ אינה מוגדרת בנוסחה אחת'
-            feedback: >-
-              הגבול תלוי רק בערכים ב-$0<|x-2|<\delta$, ושם $g(x)=\frac1x$. הערך של $g$ ב-2 עצמה לא משנה.
-            misconception: MC-limit-needs-f-at-a
-        reasons:
-          - text: 'ההגדרה בודקת רק $x$ עם $0<|x-2|<\delta$, ושם $g(x)=f(x)$'
-            correct: true
-            feedback: >-
-              בדיוק. שתי פונקציות ששוות בסביבה מנוקבת של נקודה הן בעלות אותו גבול בה, אם הוא קיים.
-          - text: 'הגבול בנקודה הוא תמיד הערך בה'
-            feedback: >-
-              זה נכון רק לפונקציות רציפות (שיעור 4.1); $g$ אינה רציפה ב-2, ובכל זאת יש לה שם גבול.
-            misconception: MC-function-limit-is-value
-          - text: 'אפשר להתעלם מנקודה אחת, כי "רוב" הנקודות מתנהגות יפה'
-            feedback: >-
-              זה לא עניין של רוב. הנקודה $a$ מוצאת מההגדרה במפורש, בתנאי $0<|x-a|$. (שינוי של אינסוף נקודות קרובות ל-2
-              כן יכול לשנות את הגבול.)
-            misconception: MC-function-limit-is-value
-
-  - id: Q-3-exam-2
-    type: exam
-    title: קיום ואי-קיום של גבול באפס
-    prompt: >-
-      נתונות הפונקציות $f(x)=\sin\frac1x$ ו-$g(x)=x\sin\frac1x$, המוגדרות לכל $x\neq0$.
-    parts:
-      - label: א
-        points: 10
-        type: open
-        objectives: [OBJ-3.4-2]
-        prompt: >-
-          הוכיחו של-$f$ אין גבול ב-0.
-        solution:
-          - kind: given
-            text: '$f(x)=\sin\frac1x$ מוגדרת לכל $x\neq0$.'
-          - kind: goal
-            text: 'לא קיים $L$ כך ש-$\lim_{x\to0}f(x)=L$.'
-          - kind: idea
-            text: >-
-              לפי היינה, אם הגבול קיים אז $f(x_n)\to L$ לכל סדרה $x_n\to0$ עם $x_n\neq0$. מספיק למצוא שתי סדרות כאלה
-              שעליהן ערכי $f$ שואפים לגבולות שונים.
-          - kind: step
-            text: >-
-              נגדיר $x_n=\frac{1}{2n\pi}$ ו-$y_n=\frac{1}{\frac{\pi}{2}+2n\pi}$. שתיהן חיוביות, ולכן שונות מ-0, ו-$0<y_n<x_n\le\frac1n$,
-              כך שלפי סנדוויץ' שתיהן שואפות ל-0.
-          - kind: computation
-            text: '$f(x_n)=\sin(2n\pi)=0$ ו-$f(y_n)=\sin\left(\frac{\pi}{2}+2n\pi\right)=1$ לכל $n$.'
-          - kind: step
-            text: >-
-              נניח בשלילה ש-$\lim_{x\to0}f(x)=L$. לפי הכיוון "קושי גורר היינה" $f(x_n)\to L$ וגם $f(y_n)\to L$. אבל
-              $f(x_n)\to0$ ו-$f(y_n)\to1$, ולפי יחידות הגבול של סדרה $L=0$ וגם $L=1$: סתירה.
-          - kind: result
-            text: 'ל-$\sin\frac1x$ אין גבול ב-0.'
-        rubric:
-          - text: 'שתי סדרות ששואפות ל-0 ואיבריהן שונים מ-0, עם הצדקה'
-            weight: 2
-          - text: 'חישוב נכון של ערכי $f$ על שתי הסדרות, עם גבולות שונים'
-            weight: 2
-          - text: 'שימוש מפורש בכיוון הנכון: אם הגבול קיים, הוא מתקבל על **כל** סדרה כזו'
-            weight: 3
-          - text: 'הסתירה נובעת מיחידות הגבול (או ניסוח שקול)'
-            weight: 1
-
-      - label: ב
         points: 8
-        type: open
-        objectives: [OBJ-3.3-2, OBJ-3.4-3]
-        prompt: >-
-          הוכיחו ש-$\lim_{x\to0}g(x)=0$.
-        solution:
-          - kind: goal
-            text: 'לכל $\varepsilon>0$ קיים $\delta>0$ כך ש-$0<|x|<\delta$ גורר $\left|x\sin\frac1x\right|<\varepsilon$.'
-          - kind: idea
-            text: >-
-              כאן מוכיחים **קיום**, ולכן הגדרת קושי נוחה: הגורם המתנודד חסום ב-1, ונשאר רק $|x|$.
-          - kind: computation
-            text: 'לכל $x\neq0$: $\left|x\sin\frac1x\right|=|x|\cdot\left|\sin\frac1x\right|\le|x|$.'
-          - kind: step
-            text: 'יהי $\varepsilon>0$, ונבחר $\delta=\varepsilon$. אם $0<|x|<\delta$ אז $\left|g(x)-0\right|\le|x|<\varepsilon$.'
-          - kind: result
-            text: '$\lim_{x\to0}x\sin\frac1x=0$.'
-        rubric:
-          - text: 'החסם $\left|x\sin\frac1x\right|\le|x|$ מנומק ב-$\left|\sin t\right|\le1$'
-            weight: 2
-          - text: 'בחירת $\delta$ מפורשת (למשל $\delta=\varepsilon$) והשלמת ההגדרה, או טיעון סנדוויץ'' שלם לכל סדרה'
-            weight: 3
-          - text: 'אין שימוש בכלל המכפלה עם $\lim\sin\frac1x$, שאינו קיים'
-            weight: 1
-
-      - label: ג
-        points: 7
         type: twotier
-        standalone: false
-        objectives: [OBJ-3.5-1]
-        qualitative: true
+        objectives: [OBJ-3.9-2]
         prompt: >-
-          האם קיים הגבול $\lim_{x\to0}\left(f(x)+g(x)\right)$, כלומר הגבול של $(1+x)\sin\frac1x$ ב-0?
+          נכון או לא נכון: יש סידור מחדש של $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}$ שסכומו $7$.
         choices:
-          - text: לא
+          - text: נכון
             correct: true
-            feedback: נכון, ואפשר להסיק את זה מסעיפים א ו-ב בלי חישוב חדש.
-          - text: 'כן, והוא 0'
             feedback: >-
-              $g\to0$, אבל $f$ מתבדרת. הוספה של פונקציה מתכנסת לא יכולה ליצור גבול: אילו ל-$f+g$ היה גבול, גם ל-$f$
-              היה.
-            misconception: MC-adding-limit-fixes-divergence
+              נכון: לפי משפט רימן, כי הטור מתכנס בתנאי.
+          - text: לא נכון
+            feedback: >-
+              סכום החיוביים $1+\frac13+\frac15+\dots$ אינו חסום, ולכן אפשר לעלות מעל $7$ כמה פעמים שרוצים, ולתקן למטה
+              בעזרת השליליים.
+            misconception: MC-c3-rearrangement-preserves-sum
         reasons:
-          - text: 'אילו ל-$f+g$ היה גבול, אז לפי כלל ההפרש ובעזרת ב גם ל-$f=(f+g)-g$ היה גבול, בסתירה ל-א'
+          - text: 'הטור מתכנס בתנאי: החיוביים והשליליים מתבדרים בנפרד והאיברים שואפים ל-$0$, ולכן בניית רימן (לעלות מעל $7$, לרדת מתחת, וחוזר חלילה) מתכנסת ל-$7$'
             correct: true
             feedback: >-
-              בדיוק. זו דרך שימושית להוכיח אי-קיום: מחסירים פונקציה עם גבול ידוע ומגיעים לפונקציה שכבר ידוע שאין
-              לה גבול.
-          - text: 'סכום של פונקציה בלי גבול ופונקציה עם גבול יכול להתכנס, ולכן צריך לחשב ישירות'
+              בדיוק. הסטייה מ-$7$ אחרי כל מעבר חסומה באיבר האחרון שנלקח, והוא שואף ל-$0$.
+          - text: 'סידור מחדש לא משנה סכום, ולכן הסכום תמיד $\ln2$'
             feedback: >-
-              לא יכול: אם ל-$g$ ול-$f+g$ יש גבול, אז גם ל-$f$. רק סכום של **שתי** פונקציות בלי גבול יכול להתכנס.
-            misconception: MC-adding-limit-fixes-divergence
-          - text: 'לפי כלל הסכום הגבול הוא $\lim f+\lim g$, ו-$\lim f$ לא קיים, ולכן הגבול לא קיים'
+              זה נכון לטור מתכנס בהחלט בלבד (סעיף א). כאן הטור מתכנס בתנאי, וסעיף ב כבר הראה סידור עם סכום אחר.
+            misconception: MC-c3-rearrangement-preserves-sum
+          - text: 'אפשר רק לסכומים בין $\frac12\ln2$ ל-$\frac32\ln2$'
             feedback: >-
-              המסקנה נכונה, אבל כלל הסכום מניח ששני הגבולות קיימים, ולכן הוא לא אומר כלום כש-$\lim f$ לא קיים.
-              צריך את הטיעון ההפוך, דרך כלל ההפרש.
-            misconception: MC-limit-rules-on-divergent
-
-  - id: Q-3-exam-3
-    type: exam
-    title: חישוב גבולות
-    prompt: >-
-      חשבו את הגבולות הבאים. בסעיף ד יש להוכיח את התשובה.
-    parts:
-      - label: א
-        points: 5
-        type: numeric
-        objectives: [OBJ-3.5-2]
-        prompt: >-
-          $\displaystyle\lim_{x\to0}\frac{\sin5x}{\sin2x}$
-        answer: 2.5
-        tolerance: 0.001
-        correctFeedback: >-
-          נכון. $\frac{\sin5x}{\sin2x}=\frac52\cdot\frac{\sin5x}{5x}\cdot\frac{2x}{\sin2x}\to\frac52\cdot1\cdot1$.
-        wrongFeedback: >-
-          תנו לכל סינוס את "המכנה שלו": כפלו וחלקו ב-$5x$ וב-$2x$.
-        commonWrong:
-          - value: 1
-            feedback: >-
-              המונה והמכנה שואפים שניהם ל-0, אבל $\sin5x\approx5x$ ו-$\sin2x\approx2x$: היחס $\frac52$, לא 1.
-            misconception: MC-sin-kx-over-x-is-one
-          - value: 0.4
-            feedback: 'הפכתם את היחס: במונה $\sin5x\approx5x$ ובמכנה $\sin2x\approx2x$.'
-
-      - label: ב
-        points: 5
-        type: numeric
-        objectives: [OBJ-3.5-2]
-        prompt: >-
-          $\displaystyle\lim_{x\to0}\frac{1-\cos2x}{x^2}$
-        answer: 2
-        tolerance: 0.001
-        correctFeedback: >-
-          נכון. $1-\cos2x=2\sin^2x$, ולכן $\frac{1-\cos2x}{x^2}=2\left(\frac{\sin x}{x}\right)^2\to2$.
-        wrongFeedback: >-
-          השתמשו בזהות $1-\cos2x=2\sin^2x$, או ב-$\frac{1-\cos u}{u^2}\to\frac12$ עם $u=2x$ (ושימו לב מה יש במכנה).
-        commonWrong:
-          - value: 0.5
-            feedback: >-
-              $\frac{1-\cos u}{u^2}\to\frac12$ דורש במכנה את $u^2=(2x)^2=4x^2$. כאן במכנה $x^2$, ולכן הגבול
-              $4\cdot\frac12=2$.
-            misconception: MC-sin-kx-over-x-is-one
-          - value: 0
-            feedback: >-
-              המונה שואף ל-0, אבל גם המכנה: "אפס חלקי אפס" לא קובע את הגבול. פשטו בעזרת הזהות.
-            misconception: MC-indeterminate-form-value
-          - value: 1
-            feedback: >-
-              הזהות היא $1-\cos2x=2\sin^2x$, עם גורם 2.
-
-      - label: ג
-        points: 5
-        type: numeric
-        objectives: [OBJ-3.6-2]
-        prompt: >-
-          $\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+3x}-x\right)$
-        answer: 1.5
-        tolerance: 0.001
-        correctFeedback: >-
-          נכון. $\sqrt{x^2+3x}-x=\frac{3x}{\sqrt{x^2+3x}+x}=\frac{3}{\sqrt{1+\frac3x}+1}\to\frac32$ (כאן $x>0$, ולכן
-          $\sqrt{x^2}=x$).
-        wrongFeedback: >-
-          כפלו וחלקו בצמוד $\sqrt{x^2+3x}+x$, ואז חלקו מונה ומכנה ב-$x$.
-        commonWrong:
-          - value: 0
-            feedback: >-
-              "אינסוף פחות אינסוף" אינו 0. אחרי כפל בצמוד מקבלים $\frac{3x}{\sqrt{x^2+3x}+x}$, ושם רואים את הגבול.
-            misconception: MC-indeterminate-form-value
-          - value: 3
-            feedback: >-
-              במכנה שאחרי הכפל בצמוד יש **שני** מחוברים, $\sqrt{x^2+3x}$ ו-$x$, וכל אחד מהם בערך $x$. המכנה בערך $2x$.
-
-      - label: ד
-        points: 10
-        type: open
-        objectives: [OBJ-3.5-1, OBJ-3.4-2, OBJ-3.5-2]
-        prompt: >-
-          קבעו אם קיים $\displaystyle\lim_{x\to0}\frac{x^2\sin\frac1x}{1-\cos x}$, והוכיחו.
-        solution:
-          - kind: given
-            text: >-
-              $h(x)=\frac{x^2\sin\frac1x}{1-\cos x}$, מוגדרת כש-$0<|x|<2\pi$ (שם $\cos x\neq1$), כלומר בסביבה מנוקבת של 0.
-          - kind: goal
-            text: 'להכריע אם $\lim_{x\to0}h(x)$ קיים.'
-          - kind: idea
-            text: >-
-              $\frac{x^2}{1-\cos x}\to2$, ולכן $h$ מתנהגת כמו $2\sin\frac1x$, שאין לה גבול. משערים שאין גבול, ומוכיחים
-              בשלילה: אילו היה, היינו מקבלים גבול ל-$\sin\frac1x$.
-          - kind: theorem
-            text: '$\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12$ (שיעור 3.5), ו-$\sin\frac1x$ אין לה גבול ב-0 (שיעור 3.4).'
-          - kind: step
-            text: >-
-              נניח בשלילה ש-$\lim_{x\to0}h(x)=L$. לכל $0<|x|<2\pi$ מתקיים $\sin\frac1x=h(x)\cdot\frac{1-\cos x}{x^2}$, ולכן
-              לפי כלל המכפלה (שני הגבולות קיימים) $\sin\frac1x\to\frac{L}{2}$. זו סתירה.
-          - kind: check
-            text: >-
-              בדיקה בסדרות: ב-$x_n=\frac{1}{2n\pi}$ מקבלים $h(x_n)=0$, וב-$y_n=\frac{1}{\frac{\pi}{2}+2n\pi}$ מקבלים
-              $h(y_n)=\frac{y_n^2}{1-\cos y_n}\to2$. שני גבולות שונים, ושוב לפי היינה אין גבול.
-          - kind: result
-            text: 'הגבול אינו קיים.'
-        rubric:
-          - text: 'הגבול $\frac{x^2}{1-\cos x}\to2$ (או $\frac{1-\cos x}{x^2}\to\frac12$) מוצדק, ולא רק נטען'
-            weight: 2
-          - text: 'טיעון אי-קיום שלם: בשלילה דרך כלל המכפלה, או שתי סדרות ששואפות ל-0 עם גבולות שונים של $h$'
-            weight: 4
-          - text: 'כלל המכפלה מופעל רק על גבולות שקיימים (לא על $\lim\sin\frac1x$)'
-            weight: 2
-          - text: 'מסקנה מפורשת: הגבול אינו קיים'
-            weight: 1
+              הסידורים בסעיף ב ובשיעור הם דוגמאות בלבד. משפט רימן נותן כל מספר ממשי.
+            misconception: MC-c3-riemann-misread

@@ -1,4 +1,4 @@
-/** The theorem's points c behind the MeanValue figure (lessons 5.5, 5.6), filed by accuracy category. */
+/** The theorem's points c behind the MeanValue figure (lessons 6.5, 6.6), filed by accuracy category. */
 
 import { describe, expect, it } from 'vitest';
 import { centralDiff, relativeError } from '~/math/analysis';

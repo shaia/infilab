@@ -1,5 +1,5 @@
 /**
- * The bookkeeping behind SeamDerivative (lesson 5.2), filed by accuracy category: the formula derivatives against an
+ * The bookkeeping behind SeamDerivative (lesson 6.2), filed by accuracy category: the formula derivatives against an
  * independent central difference, the parameters that make each seam differentiable found on the slider grid (never
  * the closed form against itself), the one-sided limits the lesson proves against windows of quotients, and the
  * numbers the lesson and its bank quote. Every number is computed here, never copied.
@@ -41,7 +41,7 @@ describe('exact identities (the values the lesson computes by hand)', () => {
     // the formulas' slopes agree at 1: that is the trap
     expect(s.slopeLeft).toBe(s.slopeRight);
   });
-  it('|x² − 1| at 1 has the one-sided derivatives −2 and 2 (Q-5.2-onesided); x|x| at 0 has 0 and 0', () => {
+  it('|x² − 1| at 1 has the one-sided derivatives −2 and 2 (Q-6.2-onesided); x|x| at 0 has 0 and 0', () => {
     const q = analyse(PRESETS.absq, 0, 0);
     expect([q.dMinus, q.dPlus, q.continuous, q.differentiable]).toEqual([-2, 2, true, false]);
     const x = analyse(PRESETS.xabs, 0, 0);

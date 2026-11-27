@@ -20,7 +20,12 @@ async function ready(page: Page, fig: string) {
   return f;
 }
 
-test.describe('lesson 5.2: the rules of differentiation', () => {
+/** The preset chips, in the order of the Spread's `presets` prop. */
+const PRESETS = ['floor', 'removable', 'sign', 'sin-recip', 'recip', 'xsin', 'piecewise'];
+const KIND: Record<string, string> = { floor: 'jump', removable: 'removable', sign: 'jump', 'sin-recip': 'second', recip: 'second', xsin: 'continuous' };
+const chip = (fig: Locator, id: string) => fig.locator('[role=group][aria-label="הפונקציה"] button').nth(PRESETS.indexOf(id));
+
+test.describe('lesson 5.2: points of discontinuity', () => {
   test('both figures draw, in LTR math space', async ({ page }) => {
     await page.goto(LESSON);
     const canvases = page.locator('.sim-stage canvas');
@@ -33,57 +38,66 @@ test.describe('lesson 5.2: the rules of differentiation', () => {
     }
   });
 
-  test('x² | ax + b at 2: a jump, then a corner, then a = 4, b = −4 is differentiable and ticks the task', async ({ page }) => {
+  test('a wrong classification is refused; classifying every preset correctly ticks the task', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-5-2a');
+    // ⌊x⌋ at 1 is not removable
+    await fig.locator('button[data-kind="removable"]').click();
+    await expect(fig.locator('[data-readout="verdict"]')).toContainText('לא');
+    expect((await progress(page))?.tasks?.['fig-5-2a:classify-all']).toBeFalsy();
+    for (const id of Object.keys(KIND)) {
+      await chip(fig, id).click();
+      await fig.locator(`button[data-kind="${KIND[id]}"]`).click();
+      await expect(fig.locator('[data-readout="verdict"]')).toContainText('נכון');
+    }
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-2a:classify-all']).toBeTruthy();
+  });
+
+  test('the piecewise preset is continuous at both seams only for a = 1, b = 3, and finding it ticks the task', async ({ page }) => {
+    await page.goto(LESSON);
+    const fig = await ready(page, 'fig-5-2a');
+    await chip(fig, 'piecewise').click();
     const [a, b] = [fig.locator('input[type=range]').nth(0), fig.locator('input[type=range]').nth(1)];
-    // the default a = 2, b = 1 jumps from 4 to 5
-    await expect(fig.locator('[data-readout="cont"]')).toContainText('לא');
-    await slide(b, 0);
-    await expect(fig.locator('[data-readout="cont"]')).toContainText('כן');
-    await expect(fig.locator('[data-readout="diff"]')).toContainText('לא');
-    await slide(a, 4);
-    await slide(b, -4);
-    await expect(fig.locator('[data-readout="diff"]')).toContainText('כן');
+    await slide(a, 1);
+    await expect(fig.locator('[data-readout="seam0"]')).toContainText('רציפה');
+    await expect(fig.locator('[data-readout="seam1"]')).toContainText('קפיצה');
+    await slide(b, 3);
+    await expect(fig.locator('[data-readout="fit"]')).toContainText('רציפה בשתי נקודות התפר');
     await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-2a:fit-params']).toBeTruthy();
   });
 
-  test('x³ + ax | b/x at 1: a = −2, b = −1 is differentiable and ticks the task', async ({ page }) => {
+  test('text steps never tick a task', async ({ page }) => {
     await page.goto(LESSON);
-    const fig = await ready(page, 'fig-5-2a');
-    await fig.getByRole('button', { name: 'x³ + ax | b/x' }).click();
-    const [a, b] = [fig.locator('input[type=range]').nth(0), fig.locator('input[type=range]').nth(1)];
-    await slide(a, -2);
-    await slide(b, -1);
-    await expect(fig.locator('[data-readout="diff"]')).toContainText('כן');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-2a:fit-exam']).toBeTruthy();
-  });
-
-  test('the trap x² | 2x: no left derivative, the left quotients blow up, and opening the table ticks the task', async ({ page }) => {
-    await page.goto(LESSON);
-    const fig = await ready(page, 'fig-5-2a');
-    await fig.getByRole('button', { name: 'x² | 2x' }).click();
-    await expect(fig.locator('[data-readout="left"]')).toContainText('לא קיימת');
-    await expect(fig.locator('[data-readout="diff"]')).toContainText('לא');
-    await fig.getByRole('button', { name: 'טבלת מנות ההפרשים' }).click();
-    await expect(fig.locator('[data-readout="table"]')).toContainText('101.99');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-2a:trap']).toBeTruthy();
-  });
-
-  test('a text step never ticks a task, even one that sets the figure to an answer', async ({ page }) => {
-    await page.goto(LESSON);
-    for (const step of await page.locator('.step[data-fig="fig-5-2a"]').all()) {
+    for (const step of await page.locator('.step[data-fig="fig-5-2a"], .step[data-fig="fig-5-2b"]').all()) {
       await step.scrollIntoViewIfNeeded();
       await page.waitForTimeout(120);
     }
     await page.waitForTimeout(400);
     const tasks = (await progress(page))?.tasks ?? {};
-    for (const t of ['fit-params', 'fit-exam', 'trap']) expect(tasks[`fig-5-2a:${t}`]).toBeFalsy();
+    for (const t of ['fig-5-2a:classify-all', 'fig-5-2a:fit-params', 'fig-5-2b:riemann-count']) expect(tasks[t]).toBeFalsy();
   });
 
-  test('the Check has the six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+  test('Riemann mode: with ε = 0.1 there are 33 points on or above the line, and typing it ticks the task', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-5.2-product-naive', 'Q-5.2-quotient-hyp', 'Q-5.2-rational', 'Q-5.2-sums', 'Q-5.2-seam-trap', 'Q-5.2-params']) {
+    const fig = await ready(page, 'fig-5-2b');
+    await fig.locator('[role=group][aria-label="מצב"] button').nth(1).click();
+    const eps = fig.locator('input[type=range]').nth(0);
+    await slide(eps, 10);
+    await expect(fig.locator('[data-readout="riemann"]')).toContainText('0.1');
+    const field = fig.locator('[data-input="count"]');
+    await field.fill('32');
+    await fig.locator('[data-action="check-count"]').click();
+    await expect(fig.locator('[data-readout="count"]')).toContainText('לא בדיוק');
+    expect((await progress(page))?.tasks?.['fig-5-2b:riemann-count']).toBeFalsy();
+    await field.fill('33');
+    await fig.locator('[data-action="check-count"]').click();
+    await expect(fig.locator('[data-readout="count"]')).toContainText('33');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-2b:riemann-count']).toBeTruthy();
+  });
+
+  test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+    await page.goto(LESSON);
+    for (const id of ['Q-5.2-sinc', 'Q-5.2-sign', 'Q-5.2-recip', 'Q-5.2-removable', 'Q-5.2-dirichlet']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-5-2-"]');

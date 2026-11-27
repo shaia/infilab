@@ -218,7 +218,7 @@ describe('exact values of the jump presets and the squeeze triples', () => {
     const f = PRESETS.step.f;
     expect([f(-1e-12), f(0), f(1e-12)]).toEqual([0, 0, 1]);
   });
-  it('sinc-squeeze: cos x < sin x / x < 1 on the sampled 0 < |x| < π/2 (3.2.8 (ב))', () => {
+  it('sinc-squeeze: cos x < sin x / x < 1 on the sampled 0 < |x| < π/2 (4.2.8 (ב))', () => {
     const t = TRIPLES['sinc-squeeze'];
     for (const x of stripSample(0, Math.PI / 2, 'both')) {
       // below |x| ≈ 10⁻⁴ both gaps are under the rounding of doubles (sin x / x − 1 ≈ −x²/6), so only ≤ is checkable

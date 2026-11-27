@@ -1,9 +1,9 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        lesson 5.4's figure (DerivativeLadder) and the numbers of lesson 5.4: higher derivatives (הגדרה
- *                5.4.1), the n-th derivative formulas of טענה 5.4.3, the family x^k sin(1/x) of משפט 5.4.4, x|x| of
- *                טענה 5.4.5 and Leibniz's formula (משפט 5.4.6). Each preset carries **exact formulas** for f, f′, f″
+ * System:        lesson 6.4's figure (DerivativeLadder) and the numbers of lesson 6.4: higher derivatives (הגדרה
+ *                6.4.1), the n-th derivative formulas of טענה 6.4.3, the family x^k sin(1/x) of משפט 6.4.4, x|x| of
+ *                טענה 6.4.5 and Leibniz's formula (משפט 6.4.6). Each preset carries **exact formulas** for f, f′, f″
  *                (zoom presets) or for every f⁽ⁿ⁾ (order presets): the figure never differentiates numerically.
  * Dynamics:      none. The figure's zoom Z shrinks the x-window around 0 to [−w/Z, w/Z] and each panel's y-window by
  *                Z^p, where p is the power with which that panel's function vanishes at 0 (x² sin(1/x): p = 2 for f,
@@ -18,7 +18,7 @@
  * Failure modes: near 0 the graphs of x^k sin(1/x) and their derivatives oscillate infinitely often, so a drawn curve
  *                there is a sketch; the range of f′ on a window (`span`) is taken over a finite sample, so it is
  *                evidence of the oscillation, never a proof. The figure's caption says so; the proofs are in the
- *                lesson (משפט 5.4.4).
+ *                lesson (משפט 6.4.4).
  */
 
 import { binomial, factorial } from './analysis';
@@ -34,7 +34,7 @@ export const MAX_ORDER = 6;
 
 /* ------------------------------------------------------------------ exact formulas */
 
-/** sin⁽ⁿ⁾(x) = sin(x + nπ/2) (טענה 5.4.3 (ב)), by the cycle sin, cos, −sin, −cos. */
+/** sin⁽ⁿ⁾(x) = sin(x + nπ/2) (טענה 6.4.3 (ב)), by the cycle sin, cos, −sin, −cos. */
 export function sinNth(n: number, x: number): number {
   switch (((n % 4) + 4) % 4) {
     case 0:
@@ -58,26 +58,26 @@ export function falling(alpha: number, n: number): number {
   return p;
 }
 
-/** (x^α)⁽ⁿ⁾ = α(α − 1)…(α − n + 1)·x^(α − n), x > 0 (טענה 5.4.3 (ה)). */
+/** (x^α)⁽ⁿ⁾ = α(α − 1)…(α − n + 1)·x^(α − n), x > 0 (טענה 6.4.3 (ה)). */
 export const powNth = (alpha: number, n: number, x: number): number => falling(alpha, n) * x ** (alpha - n);
 
-/** (x^m)⁽ᵏ⁾ for m ∈ ℕ ∪ {0} and every real x: m!/(m − k)!·x^(m − k) for k ≤ m, and 0 for k > m (טענה 5.4.3 (א)). */
+/** (x^m)⁽ᵏ⁾ for m ∈ ℕ ∪ {0} and every real x: m!/(m − k)!·x^(m − k) for k ≤ m, and 0 for k > m (טענה 6.4.3 (א)). */
 export const monomialNth = (m: number, k: number, x: number): number => (k > m ? 0 : (factorial(m) / factorial(m - k)) * x ** (m - k));
 
-/** (1/(1 − x))⁽ⁿ⁾ = n!/(1 − x)ⁿ⁺¹, x ≠ 1 (טענה 5.4.3 (ד)). */
+/** (1/(1 − x))⁽ⁿ⁾ = n!/(1 − x)ⁿ⁺¹, x ≠ 1 (טענה 6.4.3 (ד)). */
 export const geomNth = (n: number, x: number): number => factorial(n) / (1 - x) ** (n + 1);
 
-/** (ln x)⁽ⁿ⁾ = (−1)ⁿ⁻¹(n − 1)!/xⁿ, n ≥ 1, x > 0 (טענה 5.4.3 (ו)). */
+/** (ln x)⁽ⁿ⁾ = (−1)ⁿ⁻¹(n − 1)!/xⁿ, n ≥ 1, x > 0 (טענה 6.4.3 (ו)). */
 export const lnNth = (n: number, x: number): number => ((n % 2 === 1 ? 1 : -1) * factorial(n - 1)) / x ** n;
 
-/** (e^(ax))⁽ⁿ⁾ = aⁿe^(ax) (טענה 5.4.3 (ג)). */
+/** (e^(ax))⁽ⁿ⁾ = aⁿe^(ax) (טענה 6.4.3 (ג)). */
 export const expNth = (a: number, n: number, x: number): number => a ** n * Math.exp(a * x);
 
 /** (x eˣ)⁽ⁿ⁾ = (x + n)eˣ: the lesson's worked example 2, by induction and by Leibniz. */
 export const xexNth = (n: number, x: number): number => (x + n) * Math.exp(x);
 
 /**
- * Leibniz's formula (משפט 5.4.6): Σₖ C(n, k)·f⁽ᵏ⁾·g⁽ⁿ⁻ᵏ⁾, from the two lists of derivatives at one point.
+ * Leibniz's formula (משפט 6.4.6): Σₖ C(n, k)·f⁽ᵏ⁾·g⁽ⁿ⁻ᵏ⁾, from the two lists of derivatives at one point.
  * `fd(k)` and `gd(k)` return f⁽ᵏ⁾(x₀) and g⁽ᵏ⁾(x₀).
  */
 export function leibniz(fd: (k: number) => number, gd: (k: number) => number, n: number): number {
@@ -97,7 +97,7 @@ export const sinSqNth = (n: number, x: number): number => (n === 0 ? Math.sin(x)
 export const expSinNth = (n: number, x: number): number => 2 ** (n / 2) * Math.exp(x) * Math.sin(x + (n * Math.PI) / 4);
 
 /**
- * The derivative of f_k(x) = x^k sin(1/x), f_k(0) = 0 (משפט 5.4.4): k x^(k−1) sin(1/x) − x^(k−2) cos(1/x) for x ≠ 0,
+ * The derivative of f_k(x) = x^k sin(1/x), f_k(0) = 0 (משפט 6.4.4): k x^(k−1) sin(1/x) − x^(k−2) cos(1/x) for x ≠ 0,
  * and f_k′(0) = 0 for k ≥ 2 (|f_k(h)/h| ≤ |h|^(k−1)); NaN for k = 1 at 0 (f_1 is not differentiable there).
  */
 export function familyDeriv(k: number, x: number): number {

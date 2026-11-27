@@ -14,7 +14,7 @@ export const lessonSchema = z.object({
     order: z.number().int().min(1),
     title: z.string(),
     subtitle: z.string().optional(),
-    // the time cap lives in lint-content (MINUTES_CAP); chapters 6 and 7 (beyond the syllabus) have none
+    // the time cap lives in lint-content (MINUTES_CAP); chapters 3 and 7 (beyond the syllabus) have none
     minutes: z.number().int().min(5).max(180),
     objectives: z.array(objective).min(1),
     prerequisites: z.array(z.string()).default([]),

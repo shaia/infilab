@@ -1,8 +1,8 @@
 /**
- * ExtremeValue: lesson 4.4's figure, משפטי ויירשטראס. The graph of a function on an interval whose ends the student
+ * ExtremeValue: lesson 5.4's figure, משפטי ויירשטראס. The graph of a function on an interval whose ends the student
  * toggles closed, open or (on the right) "→ ∞"; the supremum of its values as a horizontal line, with a filled marker
  * where it is attained and a hollow one where it is only approached (an open end, the jump); and, on demand, the
- * sequence of the proof of משפט 4.4.2: points xₙ with f(xₙ) > M − 1/n (or f(xₙ) > n when the values are unbounded),
+ * sequence of the proof of משפט 5.4.2: points xₙ with f(xₙ) > M − 1/n (or f(xₙ) > n when the values are unbounded),
  * the terms the figure marks as a convergent subsequence, and its limit c on the x-axis (filled when c is in the
  * domain and the proof goes through, hollow when it is not).
  * Mathematics: src/math/extremes.ts. Suprema are exact for every preset but x·sin(1/x), whose extremes are numerical;
@@ -10,7 +10,7 @@
  *
  * Use:   <Spread figure={ExtremeValue} figureProps={{ preset: 'quad', presets: ['quad', 'line', 'jump'],
  *                                                     tasks: ['attain-closed', 'break-open', 'break-jump'] }}>
- *        <Step fig="fig-4-4a" set={{ preset: 'quad', left: 'closed', right: 'open', x: 2.5, bw: false }}>
+ *        <Step fig="fig-5-4a" set={{ preset: 'quad', left: 'closed', right: 'open', x: 2.5, bw: false }}>
  *
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)
  *   preset     'quad' (x² − 2x, base [0, 3]) | 'line' (x, base [0, 1], default (0, 1)) | 'recip' (1/x, base (0, 1]) |

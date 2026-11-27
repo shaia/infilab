@@ -1,13 +1,13 @@
 /**
- * HeineProbe: lesson 3.4's figure. Heine's definition at work: the graph of f near a point a, one or two sequences
+ * HeineProbe: lesson 4.4's figure. Heine's definition at work: the graph of f near a point a, one or two sequences
  * xₙ → a drawn as marks on the x-axis and as points (xₙ, f(xₙ)) on the graph, and below a strip of f(xₙ) against n.
- * Mathematics: src/math/heine.ts. The verdicts (does f(xₙ) converge, and to what; what corollary 3.4.3 then says)
+ * Mathematics: src/math/heine.ts. The verdicts (does f(xₙ) converge, and to what; what corollary 4.4.3 then says)
  * come from the module's analytic `imageLimit`, never from the window; the window of K terms is evidence, and the
  * caption must say so. The canvas is math space (LTR, x grows to the right); Hebrew text stays outside the canvas.
  *
  * Use:   <Spread figure={HeineProbe} figureProps={{ fn: 'sin-recip', fns: ['sin-recip', 'sin-pi'], seqA: 'inv-npi',
  *                                                  seqB: 'inv-half', tasks: ['two-limits'] }}>
- *        <Step fig="fig-3-4a" set={{ fn: 'sin-pi', seqA: 'recip', seqB: 'none' }}>
+ *        <Step fig="fig-4-4a" set={{ fn: 'sin-pi', seqA: 'recip', seqB: 'none' }}>
  *
  * ---------------------------------------------------------------------------------------------------------------
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)
@@ -168,9 +168,9 @@ function verdictText(v: Verdict, a: number): string {
         ? `הסדרה ${mark(v.slot)} אינה שואפת ל-${A}: היא בודקת את f במקום אחר, ואינה אומרת דבר על הגבול ב-${A}.`
         : `בסדרה ${mark(v.slot)} יש איבר ששווה ל-${A}. הגדרת היינה דורשת שכל האיברים יהיו שונים מ-${A}, ולכן הסדרה הזו אסורה: היא בודקת את הערך בנקודה, לא את הגבול.`;
     case 'two-limits':
-      return `שתי סדרות מותרות, ושני גבולות שונים של ערכי f: לפי מסקנה 3.4.3 (א) אין ל-f גבול ב-${A}.`;
+      return `שתי סדרות מותרות, ושני גבולות שונים של ערכי f: לפי מסקנה 4.4.3 (א) אין ל-f גבול ב-${A}.`;
     case 'divergent':
-      return `על הסדרה ${mark(v.slot)} ערכי f מתבדרים: לפי מסקנה 3.4.3 (ב) אין ל-f גבול ב-${A}.`;
+      return `על הסדרה ${mark(v.slot)} ערכי f מתבדרים: לפי מסקנה 4.4.3 (ב) אין ל-f גבול ב-${A}.`;
     case 'agree':
       return 'הסדרות נותנות אותו גבול. זה עדיין לא מוכיח שהגבול קיים: הגדרת היינה דורשת זאת לכל סדרה מותרת.';
     case 'open':

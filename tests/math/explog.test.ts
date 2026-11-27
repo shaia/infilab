@@ -1,5 +1,5 @@
 /**
- * The exponential and the logarithm behind lesson 4.6's figure, filed by accuracy category. Math.exp, Math.log
+ * The exponential and the logarithm behind lesson 5.6's figure, filed by accuracy category. Math.exp, Math.log
  * and Math.pow appear only as reference values; every claim is computed from roots and integer powers.
  */
 
@@ -65,7 +65,7 @@ describe('convergence (evidence on a window)', () => {
       expect(value).toBeGreaterThanOrEqual(prev);
       prev = value;
     }
-    // the task of fig-4-6a: with Q = 20 the best is within 0.01 (24/17, gap ≈ 0.00452); 7/5 is not (gap ≈ 0.0261)
+    // the task of fig-5-6a: with Q = 20 the best is within 0.01 (24/17, gap ≈ 0.00452); 7/5 is not (gap ≈ 0.0261)
     expect(target - supFromBelow(2, Math.SQRT2, 20).value).toBeCloseTo(0.00452, 5);
     expect(target - ratPow(2, 7, 5)).toBeCloseTo(0.026128, 5);
     expect(target - supFromBelow(2, Math.SQRT2, 300).value).toBeLessThan(1e-4);

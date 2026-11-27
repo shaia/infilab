@@ -1,5 +1,5 @@
 /**
- * SecantToTangent: lesson 5.1's figure, the derivative as the limit of secant slopes (הגדרה 5.1.1, 5.1.2). The graph
+ * SecantToTangent: lesson 6.1's figure, the derivative as the limit of secant slopes (הגדרה 6.1.1, 6.1.2). The graph
  * of f near x₀; the fixed point P = (x₀, f(x₀)) (filled) and Q = (x₀ + h, f(x₀ + h)) (hollow); the secant PQ drawn
  * across the window (--curve, thin, dashed) with its run h and rise f(x₀ + h) − f(x₀) as dotted legs; on a toggle the
  * tangent y = f(x₀) + f′(x₀)(x − x₀) (--limit, solid) where f′(x₀) exists, or, for ∛x at 0, the vertical line x = 0
@@ -12,7 +12,7 @@
  *
  * Use:   <Spread figure={SecantToTangent} figureProps={{ preset: 'x3', presets: ['x3', 'abs', 'xsin', 'cbrt'],
  *                                                         h: 0.5, tasks: ['tangent-slope', 'corner', 'oscillate'] }}>
- *        <Step fig="fig-5-1a" set={{ preset: 'x3', h: 0.1, tangent: false, table: true }}>
+ *        <Step fig="fig-6-1a" set={{ preset: 'x3', h: 0.1, tangent: false, table: true }}>
  *
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)
  *   preset    'x3' (x³ at 1, f′ = 3) | 'sq' (x² at 3, f′ = 6) | 'sqrt4' (√x at 4, f′ = 1/4) | 'sin0' (sin at 0,

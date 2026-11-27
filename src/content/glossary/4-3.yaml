@@ -1,43 +1,33 @@
-# Terms first defined in lesson 4.3 (the intermediate value theorem).
-- id: intermediate-value-theorem
-  term: משפט ערך הביניים
-  en: intermediate value theorem
+# Terms first defined in lesson 4.3.
+- id: punctured-neighbourhood
+  term: סביבה מנוקבת
+  en: punctured neighbourhood
+  symbol: '(a-\delta,\ a)\cup(a,\ a+\delta)'
   definition: >-
-    אם $f$ רציפה בקטע $[a,b]$, אז לכל $y$ שבין $f(a)$ ל-$f(b)$ יש $c\in[a,b]$ עם $f(c)=y$. בפרט, אם
-    $f(a)<0<f(b)$ יש $c\in(a,b)$ עם $f(c)=0$. המשפט נותן קיום, לא יחידות.
-  reject: [משפט ערך הבינים]
+    סביבה של $a$ בלי $a$ עצמה: כל ה-$x$ עם $0<|x-a|<\delta$. הגבול בנקודה $a$ דורש ש-$f$ תהיה מוגדרת בסביבה
+    מנוקבת של $a$, ולא מסתכל על $f(a)$.
   lesson: '4.3'
-- id: fixed-point
-  term: נקודת שבת
-  en: fixed point
+- id: limit-of-function
+  term: גבול של פונקציה
+  en: limit of a function
+  symbol: '\lim_{x\to a} f(x) = L'
   definition: >-
-    נקודה $c$ שבה $f(c)=c$ (נקראת גם נקודה קבועה). לכל פונקציה רציפה $f:[0,1]\to[0,1]$ יש נקודת שבת.
+    $L$ הוא הגבול של $f$ בנקודה $a$ אם לכל $\varepsilon>0$ קיים $\delta>0$ כך שלכל $x$ עם $0<|x-a|<\delta$ מתקיים
+    $|f(x)-L|<\varepsilon$. זו הגדרת קושי; כותבים גם $f(x)\to L$ כש-$x\to a$.
   lesson: '4.3'
-- id: bisection-method
-  term: שיטת החציה
-  en: bisection method
+- id: neighbourhood
+  term: סביבה של נקודה
+  en: neighbourhood of a point
+  symbol: '(a-\delta,\ a+\delta)'
   definition: >-
-    חוצים את הקטע $[a,b]$, שבקצותיו $f$ בסימנים הפוכים, ובוחרים את החצי שבקצותיו הסימנים עדיין הפוכים. אחרי $n$
-    שלבים הקטע באורך $\frac{b-a}{2^n}$, ואם $f$ רציפה הקצוות שואפים לשורש של $f$.
+    לכל $\delta>0$, הקטע הפתוח $(a-\delta,\ a+\delta)$, כלומר כל ה-$x$ עם $|x-a|<\delta$: הסביבה של $a$
+    ברדיוס $\delta$ (הגדרה 4.3.1). סביבה מנוקבת היא אותה קבוצה בלי $a$ עצמו.
   lesson: '4.3'
-- id: bolzano-theorem
-  term: משפט בולצאנו
-  en: Bolzano's theorem
+- id: fitting-delta
+  term: דלתא שמתאים לאפסילון
+  en: a delta that works for epsilon
   definition: >-
-    הצורה של משפט ערך הביניים עם הערך 0: אם $f$ רציפה בקטע $[a,b]$ ו-$f(a)<0<f(b)$, יש $c\in(a,b)$ עם
-    $f(c)=0$. נקרא גם משפט האפס. אין לבלבל עם משפט בולצאנו-ויירשטראס על סדרות חסומות.
-  lesson: '4.3'
-- id: betweenness-property
-  term: תכונת הבין
-  en: betweenness property (convexity of a subset of the line)
-  definition: >-
-    לקבוצה $I\subseteq\mathbb{R}$ יש תכונת הבין אם לכל $x,y\in I$ ולכל $z$ עם $x<z<y$ מתקיים $z\in I$. קבוצה עם
-    לפחות שתי נקודות היא קטע אם ורק אם יש לה תכונת הבין (טענה 4.3.5א).
-  lesson: '4.3'
-- id: intermediate-value-property
-  term: תכונת ערך הביניים
-  en: intermediate value property
-  definition: >-
-    לפונקציה $f$ המוגדרת על קטע $I$ יש תכונת ערך הביניים אם לכל $u<v$ ב-$I$ ולכל $y$ בין $f(u)$ ל-$f(v)$ יש
-    $c\in[u,v]$ עם $f(c)=y$ (הגדרה 4.3.10). לכל פונקציה רציפה על קטע יש אותה (משפט 4.3.2).
+    בהינתן $f$, נקודה $a$, מספר $L$ ו-$\varepsilon>0$: מספר $\delta>0$ מתאים ל-$\varepsilon$ אם
+    $|f(x)-L|<\varepsilon$ לכל $x$ בתחום של $f$ עם $0<|x-a|<\delta$. $\lim_{x\to a}f(x)=L$ פירושו שלכל
+    $\varepsilon>0$ יש $\delta$ שמתאים לו (הגדרה 4.3.2).
   lesson: '4.3'

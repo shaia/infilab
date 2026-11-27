@@ -1,4 +1,4 @@
-/** The Heine probe behind lesson 3.4's figure (HeineProbe), filed by accuracy category. */
+/** The Heine probe behind lesson 4.4's figure (HeineProbe), filed by accuracy category. */
 
 import { describe, expect, it } from 'vitest';
 import { relativeError } from '~/math/analysis';
@@ -68,7 +68,7 @@ describe('analytic limits (the values the lesson proves, against the window)', (
     }
     for (const k of [1, 2, 5, 10]) expect(tailGap('sin-pi', 'plus-c2', 40, k, 0)).toBeLessThan(1e-8);
   });
-  it('x·sin(1/x) is within |xₙ| of 0 on every admissible sequence (the bound of 3.4.5)', () => {
+  it('x·sin(1/x) is within |xₙ| of 0 on every admissible sequence (the bound of 4.4.5)', () => {
     for (const s of seqsOf('x-sin-recip')) {
       for (const k of [1, 7, 30]) {
         for (const [, x, y] of window('x-sin-recip', s, 80, k)) expect(Math.abs(y)).toBeLessThanOrEqual(Math.abs(x) + 1e-15);
@@ -107,7 +107,7 @@ describe('exact identities (the bookkeeping of Heine’s definition)', () => {
       }
     }
   });
-  it('the verdict follows corollary 3.4.3: two limits, a divergent image, agreement, or an inadmissible slot', () => {
+  it('the verdict follows corollary 4.4.3: two limits, a divergent image, agreement, or an inadmissible slot', () => {
     expect(verdict('sin-recip', 'inv-npi', 'inv-half', 1)).toEqual({ kind: 'two-limits' });
     expect(verdict('sin-recip', 'inv-npi', 'inv-2npi', 1)).toEqual({ kind: 'agree' });
     expect(verdict('sin-recip', 'inv-pi2n', null, 1)).toEqual({ kind: 'divergent', slot: 'A' });

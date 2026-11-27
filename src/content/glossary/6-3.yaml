@@ -1,18 +1,24 @@
 # Terms first defined in lesson 6.3.
-- id: lhopital-rule
-  term: כלל לופיטל
-  en: L'Hôpital's rule
+- id: chain-rule
+  term: כלל השרשרת
+  en: chain rule
+  symbol: '(f\circ g)''(x)=f''(g(x))\,g''(x)'
   definition: >-
-    אם $f,g$ גזירות בסביבה מנוקבת של $a$, $g'\ne0$ שם, שתיהן שואפות לאפס (או $|g|\to\infty$), והגבול
-    $\lim_{x\to a}\frac{f'(x)}{g'(x)} = L$ קיים, אז גם $\lim_{x\to a}\frac{f(x)}{g(x)} = L$. נכון גם
-    לגבולות חד-צדדיים, באינסוף, ועם $L=\pm\infty$.
-  reject: [לופיטאל, לופיתל, ל'הופיטל, להופיטל]
+    אם $g$ גזירה ב-$x$ ו-$f$ גזירה ב-$g(x)$, אז $f\circ g$ גזירה ב-$x$, ו-$(f\circ g)'(x)=f'(g(x))\,g'(x)$.
+  reject: [חוק השרשרת]
   lesson: '6.3'
-- id: parametric-curve
-  term: עקומה פרמטרית
-  en: parametric curve
+- id: inverse-derivative
+  term: נגזרת של פונקציה הפוכה
+  en: derivative of an inverse function
+  symbol: '(f^{-1})''(y_0)=\frac{1}{f''(x_0)}'
   definition: >-
-    לשתי פונקציות $f,g$ על קטע $I$, אוסף הנקודות $\bigl(g(t),f(t)\bigr)$ במישור כש-$t$ עובר על $I$: נקודה שזזה
-    כשהפרמטר $t$ גדל. משפט הערך הממוצע של קושי אומר שבנקודה כלשהי בין $t=a$ ל-$t=b$ כיוון המשיק,
-    $\bigl(g'(c),f'(c)\bigr)$, מקביל למיתר בין שתי נקודות הקצה.
+    אם $f$ רציפה ומונוטונית ממש בקטע פתוח, גזירה ב-$x_0$ ו-$f'(x_0)\neq0$, אז $f^{-1}$ גזירה ב-$y_0=f(x_0)$, ו-$(f^{-1})'(y_0)=\frac{1}{f'(x_0)}$.
+  lesson: '6.3'
+- id: logarithmic-differentiation
+  term: גזירה לוגריתמית
+  en: logarithmic differentiation
+  symbol: 'u^{v}=e^{v\ln u}'
+  definition: >-
+    גזירה של חזקה שבה הבסיס $u>0$ והמעריך $v$ משתנים: כותבים $u^v=e^{v\ln u}$ וגוזרים לפי כלל השרשרת וכלל המכפלה,
+    $\left(u^v\right)'=u^v\left(v'\ln u+\frac{vu'}{u}\right)$. למשל $\left(x^x\right)'=x^x(\ln x+1)$.
   lesson: '6.3'

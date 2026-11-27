@@ -1,14 +1,7 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { freezeSteps, hydrated, inked, progress } from './helpers';
 
 const LESSON = '/lessons/3-1/';
-
-/** Set a range input as a student would: the value, then an input event. */
-const slide = (s: Locator, v: number) =>
-  s.evaluate((el: HTMLInputElement, value) => {
-    el.value = String(value);
-    el.dispatchEvent(new Event('input', { bubbles: true }));
-  }, v);
 
 /** Bring a figure into view, wait for its island, stop text steps from driving it, and reset it. */
 async function ready(page: Page, fig: string) {
@@ -20,7 +13,15 @@ async function ready(page: Page, fig: string) {
   return f;
 }
 
-test.describe('lesson 3.1: real functions', () => {
+/** Set a range input (the n₀, N and ε sliders) and fire the input event the island listens to. */
+async function slide(page: Page, fig: string, index: number, value: number) {
+  await page.locator(`#${fig} input[type="range"]`).nth(index).evaluate((el: HTMLInputElement, v: number) => {
+    el.value = String(v);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }, value);
+}
+
+test.describe('lesson 3.1: lim sup and lim inf', () => {
   test('both figures draw, in LTR math space', async ({ page }) => {
     await page.goto(LESSON);
     const canvases = page.locator('.sim-stage canvas');
@@ -31,86 +32,64 @@ test.describe('lesson 3.1: real functions', () => {
       await expect(c).toHaveCSS('direction', 'ltr');
       await expect.poll(() => inked(c)).toBeGreaterThan(200);
     }
+    for (const r of await page.locator('#fig-3-1a input[type="range"]').all()) await expect(r).toHaveAttribute('dir', 'ltr');
   });
 
-  test('(x² − 1)/(x − 1): the vertical line at 1 misses the graph, at −1 it meets it at 0', async ({ page }) => {
+  test('(−1)ⁿ(1 + 1/n): s₁ = 3/2, and moving n₀ to 3 reads s₃ = 5/4 and ticks the task', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-3-1a');
-    await fig.getByRole('button', { name: '(x² − 1)/(x − 1)' }).click();
-    const x0 = fig.locator('input[type=range]').nth(0);
-    await slide(x0, 1);
-    await expect(fig.locator('[data-readout="value"]')).toContainText('אינו בתחום');
-    await expect(fig.locator('[data-readout="domain"]')).toContainText('ℝ ∖ {1}');
-    await slide(x0, -1);
-    await expect(fig.locator('[data-readout="value"]')).toContainText('f(x₀) = 0');
+    await expect(fig.locator('[data-readout="tail"] [data-s]')).toContainText('3/2');
+    await expect(fig.locator('[data-readout="tail"] [data-i]')).toContainText('−2');
+    await expect(fig.locator('[data-readout="limits"]')).toContainText('lim sup = 1');
+    await slide(page, 'fig-3-1a', 0, 3);
+    await expect(fig.locator('[data-readout="tail"] [data-s]')).toContainText('5/4');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-3-1a:tail-sup']).toBeTruthy();
+    await slide(page, 'fig-3-1a', 0, 5);
+    await expect(fig.locator('[data-readout="tail"] [data-s]')).toContainText('7/6');
   });
 
-  test('visiting both seams of the piecewise function ticks the task, one seam does not', async ({ page }) => {
+  test('with the band at ε = 0.1 the last term above lim sup + ε is a₈, and moving n₀ past it ticks the task', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-3-1a');
-    await fig.getByRole('button', { name: 'למקוטעין' }).click();
-    const x0 = fig.locator('input[type=range]').nth(0);
-    await slide(x0, 0);
-    await expect(fig.locator('[data-readout="value"]')).toContainText('f(x₀) = 3');
-    expect((await progress(page))?.tasks?.['fig-3-1a:seams']).toBeFalsy();
-    await slide(x0, 2);
-    await expect(fig.locator('[data-readout="value"]')).toContainText('f(x₀) = 7');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-3-1a:seams']).toBeTruthy();
+    await fig.getByRole('button', { name: 'רצועה ברוחב ε' }).click();
+    await expect(fig.locator('[data-readout="band"] [data-last]')).toHaveText('8');
+    await slide(page, 'fig-3-1a', 0, 8);
+    expect((await progress(page))?.tasks?.['fig-3-1a:finite-above']).toBeFalsy();
+    await slide(page, 'fig-3-1a', 0, 9);
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-3-1a:finite-above']).toBeTruthy();
   });
 
-  test('x + x²: at x₀ = 0 both identities hold, at x₀ = 1 both fail, and that ticks "neither"', async ({ page }) => {
+  test('1/n: s₁ = 1 beside lim sup 0 ticks sup-vs-limsup; n^((−1)ⁿ) has s₁ = ∞', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-3-1a');
-    await fig.getByRole('button', { name: 'שיקופים' }).click();
-    await fig.getByRole('button', { name: 'x + x²' }).click();
-    const x0 = fig.locator('input[type=range]').nth(0);
-    await slide(x0, 0);
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('f(−x₀) = f(x₀)');
-    await slide(x0, 1);
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('f(−x₀) ≠ f(x₀)');
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('f(−x₀) ≠ −f(x₀)');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-3-1a:neither']).toBeTruthy();
-  });
-
-  test('marking [−1, 1] for √(1 − x²) ticks compose-domain; x² on [0, 2] has an inverse and on [−2, 2] does not', async ({ page }) => {
-    await page.goto(LESSON);
-    const fig = await ready(page, 'fig-3-1b');
-    await fig.getByRole('button', { name: '√(1 − x²)' }).click();
-    const [a, b] = [fig.locator('input[type=range]').nth(0), fig.locator('input[type=range]').nth(1)];
-    await slide(a, -1);
-    await slide(b, 1);
-    await expect(fig.locator('[data-readout="interval"]')).toContainText('זה בדיוק התחום');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-3-1b:compose-domain']).toBeTruthy();
-
-    await fig.getByRole('button', { name: 'צמצום והפוכה' }).click();
-    await fig.getByRole('button', { name: /^⁦?x²⁩?$/ }).click();
-    const [lo, hi] = [fig.locator('input[type=range]').nth(0), fig.locator('input[type=range]').nth(1)];
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('אינו חד-חד-ערכי');
-    await slide(lo, 0);
-    await slide(hi, 2);
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('חד-חד-ערכי: השיקוף הוא גרף');
-    await expect(fig.locator('[data-readout="inverse"]')).toContainText('√y');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-3-1b:restrict']).toBeTruthy();
+    await fig.getByRole('button', { name: /^\W*1\/n\W*$/ }).click();
+    await expect(fig.locator('[data-readout="tail"] [data-s]')).toContainText('1');
+    await expect(fig.locator('[data-readout="limits"]')).toContainText('lim sup = 0');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-3-1a:sup-vs-limsup']).toBeTruthy();
+    await fig.getByRole('button', { name: /n\^/ }).click();
+    await expect(fig.locator('[data-readout="tail"] [data-s]')).toContainText('∞');
+    await expect(fig.locator('[data-readout="limits"]')).toContainText('lim inf = 0');
   });
 
   test('a text step never ticks a task', async ({ page }) => {
     await page.goto(LESSON);
-    for (const step of await page.locator('.step[data-fig="fig-3-1a"], .step[data-fig="fig-3-1b"]').all()) {
+    for (const step of await page.locator('.step[data-fig="fig-3-1a"]').all()) {
       await step.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(80);
+      await page.waitForTimeout(120);
     }
     await page.waitForTimeout(400);
-    const t = (await progress(page))?.tasks ?? {};
-    for (const k of ['fig-3-1a:seams', 'fig-3-1a:neither', 'fig-3-1b:compose-domain', 'fig-3-1b:restrict']) expect(t[k]).toBeFalsy();
+    const tasks = (await progress(page))?.tasks ?? {};
+    for (const t of ['tail-sup', 'finite-above', 'sup-vs-limsup']) expect(tasks[`fig-3-1a:${t}`]).toBeFalsy();
   });
 
   test('the Check has the six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-3.1-domain', 'Q-3.1-piecewise', 'Q-3.1-bounded', 'Q-3.1-even-or-odd', 'Q-3.1-compose-domain', 'Q-3.1-inverse']) {
+    for (const id of ['Q-3.1-alt', 'Q-3.1-sin', 'Q-3.1-tailsup', 'Q-3.1-power', 'Q-3.1-squeeze', 'Q-3.1-eventual']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-3-1-"]');
     await expect(examples).toHaveCount(6);
-    await expect(examples.first().locator('details').first()).not.toHaveAttribute('open', '');
+    const sol = examples.first().locator('details').first();
+    await expect(sol).not.toHaveAttribute('open', '');
   });
 });

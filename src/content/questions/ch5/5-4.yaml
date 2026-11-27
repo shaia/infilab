@@ -1,340 +1,326 @@
-# Lesson 5.4 — higher derivatives and continuous differentiability.
+# Lesson 5.4 — Weierstrass's theorems.
 # Objectives (src/course.ts):
-#   OBJ-5.4-1  compute higher derivatives, including a general formula for the n-th derivative by induction
-#   OBJ-5.4-2  tell differentiable from continuously differentiable, with x² sin(1/x)
-#   OBJ-5.4-3  use Leibniz's formula for the n-th derivative of a product
+#   OBJ-5.4-1  state and prove that a continuous function on a closed interval is bounded and attains a maximum and a minimum
+#   OBJ-5.4-2  show by examples what goes wrong on an open interval, an unbounded interval or without continuity
+#   OBJ-5.4-3  use the theorem together with the intermediate value theorem to describe the image of a closed interval
 chapter: 5
 questions:
-  - id: Q-5.4-poly
-    type: numeric
-    objectives: [OBJ-5.4-1]
-    level: basic
-    prompt: >-
-      חשבו את $f'''(1)$ עבור $f(x)=x^6-3x^4+x$.
-    answer: 48
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $f'(x)=6x^5-12x^3+1$, $f''(x)=30x^4-36x^2$, $f'''(x)=120x^3-72x$, וב-1 זה $120-72=48$.
-    wrongFeedback: >-
-      גזרו שלוש פעמים, ורק בסוף הציבו $x=1$.
-    commonWrong:
-      - value: -6
-        feedback: >-
-          זה $f''(1)=30-36$, הנגזרת השנייה. נשארה עוד גזירה אחת.
-      - value: 0
-        feedback: >-
-          הצבתם $x=1$ לפני שגזרתם: מספר קבוע נגזר לאפס. קודם גוזרים את הפונקציה, ורק בסוף מציבים.
-        misconception: MC-substitute-before-differentiating
-
-  - id: Q-5.4-sin
-    type: numeric
-    objectives: [OBJ-5.4-1]
-    level: basic
-    prompt: >-
-      חשבו את $\sin^{(2027)}(0)$, הנגזרת מסדר 2027 של $\sin$ בנקודה 0.
-    answer: -1
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. הנגזרות של $\sin$ חוזרות במחזור של 4: $\sin,\ \cos,\ -\sin,\ -\cos$, ובאינדוקציה
-      $\sin^{(n)}(x)=\sin\left(x+\frac{n\pi}{2}\right)$. מכיוון ש-$2027=4\cdot506+3$, הנגזרת היא מינוס $\cos$, וב-0
-      ערכה מינוס 1.
-    wrongFeedback: >-
-      כתבו את ארבע הנגזרות הראשונות של $\sin$, ומצאו את השארית של 2027 בחלוקה ב-4.
-    commonWrong:
-      - value: 1
-        feedback: >-
-          זה $\cos 0$: התעלמתם מהסימנים. המחזור הוא 4, לא 2: $\sin'=\cos$, אבל $\sin'''=-\cos$.
-        misconception: MC-trig-nth-period-two
-      - value: 0
-        feedback: >-
-          נגזרת מסדר אי-זוגי של $\sin$ היא $\pm\cos$, וב-0 הערך שלה הוא 1 או מינוס 1, לא 0.
-
-  - id: Q-5.4-geom
+  - id: Q-5.4-statement
     type: mc
     objectives: [OBJ-5.4-1]
-    level: mid
+    qualitative: true
+    level: basic
     prompt: >-
-      מהי הנגזרת ה-$n$-ית של $f(x)=\frac{1}{1-x}$ (כש-$x\neq1$ ו-$n\in\mathbb{N}$)?
+      איזו מהטענות הבאות היא משפט ויירשטראס (השני)?
     choices:
-      - text: '$\frac{n!}{(1-x)^{n+1}}$'
+      - text: 'אם $f$ רציפה ב-$[a,b]$, יש $x_1,x_2\in[a,b]$ כך ש-$f(x_1)\le f(x)\le f(x_2)$ לכל $x\in[a,b]$'
         correct: true
         feedback: >-
-          נכון. בדיקה: $f'(x)=\frac{1}{(1-x)^2}$ ו-$f''(x)=\frac{2}{(1-x)^3}$. ההוכחה הכללית באינדוקציה.
-      - text: '$\frac{(-1)^n\,n!}{(1-x)^{n+1}}$'
+          נכון. $f$ מקבלת מינימום ב-$x_1$ ומקסימום ב-$x_2$. (משפט ויירשטראס הראשון: $f$ חסומה ב-$[a,b]$.)
+      - text: 'אם $f$ רציפה וחסומה ב-$(a,b)$, היא מקבלת בו מקסימום'
         feedback: >-
-          הסימן מתהפך רק כששוכחים את הנגזרת הפנימית: $\left((1-x)^{-1}\right)'=(-1)(1-x)^{-2}\cdot(-1)$, ושני
-          המינוסים מבטלים זה את זה. לכן כל הנגזרות חיוביות כש-$x<1$.
-        misconception: MC-chain-forget-inner
-      - text: '$\frac{n!}{(1-x)^{n}}$'
+          $f(x)=x$ ב-$(0,1)$ רציפה וחסומה, והסופרמום שלה, 1, אינו מתקבל. חסימות אינה מבטיחה שהחסם מתקבל.
+        misconception: MC-bounded-attains-bounds
+      - text: 'אם $f$ רציפה ב-$[a,b]$, היא מקבלת את המקסימום שלה באחת מנקודות הקצה'
         feedback: >-
-          בדקו ב-$n=1$: הנוסחה נותנת $\frac{1}{1-x}$, שהיא $f$ עצמה ולא $f'$. נוסחה לנגזרת ה-$n$-ית בודקים קודם
-          במקרה הבסיס.
-        misconception: MC-nth-formula-not-checked
+          המקסימום יכול להתקבל בפנים: $\sin x$ ב-$[0,\pi]$ מקבלת את המקסימום 1 ב-$\frac\pi2$, ובקצוות היא 0.
+        misconception: MC-image-endpoints
+      - text: 'אם $f$ חסומה ב-$[a,b]$, היא מקבלת בו מקסימום'
+        feedback: >-
+          בלי רציפות זה נכשל: $f(x)=x$ ל-$x\in[0,1)$ ו-$f(1)=0$ חסומה, הסופרמום שלה 1, ואין $x$ עם $f(x)=1$.
+        misconception: MC-bounded-attains-bounds
 
-  - id: Q-5.4-induction
+  - id: Q-5.4-bounded-proof
     type: rank
     objectives: [OBJ-5.4-1]
-    level: mid
-    prompt: >-
-      סדרו את שלבי ההוכחה באינדוקציה ש-$f^{(n)}(x)=\frac{n!}{(1-x)^{n+1}}$ לכל $n\in\mathbb{N}$, עבור
-      $f(x)=\frac{1}{1-x}$.
+    level: exam
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    prompt: >-
+      הטענה: פונקציה רציפה $f$ בקטע $[a,b]$ חסומה בו. סדרו את שלבי ההוכחה.
     items:
-      - id: a
-        label: >-
-          בסיס: $f'(x)=\frac{1}{(1-x)^2}=\frac{1!}{(1-x)^{2}}$.
-      - id: b
-        label: >-
-          הנחת האינדוקציה: עבור $n$ מסוים, $f^{(n)}(x)=n!\,(1-x)^{-(n+1)}$.
-      - id: c
-        label: >-
-          גוזרים את שני האגפים לפי כלל השרשרת: $f^{(n+1)}(x)=n!\cdot\left(-(n+1)\right)(1-x)^{-(n+2)}\cdot(-1)$.
-      - id: d
-        label: >-
-          מפשטים: $f^{(n+1)}(x)=\frac{(n+1)!}{(1-x)^{n+2}}$, זו הטענה עבור $n+1$, ולכן היא נכונה לכל $n$.
-    order: [a, b, c, d]
+      - id: s1
+        label: 'נניח בשלילה ש-$f$ אינה חסומה. אז לכל $n\in\mathbb{N}$ יש $x_n\in[a,b]$ עם $|f(x_n)|>n$.'
+      - id: s2
+        label: 'הסדרה $(x_n)$ חסומה, ולפי בולצאנו-ויירשטראס יש לה תת-סדרה מתכנסת $x_{n_k}\to c$.'
+      - id: s3
+        label: 'מ-$a\le x_{n_k}\le b$ נובע $a\le c\le b$, כי גבולות שומרים על אי-שוויון חלש.'
+      - id: s4
+        label: '$f$ רציפה ב-$c$, ולכן לפי היינה $f(x_{n_k})\to f(c)$; בפרט הסדרה $f(x_{n_k})$ חסומה.'
+      - id: s5
+        label: 'אבל $|f(x_{n_k})|>n_k\ge k$, ולכן $f(x_{n_k})$ אינה חסומה: סתירה.'
+    order: [s1, s2, s3, s4, s5]
     correctFeedback: >-
-      נכון. בשלב ג, $f^{(n+1)}$ היא הנגזרת של $f^{(n)}$ (הגדרה 5.4.1), ולכן מותר לגזור את הנוסחה מהנחת האינדוקציה.
-      הגורם $(-1)$ הוא הנגזרת הפנימית של $1-x$.
+      נכון. החסימות של הקטע נותנת תת-סדרה מתכנסת, הסגירות שלו שומרת את הגבול בתוך התחום, והרציפות בגבול
+      מביאה לסתירה.
     wrongFeedback: >-
-      הוכחה באינדוקציה: בסיס, הנחה עבור $n$, צעד שגוזר את הנוסחה של $f^{(n)}$, ומסקנה עבור $n+1$.
+      התחילו מההנחה בשלילה ומהסדרה שהיא נותנת. לפני שמשתמשים ברציפות ב-$c$ צריך לדעת ש-$c$ בכלל בתחום של $f$.
 
-  - id: Q-5.4-xabs
-    type: twotier
+  - id: Q-5.4-where-closed
+    type: mc
     objectives: [OBJ-5.4-1]
     qualitative: true
     level: mid
     prompt: >-
-      $f(x)=x|x|$ גזירה בכל הישר. האם היא גזירה פעמיים בנקודה 0?
+      בהוכחה ש-$f$ רציפה ב-$[a,b]$ חסומה בו (בעזרת בולצאנו-ויירשטראס), באיזה שלב משתמשים בכך שהקטע **סגור**?
     choices:
-      - text: לא
+      - text: 'כשמסיקים שהגבול $c$ של תת-הסדרה נמצא ב-$[a,b]$, ולכן $f$ רציפה ב-$c$'
         correct: true
         feedback: >-
-          נכון. $f$ גזירה בכל נקודה ו-$f'$ רציפה, כלומר $f$ גזירה ברציפות, אבל לא גזירה פעמיים ב-0.
-      - text: כן
+          נכון. בקטע פתוח הגבול יכול להיות נקודת קצה שאינה בתחום: ב-$(0,1)$ עם $f(x)=\frac1x$ הנקודות
+          $x_n=\frac1{n+1}$ שואפות ל-0, ושם אין רציפות שתעזור.
+      - text: כשמפעילים את בולצאנו-ויירשטראס
         feedback: >-
-          $f'(x)=2|x|$ בכל נקודה (גם ב-0, שם $f'(0)=0$), ו-$2|x|$ אינה גזירה ב-0. לכן $f''(0)$ לא קיימת.
-        misconception: MC-differentiable-implies-twice
-    reasons:
-      - text: >-
-          $f'(x)=2|x|$ לכל $x$, והפונקציה $|x|$ אינה גזירה ב-0
-        correct: true
+          בולצאנו-ויירשטראס דורש רק שהסדרה תהיה חסומה, וזה נכון גם בקטע פתוח וחסום. מה שהסגירות נותנת הוא שהגבול
+          של תת-הסדרה נשאר בקטע.
+      - text: 'כשבוחרים $x_n$ עם $|f(x_n)|>n$'
         feedback: >-
-          בדיוק. $f''(0)$ היא הנגזרת של $f'$ ב-0, ומנת ההפרשים של $f'$ שם היא $\frac{2|h|}{h}=\pm2$.
-      - text: $f$ גזירה בכל נקודה, ולכן גם $f'$ גזירה
+          הבחירה נובעת רק מההנחה בשלילה ש-$f$ אינה חסומה; היא אפשרית בכל תחום.
+      - text: באף שלב, ההוכחה עובדת גם בקטע פתוח
         feedback: >-
-          גזירות של $f$ לא אומרת דבר על גזירות של $f'$. כאן $f'=2|x|$, ויש לה פינה ב-0.
-        misconception: MC-differentiable-implies-twice
-      - text: >-
-          $f''=2$ מימין ל-0 ו-$f''=-2$ משמאל, ולכן ב-0 הנגזרת השנייה היא הממוצע, 0
-        feedback: >-
-          ממוצע של שתי נגזרות חד-צדדיות אינו נגזרת. $f''(0)$ קיימת רק כששתי הנגזרות החד-צדדיות של $f'$ ב-0 שוות,
-          וכאן הן 2 ומינוס 2.
-        misconception: MC-deriv-symmetric-quotient
+          המשפט נכשל בקטע פתוח: $\frac1x$ רציפה ב-$(0,1)$ ואינה חסומה. לכן חייב להיות שלב שבו הסגירות הכרחית.
+        misconception: MC-continuous-is-bounded
 
-  - id: Q-5.4-c1
+  - id: Q-5.4-max-proof
     type: mc
-    objectives: [OBJ-5.4-2]
-    qualitative: true
-    level: basic
-    prompt: >-
-      מה פירוש הטענה "$f$ גזירה ברציפות בקטע הפתוח $I$"?
-    choices:
-      - text: $f$ גזירה בכל נקודה של $I$, ופונקציית הנגזרת $f'$ רציפה ב-$I$
-        correct: true
-        feedback: >-
-          נכון. "ברציפות" מתאר את הנגזרת, לא את $f$. הרציפות של $f$ עצמה נובעת כבר מהגזירות.
-      - text: $f$ רציפה וגזירה בכל נקודה של $I$
-        feedback: >-
-          פונקציה גזירה רציפה ממילא (שיעור 5.1), ולכן זו רק "גזירה". $x^2\sin\frac1x$ (עם 0 ב-0) גזירה בכל
-          הישר, ובכל זאת אינה גזירה ברציפות: הנגזרת שלה אינה רציפה ב-0.
-        misconception: MC-derivative-always-continuous
-      - text: $f'$ קיימת בכל נקודה של $I$ וחסומה בה
-        feedback: >-
-          חסימות אינה רציפות: הנגזרת של $x^2\sin\frac1x$ חסומה ליד 0 (בערך מוחלט היא לכל היותר $2|x|+1$),
-          ואינה רציפה שם.
-        misconception: MC-derivative-always-continuous
-
-  - id: Q-5.4-x2sin-diff
-    type: twotier
-    objectives: [OBJ-5.4-2]
+    objectives: [OBJ-5.4-1]
     qualitative: true
     level: mid
     prompt: >-
-      תהי $f(x)=x^2\sin\frac1x$ עבור $x\neq0$, ו-$f(0)=0$. האם $f$ גזירה ב-0?
+      בהוכחה ש-$f$ רציפה ב-$[a,b]$ מקבלת מקסימום מגדירים $M=\sup f([a,b])$ (קיים, כי $f$ חסומה), ומניחים
+      בשלילה ש-$f(x)<M$ לכל $x$. אז מגדירים $g(x)=\frac{1}{M-f(x)}$. מאיפה באה הסתירה?
     choices:
-      - text: כן, ו-$f'(0)=0$
+      - text: '$g$ רציפה ב-$[a,b]$ ולכן חסומה; אבל $f$ מתקרבת ל-$M$ כרצוננו, ולכן $g$ אינה חסומה'
         correct: true
         feedback: >-
-          נכון. יחד עם הנוסחה $f'(x)=2x\sin\frac1x-\cos\frac1x$ עבור $x\neq0$, $f$ גזירה בכל הישר.
-      - text: לא
+          נכון. מאפיון הסופרמום, לכל $n$ יש $x$ עם $f(x)>M-\frac1n$, כלומר $g(x)>n$. זה סותר את משפט ויירשטראס
+          הראשון, שחל על $g$.
+      - text: '$g$ אינה מוגדרת בנקודה שבה $f=M$'
         feedback: >-
-          הגבול של $f'(x)$ כש-$x\to0$ אכן לא קיים, אבל $f'(0)$ מוגדרת כגבול של מנת ההפרשים, וזה גבול אחר, שכן
-          קיים.
-        misconception: MC-derivative-via-limit-of-derivative
-    reasons:
-      - text: >-
-          $\left|\frac{f(h)-f(0)}{h}\right|=\left|h\sin\frac1h\right|\le|h|$, ולפי כלל הסנדוויץ' המנה שואפת ל-0
-        correct: true
+          ההנחה בשלילה היא בדיוק שאין נקודה כזו, ולכן $g$ מוגדרת בכל $[a,b]$. זה מה שמאפשר להפעיל עליה את
+          המשפט הראשון.
+      - text: '$g$ אינה רציפה, כי היא מנה'
         feedback: >-
-          בדיוק. בנקודת תפר, ובכל נקודה "מיוחדת", הולכים להגדרה: מנת ההפרשים בנקודה עצמה.
-      - text: >-
-          $f'(x)=2x\sin\frac1x-\cos\frac1x$ אין לה גבול ב-0, ולכן $f'(0)$ לא קיימת
+          מנה של רציפות עם מכנה ששונה מאפס היא רציפה (שיעור 5.1). המכנה $M-f(x)$ חיובי בכל נקודה, לפי ההנחה.
+      - text: '$g$ חסומה, כי $f$ חסומה'
         feedback: >-
-          הנוסחה הזו נכונה רק כש-$x\neq0$, והגבול שלה ב-0 אינו $f'(0)$. מכך שאין לה גבול נובע רק ש-$f'$ אינה רציפה
-          ב-0, לא ש-$f'(0)$ לא קיימת.
-        misconception: MC-derivative-via-limit-of-derivative
+          $g$ אכן חסומה (לפי המשפט הראשון), אבל לא בגלל ש-$f$ חסומה. הסתירה היא שבו בזמן $g$ גם **אינה** חסומה,
+          כי המכנה מתקרב לאפס.
 
-  - id: Q-5.4-x2sin-cont
-    type: twotier
-    objectives: [OBJ-5.4-2]
-    qualitative: true
-    level: mid
-    prompt: >-
-      עבור אותה $f$ ($f(x)=x^2\sin\frac1x$ כש-$x\neq0$, $f(0)=0$, ו-$f'(0)=0$): האם פונקציית הנגזרת $f'$ רציפה
-      ב-0?
-    choices:
-      - text: לא
-        correct: true
-        feedback: >-
-          נכון. זו פונקציה גזירה בכל הישר שאינה גזירה ברציפות.
-      - text: כן
-        feedback: >-
-          עבור $x\neq0$, $f'(x)=2x\sin\frac1x-\cos\frac1x$. המחובר הראשון שואף ל-0, אבל $\cos\frac1x$ מתנדנד בין
-          1 למינוס 1, ולכן ל-$f'$ אין גבול ב-0.
-        misconception: MC-derivative-always-continuous
-    reasons:
-      - text: >-
-          על $x_n=\frac{1}{2\pi n}\to0$ מתקיים $f'(x_n)=-\cos(2\pi n)=-1$, ולא 0
-        correct: true
-        feedback: >-
-          בדיוק. לפי היינה, סדרה אחת $x_n\to0$ שעליה $f'(x_n)$ אינה שואפת ל-$f'(0)$ מספיקה כדי להוכיח אי-רציפות.
-      - text: $f'$ מוגדרת בכל נקודה, ולכן היא רציפה
-        feedback: >-
-          פונקציה שמוגדרת בכל נקודה אינה בהכרח רציפה, וזה נכון גם לנגזרות. כאן $f'(x_n)=-1$ על $x_n=\frac{1}{2\pi n}$.
-        misconception: MC-derivative-always-continuous
-      - text: $f'$ חסומה ליד 0, ולכן יש לה גבול שם
-        feedback: >-
-          חסימות אינה גוררת גבול: $\cos\frac1x$ חסומה ומתנדנדת בכל סביבה של 0.
-        misconception: MC-bounded-implies-convergent
-
-  - id: Q-5.4-family
+  - id: Q-5.4-open
     type: multi
     objectives: [OBJ-5.4-2]
     qualitative: true
-    level: exam
-    prompt: >-
-      לכל $k\in\mathbb{N}$ תהי $f_k(x)=x^k\sin\frac1x$ עבור $x\neq0$, ו-$f_k(0)=0$. סמנו את כל הטענות הנכונות.
-    choices:
-      - text: $f_1$ רציפה ב-0 ואינה גזירה בה
-        correct: true
-        feedback: >-
-          נכון. $|f_1(x)|\le|x|$, ומנת ההפרשים $\sin\frac1h$ אין לה גבול.
-      - text: $f_2$ גזירה בכל הישר, ו-$f_2'$ אינה רציפה ב-0
-        correct: true
-        feedback: >-
-          נכון, זו הדוגמה של השיעור: $f_2'(x)=2x\sin\frac1x-\cos\frac1x$ עבור $x\neq0$.
-      - text: $f_3$ גזירה ברציפות בכל הישר
-        correct: true
-        feedback: >-
-          נכון. $f_3'(0)=\lim h^2\sin\frac1h=0$, ועבור $x\neq0$, $f_3'(x)=3x^2\sin\frac1x-x\cos\frac1x$, ששואפת
-          ל-0 כש-$x\to0$.
-      - text: $f_3$ גזירה פעמיים ב-0
-        feedback: >-
-          לא. מנת ההפרשים של $f_3'$ ב-0 היא $\frac{f_3'(h)}{h}=3h\sin\frac1h-\cos\frac1h$, ואין לה גבול. כל חזקה
-          נוספת של $x$ "קונה" עוד סדר אחד של גזירות, לא שניים.
-        misconception: MC-differentiable-implies-twice
-      - text: $f_4$ גזירה פעמיים ב-0
-        correct: true
-        feedback: >-
-          נכון. $f_4'(x)=4x^3\sin\frac1x-x^2\cos\frac1x$ עבור $x\neq0$ ו-$f_4'(0)=0$, ולכן
-          $\frac{f_4'(h)}{h}=4h^2\sin\frac1h-h\cos\frac1h\to0$, כלומר $f_4''(0)=0$.
-      - text: $f_2$ גזירה פעמיים ב-0
-        feedback: >-
-          לא. $f_2'$ אינה רציפה ב-0, ופונקציה שאינה רציפה בנקודה אינה גזירה בה. לכן $f_2''(0)$ לא קיימת.
-        misconception: MC-differentiable-implies-twice
-    explanation: >-
-      $f_1$, $f_2$ ו-$f_3$ הן משפט 5.4.4, ו-$f_4$ היא דוגמה 5 של השיעור. מהן אפשר לנחש תבנית (בשיעור הוכחנו
-      אותה רק עד $k=4$): $f_{2m}$ גזירה $m$ פעמים ב-0 והנגזרת ה-$m$-ית שלה אינה רציפה שם; $f_{2m+1}$ גזירה $m$
-      פעמים ברציפות, ואינה גזירה פעם נוספת ב-0.
-
-  - id: Q-5.4-leibniz-form
-    type: mc
-    objectives: [OBJ-5.4-3]
-    qualitative: true
     level: basic
     prompt: >-
-      $f$ ו-$g$ גזירות $n$ פעמים. מהי $(fg)^{(n)}$ לפי נוסחת לייבניץ?
+      כל הפונקציות הבאות רציפות בתחום שלידן. אילו מהן **אינן** מקבלות מקסימום בתחום הזה? סמנו את כולן.
     choices:
-      - text: '$\sum_{k=0}^{n}\binom{n}{k}f^{(k)}g^{(n-k)}$'
+      - text: '$\frac1x$ ב-$(0,1)$'
+        correct: true
+        feedback: 'נכון. היא אינה חסומה מלעיל: $f(\frac1{n+1})=n+1$, ו-$\frac1{n+1}\in(0,1)$ לכל $n\in\mathbb{N}$.'
+      - text: '$x$ ב-$(0,1)$'
+        correct: true
+        feedback: נכון. היא חסומה, אבל הסופרמום 1 אינו מתקבל, כי $1\notin(0,1)$.
+      - text: '$x^2$ ב-$[0,\infty)$'
+        correct: true
+        feedback: נכון. הקטע אינו חסום, והפונקציה שואפת לאינסוף.
+      - text: '$\sin x$ ב-$\mathbb{R}$'
+        feedback: >-
+          $\sin\frac\pi2=1$ הוא מקסימום. כשהנחות המשפט לא מתקיימות, המשפט לא אומר כלום, וזה לא אומר שהמסקנה
+          נכשלת.
+        misconception: MC-theorem-hypotheses-necessary
+      - text: '$\frac{1}{1+x^2}$ ב-$\mathbb{R}$'
+        feedback: >-
+          $\frac{1}{1+x^2}\le 1$ ושוויון ב-$x=0$: זה מקסימום, אף ש-$\mathbb{R}$ אינו קטע סגור. (מינימום אין לה.)
+        misconception: MC-theorem-hypotheses-necessary
+
+  - id: Q-5.4-noncont
+    type: twotier
+    objectives: [OBJ-5.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      על הקטע הסגור $[0,1]$: $f(0)=0$ ו-$f(x)=\frac1x$ לכל $0<x\le1$. האם $f$ חסומה?
+    choices:
+      - text: לא
+        correct: true
+        feedback: נכון. $f(\frac1n)=n$.
+      - text: כן, לפי משפט ויירשטראס
+        feedback: >-
+          משפט ויירשטראס דורש רציפות **בכל** נקודה של $[0,1]$. $f$ אינה רציפה ב-0, והמשפט לא חל.
+        misconception: MC-weierstrass-without-continuity
+    reasons:
+      - text: '$f(\frac1n)=n$, והמשפט לא חל כי $f$ אינה רציפה ב-0'
         correct: true
         feedback: >-
-          נכון. בדיקה עם $n=2$ ו-$f=g=x$: $(x^2)''=2$, ובנוסחה רק $k=1$ תורם, $\binom21\cdot1\cdot1=2$. המקדמים
-          הם המקדמים הבינומיים, כמו בפיתוח של $(a+b)^n$.
-      - text: '$f^{(n)}g^{(n)}$'
+          בדיוק. נקודה אחת של אי-רציפות מספיקה כדי שהמסקנה תיכשל.
+      - text: $f$ מוגדרת בקטע סגור, וזה מה שהמשפט דורש
         feedback: >-
-          עם $n=2$ ו-$f=g=x$ זה נותן $0\cdot0=0$, אבל $(x^2)''=2$. כבר בסדר 1 נגזרת של מכפלה אינה מכפלת הנגזרות.
-        misconception: MC-product-rule-naive
-      - text: '$\sum_{k=0}^{n}f^{(k)}g^{(n-k)}$'
+          המשפט דורש שני דברים: קטע סגור **ורציפות** בכל נקודה שלו.
+        misconception: MC-weierstrass-without-continuity
+      - text: '$f$ רציפה ב-$(0,1]$, וזה מספיק'
         feedback: >-
-          חסרים המקדמים הבינומיים. עם $n=2$ ו-$f=g=x$ זה נותן 1 במקום 2: האיבר $f'g'$ מתקבל פעמיים, פעם מגזירת
-          $f'g$ ופעם מגזירת $fg'$.
-        misconception: MC-leibniz-no-binomial
-      - text: '$f^{(n)}g+fg^{(n)}$'
-        feedback: >-
-          חסרים כל האיברים האמצעיים. עם $n=2$ ו-$f=g=x$ זה נותן 0 במקום 2.
-        misconception: MC-leibniz-no-binomial
+          ב-$(0,1]$ היא רציפה, אבל $(0,1]$ אינו קטע סגור. על $[0,1]$ חסרה רציפות ב-0.
+        misconception: MC-weierstrass-without-continuity
 
-  - id: Q-5.4-leibniz-num
+  - id: Q-5.4-bounded-noattain
+    type: mc
+    objectives: [OBJ-5.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מצאו דוגמה נגדית: פונקציה על $[0,1]$ שהיא **חסומה** ואינה מקבלת מקסימום.
+    choices:
+      - text: '$f(x)=x$ לכל $x\in[0,1)$, ו-$f(1)=0$'
+        correct: true
+        feedback: >-
+          נכון. $\sup f=1$, אבל $f(x)<1$ לכל $x$. היא לא סותרת את ויירשטראס, כי היא אינה רציפה ב-1.
+      - text: '$f(x)=x^2$'
+        feedback: >-
+          היא רציפה ב-$[0,1]$, ולכן לפי המשפט מקבלת מקסימום: $f(1)=1$.
+      - text: '$f(x)=\frac1x$ ב-$(0,1]$'
+        feedback: >-
+          זו אינה חסומה, והתחום שלה אינו $[0,1]$. התבקשה פונקציה חסומה על $[0,1]$.
+      - text: אין כזו, כל פונקציה חסומה על קטע סגור מקבלת מקסימום
+        feedback: >-
+          חסימות לא מבטיחה שהסופרמום מתקבל. בלי רציפות, הפונקציה יכולה "לדלג" בדיוק על הסופרמום.
+        misconception: MC-bounded-attains-bounds
+
+  - id: Q-5.4-limits-infty
+    type: twotier
+    objectives: [OBJ-5.4-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $f$ רציפה ב-$\mathbb{R}$, $\lim_{x\to\infty}f(x)=\lim_{x\to-\infty}f(x)=0$, ו-$f(0)=1$. האם $f$ בהכרח
+      מקבלת מקסימום ב-$\mathbb{R}$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: נכון. מצמצמים את הבעיה לקטע סגור.
+      - text: לא בהכרח
+        feedback: >-
+          המשפט לא חל ישירות על $\mathbb{R}$, אבל אפשר להפעיל אותו על קטע סגור מתאים. ראו את הנימוק הנכון.
+        misconception: MC-theorem-hypotheses-necessary
+    reasons:
+      - text: 'יש $R>0$ עם $f(x)<1$ לכל $|x|>R$; המקסימום של $f$ ב-$[-R,R]$ קיים, גדול או שווה ל-$f(0)=1$, ולכן גדול מכל ערך מחוץ לקטע'
+        correct: true
+        feedback: >-
+          בדיוק. מהגבולות באינסוף בוחרים את $R$ (עם $\varepsilon=1$ למשל), וויירשטראס על $[-R,R]$ נותן מקסימום
+          שהוא גם המקסימום בכל $\mathbb{R}$.
+      - text: '$\mathbb{R}$ אינו קטע סגור וחסום, ולכן משפט ויירשטראס לא חל ואין מקסימום'
+        feedback: >-
+          כשהנחה של משפט נכשלת, המשפט לא אומר כלום; זה לא אומר שהמסקנה שגויה. $\frac{1}{1+x^2}$ מקיימת את כל
+          הנתונים ומקבלת מקסימום ב-0.
+        misconception: MC-theorem-hypotheses-necessary
+      - text: '$f$ חסומה, ולכן מקבלת גם מקסימום וגם מינימום'
+        feedback: >-
+          מקסימום כן, מינימום לא בהכרח: $\frac{1}{1+x^2}$ חיובית, האינפימום שלה 0, והוא אינו מתקבל.
+        misconception: MC-bounded-attains-bounds
+
+  - id: Q-5.4-image
+    type: mc
+    objectives: [OBJ-5.4-3]
+    level: basic
+    prompt: >-
+      $f$ רציפה ב-$[0,3]$, $f(0)=2$, $f(3)=5$, הערך המינימלי של $f$ בקטע הוא $-1$ והמקסימלי $7$. מהי
+      התמונה $f([0,3])$?
+    choices:
+      - text: '$[-1,\ 7]$'
+        correct: true
+        feedback: >-
+          נכון. ויירשטראס: $-1$ ו-7 מתקבלים. ערך הביניים (בין נקודת המינימום לנקודת המקסימום): כל ערך ביניהם
+          מתקבל. ואין ערכים מחוץ ל-$[-1,7]$, כי אלה המינימום והמקסימום.
+      - text: '$[2,\ 5]$'
+        feedback: >-
+          $2$ ו-5 הם רק הערכים בקצוות. הפונקציה יורדת עד $-1$ ועולה עד 7 בתוך הקטע, ולכן התמונה גדולה יותר.
+        misconception: MC-image-endpoints
+      - text: '$(-1,\ 7)$'
+        feedback: >-
+          המינימום והמקסימום **מתקבלים** (זה משפט ויירשטראס), ולכן $-1$ ו-7 בתמונה.
+      - text: קבוצה שמכילה את $-1$, $2$, $5$ ו-$7$, אבל לא בהכרח את כל הערכים שביניהם
+        feedback: >-
+          לפי משפט ערך הביניים, על הקטע שבין נקודת המינימום לנקודת המקסימום $f$ מקבלת כל ערך בין $-1$ ל-7.
+
+  - id: Q-5.4-image-length
     type: numeric
     objectives: [OBJ-5.4-3]
     level: mid
     prompt: >-
-      חשבו את $\left(x^2e^x\right)^{(10)}$ בנקודה $x=0$.
-    answer: 90
+      $f(x)=x^2-2x$ בקטע $[-1,2]$. התמונה $f([-1,2])$ היא קטע סגור. מהו אורכו?
+    answer: 4
     tolerance: 0.001
     correctFeedback: >-
-      נכון. לפי לייבניץ, ומכיוון ש-$(x^2)^{(k)}=0$ כש-$k\ge3$:
-      $$\left(x^2e^x\right)^{(10)}=e^x\left(x^2+\binom{10}{1}2x+\binom{10}{2}\cdot2\right).$$
-      ב-0 נשאר רק $\binom{10}{2}\cdot2=45\cdot2=90$.
+      נכון. $f(x)=(x-1)^2-1$, ולכן המינימום $-1$ (ב-$x=1$) והמקסימום $3$ (ב-$x=-1$, הנקודה הרחוקה ביותר מ-1).
+      התמונה $[-1,3]$, באורך 4.
     wrongFeedback: >-
-      $e^x$ נגזרת לעצמה, ולכן כל הנגזרות שלה ב-0 שוות ל-1. מ-$x^2$ רק שלוש נגזרות אינן אפס: $x^2$, $2x$ ו-$2$.
+      השלימו לריבוע: $x^2-2x=(x-1)^2-1$. מצאו את הערך הקטן ביותר ואת הגדול ביותר בקטע.
     commonWrong:
+      - value: 3
+        feedback: >-
+          זה הקטע $[0,3]$ שבין הערכים בקצוות, $f(2)=0$ ו-$f(-1)=3$. אבל ב-$x=1$, בתוך הקטע, $f(1)=-1<0$.
+        misconception: MC-image-endpoints
       - value: 2
         feedback: >-
-          זה האיבר $(x^2)''\cdot(e^x)^{(8)}$ בלי המקדם הבינומי $\binom{10}{2}=45$.
-        misconception: MC-leibniz-no-binomial
-      - value: 45
-        feedback: >-
-          המקדם $\binom{10}{2}=45$ נכון, אבל $(x^2)''=2$, לא 1.
-      - value: 0
-        feedback: >-
-          זה רק האיבר $k=0$, כלומר $x^2e^x$ ב-0. האיבר עם $(x^2)''=2$ אינו מתאפס ב-0.
+          כנראה כתבתם $f(-1)=-1^2+2$, כאילו $(-1)^2=-1$, וקיבלתם $f(-1)=-1+2=1$ ואת התמונה $[-1,1]$, באורך 2. אבל
+          $(-1)^2=1$, ולכן $f(-1)=1+2=3$, והתמונה $[-1,3]$.
 
-  - id: Q-5.4-leibniz-exam
-    type: numeric
-    objectives: [OBJ-5.4-1, OBJ-5.4-3]
+  - id: Q-5.4-image-sets
+    type: multi
+    objectives: [OBJ-5.4-3]
+    qualitative: true
     level: exam
     prompt: >-
-      חשבו את $f^{(20)}(0)$ עבור $f(x)=x^3\sin x$.
-    answer: 6840
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. לפי לייבניץ $f^{(20)}=\sum_{k=0}^{20}\binom{20}{k}(x^3)^{(k)}\sin^{(20-k)}$. ב-0 מתאפסים כל האיברים פרט
-      ל-$k=3$, כי $(x^3)^{(k)}$ מתאפסת ב-0 כש-$k\neq3$. נשאר
-      $$\binom{20}{3}\cdot3!\cdot\sin^{(17)}(0)=1140\cdot6\cdot\sin\left(\tfrac{17\pi}{2}\right)=6840.$$
-    wrongFeedback: >-
-      בדקו אילו איברים בנוסחת לייבניץ אינם מתאפסים ב-0: $(x^3)^{(k)}$ ב-0 שונה מאפס רק כש-$k=3$.
-    commonWrong:
-      - value: 1140
+      אילו מהקבוצות הבאות יכולות להיות התמונה $f([0,1])$ של פונקציה **רציפה** $f$ על $[0,1]$? סמנו את כולן.
+    choices:
+      - text: '$[0,1]$'
+        correct: true
+        feedback: נכון, למשל $f(x)=x$.
+      - text: '$\{5\}$'
+        correct: true
+        feedback: 'נכון, זו התמונה של הפונקציה הקבועה 5. זה קטע סגור "מנוון", $[5,5]$.'
+      - text: '$[-3,\ 10]$'
+        correct: true
+        feedback: נכון, למשל $f(x)=13x-3$.
+      - text: '$(0,1)$'
         feedback: >-
-          זה $\binom{20}{3}$. חסר הגורם $(x^3)'''=3!=6$.
-      - value: -6840
+          לפי ויירשטראס המינימום והמקסימום מתקבלים, ולכן התמונה מכילה את הקצוות שלה: היא קטע **סגור**.
+        misconception: MC-image-of-closed-any-interval
+      - text: '$[0,\infty)$'
         feedback: >-
-          הסימן: $17=4\cdot4+1$, ולכן $\sin^{(17)}=\cos$, וב-0 ערכה 1, לא מינוס 1.
-      - value: 6
+          לפי ויירשטראס $f$ חסומה ב-$[0,1]$, ולכן התמונה חסומה.
+        misconception: MC-image-of-closed-any-interval
+      - text: '$[0,1]\cup[2,3]$'
         feedback: >-
-          חסר המקדם הבינומי $\binom{20}{3}=1140$.
-        misconception: MC-leibniz-no-binomial
-    hints:
-      - 'ב-0, $(x^3)^{(k)}$ שונה מאפס רק עבור $k=3$, ושם הוא $3!$.'
+          לפי משפט ערך הביניים, אם 1 ו-2 בתמונה, גם כל מה שביניהם בתמונה. התמונה היא קטע.
+
+  - id: Q-5.4-open-to-closed
+    type: twotier
+    objectives: [OBJ-5.4-2, OBJ-5.4-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      האם יש פונקציה רציפה על הקטע **הפתוח** $(0,1)$ שהתמונה שלה היא הקטע **הסגור** $[0,1]$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: נכון. משפט ויירשטראס לא אוסר זאת; הוא פשוט לא מבטיח זאת.
+      - text: לא
+        feedback: >-
+          $g(x)=\frac{1+\sin 2\pi x}{2}$ רציפה ב-$(0,1)$, מקבלת 1 ב-$\frac14$ ו-0 ב-$\frac34$, ולפי ערך הביניים
+          את כל מה שביניהם. התמונה $[0,1]$.
+        misconception: MC-open-maps-to-open
+    reasons:
+      - text: '$g(x)=\frac{1+\sin 2\pi x}{2}$: $g(\frac14)=1$, $g(\frac34)=0$, ו-$0\le g\le1$'
+        correct: true
+        feedback: >-
+          בדיוק. פונקציה רציפה על קטע פתוח **יכולה** לקבל מקסימום ומינימום; רק אין לכך ערובה.
+      - text: התמונה של קטע פתוח תחת פונקציה רציפה היא קטע פתוח
+        feedback: >-
+          לא נכון: גם הפונקציה הקבועה על $(0,1)$ נותנת תמונה $\{c\}$, שאינה קטע פתוח. מה שנכון הוא רק שהתמונה
+          היא **קטע** (ערך הביניים).
+        misconception: MC-open-maps-to-open
+      - text: על קטע פתוח פונקציה רציפה לא מקבלת מקסימום
+        feedback: >-
+          זה נכון ל-$x$ על $(0,1)$, אבל לא באופן כללי. כשהנחה של ויירשטראס חסרה, המסקנה יכולה להתקיים ויכולה
+          שלא.
+        misconception: MC-theorem-hypotheses-necessary

@@ -1,5 +1,5 @@
 /**
- * FunctionStudy: the shared live figure of lessons 5.8 (נקודות קיצון) and 5.10 (חקירת פונקציה). The graph of a function
+ * FunctionStudy: the shared live figure of lessons 6.8 (נקודות קיצון) and 6.10 (חקירת פונקציה). The graph of a function
  * on a window, drawn one interval of its domain at a time (never a line across a vertical asymptote), with, per mode,
  * what the lesson asks of it: classify the critical points (extrema), list the candidates of a closed interval and
  * pick the absolute max and min (interval), switch on the layers of a full study and fit the slant asymptote (study),
@@ -8,11 +8,11 @@
  * Every critical point, kind, inflection point, asymptote, limit and sign table is exact data in src/math/study.ts
  * (checked in tests/math/study.test.ts); the figure computes none of them. In mode count the *number* of solutions comes
  * from the monotone pieces of the data, their *location* from bisection inside each piece: a window shows evidence, the
- * count is proved by monotonicity on each piece and the intermediate value theorem (טענה 5.10.4). The caption says so.
+ * count is proved by monotonicity on each piece and the intermediate value theorem (טענה 6.10.4). The caption says so.
  *
  * Use:   <Spread figure={FunctionStudy} figureProps={{ mode: 'extrema', fn: 'cubic', fns: ['cubic', 'cube', 'cuberoot', 'quart'],
  *                                                     tasks: ['classify-cubic', 'flat-not-extremum'] }}>
- *        <Step fig="fig-5-8a" set={{ fn: 'cube', x: 0.5, layers: ['fprime', 'fsecond'] }}>
+ *        <Step fig="fig-6-8a" set={{ fn: 'cube', x: 0.5, layers: ['fprime', 'fsecond'] }}>
  *
  * ---------------------------------------------------------------------------------------------------------------
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)
@@ -160,7 +160,7 @@ function derivText(fn: StudyId, x: number, which: 1 | 2): string {
 const xOf = (c: { x: number; xs?: string }) => exact(c.x, c.xs, 3);
 const yOf = (c: { y: number; ys?: string }) => exact(c.y, c.ys, 4);
 
-/** why a critical point has its kind: the first-derivative test on the sign table, and what 5.8.3 says */
+/** why a critical point has its kind: the first-derivative test on the sign table, and what 6.8.3 says */
 function explain(fn: StudyId, c: Critical): string {
   const P = PRESETS[fn];
   const s = signsAround(P.d1Signs, c.x);
@@ -314,7 +314,7 @@ export default function FunctionStudy(props: FunctionStudyProps) {
       setPicks({ ...picks, max: c.x, maxOk: ok });
       return setVerdict(
         ok
-          ? `נכון: ${val} הוא הערך הגדול ביותר ברשימה, ולכן זה המקסימום של f על ${where} (משפט 5.8.4). עכשיו בחרו את המינימום.`
+          ? `נכון: ${val} הוא הערך הגדול ביותר ברשימה, ולכן זה המקסימום של f על ${where} (משפט 6.8.4). עכשיו בחרו את המינימום.`
           : `לא: ברשימה יש ערך גדול מ-${iso(yOf(c))}. המקסימום הוא הגדול בערכי המועמדים.`,
       );
     }

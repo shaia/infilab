@@ -1,396 +1,320 @@
-# Lesson 4.2 — points of discontinuity.
+# Lesson 4.2 — the elementary functions, and the pathological ones the course returns to.
 # Objectives (src/course.ts):
-#   OBJ-4.2-1  classify a discontinuity as removable, jump or of the second kind, with a reason
-#   OBJ-4.2-2  check continuity of piecewise functions and find parameters that make them continuous
-#   OBJ-4.2-3  prove that Dirichlet's function is nowhere continuous and Riemann's is continuous exactly at the irrationals
-# The classification used throughout (x₀ in the domain, f not continuous at x₀):
-#   removable  — the limit at x₀ exists (finite) and differs from f(x₀)
-#   jump       — both one-sided limits exist (finite) and differ
-#   second kind — at least one one-sided limit does not exist as a finite number
+#   OBJ-4.2-1  polynomials, rational functions, the trigonometric functions and their inverses, and their properties
+#   OBJ-4.2-2  trigonometric identities and the inequality sin x < x for x > 0
+#   OBJ-4.2-3  the "pathological" functions: Dirichlet's, Riemann's, and sin(1/x)
+# Conventions used in every bank of chapter 4:
+#   D(x) = 1 for rational x, 0 for irrational x (Dirichlet's function)
+#   R(p/q) = 1/q for p/q in lowest terms with q > 0, R(0) = 1, R(x) = 0 for irrational x (Riemann's function)
 chapter: 4
 questions:
-  - id: Q-4.2-sinc
-    type: mc
-    objectives: [OBJ-4.2-1]
-    qualitative: true
-    level: basic
-    prompt: >-
-      $f(x)=\frac{\sin x}{x}$ לכל $x\ne0$, ו-$f(0)=0$. מה קורה בנקודה $0$?
-    choices:
-      - text: אי-רציפות סליקה
-        correct: true
-        feedback: >-
-          נכון. $\lim_{x\to0}\frac{\sin x}{x}=1$ (שיעור 3.5), והערך הוא $0\ne 1$. אם מגדירים מחדש $f(0)=1$,
-          הפונקציה רציפה ב-0: לכן "סליקה".
-      - text: אי-רציפות מסוג קפיצה
-        feedback: >-
-          בקפיצה שני הגבולות החד-צדדיים **שונים** זה מזה. כאן שניהם שווים ל-1; רק הערך בנקודה שונה מהם.
-        misconception: MC-jump-vs-removable
-      - text: אי-רציפות מסוג שני
-        feedback: >-
-          בסוג שני לפחות אחד הגבולות החד-צדדיים אינו קיים. כאן שניהם קיימים ושווים ל-1. העובדה שהביטוי
-          $\frac{\sin x}{x}$ אינו מוגדר ב-0 לא קובעת את הסוג.
-        misconception: MC-cont-judged-by-formula
-      - text: $f$ רציפה ב-0
-        feedback: >-
-          לגבול יש ערך, 1, אבל הוא אינו שווה ל-$f(0)=0$. רציפות דורשת שוויון.
-        misconception: MC-cont-limit-exists-enough
-    explanation: >-
-      הסיווג, כש-$x_0$ בתחום ו-$f$ אינה רציפה בו: **סליקה** אם הגבול ב-$x_0$ קיים (ושונה מהערך); **קפיצה** אם
-      שני הגבולות החד-צדדיים קיימים ושונים; **מסוג שני** אם לפחות אחד מהגבולות החד-צדדיים אינו קיים כמספר.
-      סליקה וקפיצה נקראות יחד אי-רציפות מסוג ראשון.
-
-  - id: Q-4.2-sign
+  - id: Q-4.2-period
     type: mc
     objectives: [OBJ-4.2-1]
     level: basic
     prompt: >-
-      $f(x)=\frac{|x|}{x}$ לכל $x\ne 0$, ו-$f(0)=0$. מה קורה בנקודה $0$?
+      מהו המחזור החיובי הקטן ביותר של $f(x)=\sin(3x)$?
     choices:
-      - text: אי-רציפות מסוג קפיצה
+      - text: '$\frac{2\pi}{3}$'
         correct: true
         feedback: >-
-          נכון. $f(x)=1$ לכל $x>0$ ו-$f(x)=-1$ לכל $x<0$: הגבול מימין 1, הגבול משמאל $-1$, ושניהם קיימים.
-      - text: אי-רציפות סליקה
+          נכון. $\sin(3(x+T))=\sin(3x+3T)$, וזה שווה ל-$\sin(3x)$ לכל $x$ בדיוק כש-$3T$ הוא כפולה של $2\pi$.
+          הקטן החיובי הוא $3T=2\pi$, כלומר $T=\frac{2\pi}{3}$.
+      - text: '$6\pi$'
         feedback: >-
-          סליקה פירושה שאפשר לתקן את הרציפות בשינוי ערך אחד. כאן אין ערך מתאים: כל ערך של $f(0)$ רחוק
-          לפחות 1 מאחד הגבולות החד-צדדיים.
-        misconception: MC-jump-vs-removable
-      - text: אי-רציפות מסוג שני
+          $6\pi$ אכן מחזור (כפולה של $\frac{2\pi}{3}$), אבל לא הקטן ביותר. הכפל ב-3 בתוך הסינוס **מכווץ** את
+          הגרף, ולכן המחזור קטן פי 3, לא גדל.
+        misconception: MC-period-scaling-direction
+      - text: '$2\pi$'
         feedback: >-
-          בסוג שני לפחות אחד הגבולות החד-צדדיים אינו קיים. כאן שניהם קיימים: 1 מימין ו-$-1$ משמאל.
-      - text: $f$ רציפה ב-0, כי 0 נמצא באמצע בין $-1$ ל-1
-        feedback: >-
-          רציפות דורשת שהגבול יהיה קיים ושווה לערך. הגבול הדו-צדדי ב-0 אינו קיים, כי הגבולות החד-צדדיים
-          שונים, ולכן שום ערך של $f(0)$ לא יעשה את $f$ רציפה.
-        misconception: MC-redefine-fixes-any
+          $2\pi$ הוא מחזור של $\sin(3x)$, אבל לא הקטן ביותר: כבר $T=\frac{2\pi}{3}$ נותן $\sin(3x+2\pi)=\sin(3x)$.
+          המקדם של $x$ משנה את המחזור.
+        misconception: MC-period-scaling-direction
 
-  - id: Q-4.2-sin1x
+  - id: Q-4.2-arcsin
+    type: numeric
+    objectives: [OBJ-4.2-1]
+    level: mid
+    prompt: >-
+      כתבו את $\arcsin\left(\sin\frac{5\pi}{6}\right)$ בצורה $k\pi$. מהו $k$?
+    answer: 0.16666666666666666
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $k=\frac16$. $\sin\frac{5\pi}{6}=\frac12$, ו-$\arcsin\frac12$ הוא המספר היחיד בקטע
+      $[-\frac{\pi}{2},\frac{\pi}{2}]$ שהסינוס שלו $\frac12$, כלומר $\frac{\pi}{6}$.
+    wrongFeedback: >-
+      הערכים של $\arcsin$ תמיד בקטע $[-\frac{\pi}{2},\frac{\pi}{2}]$. חשבו קודם את $\sin\frac{5\pi}{6}$, ואז חפשו
+      בקטע הזה את הזווית עם אותו סינוס.
+    commonWrong:
+      - value: 0.8333333333333334
+        feedback: >-
+          $\frac{5\pi}{6}$ אינו בקטע $[-\frac{\pi}{2},\frac{\pi}{2}]$, ולכן הוא לא יכול להיות ערך של $\arcsin$.
+          $\arcsin(\sin x)=x$ רק כש-$x$ בקטע הזה.
+        misconception: MC-arcsin-sin-cancel
+      - value: 0.5
+        feedback: >-
+          $\frac12$ הוא $\sin\frac{5\pi}{6}$, כלומר הערך שמכניסים ל-$\arcsin$, לא התוצאה. השאלה מבקשת את $k$
+          כך שהתוצאה היא $k\pi$.
+
+  - id: Q-4.2-poly-roots
     type: twotier
     objectives: [OBJ-4.2-1]
     qualitative: true
     level: mid
     prompt: >-
-      $f(x)=\sin\frac1x$ לכל $x\ne 0$, ו-$f(0)=0$. איזה סוג אי-רציפות יש ל-$f$ ב-0?
+      האם לכל פולינום ממעלה 3 (עם מקדמים ממשיים) יש בדיוק שלושה שורשים ממשיים?
     choices:
-      - text: מסוג שני
+      - text: לא
         correct: true
-        feedback: נכון. הגבול מימין ב-0 אינו קיים (וכך גם משמאל).
-      - text: קפיצה
+        feedback: נכון. יש לכל היותר שלושה.
+      - text: כן
         feedback: >-
-          בקפיצה שני הגבולות החד-צדדיים **קיימים**. כאן הערכים מתנודדים בין $-1$ ל-1 בכל סביבה ימנית של 0,
-          ואין גבול מימין בכלל.
-        misconception: MC-oscillation-is-jump
-      - text: סליקה
-        feedback: >-
-          סליקה דורשת שהגבול ב-0 יהיה קיים. כאן הוא לא קיים, ולכן שום הגדרה מחדש של $f(0)$ לא תעשה את $f$
-          רציפה.
-        misconception: MC-redefine-fixes-any
+          לפולינום ממעלה $n$ יש **לכל היותר** $n$ שורשים ממשיים. $x^3+x=x(x^2+1)$ מתאפס רק ב-0, כי
+          $x^2+1\ge1$.
+        misconception: MC-poly-exactly-n-roots
     reasons:
-      - text: 'הסדרות $\frac{1}{2\pi n}$ ו-$\frac{1}{\frac\pi2+2\pi n}$ חיוביות ושואפות ל-0, ו-$f$ עליהן שווה ל-0 ול-1'
+      - text: 'ל-$x^3+x=x(x^2+1)$ יש שורש ממשי אחד בלבד, כי $x^2+1>0$ לכל $x$'
         correct: true
         feedback: >-
-          בדיוק. שתי סדרות מימין עם גבולות שונים של ערכי $f$: לפי היינה לגבול חד-צדדי (טענה 3.6.2 (א)) אין
-          גבול מימין.
-      - text: הערכים קופצים בין $-1$ ל-1
+          בדיוק. דוגמה נגדית אחת מספיקה. מה שנכון הוא החסם: כל שורש $a$ נותן פירוק $p(x)=(x-a)q(x)$ עם $q$ ממעלה
+          נמוכה ב-1, ולכן יש לכל היותר $n$ שורשים.
+      - text: 'לפולינום ממעלה אי-זוגית יש שורש, ולכן כל שורשיו ממשיים'
         feedback: >-
-          "קפיצה" היא מונח מדויק: שני גבולות חד-צדדיים קיימים ושונים. התנודה כאן היא בדיוק הסיבה שגבולות
-          חד-צדדיים **אינם** קיימים.
-        misconception: MC-oscillation-is-jump
-      - text: הערך $f(0)=0$ הוא הממוצע של $-1$ ו-1, ולכן אפשר לתקן אותו
+          החלק הראשון נכון (יוכח בשיעור 5.3 ממשפט ערך הביניים), אבל הוא מבטיח שורש **אחד**, לא את כולם.
+          ל-$x^3+x$ יש בדיוק שורש ממשי אחד.
+        misconception: MC-poly-exactly-n-roots
+      - text: 'כל פולינום ממעלה $n$ אפשר לפרק ל-$n$ גורמים לינאריים ממשיים'
         feedback: >-
-          ממוצע של ערכים לא הופך לגבול. על הסדרה $\frac{1}{\frac\pi2+2\pi n}$ הערכים כולם 1, ועל אחרת כולם
-          $-1$: אין ערך אחד שכל הסדרות שואפות אליו.
-        misconception: MC-redefine-fixes-any
+          $x^2+1$ אינו מתפרק לגורמים לינאריים ממשיים: אילו $x^2+1=(x-a)(x-b)$, אז $a$ היה שורש, אבל
+          $a^2+1\ge1$.
+        misconception: MC-poly-exactly-n-roots
 
-  - id: Q-4.2-recip
-    type: mc
-    objectives: [OBJ-4.2-1]
-    qualitative: true
-    level: mid
-    prompt: >-
-      $f(x)=\frac1x$ לכל $x\ne 0$, ו-$f(0)=0$, כך ש-$f$ מוגדרת בכל $\mathbb{R}$. מה קורה בנקודה $0$?
-    choices:
-      - text: אי-רציפות מסוג שני
-        correct: true
-        feedback: >-
-          נכון. $\lim_{x\to0^+}\frac1x=\infty$: הגבול מימין אינו קיים כמספר, ולכן זו אי-רציפות מסוג שני.
-      - text: אי-רציפות מסוג קפיצה
-        feedback: >-
-          בקפיצה שני הגבולות החד-צדדיים הם **מספרים**. כאן הם $\infty$ ו-$-\infty$, כלומר אינם קיימים כמספרים
-          ממשיים.
-        misconception: MC-infinite-limit-is-jump
-      - text: אי-רציפות סליקה
-        feedback: >-
-          סליקה דורשת גבול סופי ב-0. כאן הערכים לא חסומים בשום סביבה של 0, ושום ערך של $f(0)$ לא יעזור.
-        misconception: MC-redefine-fixes-any
-      - text: אין אי-רציפות, כי $\frac1x$ רציפה בתחום הגדרתה
-        feedback: >-
-          $\frac1x$ רציפה בתחום $\mathbb{R}\setminus\{0\}$. כאן התחום הורחב וכולל את 0, ושם צריך לבדוק מחדש:
-          הגבול ב-0 אינו קיים, ולכן $f$ אינה רציפה ב-0.
-        misconception: MC-cont-judged-by-formula
-
-  - id: Q-4.2-monotone
+  - id: Q-4.2-sin-le-x
     type: twotier
-    objectives: [OBJ-4.2-1]
+    objectives: [OBJ-4.2-2]
     qualitative: true
     level: mid
     prompt: >-
-      $f$ עולה על הקטע $(0,2)$ ואינה רציפה בנקודה $1$. איזה סוג אי-רציפות יש ל-$f$ ב-$1$?
+      האם $\sin x\le x$ לכל $x\in\mathbb{R}$?
     choices:
-      - text: קפיצה
+      - text: לא
         correct: true
-        feedback: נכון. זה הסוג היחיד שפונקציה מונוטונית על קטע פתוח יכולה לקבל (טענה 4.2.7).
-      - text: סליקה
+        feedback: נכון. אי-השוויון נכון רק עבור $x\ge0$.
+      - text: כן
         feedback: >-
-          אצל פונקציה עולה הערך תקוע בין הגבולות החד-צדדיים: $f(1^-)\le f(1)\le f(1^+)$. אם שני הגבולות שווים,
-          גם הערך שווה להם, ו-$f$ רציפה ב-1, בניגוד לנתון.
-        misconception: MC-monotone-any-discontinuity
-      - text: מהסוג השני
-        feedback: >-
-          לפונקציה מונוטונית יש בכל נקודה פנימית שני גבולות חד-צדדיים סופיים (משפט 3.6.9), ולכן אין לה
-          אי-רציפות מהסוג השני.
-        misconception: MC-monotone-any-discontinuity
-      - text: אי אפשר לדעת בלי נוסחה
-        feedback: >-
-          המונוטוניות לבדה קובעת את הסוג: הגבולות החד-צדדיים קיימים, והערך ביניהם. לא צריך נוסחה.
+          ב-$x=-1$: $\sin(-1)\approx-0.841$, וזה **גדול** מ-$(-1)$. הסינוס אי-זוגי, ולכן עבור $x<0$ אי-השוויון
+          מתהפך.
+        misconception: MC-sinx-le-x-everywhere
     reasons:
-      - text: 'שני הגבולות החד-צדדיים קיימים כמספרים ו-$f(1^-)\le f(1)\le f(1^+)$; אילו היו שווים, $f$ הייתה רציפה ב-1'
+      - text: 'עבור $x=-1$ מתקיים $\sin(-1)=-\sin1>-1$, כי $\sin1<1$'
         correct: true
         feedback: >-
-          בדיוק: זו ההוכחה של טענה 4.2.7. הגבולות קיימים לפי משפט 3.6.9, וגבול דו-צדדי היה מכריח את הערך להיות
-          שווה לו.
-      - text: פונקציה עולה יכולה רק לעלות, ולכן היא קופצת למעלה
+          בדיוק. הצורה הנכונה לכל $x$ היא $|\sin x|\le|x|$: עבור $x>0$ זה $\sin x<x$ יחד עם $-\sin x<x$, ועבור
+          $x<0$ מציבים $-x$ ומשתמשים באי-הזוגיות.
+      - text: 'הגרף של $\sin$ נמצא כולו מתחת לישר $y=x$'
         feedback: >-
-          הכיוון של הקפיצה נכון, אבל זה לא נימוק: צריך להראות ששני הגבולות החד-צדדיים קיימים ושונים, ושלא
-          ייתכנו סליקה או סוג שני.
-      - text: 'לפונקציה עולה אין גבולות חד-צדדיים בנקודה שבה היא אינה רציפה'
+          רק מימין לראשית. משמאל לראשית הגרף של הסינוס מעל הישר: לכל $x<0$, $|\sin x|<|x|=-x$, ולכן $\sin x>x$.
+        misconception: MC-sinx-le-x-everywhere
+      - text: 'כי $|\sin x|\le|x|$, ומזה אפשר להשמיט את הערך המוחלט'
         feedback: >-
-          להפך: לפונקציה עולה יש גבולות חד-צדדיים בכל נקודה פנימית (משפט 3.6.9), גם בנקודה שבה היא אינה
-          רציפה.
-        misconception: MC-monotone-any-discontinuity
+          $|a|\le|b|$ אינו גורר $a\le b$: $|{-1}|\le|{-2}|$, אבל $(-1)>(-2)$. הערך המוחלט הוא בדיוק מה שמכסה את
+          המקרה $x<0$.
+        misconception: MC-sinx-le-x-everywhere
 
-  - id: Q-4.2-removable
-    type: numeric
-    objectives: [OBJ-4.2-2]
-    level: basic
-    prompt: >-
-      $f(x)=\frac{x^2-9}{x-3}$ לכל $x\ne 3$, ו-$f(3)=a$. לאיזה ערך של $a$ הפונקציה רציפה ב-3?
-    answer: 6
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. לכל $x\ne3$ מתקיים $f(x)=x+3$, ולכן $\lim_{x\to 3}f(x)=6$. רציפות דורשת $f(3)=6$.
-    wrongFeedback: >-
-      פרקו את המונה, $x^2-9=(x-3)(x+3)$, צמצמו (מותר, כי $x\ne3$) וחשבו את הגבול ב-3.
-    commonWrong:
-      - value: 0
-        feedback: >-
-          הצבה ישירה נותנת $\frac00$, וזו צורה לא מוגדרת, לא אפס. צריך לחשב את הגבול.
-        misconception: MC-indeterminate-form-value
-      - value: 1
-        feedback: >-
-          $\frac00$ אינו 1: זו צורה לא מוגדרת. אחרי צמצום $f(x)=x+3$, והגבול ב-3 הוא 6.
-        misconception: MC-indeterminate-form-value
-      - value: 3
-        feedback: >-
-          זו הנקודה, לא הערך. רציפות ב-3 דורשת $f(3)=\lim_{x\to3}(x+3)$.
-
-  - id: Q-4.2-param-sin
-    type: numeric
-    objectives: [OBJ-4.2-2]
-    level: mid
-    prompt: >-
-      $f(x)=\frac{\sin 3x}{2x}$ לכל $x\ne 0$, ו-$f(0)=a$. לאיזה ערך של $a$ הפונקציה $f$ רציפה ב-0?
-    answer: 1.5
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $\frac{\sin 3x}{2x}=\frac32\cdot\frac{\sin 3x}{3x}$, ו-$\frac{\sin 3x}{3x}\to1$ כש-$x\to0$ (הרכבה עם
-      $t=3x$). לכן $a=\frac32$.
-    wrongFeedback: >-
-      כדי להשתמש ב-$\frac{\sin t}{t}\to 1$ צריך שהמכנה יהיה בדיוק הארגומנט של הסינוס: כתבו
-      $\frac{\sin 3x}{2x}=\frac{3}{2}\cdot\frac{\sin 3x}{3x}$.
-    commonWrong:
-      - value: 1
-        feedback: >-
-          $\frac{\sin t}{t}\to 1$ רק כשהמכנה שווה לארגומנט של הסינוס. כאן הארגומנט $3x$ והמכנה $2x$.
-        misconception: MC-sin-kx-over-x-is-one
-      - value: 0.6666667
-        feedback: >-
-          זה $\frac23$: המקדמים התהפכו. $\frac{\sin 3x}{2x}=\frac{3}{2}\cdot\frac{\sin 3x}{3x}$.
-      - value: 3
-        feedback: >-
-          $\frac{\sin 3x}{x}\to 3$, אבל המכנה הוא $2x$, ולכן צריך עוד לחלק ב-2.
-
-  - id: Q-4.2-param-two
-    type: numeric
+  - id: Q-4.2-sin-proof
+    type: rank
     objectives: [OBJ-4.2-2]
     level: exam
     prompt: >-
-      $$f(x)=\begin{cases} x+2a & x<0\\ x^2+b & 0\le x\le 2\\ a x^2 & x>2 \end{cases}$$
-      מצאו את $a$ ואת $b$ כך ש-$f$ רציפה בכל $\mathbb{R}$, וכתבו את $b$.
-    answer: 4
+      הוכיחו ש-$\sin x<x$ לכל $x>0$. (הזוויות ברדיאנים; שטח של גזרה במעגל היחידה עם זווית $x$ הוא $\frac{x}{2}$.)
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: setup
+        label: 'יהי $0<x<\frac{\pi}{2}$. במעגל היחידה סביב $O$ ניקח $A=(1,0)$ ו-$B=(\cos x,\sin x)$.'
+      - id: triangle
+        label: 'למשולש $OAB$ יש בסיס $OA=1$ וגובה $\sin x$, ולכן שטחו $\frac12\sin x$.'
+      - id: sector
+        label: 'המשולש הזה מוכל בגזרה $OAB$ של המעגל, ושטח הגזרה $\frac{x}{2}$.'
+      - id: compare
+        label: 'שטח המשולש קטן ממש משטח הגזרה שמכילה אותו, ולכן $\frac12\sin x<\frac{x}{2}$, כלומר $\sin x<x$.'
+      - id: large
+        label: 'עבור $x\ge\frac{\pi}{2}$: $\sin x\le1<\frac{\pi}{2}\le x$. לכן $\sin x<x$ לכל $x>0$.'
+    order: [setup, triangle, sector, compare, large]
+    correctFeedback: >-
+      נכון. ההוכחה הגאומטרית מכסה רק זוויות חדות; את השאר סוגר החסם $\sin x\le1$, כי $\frac{\pi}{2}>1$. מכאן ומאי-הזוגיות
+      של $\sin$ נובע $|\sin x|\le|x|$ לכל $x$.
+    wrongFeedback: >-
+      קודם בונים את הציור (נקודות), אחר כך מחשבים שני שטחים, משווים אותם, ובסוף מטפלים בזוויות שהציור לא כיסה.
+
+  - id: Q-4.2-sin2a
+    type: numeric
+    objectives: [OBJ-4.2-2]
+    level: basic
+    prompt: >-
+      ידוע ש-$\sin a=\frac35$ ו-$\frac{\pi}{2}<a<\pi$. חשבו את $\sin(2a)$.
+    answer: -0.96
     tolerance: 0.001
     correctFeedback: >-
-      נכון. בכל קטע פתוח $f$ היא פולינום ולכן רציפה; נשארו נקודות התפר. ב-0: הגבול משמאל $2a$ והערך $b$,
-      ולכן $b=2a$. ב-2: הערך $4+b$ והגבול מימין $4a$, ולכן $4+b=4a$. מכאן $4+2a=4a$, כלומר $a=2$ ו-$b=4$.
+      נכון. $\cos^2a=1-\frac{9}{25}=\frac{16}{25}$, ובקטע $(\frac{\pi}{2},\pi)$ הקוסינוס שלילי, ולכן
+      $\cos a=-\frac45$. מכאן $\sin 2a=2\sin a\cos a=2\cdot\frac35\cdot(-\frac45)=-\frac{24}{25}$.
     wrongFeedback: >-
-      כתבו משוואה אחת לכל נקודת תפר (0 ו-2): הגבול החד-צדדי מהצד השני שווה לערך בנקודה. פתרו את שתי
-      המשוואות יחד.
+      השתמשו ב-$\sin 2a=2\sin a\cos a$. את $\cos a$ מוצאים מ-$\sin^2a+\cos^2a=1$, ואת הסימן שלו קובע הקטע שבו $a$
+      נמצא.
     commonWrong:
-      - value: 2
+      - value: 0.96
         feedback: >-
-          2 הוא הערך של $a$. התבקשתם לכתוב את $b$, שמתקבל מ-$b=2a$.
-    hints:
-      - בנקודת התפר 0 הערך נלקח מהחלק האמצעי, כי $0\le x$ שם.
+          לקחתם $\cos a=\frac45$. כש-$\frac{\pi}{2}<a<\pi$ הנקודה על מעגל היחידה ברביע השני, והקוסינוס שלילי.
+      - value: 1.2
+        feedback: >-
+          חישבתם $2\sin a$. הסינוס אינו לינארי: $\sin 2a=2\sin a\cos a$, ולא $2\sin a$.
+        misconception: MC-sin-additive
 
-  - id: Q-4.2-no-param
-    type: twotier
+  - id: Q-4.2-sin-diff
+    type: mc
     objectives: [OBJ-4.2-2]
-    qualitative: true
-    level: mid
+    level: exam
     prompt: >-
-      $f(x)=\sin\frac1x$ לכל $x\ne0$, ו-$f(0)=a$. האם יש ערך של $a$ שעושה את $f$ רציפה ב-0?
+      רוצים להוכיח ש-$|\sin x-\sin y|\le|x-y|$ לכל $x,y$. איזה צעד מוביל להוכחה נכונה?
     choices:
-      - text: לא, אין ערך כזה
-        correct: true
-        feedback: נכון. לא משנה מה $a$, הגבול ב-0 אינו קיים.
-      - text: כן, $a=0$
-        feedback: >-
-          עם $a=0$ הסדרה $x_n=\frac{1}{\frac\pi2+2\pi n}\to0$ נותנת $f(x_n)=1\not\to 0$, ולכן $f$ אינה רציפה ב-0.
-        misconception: MC-redefine-fixes-any
-    reasons:
-      - text: 'רציפות ב-0 דורשת $\lim_{x\to0} f(x)=a$, והגבול הזה אינו קיים לשום $a$'
+      - text: >-
+          לכתוב $\sin x-\sin y=2\cos\frac{x+y}{2}\sin\frac{x-y}{2}$, ואז להשתמש ב-$|\cos t|\le1$ וב-$|\sin t|\le|t|$
         correct: true
         feedback: >-
-          בדיוק. אפשר לתקן רציפות בשינוי ערך רק באי-רציפות סליקה, כלומר כשהגבול קיים.
-      - text: עם $a=0$ הערך בנקודה נמצא באמצע הטווח של $f$
+          נכון. מקבלים
+          $|\sin x-\sin y|\le2\cdot1\cdot\left|\frac{x-y}{2}\right|=|x-y|$. האי-שוויון הזה יחזור בשיעור 4.5:
+          ממנו נובע ש-$\sin x\to\sin a$ כש-$x\to a$.
+      - text: 'לכתוב $\sin x-\sin y=\sin(x-y)$, ואז להשתמש ב-$|\sin t|\le|t|$'
         feedback: >-
-          הטווח לא משנה. מה שקובע הוא אם הערכים ליד 0 מתקרבים ל-$a$, והם אינם מתקרבים לשום מספר.
-        misconception: MC-redefine-fixes-any
-      - text: תמיד אפשר לבחור את הערך בנקודה כך שהפונקציה תהיה רציפה בה
+          הזהות שגויה: עם $x=\frac{\pi}{2}$ ו-$y=-\frac{\pi}{2}$ האגף השמאלי הוא $1-(-1)=2$ והימני $\sin\pi=0$.
+          הסינוס אינו לינארי.
+        misconception: MC-sin-additive
+      - text: 'לחסר את אי-השוויונות $\sin x\le x$ ו-$\sin y\le y$ ולקבל $\sin x-\sin y\le x-y$'
         feedback: >-
-          רק כשהגבול בנקודה קיים. בקפיצה (כמו $\frac{|x|}{x}$ ב-0) ובאי-רציפות מסוג שני שום ערך לא עוזר.
-        misconception: MC-redefine-fixes-any
+          אי-שוויונות מותר לחבר, לא לחסר. עם $x=\frac{\pi}{2}$ ו-$y=\pi$ מקבלים $\sin x-\sin y=1$, וזה **לא**
+          קטן מ-$x-y=-\frac{\pi}{2}$.
+        misconception: MC-subtract-inequalities
 
   - id: Q-4.2-dirichlet
+    type: numeric
+    objectives: [OBJ-4.2-3]
+    level: basic
+    prompt: >-
+      פונקציית דיריכלה מוגדרת על ידי $D(x)=1$ כש-$x$ רציונלי ו-$D(x)=0$ כש-$x$ אי-רציונלי. חשבו את
+      $D(\sqrt2)+D(0.25)+D(D(\pi))$.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $D(\sqrt2)=0$, $D(0.25)=1$ כי $0.25=\frac14$, ו-$D(\pi)=0$, כך ש-$D(D(\pi))=D(0)=1$ (אפס רציונלי).
+      הסכום $0+1+1=2$.
+    wrongFeedback: >-
+      חשבו כל מחובר לחוד: בכל פעם שאלו רק אם המספר שבתוך $D$ רציונלי. ב-$D(D(\pi))$ חשבו קודם את הפנימי.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          את $D(D(\pi))$ צריך לחשב מבפנים החוצה: $D(\pi)=0$, ואז $D(0)=1$, כי 0 רציונלי.
+      - value: 3
+        feedback: >-
+          $\sqrt2$ אינו רציונלי, ולכן $D(\sqrt2)=0$.
+
+  - id: Q-4.2-dirichlet-period
     type: twotier
     objectives: [OBJ-4.2-3]
     qualitative: true
     level: mid
     prompt: >-
-      $D(x)=1$ לכל $x$ רציונלי ו-$D(x)=0$ לכל $x$ אי-רציונלי. האם יש נקודה שבה $D$ רציפה?
+      $D$ היא פונקציית דיריכלה. האם $T=\sqrt2$ הוא מחזור של $D$, כלומר $D(x+\sqrt2)=D(x)$ לכל $x$?
     choices:
-      - text: לא, $D$ אינה רציפה באף נקודה
+      - text: לא
         correct: true
-        feedback: נכון.
-      - text: כן, באי-הרציונליים
+        feedback: נכון. מחזורים של $D$ הם בדיוק הרציונליים החיוביים.
+      - text: כן
         feedback: >-
-          ליד כל אי-רציונלי $x_0$ יש רציונליים קרובים כרצוננו. הסדרה $q_n\to x_0$ של רציונליים נותנת $D(q_n)=1$,
-          ואילו $D(x_0)=0$.
-        misconception: MC-dirichlet-cont-somewhere
+          בדקו ב-$x=-\sqrt2$: $D(-\sqrt2+\sqrt2)=D(0)=1$, אבל $D(-\sqrt2)=0$. נקודה אחת שבה השוויון נכשל מספיקה.
+        misconception: MC-irrational-closure-confused
     reasons:
-      - text: 'בכל קטע יש רציונלי ואי-רציונלי (שיעור 1.6), ולכן לכל $x_0$ יש סדרה $x_n\to x_0$ שעליה $D(x_n)$ שווה תמיד לערך השני, $1-D(x_0)$'
+      - text: 'ב-$x=-\sqrt2$: $D(x+\sqrt2)=D(0)=1$ ואילו $D(x)=0$'
         correct: true
         feedback: >-
-          בדיוק. $|D(x_n)-D(x_0)|=1$ לכל $n$, ולפי היינה $D$ אינה רציפה ב-$x_0$.
-      - text: הרציונליים "מעטים", ולכן ליד אי-רציונלי $D$ כמעט תמיד 0
+          בדיוק. לעומת זאת כל רציונלי $r>0$ **כן** מחזור: $x+r$ רציונלי אם ורק אם $x$ רציונלי. לכן ל-$D$ אין
+          מחזור חיובי קטן ביותר.
+      - text: 'אם $x$ אי-רציונלי גם $x+\sqrt2$ אי-רציונלי, ואם $x$ רציונלי גם $x+\sqrt2$ אי-רציונלי'
         feedback: >-
-          הרציונליים צפופים: בכל קטע, קטן ככל שיהיה, יש אינסוף מהם. "מעטים" במובן של מנייה לא אומר דבר על
-          רציפות.
-        misconception: MC-dirichlet-cont-somewhere
-      - text: ל-$D$ אין נוסחה, ולכן היא אינה רציפה
+          החצי השני נכון (רציונלי ועוד אי-רציונלי הוא אי-רציונלי), ודווקא הוא מספיק כדי להפריך: ב-$x=0$ מקבלים
+          $D(\sqrt2)=0\neq1=D(0)$. החצי הראשון שגוי: $-\sqrt2+\sqrt2=0$.
+        misconception: MC-irrational-closure-confused
+      - text: 'לפונקציה שמקבלת רק שני ערכים כל מספר הוא מחזור'
         feedback: >-
-          רציפות לא תלויה בנוסחה. גם $x\cdot D(x)$ מוגדרת בלי נוסחה "רגילה", ובכל זאת רציפה ב-0.
-        misconception: MC-cont-judged-by-formula
-
-  - id: Q-4.2-xD
-    type: mc
-    objectives: [OBJ-4.2-3]
-    qualitative: true
-    level: mid
-    prompt: >-
-      $D$ היא פונקציית דיריכלה ו-$g(x)=x\cdot D(x)$, כלומר $g(x)=x$ ברציונליים ו-$g(x)=0$ באי-רציונליים. היכן
-      $g$ רציפה?
-    choices:
-      - text: רק בנקודה 0
-        correct: true
-        feedback: >-
-          נכון. ב-0: $|g(x)-g(0)|\le|x|$, ולכן $\delta=\varepsilon$ מתאים. ב-$x_0\ne0$: על סדרה של אי-רציונליים
-          הערכים 0, ועל סדרה של רציונליים הערכים שואפים ל-$x_0\ne0$. שני הגבולות שונים, ולכן $g$ אינה רציפה שם.
-      - text: באף נקודה, כי $D$ אינה רציפה באף נקודה
-        feedback: >-
-          הגורם $x$ "מועך" את הקפיצות של $D$ ליד 0: $|x\,D(x)|\le|x|\to0$. מכפלה של פונקציה רציפה בפונקציה
-          לא רציפה יכולה להיות רציפה, כשהגורם הרציף מתאפס.
-        misconception: MC-times-dirichlet-nowhere
-      - text: בכל נקודה, כי $|g(x)|\le|x|$
-        feedback: >-
-          החסם $|g(x)|\le |x|$ מראה רציפות רק בנקודה שבה $|x|$ מתאפס, כלומר ב-0. ב-$x_0=1$, למשל, $g(1)=1$
-          אבל יש אי-רציונליים קרובים כרצוננו ל-1, שבהם $g=0$.
-        misconception: MC-cont-at-point-spreads
-      - text: בכל האי-רציונליים
-        feedback: >-
-          באי-רציונלי $x_0$ הערך הוא 0, אבל ברציונליים קרובים $g(q)=q\approx x_0\ne 0$. הסדרה $q_n\to x_0$ מראה
-          שאין רציפות.
-        misconception: MC-dirichlet-cont-somewhere
+          שני ערכים לא אומרים דבר על מחזוריות. גם $D(x+\sqrt2)$ מקבלת רק 0 ו-1, אבל לא באותם מקומות כמו $D(x)$.
+        misconception: MC-periodic-has-least-period
 
   - id: Q-4.2-riemann
+    type: numeric
+    objectives: [OBJ-4.2-3]
+    level: mid
+    prompt: >-
+      פונקציית רימן מוגדרת על ידי $R(x)=\frac1q$ כש-$x=\frac{p}{q}$ שבר מצומצם עם $q>0$, $R(0)=1$, ו-$R(x)=0$
+      כש-$x$ אי-רציונלי. חשבו את $R\left(\frac68\right)+R(0.5)$.
+    answer: 0.75
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac68=\frac34$, ולכן $R(\frac68)=\frac14$; $0.5=\frac12$, ולכן $R(0.5)=\frac12$. הסכום $\frac34$.
+    wrongFeedback: >-
+      לפני שקוראים את המכנה, צמצמו את השבר עד הסוף. אותו מספר צריך לקבל ערך אחד, איך שלא כותבים אותו.
+    commonWrong:
+      - value: 0.625
+        feedback: >-
+          לקחתם את המכנה 8 של $\frac68$ בלי לצמצם. ההגדרה משתמשת בשבר המצומצם $\frac34$: אחרת $\frac34$ ו-$\frac68$,
+          שהם אותו מספר, היו מקבלים ערכים שונים.
+        misconception: MC-thomae-unreduced-fraction
+      - value: 0
+        feedback: >-
+          $\frac68$ ו-$0.5$ רציונליים, ולכן הערך שלהם חיובי. $R$ מתאפסת רק באי-רציונליים.
+
+  - id: Q-4.2-sin-recip
     type: multi
     objectives: [OBJ-4.2-3]
     qualitative: true
-    level: exam
+    level: mid
     prompt: >-
-      פונקציית רימן: $R(x)=\frac1q$ כש-$x=\frac pq$ שבר מצומצם עם $q\in\mathbb{N}$ (בפרט $R(0)=1$, כי
-      $0=\frac01$), ו-$R(x)=0$ כש-$x$ אי-רציונלי. אילו מהטענות נכונות? סמנו את כולן.
+      נתונה $f(x)=\sin\frac1x$ על $(0,1)$. אילו מהטענות הבאות נכונות? סמנו את כולן.
     choices:
-      - text: $R$ רציפה בנקודה $\sqrt2$
+      - text: 'לכל $\delta>0$ יש $x\in(0,\delta)$ עם $f(x)=1$'
         correct: true
         feedback: >-
-          נכון. $R$ רציפה בכל אי-רציונלי: ליד $\sqrt2$ יש רק מספר סופי של שברים עם מכנה קטן.
-      - text: $R$ אינה רציפה בנקודה $\frac12$
+          נכון. $f(x)=1$ כש-$\frac1x=\frac{\pi}{2}+2k\pi$, כלומר $x=\frac{1}{\frac{\pi}{2}+2k\pi}$, ועבור $k$ גדול
+          מספיק הנקודה הזו קטנה מ-$\delta$.
+      - text: 'ל-$f$ יש אינסוף אפסים בקטע $(0,0.01)$'
         correct: true
         feedback: >-
-          נכון. $R(\frac12)=\frac12$, אבל על אי-רציונליים ששואפים ל-$\frac12$ הערכים 0.
-      - text: לכל $a$ ממשי, $\lim_{x\to a}R(x)=0$
+          נכון. $f\left(\frac{1}{k\pi}\right)=\sin(k\pi)=0$, ו-$\frac{1}{k\pi}<0.01$ לכל $k\ge32$ (כי $32\pi>100$).
+      - text: '$f$ חסומה'
         correct: true
+        feedback: נכון. $|\sin t|\le1$ לכל $t$, ולכן $|f(x)|\le1$.
+      - text: 'יש $\delta>0$ כך של-$f$ אין אפסים בקטע $(0,\delta)$'
         feedback: >-
-          נכון. לכל $\varepsilon$, בסביבה קטנה מספיק של $a$ (בלי $a$ עצמו) כל השברים הם בעלי מכנה גדול מ-$\frac1\varepsilon$.
-          זו בדיוק הסיבה ש-$R$ רציפה באי-רציונליים, שם הערך הוא 0.
-      - text: כל נקודות אי-הרציפות של $R$ סליקות
-        correct: true
-        feedback: >-
-          נכון. הגבול קיים בכל נקודה (והוא 0), ובנקודה רציונלית הוא שונה מהערך $\frac1q>0$.
-      - text: $R$ רציפה ב-0
-        feedback: >-
-          0 רציונלי: $R(0)=1$, ואילו הגבול ב-0 הוא 0. לכן ב-0 יש אי-רציפות (סליקה).
-        misconception: MC-riemann-wrong-points
-      - text: $R$ אינה רציפה באף נקודה, כמו פונקציית דיריכלה
-        feedback: >-
-          ההבדל מדיריכלה: ליד אי-רציונלי, הערכים ברציונליים **קטנים** (מכנה גדול), ולא 1. לכן $R$ רציפה בכל
-          אי-רציונלי.
-        misconception: MC-riemann-wrong-points
+          לכל $\delta>0$ יש $k$ עם $\frac{1}{k\pi}<\delta$, והנקודה הזו היא אפס של $f$. כש-$x$ עובר בקטע
+          $(0,\delta)$, הביטוי $\frac1x$ עובר על אינסוף מחזורים של הסינוס.
+        misconception: MC-sin-recip-few-oscillations
 
-  - id: Q-4.2-riemann-proof
-    type: rank
-    objectives: [OBJ-4.2-3]
-    level: exam
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+  - id: Q-4.2-xsin
+    type: multi
+    objectives: [OBJ-4.2-2, OBJ-4.2-3]
+    level: mid
     prompt: >-
-      הטענה: פונקציית רימן $R$ רציפה בכל נקודה אי-רציונלית $a$ (שם $R(a)=0$). סדרו את שלבי ההוכחה.
-    items:
-      - id: s1
-        label: 'יהי $\varepsilon>0$. בוחרים $N\in\mathbb{N}$ עם $\frac1N<\varepsilon$ (ארכימדס).'
-      - id: s2
-        label: 'בקטע $(a-1,\ a+1)$ יש רק מספר סופי של רציונליים $\frac pq$ עם $q\le N$: לכל $q$ יש לכל היותר $2q$ מונים מתאימים.'
-      - id: s3
-        label: '$a$ אי-רציונלי, ולכן שונה מכל אחד מהם. בוחרים $\delta>0$ שקטן מ-1 ומהמרחק מ-$a$ לכל אחד מהם.'
-      - id: s4
-        label: 'אם $|x-a|<\delta$ ו-$x=\frac pq$ רציונלי (שבר מצומצם), אז $q>N$, ולכן $R(x)=\frac1q<\frac1N<\varepsilon$.'
-      - id: s5
-        label: 'ואם $x$ אי-רציונלי, $R(x)=0$. בכל מקרה $|R(x)-R(a)|<\varepsilon$.'
-    order: [s1, s2, s3, s4, s5]
-    correctFeedback: >-
-      נכון. הלב של ההוכחה הוא שלב 2: יש רק מספר **סופי** של "שברים גרועים" (מכנה קטן) ליד $a$, ולכן אפשר להתרחק
-      מכולם. באי-רציונלי זה עובד כי $a$ עצמו אינו אחד מהם; ברציונלי $a$ הוא עצמו שבר עם מכנה קטן.
-    wrongFeedback: >-
-      את $\delta$ אפשר לבחור רק אחרי שיודעים מאילו נקודות צריך להתרחק, ואת הנקודות האלה קובע $N$, שנקבע לפי
-      $\varepsilon$.
+      $g(x)=x\sin\frac1x$ עבור $x\neq0$. אילו מהטענות הבאות נכונות **לכל** $x\neq0$? סמנו את כולן.
+    choices:
+      - text: '$|g(x)|\le|x|$'
+        correct: true
+        feedback: >-
+          נכון. $|g(x)|=|x|\cdot\left|\sin\frac1x\right|\le|x|\cdot1$. זה מה שמבדיל את $g$ מ-$\sin\frac1x$: התנודות
+          שלה נלחצות בין הישרים $y=|x|$ ו-$y=-|x|$.
+      - text: '$|g(x)|\le1$'
+        correct: true
+        feedback: >-
+          נכון, וזה פחות מובן מאליו. לפי $|\sin t|\le|t|$ עם $t=\frac1x$: $\left|\sin\frac1x\right|\le\frac{1}{|x|}$,
+          ולכן $|g(x)|\le|x|\cdot\frac{1}{|x|}=1$.
+      - text: '$g(x)\le x$'
+        feedback: >-
+          ב-$x=-1$: $g(-1)=(-1)\sin(-1)=\sin1\approx0.84$, וזה גדול מ-$(-1)$. בלי ערך מוחלט החסם נכשל
+          עבור $x$ שלילי.
+        misconception: MC-sinx-le-x-everywhere

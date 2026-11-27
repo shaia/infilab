@@ -20,12 +20,11 @@ async function ready(page: Page, fig: string) {
   return f;
 }
 
-/** The order slider n is the first range input of TaylorFit in approx mode. */
-const orderSlider = (fig: Locator) => fig.locator('input[type=range]').nth(0);
+// Preset chips carry the formula wrapped in bidi isolates (U+2066 … U+2069); anchor on them.
+const chip = (fig: Locator, formula: string) =>
+  fig.getByRole('button', { name: new RegExp(`^⁦?${formula.replace(/[()|/]/g, (c) => `\\${c}`)}⁩?$`) });
 
-const task = async (page: Page, id: string) => (await progress(page))?.tasks?.[`fig-6-4a:${id}`];
-
-test.describe('lesson 6.4: the Taylor polynomial', () => {
+test.describe('lesson 6.4: higher derivatives and continuous differentiability', () => {
   test('both figures draw, in LTR math space', async ({ page }) => {
     await page.goto(LESSON);
     const canvases = page.locator('.sim-stage canvas');
@@ -38,48 +37,54 @@ test.describe('lesson 6.4: the Taylor polynomial', () => {
     }
   });
 
-  test('sin on [−π, π]: n = 8 is not enough, n = 9 is the smallest order within 0.01, and it ticks match-sin', async ({ page }) => {
+  test('x² sin(1/x) zoomed ×100: f′ still spans −1 … 1, and zooming ticks the task', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-6-4a');
-    await fig.getByRole('button', { name: 'sin x', exact: true }).click();
-    await slide(orderSlider(fig), 8);
-    await expect(fig.locator('[data-readout="maxerr"]')).toBeVisible();
-    expect(await task(page, 'match-sin')).toBeFalsy();
-    await slide(orderSlider(fig), 9);
-    await expect.poll(() => task(page, 'match-sin')).toBeTruthy();
+    await expect(fig.locator('[data-readout="facts"]')).toContainText('אינה רציפה ב-0');
+    const zoom = fig.locator('input[type=range]').first();
+    // the zoom ladder is 1, 2, 5, 10, 20, 50, 100, …: index 6 is ×100
+    await slide(zoom, 6);
+    await expect(fig.locator('[data-readout="zoom"]')).toContainText('100');
+    await expect(fig.locator('[data-readout="span"]')).toContainText('−1');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-6-4a:zoom-oscillate']).toBeTruthy();
   });
 
-  test('√x around 4: at n = 2 the readout shows the coefficient −1/64, and move-centre ticks', async ({ page }) => {
+  test('x³ sin(1/x) at ×100: f′ is small and the function is C¹, which ticks the task', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-6-4a');
-    await fig.getByRole('button', { name: '√x', exact: true }).click();
-    await slide(orderSlider(fig), 2);
-    await expect(fig.locator('[data-readout="poly"]')).toContainText('64');
-    await expect.poll(() => task(page, 'move-centre')).toBeTruthy();
+    await slide(fig.locator('input[type=range]').first(), 6);
+    await chip(fig, 'x³ sin(1/x)').click();
+    await expect(fig.locator('[data-readout="facts"]')).toContainText('גזירה ברציפות');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-6-4a:c1-family']).toBeTruthy();
   });
 
-  test('e^(−1/x²): raising n to 6 keeps every Tₙ at 0, and flat-trap ticks', async ({ page }) => {
+  test('sin x: stepping the order to 4 returns to sin x, and ticks the task', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-6-4a');
-    await fig.getByRole('button', { name: 'e^(−1/x²)', exact: true }).click();
-    await slide(orderSlider(fig), 6);
-    await expect(fig.locator('[data-readout="poly"]')).toContainText('= 0');
-    await expect.poll(() => task(page, 'flat-trap')).toBeTruthy();
+    await chip(fig, 'sin x').click();
+    const order = fig.locator('input[type=range]').first();
+    await slide(order, 3);
+    await expect(fig.locator('[data-readout="order"]')).toContainText('−cos x');
+    expect((await progress(page))?.tasks?.['fig-6-4a:sin-cycle']).toBeFalsy();
+    await slide(order, 4);
+    await expect(fig.locator('[data-readout="cycle"]')).toContainText('המחזור הוא 4');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-6-4a:sin-cycle']).toBeTruthy();
   });
 
-  test('a text step never ticks a task', async ({ page }) => {
+  test('a text step never ticks a task, even one that sets the figure to ×1000', async ({ page }) => {
     await page.goto(LESSON);
     for (const step of await page.locator('.step[data-fig="fig-6-4a"]').all()) {
       await step.scrollIntoViewIfNeeded();
       await page.waitForTimeout(120);
     }
     await page.waitForTimeout(400);
-    for (const id of ['match-sin', 'move-centre', 'flat-trap']) expect(await task(page, id)).toBeFalsy();
+    const tasks = (await progress(page))?.tasks ?? {};
+    for (const t of ['zoom-oscillate', 'c1-family', 'sin-cycle']) expect(tasks[`fig-6-4a:${t}`]).toBeFalsy();
   });
 
   test('the Check has the six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-6.4-sin3', 'Q-6.4-even', 'Q-6.4-little-o', 'Q-6.4-sqrt4', 'Q-6.4-extra-term', 'Q-6.4-order']) {
+    for (const id of ['Q-6.4-poly', 'Q-6.4-sin', 'Q-6.4-c1', 'Q-6.4-x2sin-cont', 'Q-6.4-xabs', 'Q-6.4-leibniz-num']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-6-4-"]');

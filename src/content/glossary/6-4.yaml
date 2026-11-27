@@ -1,34 +1,34 @@
 # Terms first defined in lesson 6.4.
-- id: taylor-polynomial
-  term: פולינום טיילור
-  en: Taylor polynomial
-  symbol: 'T_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x-a)^k'
+- id: higher-derivative
+  term: נגזרת מסדר גבוה
+  en: higher-order derivative
+  symbol: 'f^{(n)}'
   definition: >-
-    פולינום טיילור מסדר $n$ של $f$ סביב $a$ הוא הפולינום ממעלה $n$ לכל היותר שערכו ו-$n$ הנגזרות הראשונות
-    שלו ב-$a$ שווים לאלה של $f$. סביב $a=0$ קוראים לו גם פולינום מקלורן.
-  reject: [פולינום טיילר]
+    $f''=(f')'$, ובאופן כללי $f^{(n+1)}=\left(f^{(n)}\right)'$. $f$ גזירה $n$ פעמים בנקודה אם $f^{(n-1)}$ מוגדרת
+    בסביבה של הנקודה וגזירה בה.
   lesson: '6.4'
-- id: little-o
-  term: o קטן
-  en: little-o notation
-  symbol: 'g(x) = o\left((x-a)^n\right)'
+- id: continuously-differentiable
+  term: גזירה ברציפות
+  en: continuously differentiable
+  symbol: 'C^1'
   definition: >-
-    $g(x) = o\left((x-a)^n\right)$ כש-$x\to a$ אם $\frac{g(x)}{(x-a)^n}\to 0$: $g$ זניחה לעומת $(x-a)^n$
-    ליד $a$.
+    $f$ גזירה ברציפות בקטע פתוח אם היא גזירה בכל נקודה שלו ופונקציית הנגזרת $f'$ רציפה בו. כל פונקציה גזירה
+    ברציפות גזירה, אבל לא להפך: $x^2\sin\frac1x$ (עם 0 ב-0).
   lesson: '6.4'
-- id: peano-remainder
-  term: שארית פאנו
-  en: Peano form of the remainder
+- id: leibniz-rule
+  term: נוסחת לייבניץ
+  en: Leibniz rule
+  symbol: '(fg)^{(n)}=\sum_{k=0}^{n}\binom nk f^{(k)}g^{(n-k)}'
   definition: >-
-    אם $f$ גזירה $n$ פעמים ב-$a$, אז $f(x) - T_n(x) = o\left((x-a)^n\right)$ כש-$x\to a$. השארית קטנה ליד
-    $a$, אבל הצורה הזו אינה נותנת חסם מספרי בנקודה נתונה.
+    הנגזרת ה-$n$-ית של מכפלה של שתי פונקציות גזירות $n$ פעמים: $(fg)^{(n)}=\sum_{k=0}^{n}\binom nk f^{(k)}g^{(n-k)}$.
+    מוכיחים אותה באינדוקציה, בעזרת כלל המכפלה וזהות פסקל.
   lesson: '6.4'
-- id: generalized-binomial-coefficient
-  term: מקדם בינומי מוכלל
-  en: generalized binomial coefficient
-  symbol: '\binom{\alpha}{k} = \frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}'
+- id: cn-class
+  term: גזירה n פעמים ברציפות
+  en: n times continuously differentiable
+  symbol: 'C^n(I)'
   definition: >-
-    לכל $\alpha\in\mathbb{R}$ ולכל $k\ge0$ שלם, $\binom{\alpha}{k} = \frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}$, ו-$\binom{\alpha}{0}=1$.
-    כש-$\alpha$ טבעי זה המקדם הבינומי הרגיל, והוא מתאפס לכל $k>\alpha$. אלה המקדמים של פולינום טיילור של
-    $(1+x)^\alpha$ סביב $0$.
+    $f$ גזירה $n$ פעמים ברציפות בקטע פתוח $I$, ונכתוב $f\in C^n(I)$, אם $f$ גזירה $n$ פעמים בכל נקודה של $I$
+    והנגזרת $f^{(n)}$ רציפה ב-$I$. $C^1(I)$ היא קבוצת הפונקציות הגזירות ברציפות, ו-$C^\infty(I)$ היא קבוצת
+    הפונקציות שגזירות בכל סדר ב-$I$.
   lesson: '6.4'

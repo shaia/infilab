@@ -20,77 +20,81 @@ async function ready(page: Page, fig: string) {
   return f;
 }
 
-test.describe("lesson 6.3: L'Hôpital's rule", () => {
-  test('both figures draw, in LTR math space', async ({ page }) => {
+/** The preset chips, in the order of figureProps.presets: x³ + x, x³, sin x, eˣ, tan x. */
+const chip = (fig: Locator, k: number) => fig.locator('button.toggle').nth(k);
+
+test.describe('lesson 6.3: the chain rule and the derivative of an inverse', () => {
+  test('the figure draws, in LTR math space', async ({ page }) => {
     await page.goto(LESSON);
     const canvases = page.locator('.sim-stage canvas');
-    await expect(canvases).toHaveCount(2);
-    for (let i = 0; i < 2; i++) {
-      const c = canvases.nth(i);
-      await c.scrollIntoViewIfNeeded();
-      await expect(c).toHaveCSS('direction', 'ltr');
-      await expect.poll(() => inked(c)).toBeGreaterThan(200);
-    }
+    await expect(canvases).toHaveCount(1);
+    const c = canvases.first();
+    await c.scrollIntoViewIfNeeded();
+    await expect(c).toHaveCSS('direction', 'ltr');
+    await expect.poll(() => inked(c)).toBeGreaterThan(200);
   });
 
-  test('(1 − cos x)/x²: moving x toward 0 keeps c between 0 and x and ticks both tasks', async ({ page }) => {
+  test('on x³ + x, moving x₀ to 1 puts P′ at (2, 1) with slope 1/4, and ticks mirror-slope', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-6-3a');
-    // the reset state is x = 1: f/g = 0.459698, f′/g′ = 0.420735, c = 0.704112 (src/math/lhopital.ts)
-    await expect(fig.locator('[data-readout="ratio"]')).toContainText('0.459698');
-    await expect(fig.locator('[data-readout="dratio"]')).toContainText('0.420735');
-    await expect(fig.locator('[data-readout="c"]')).toContainText('0.704112');
-    // the slider's value is log₁₀(x − a): −1.3 is x ≈ 0.0501, below 0.1
     const x = fig.locator('input[type=range]').first();
-    await slide(x, -1.3);
-    await expect(fig.locator('[data-readout="c"]')).toContainText('0 <');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-6-3a:parallel']).toBeTruthy();
-    expect((await progress(page))?.tasks?.['fig-6-3a:squeeze-c']).toBeFalsy();
-    // −2 is x = 0.01: c is squeezed between 0 and x
-    await slide(x, -2);
-    await expect(fig.locator('[data-readout="ratio"]')).toContainText('0.499996');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-6-3a:squeeze-c']).toBeTruthy();
+    await slide(x, 0.8);
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-6-3a:mirror-slope']).toBeFalsy();
+    await slide(x, 1);
+    await expect(fig.locator('[data-readout="point"]')).toContainText('P = (1, 2)');
+    await expect(fig.locator('[data-readout="point"]')).toContainText('P′ = (2, 1)');
+    await expect(fig.locator('[data-readout="slope"]')).toContainText('= 4');
+    await expect(fig.locator('[data-readout="inverse"]')).toContainText('0.25');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-6-3a:mirror-slope']).toBeTruthy();
   });
 
-  test('(x² + 1)/(x + 1) at 1: the two readouts settle near 1 and 2, and comparing them ticks the task', async ({ page }) => {
+  test('on x³, x₀ = 0 makes the mirrored line vertical (no derivative), and ticks vertical', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-6-3a');
-    await fig.getByRole('button', { name: '(x² + 1)/(x + 1)' }).click();
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('הכלל לא חל');
+    await chip(fig, 1).click();
     const x = fig.locator('input[type=range]').first();
-    // −1.31 is x − 1 ≈ 0.04898 (the task needs x − 1 ≤ 0.05; −1.3 gives 0.0501): f/g ≈ 1.025074, f′/g′ ≈ 2.097956
-    await slide(x, -1.31);
-    await expect(fig.locator('[data-readout="ratio"]')).toContainText('1.0250');
-    await expect(fig.locator('[data-readout="dratio"]')).toContainText('2.0979');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-6-3a:not-indeterminate']).toBeTruthy();
+    await slide(x, 0);
+    await expect(fig.locator('[data-readout="inverse"]')).toContainText('אנכי');
+    await expect(fig.locator('[data-readout="inverse"]')).toContainText('אינה גזירה');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-6-3a:vertical']).toBeTruthy();
   });
 
-  test('(x + sin x)/x at ∞: no Cauchy point, and the derivative ratio 1 + cos x is far from 1', async ({ page }) => {
+  test('on sin, sin x₀ ≈ 0.6 gives the slope of arcsin near 1.25, matching the closed form, and ticks arcsin-slope', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-6-3a');
-    await fig.getByRole('button', { name: '(x + sin x)/x' }).click();
-    await expect(fig.locator('[data-readout="c"]')).toContainText('אין נקודת קושי');
-    // log₁₀ x = 2 is x = 100: f/g = 0.994936, f′/g′ = 1.86232
-    await slide(fig.locator('input[type=range]').first(), 2);
-    await expect(fig.locator('[data-readout="ratio"]')).toContainText('0.994936');
-    await expect(fig.locator('[data-readout="dratio"]')).toContainText('1.86232');
+    await chip(fig, 2).click();
+    const x = fig.locator('input[type=range]').first();
+    await slide(x, 0.64);
+    // sin 0.64 ≈ 0.5972, 1/cos 0.64 ≈ 1.2467, and 1/√(1 − y₀²) gives the same number
+    await expect(fig.locator('[data-readout="inverse"]')).toContainText('1.247');
+    await expect(fig.locator('[data-readout="closed"]')).toContainText('1.247');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-6-3a:arcsin-slope']).toBeTruthy();
   });
 
-  test('a text step never ticks a task, even one that sets the figure near the answer', async ({ page }) => {
+  test('a chip alone never ticks a task', async ({ page }) => {
     await page.goto(LESSON);
-    // the third step of 6.3א sets x = 0.1 on (1 − cos x)/x²; later steps set the other presets
+    const fig = await ready(page, 'fig-6-3a');
+    await chip(fig, 1).click();
+    await chip(fig, 2).click();
+    await page.waitForTimeout(300);
+    const tasks = (await progress(page))?.tasks ?? {};
+    for (const t of ['mirror-slope', 'vertical', 'arcsin-slope']) expect(tasks[`fig-6-3a:${t}`]).toBeFalsy();
+  });
+
+  test('a text step never ticks a task, even one that sets the figure to the answer', async ({ page }) => {
+    await page.goto(LESSON);
     for (const step of await page.locator('.step[data-fig="fig-6-3a"]').all()) {
       await step.scrollIntoViewIfNeeded();
       await page.waitForTimeout(120);
     }
     await page.waitForTimeout(400);
     const tasks = (await progress(page))?.tasks ?? {};
-    for (const t of ['parallel', 'squeeze-c', 'not-indeterminate']) expect(tasks[`fig-6-3a:${t}`]).toBeFalsy();
+    for (const t of ['mirror-slope', 'vertical', 'arcsin-slope']) expect(tasks[`fig-6-3a:${t}`]).toBeFalsy();
   });
 
   test('the Check has the six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-6.3-statement', 'Q-6.3-hyps', 'Q-6.3-cx', 'Q-6.3-cos', 'Q-6.3-not-indet', 'Q-6.3-cycle']) {
+    for (const id of ['Q-6.3-chain-form', 'Q-6.3-nested', 'Q-6.3-inverse-proof', 'Q-6.3-cbrt', 'Q-6.3-arcsin', 'Q-6.3-xx']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-6-3-"]');

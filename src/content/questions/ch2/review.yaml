@@ -12,7 +12,7 @@ questions:
     choices:
       - text: '$\sin n$'
         correct: true
-        feedback: 'נכון: $|\sin n|\le1$ לכל $n$ (עובדה מבית הספר; מוכח בשיעור 3.2).'
+        feedback: 'נכון: $|\sin n|\le1$ לכל $n$ (עובדה מבית הספר; מוכח בשיעור 4.2).'
       - text: '$\frac{n}{n+1}$'
         correct: true
         feedback: >-

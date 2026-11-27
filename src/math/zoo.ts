@@ -1,17 +1,17 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        the functions lesson 3.2 meets: sin and cos on the unit circle (the three areas sin x/2 < x/2 <
- *                tan x/2 of theorem 3.2.7), f(x) = sin(1/x) and g(x) = x·sin(1/x) (proposition 3.2.16), Riemann's
- *                function R(p/q) = 1/q (definition 3.2.14, q the least denominator of lemma 1.3.14א), Dirichlet's
- *                function D (definition 3.2.12), and division of a polynomial by x − a (proposition 3.2.2).
+ * System:        the functions lesson 4.2 meets: sin and cos on the unit circle (the three areas sin x/2 < x/2 <
+ *                tan x/2 of theorem 4.2.7), f(x) = sin(1/x) and g(x) = x·sin(1/x) (proposition 4.2.16), Riemann's
+ *                function R(p/q) = 1/q (definition 4.2.14, q the least denominator of lemma 1.3.14א), Dirichlet's
+ *                function D (definition 4.2.12), and division of a polynomial by x − a (proposition 4.2.2).
  * Dynamics:      none: every quantity is a function of the figure's state (an angle, a window, a threshold).
  * Boundary:      the exact parts are exact. The special points of sin(1/x) are 1/(nπ) (value 0),
  *                1/(π/2 + 2πk) (value 1) and 1/(3π/2 + 2πk) (value −1); `countInWindow` counts them in a window by
  *                the formula (an integer interval), never from pixels. Riemann counts use integers only: the
  *                threshold ε is k/100 and 1/q ≥ k/100 ⇔ kq ≤ 100. Dirichlet witnesses are the rational m/n of
  *                theorem 1.6.7 (n > 1/(b − a), m = ⌊na⌋ + 1) and the irrational m'/n' + √2 of theorem 1.6.9.
- * Ignored:       sin, cos and tan are evaluated in doubles (Math.sin…), so the areas are probes of 3.2.7, not a proof of
+ * Ignored:       sin, cos and tan are evaluated in doubles (Math.sin…), so the areas are probes of 4.2.7, not a proof of
  *                it; the lesson proves it from the accepted facts (ט1)–(ט8). The curve of sin(1/x) is sampled only
  *                where neighbouring zeros are at least `SMEAR_PX` pixels apart; nearer 0 the figure fills the band
  *                the values lie in (`sinRecipSamples().smearBelow`) and says so: no picture can show infinitely many
@@ -23,13 +23,13 @@
  *                the endpoint was computed, so 1/(100π) is excluded from (1/(100π), 1/π) as it must be.
  */
 
-/* ------------------------------------------------------------------ the unit circle (3.2.4, 3.2.7) */
+/* ------------------------------------------------------------------ the unit circle (4.2.4, 4.2.7) */
 
-/** The point (cos x, sin x) of definition 3.2.4. */
+/** The point (cos x, sin x) of definition 4.2.4. */
 export const circlePoint = (x: number): [number, number] => [Math.cos(x), Math.sin(x)];
 
 /**
- * The three areas of theorem 3.2.7 for 0 < x < π/2: the triangle OAB (A = (1, 0), B = (cos x, sin x)), the sector
+ * The three areas of theorem 4.2.7 for 0 < x < π/2: the triangle OAB (A = (1, 0), B = (cos x, sin x)), the sector
  * OAB and the triangle OAC (C = (1, tan x)). Outside (0, π/2) the comparison is not drawn: null.
  */
 export function circleAreas(x: number): { tri: number; sector: number; outer: number } | null {
@@ -41,7 +41,7 @@ export function circleAreas(x: number): { tri: number; sector: number; outer: nu
 export const ANGLE_GAP = 0.5;
 export const angleTaskMet = (x: number) => x > 0 && x < Math.PI / 2 && Math.tan(x) - x > ANGLE_GAP;
 
-/* ------------------------------------------------------------------ sin(1/x) (3.2.16) */
+/* ------------------------------------------------------------------ sin(1/x) (4.2.16) */
 
 export type Family = 'zero' | 'one' | 'minusOne';
 
@@ -120,7 +120,7 @@ export function sinRecipSamples(fn: SinRecipFn, xmax: number, pxPerUnit: number)
   return { pts, smearBelow };
 }
 
-/* ------------------------------------------------------------------ Riemann's function (3.2.14, 3.2.15) */
+/* ------------------------------------------------------------------ Riemann's function (4.2.14, 4.2.15) */
 
 export function gcd(a: number, b: number): number {
   a = Math.abs(a);
@@ -135,7 +135,7 @@ export function lowestTerms(p: number, q: number): [number, number] {
   return [p / g, q / g];
 }
 
-/** R(p/q) for integers p and q ≥ 1, by definition 3.2.14: 1 over the least denominator. */
+/** R(p/q) for integers p and q ≥ 1, by definition 4.2.14: 1 over the least denominator. */
 export const riemannAt = (p: number, q: number): number => 1 / lowestTerms(p, q)[1];
 
 /** The rational points of [0, 1] with least denominator q ≤ Q, as [p, q] in lowest terms, sorted by q then p. */
@@ -153,10 +153,10 @@ export function riemannAtLeast(k: number): [number, number][] {
   return riemannPoints(Math.floor(100 / k));
 }
 
-/** How many points of [0, 1] have R(x) ≥ k/100 (3.2.15 (ב) says it is finite; here is the number). */
+/** How many points of [0, 1] have R(x) ≥ k/100 (4.2.15 (ב) says it is finite; here is the number). */
 export const riemannCount = (k: number) => riemannAtLeast(k).length;
 
-/* ------------------------------------------------------------------ Dirichlet's function (3.2.12, 3.2.13) */
+/* ------------------------------------------------------------------ Dirichlet's function (4.2.12, 4.2.13) */
 
 /** The rational of theorem 1.6.7 in (a, b): n the first natural > 1/(b − a), m = ⌊na⌋ + 1. Returned unreduced. */
 export function rationalWitness(a: number, b: number): { m: number; n: number } {
@@ -170,7 +170,7 @@ export function irrationalWitness(a: number, b: number): { m: number; n: number;
   return { m, n, value: m / n + Math.SQRT2 };
 }
 
-/* ------------------------------------------------------------------ polynomials (3.2.2) */
+/* ------------------------------------------------------------------ polynomials (4.2.2) */
 
 /** p(x) for coefficients [a₀, a₁, …, aₙ] (Horner). */
 export function polyEval(c: number[], x: number): number {
@@ -180,7 +180,7 @@ export function polyEval(c: number[], x: number): number {
 }
 
 /**
- * Division by x − a (proposition 3.2.2): p(x) = (x − a)·q(x) + r with r = p(a). Returns the coefficients of q
+ * Division by x − a (proposition 4.2.2): p(x) = (x − a)·q(x) + r with r = p(a). Returns the coefficients of q
  * (degree one less) and r. Synthetic division, exact for integer data.
  */
 export function divideLinear(c: number[], a: number): { q: number[]; r: number } {
@@ -194,7 +194,7 @@ export function divideLinear(c: number[], a: number): { q: number[]; r: number }
   return { q, r: c[0] + carry * a };
 }
 
-/* ------------------------------------------------------------------ inverse functions (3.2.11) */
+/* ------------------------------------------------------------------ inverse functions (4.2.11) */
 
 /**
  * arcsin(sin x) by the reduction the lesson proves: shift x by a multiple of 2π into [−π/2, 3π/2]; there the value is

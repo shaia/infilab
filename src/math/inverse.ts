@@ -1,12 +1,12 @@
 /**
- * MODEL SPECIFICATION — the inverse of a strictly monotone function, for lesson 4.5 (figure InverseMirror).
+ * MODEL SPECIFICATION — the inverse of a strictly monotone function, for lesson 5.5 (figure InverseMirror).
  *
  * System      A function f given as one or more pieces, each a continuous strictly monotone formula on an interval
  *             (open or closed at each end), all pieces monotone in the same direction and listed left to right, with
  *             their images in the same order. The domain I is the union of the pieces; it is an interval exactly when
  *             consecutive pieces touch (the right end of one is the left end of the next, closed on one side only).
  * Dynamics    None: the module evaluates. f(x); the image f(I) as a list of disjoint intervals (each piece's image is
- *             the interval between its end values, open or closed as the end of the piece is, by 4.3.6 and the
+ *             the interval between its end values, open or closed as the end of the piece is, by 5.3.6 and the
  *             strict monotonicity; touching images are merged); the gaps of f(I) inside its hull; f⁻¹(y) for y in
  *             f(I), found by bisection on the one piece whose image holds y (the bracket is the piece itself).
  * Boundary    An open end of a piece is moved in by 1e-12·span before bisecting: that end itself is never evaluated
@@ -17,7 +17,7 @@
  *             the limit ±Infinity, and the image interval is unbounded on that side.
  * Failure     f⁻¹ is returned to the bisection tolerance (1e-12 relative to the piece, default), never exactly; a
  *   modes     value of y that lies outside f(I) returns null, never a nearest point. The grid checks of the tests are
- *             evidence for the preset table; the lesson proves every claim (4.5.1–4.5.7).
+ *             evidence for the preset table; the lesson proves every claim (5.5.1–5.5.7).
  */
 
 import { bisect } from './analysis';
@@ -132,7 +132,7 @@ export function endValue(fn: MonoFn, p: Piece, end: 'lo' | 'hi'): number {
   return p.f(x);
 }
 
-/** The image of one piece: the interval between its end values, open at an open end (strictly monotone, 4.3.6). */
+/** The image of one piece: the interval between its end values, open at an open end (strictly monotone, 5.3.6). */
 export function pieceImage(fn: MonoFn, p: Piece): Span {
   const a = endValue(fn, p, 'lo');
   const b = endValue(fn, p, 'hi');
@@ -187,7 +187,7 @@ export function inverseAt(fn: MonoFn, y: number, tol = 1e-12): number | null {
 
 /**
  * The values y at which f⁻¹ jumps: where the images of two consecutive pieces touch while their domains do not
- * (a gap in the domain becomes a jump of the inverse, as in the example after 4.5.4).
+ * (a gap in the domain becomes a jump of the inverse, as in the example after 5.5.4).
  */
 export function inverseJumps(fn: MonoFn): number[] {
   const out: number[] = [];

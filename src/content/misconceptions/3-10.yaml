@@ -1,0 +1,19 @@
+# Misconceptions first detected in lesson 3.10 (the Cauchy product).
+- id: MC-c3-cauchy-product-always-converges
+  title: חושבים שמכפלת קושי של שני טורים מתכנסים תמיד מתכנסת
+  belief: >-
+    אם $\sum a_n$ ו-$\sum b_n$ מתכנסים, אז מכפלת קושי שלהם מתכנסת למכפלת הסכומים.
+  truth: >-
+    משפט מרטנס דורש שלפחות אחד הטורים יתכנס **בהחלט**. עם $a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$ (שניהם מתכנסים
+    בתנאי) מתקיים $|c_n|\ge\frac{2(n+1)}{n+2}$, ולכן $c_n\not\to0$ והמכפלה מתבדרת.
+  remedy: { lesson: '3.10', label: 'מכפלת קושי שמתבדרת' }
+
+- id: MC-c3-cauchy-product-termwise
+  title: מכפילים טורים איבר באיבר במקום לחשב מכפלת קושי
+  belief: >-
+    המכפלה של $\sum a_n$ ו-$\sum b_n$ היא $\sum a_nb_n$.
+  truth: >-
+    מכפלת קושי אוספת את **כל** המכפלות $a_kb_j$ עם $k+j=n$: $c_n=\sum_{k=0}^{n}a_kb_{n-k}$. הטור $\sum a_nb_n$ לוקח
+    רק את המכפלות עם $k=j$, ובדרך כלל סכומו שונה: $\sum_{n=0}^{\infty}\frac1{4^n}=\frac43$ ואילו
+    $\left(\sum_{n=0}^{\infty}\frac1{2^n}\right)^2=4$.
+  remedy: { lesson: '3.10', label: 'הגדרת מכפלת קושי' }

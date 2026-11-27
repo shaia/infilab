@@ -1,4 +1,4 @@
-/** The bookkeeping behind lesson 4.2's figure (DiscontinuityZoo) and its worked numbers, filed by accuracy category. */
+/** The bookkeeping behind lesson 5.2's figure (DiscontinuityZoo) and its worked numbers, filed by accuracy category. */
 
 import { describe, expect, it } from 'vitest';
 import {
@@ -26,7 +26,7 @@ import {
 
 const fin = (value: number): Side => ({ kind: 'finite', value });
 
-describe('exact classification (definition 4.2.1, proposition 4.2.1א)', () => {
+describe('exact classification (definition 5.2.1, proposition 5.2.1א)', () => {
   it('equal finite one-sided limits: continuous when they equal the value, removable otherwise', () => {
     expect(classify(fin(2), fin(2), 2)).toBe('continuous');
     expect(classify(fin(2), fin(2), 0)).toBe('removable');
@@ -54,7 +54,7 @@ describe('exact classification (definition 4.2.1, proposition 4.2.1א)', () => {
   });
 });
 
-describe('exact identities: the piecewise preset (proposition 4.2.3)', () => {
+describe('exact identities: the piecewise preset (proposition 5.2.3)', () => {
   it('seam 0 has left limit a, value 1, right limit 1; seam 1 has left limit 2, value 2, right limit b − 1', () => {
     const [s0, s1] = seams(-2, 4.5);
     expect([s0.left, s0.value, s0.right]).toEqual([-2, 1, 1]);
@@ -82,8 +82,8 @@ describe('exact identities: the piecewise preset (proposition 4.2.3)', () => {
   });
 });
 
-describe('exact counts: Riemann’s function in integers (3.2.14, 3.2.15, theorem 4.2.6)', () => {
-  it('R(1/2) = 1/2, R(6/8) = 1/4, R(0) = R(1) = 1 (lemma 3.2.14א)', () => {
+describe('exact counts: Riemann’s function in integers (4.2.14, 4.2.15, theorem 5.2.6)', () => {
+  it('R(1/2) = 1/2, R(6/8) = 1/4, R(0) = R(1) = 1 (lemma 4.2.14א)', () => {
     expect(riemann(1, 2).den).toBe(2);
     expect(riemann(6, 8).den).toBe(4);
     expect(riemann(0, 1).den).toBe(1);
@@ -91,7 +91,7 @@ describe('exact counts: Riemann’s function in integers (3.2.14, 3.2.15, theore
     expect(riemann(3, 3).den).toBe(1);
     expect(gcd(12, 18)).toBe(6);
   });
-  it('the points of [0, 1] with R ≥ 0.3 are exactly 0, 1, 1/2, 1/3, 2/3: five (as in lesson 3.2)', () => {
+  it('the points of [0, 1] with R ≥ 0.3 are exactly 0, 1, 1/2, 1/3, 2/3: five (as in lesson 4.2)', () => {
     expect(maxDenominator(30)).toBe(3);
     expect(reducedPoints(3)).toEqual([
       [0, 1],

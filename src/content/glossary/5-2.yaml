@@ -1,23 +1,50 @@
-# Terms first defined in lesson 5.2.
-- id: product-rule
-  term: כלל המכפלה
-  en: product rule
-  symbol: '(fg)''=f''g+fg'''
+# Terms first defined in lesson 5.2 (points of discontinuity).
+- id: discontinuity-point
+  term: נקודת אי-רציפות
+  en: point of discontinuity
   definition: >-
-    אם $f$ ו-$g$ גזירות ב-$x$, אז גם $fg$ גזירה שם, ו-$(fg)'(x)=f'(x)g(x)+f(x)g'(x)$.
+    נקודה $x_0$ **בתחום** של $f$ שבה $f$ אינה רציפה. נקודת אי-רציפות היא סליקה, קפיצה או מסוג שני.
   lesson: '5.2'
-- id: quotient-rule
-  term: כלל המנה
-  en: quotient rule
-  symbol: '\left(\frac fg\right)''=\frac{f''g-fg''}{g^2}'
+- id: removable-discontinuity
+  term: אי-רציפות סליקה
+  en: removable discontinuity
   definition: >-
-    אם $f$ ו-$g$ גזירות ב-$x$ ו-$g(x)\neq0$, אז גם $\frac fg$ גזירה שם, ו-$\left(\frac fg\right)'(x)=\frac{f'(x)g(x)-f(x)g'(x)}{g(x)^2}$.
+    הגבול $\lim_{x\to x_0}f(x)$ קיים (כמספר) ושונה מ-$f(x_0)$. שינוי הערך בנקודה אחת, לערך הגבול, הופך את $f$
+    לרציפה ב-$x_0$.
   lesson: '5.2'
-- id: sum-rule
-  term: כלל הסכום
-  en: sum rule
-  symbol: '(f+g)''=f''+g'''
+- id: jump-discontinuity
+  term: אי-רציפות מסוג קפיצה
+  en: jump discontinuity
   definition: >-
-    אם $f$ ו-$g$ גזירות ב-$x$, אז גם $f+g$ ו-$cf$ (לכל קבוע $c$) גזירות שם, ו-$(f+g)'(x)=f'(x)+g'(x)$,
-    $(cf)'(x)=cf'(x)$. הנגזרת היא פעולה ליניארית.
+    שני הגבולות החד-צדדיים ב-$x_0$ קיימים (כמספרים) ושונים זה מזה. סליקה וקפיצה נקראות יחד אי-רציפות מסוג
+    ראשון.
+  lesson: '5.2'
+- id: second-kind-discontinuity
+  term: אי-רציפות מסוג שני
+  en: discontinuity of the second kind
+  definition: >-
+    לפחות אחד מהגבולות החד-צדדיים ב-$x_0$ אינו קיים כמספר ממשי: למשל $\sin\frac1x$ ב-0 (תנודה), או $\frac1x$ ב-0
+    עם ערך כלשהו שם (גבול אינסופי).
+  lesson: '5.2'
+- id: first-kind-discontinuity
+  term: אי-רציפות מסוג ראשון
+  en: discontinuity of the first kind
+  definition: >-
+    נקודת אי-רציפות שבה שני הגבולות החד-צדדיים קיימים כמספרים: אי-רציפות סליקה או קפיצה. כל נקודת אי-רציפות
+    שאינה מסוג ראשון היא מסוג שני.
+  lesson: '5.2'
+- id: continuous-extension
+  term: הרחבה רציפה
+  en: continuous extension
+  definition: >-
+    כש-$f$ מוגדרת בסביבה מנוקבת של $x_0$ ו-$\lim_{x\to x_0}f(x)=L$ קיים, הפונקציה שווה ל-$f$ מחוץ ל-$x_0$ ול-$L$
+    בנקודה $x_0$ רציפה ב-$x_0$, ו-$L$ הוא הערך היחיד שעושה זאת. אם $x_0$ אינו בתחום של $f$, אומרים ש-$f$ ניתנת
+    להרחבה רציפה ל-$x_0$.
+  lesson: '5.2'
+- id: piecewise-seam
+  term: נקודת תפר
+  en: seam point (of a piecewise function)
+  definition: >-
+    נקודה שבה פונקציה מוגדרת למקוטעין עוברת מביטוי אחד לאחר. רציפות בנקודת תפר בודקים בגבולות החד-צדדיים
+    (טענה 5.2.3); גזירות בה בודקים בפרק 6, אחרי הרציפות.
   lesson: '5.2'

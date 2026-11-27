@@ -3,7 +3,7 @@
 #   OBJ-2.5-1  prove and use the squeeze theorem
 #   OBJ-2.5-2  limits keep weak inequalities; an example where a strict one is lost
 #   OBJ-2.5-3  a null sequence times a bounded sequence tends to 0, and its uses
-# sin and cos are used only through |sin x| ≤ 1, |cos x| ≤ 1 (their rigorous treatment is lesson 3.2).
+# sin and cos are used only through |sin x| ≤ 1, |cos x| ≤ 1 (their rigorous treatment is lesson 4.2).
 chapter: 2
 questions:
   - id: Q-2.5-squeeze-hyp
@@ -226,7 +226,7 @@ questions:
     level: basic
     prompt: >-
       מה הגבול של $\frac{\sin n}{n}$? מותר להשתמש בעובדה $|\sin x|\le1$ לכל $x$ ממשי (עובדה מבית הספר; מוכח
-      בשיעור 3.2).
+      בשיעור 4.2).
     choices:
       - text: '0'
         correct: true
@@ -308,7 +308,7 @@ questions:
     level: mid
     prompt: >-
       חשבו את $\displaystyle\lim_{n\to\infty}\frac{5n^3+n^2\cos n}{2n^3+7}$. (אפשר לכתוב שבר.) מותר להשתמש
-      בעובדה $|\cos x|\le1$ לכל $x$ ממשי (עובדה מבית הספר; מוכח בשיעור 3.2).
+      בעובדה $|\cos x|\le1$ לכל $x$ ממשי (עובדה מבית הספר; מוכח בשיעור 4.2).
     answer: 2.5
     tolerance: 0.001
     correctFeedback: >-

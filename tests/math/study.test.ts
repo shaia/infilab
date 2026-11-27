@@ -1,5 +1,5 @@
 /**
- * The exact data behind FunctionStudy (lessons 5.8, 5.10), filed by accuracy category. Every datum of src/math/study.ts
+ * The exact data behind FunctionStudy (lessons 6.8, 6.10), filed by accuracy category. Every datum of src/math/study.ts
  * is checked twice: against the lesson's hand algebra (closed forms written out here) and against an independent
  * numerical probe (centralDiff, secondDiff, bisection on the numerical derivative, dense grids of values and signs,
  * values far out). Each check gathers its failures and asserts once, so a test stays far below vitest's timeout.
@@ -50,7 +50,7 @@ describe('exact identities (the lessons’ hand algebra)', () => {
     expect(P.inflections).toEqual([{ x: 1, y: -10 }]);
   });
 
-  it('∛(x²)(x − 5): max 0 at 0 (not differentiable), min −3∛4 at 2, inflection (−1, −6) (Q-5.8-cuberoot)', () => {
+  it('∛(x²)(x − 5): max 0 at 0 (not differentiable), min −3∛4 at 2, inflection (−1, −6) (Q-6.8-cuberoot)', () => {
     const P = PRESETS.cuberoot;
     expect(P.critical.map((c) => [c.x, c.kind, c.diff])).toEqual([[0, 'max', false], [2, 'min', true]]);
     const bad: string[] = [];
@@ -61,7 +61,7 @@ describe('exact identities (the lessons’ hand algebra)', () => {
     expect(bad).toEqual([]);
   });
 
-  it('x⁴ − 8x² on [−1, 3]: candidates −1, 0, 2, 3 with values −7, 0, −16, 9; max 9 at 3, min −16 at 2 (Q-5.8-closed)', () => {
+  it('x⁴ − 8x² on [−1, 3]: candidates −1, 0, 2, 3 with values −7, 0, −16, 9; max 9 at 3, min −16 at 2 (Q-6.8-closed)', () => {
     const c = candidates('quart8', -1, 3);
     expect(c.map((r) => [r.x, r.y, r.role])).toEqual([
       [-1, -7, 'end'],
@@ -77,13 +77,13 @@ describe('exact identities (the lessons’ hand algebra)', () => {
     expect(PRESETS.quart8.inflections.every((p) => agree(PRESETS.quart8.f(p.x), -80 / 9, 1e-14) && Math.abs(PRESETS.quart8.d2(p.x)) < 1e-13)).toBe(true);
   });
 
-  it('x² + 16/x on (0, ∞): min 12 at 2, no maximum (the ends go to ∞) (Q-5.8-open)', () => {
+  it('x² + 16/x on (0, ∞): min 12 at 2, no maximum (the ends go to ∞) (Q-6.8-open)', () => {
     const P = PRESETS.inv;
     expect([P.f(2), P.critical[0].y, P.critical[0].kind]).toEqual([12, 12, 'min']);
     expect([P.limPlus, P.vertical[0].right, P.vertical[0].left]).toEqual([Infinity, Infinity, null]);
   });
 
-  it('x²/(x − 1): x = 1 vertical (−∞ left, +∞ right), y = x + 1 both ways, max 0 at 0, min 4 at 2 (Q-5.10-min-above-max)', () => {
+  it('x²/(x − 1): x = 1 vertical (−∞ left, +∞ right), y = x + 1 both ways, max 0 at 0, min 4 at 2 (Q-6.10-min-above-max)', () => {
     const P = PRESETS.rat;
     const bad: string[] = [];
     // the division x² = (x − 1)(x + 1) + 1
@@ -95,7 +95,7 @@ describe('exact identities (the lessons’ hand algebra)', () => {
     expect([P.vertical, P.plusInf, P.minusInf]).toEqual([[{ x: 1, left: -Infinity, right: Infinity }], { m: 1, b: 1 }, { m: 1, b: 1 }]);
   });
 
-  it('(2x² + 3x − 1)/(x − 1) = 2x + 5 + 4/(x − 1): slant y = 2x + 5 (b = 5), extrema 7 ∓ 4√2 at 1 ∓ √2 (Q-5.10-slant)', () => {
+  it('(2x² + 3x − 1)/(x − 1) = 2x + 5 + 4/(x − 1): slant y = 2x + 5 (b = 5), extrema 7 ∓ 4√2 at 1 ∓ √2 (Q-6.10-slant)', () => {
     const P = PRESETS.slant5;
     const bad: string[] = [];
     for (const x of [-9, -1, 0, 2, 4, 13]) if (!agree(P.f(x), 2 * x + 5 + 4 / (x - 1), 1e-14)) bad.push(`division at ${x}`);
@@ -114,7 +114,7 @@ describe('exact identities (the lessons’ hand algebra)', () => {
     expect(bad).toEqual([]);
   });
 
-  it('x² e^{−x}: min 0 at 0, max 4/e² at 2, y = 0 at +∞, inflections 2 ± √2 (Q-5.10-local-max)', () => {
+  it('x² e^{−x}: min 0 at 0, max 4/e² at 2, y = 0 at +∞, inflections 2 ± √2 (Q-6.10-local-max)', () => {
     const P = PRESETS.x2e;
     expect([P.f(0), P.critical[0].kind, P.critical[1].kind, P.plusInf, P.minusInf]).toEqual([0, 'min', 'max', { m: 0, b: 0 }, null]);
     const bad: string[] = [];
@@ -124,7 +124,7 @@ describe('exact identities (the lessons’ hand algebra)', () => {
     expect(bad).toEqual([]);
   });
 
-  it('√(x² + 4x): y = x + 2 at +∞ and y = −x − 2 at −∞ (Q-5.10-sqrt); domain x ≤ −4 or x ≥ 0', () => {
+  it('√(x² + 4x): y = x + 2 at +∞ and y = −x − 2 at −∞ (Q-6.10-sqrt); domain x ≤ −4 or x ≥ 0', () => {
     const P = PRESETS.sqrt4;
     expect([P.plusInf, P.minusInf]).toEqual([{ m: 1, b: 2 }, { m: -1, b: -2 }]);
     expect([-5, -4, -3, -1, 0, 1].map((x) => inDomain(P.domain, x))).toEqual([true, true, false, false, true, true]);
@@ -163,7 +163,7 @@ describe('derivatives: the closed forms of f′ and f″ against the numerical p
   });
 });
 
-describe('critical points and their kinds (5.8.1–5.8.3)', () => {
+describe('critical points and their kinds (6.8.1–6.8.3)', () => {
   it('each critical point: y = f(x); f′(x) = 0 found by bisection on the numerical derivative; the kind seen on a grid', () => {
     const bad: string[] = [];
     for (const id of STUDY_IDS) {
@@ -220,7 +220,7 @@ describe('critical points and their kinds (5.8.1–5.8.3)', () => {
     expect(bad).toEqual([]);
   });
 
-  it('the second-derivative test where it decides (5.8.3), and f″(0) = 0 decides nothing for x³ and x⁴', () => {
+  it('the second-derivative test where it decides (6.8.3), and f″(0) = 0 decides nothing for x³ and x⁴', () => {
     const bad: string[] = [];
     for (const id of STUDY_IDS)
       for (const c of PRESETS[id].critical) {
@@ -262,7 +262,7 @@ describe('sign tables of f′ and f″ against the probe', () => {
     expect(bad).toEqual([]);
   });
 
-  it('inflection points are exactly the cuts of f″ in the domain where the sign changes (5.9.6, 5.9.7)', () => {
+  it('inflection points are exactly the cuts of f″ in the domain where the sign changes (6.9.6, 6.9.7)', () => {
     const bad: string[] = [];
     for (const id of STUDY_IDS) {
       const P = PRESETS[id];
@@ -282,7 +282,7 @@ describe('sign tables of f′ and f″ against the probe', () => {
   });
 });
 
-describe('asymptotes and limits at the ends (5.10.1, 5.10.2)', () => {
+describe('asymptotes and limits at the ends (6.10.1, 6.10.2)', () => {
   it('vertical: the one-sided values grow without bound with the listed signs', () => {
     const bad: string[] = [];
     for (const id of STUDY_IDS)
@@ -376,7 +376,7 @@ describe('asymptotes and limits at the ends (5.10.1, 5.10.2)', () => {
   });
 });
 
-describe('monotone pieces and the number of solutions of f(x) = k (5.10.4)', () => {
+describe('monotone pieces and the number of solutions of f(x) = k (6.10.4)', () => {
   it('x³ − 3x + 1: pieces (−∞, −1] ↑ to 3, [−1, 1] ↓ to −1, [1, ∞) ↑; counts 1, 2, 3, 2, 1 across k = 4, 3, 0, −1, −2', () => {
     expect(pieces('cubic31').map((p) => [p.lo, p.hi, p.loIn, p.hiIn, p.from, p.to, p.dir])).toEqual([
       [-Infinity, -1, false, true, -Infinity, 3, 1],
@@ -388,7 +388,7 @@ describe('monotone pieces and the number of solutions of f(x) = k (5.10.4)', () 
     expect([solveCount('cubic31', 3).xs[0], solveCount('cubic31', -1).xs[1]]).toEqual([-1, 1]);
   });
 
-  it('eˣ/x: (−∞, 0) ↓ from 0 to −∞, (0, 1] ↓ from ∞ to e, [1, ∞) ↑; exactly one positive solution at k = e (Q-5.10-threshold)', () => {
+  it('eˣ/x: (−∞, 0) ↓ from 0 to −∞, (0, 1] ↓ from ∞ to e, [1, ∞) ↑; exactly one positive solution at k = e (Q-6.10-threshold)', () => {
     expect(pieces('expx').map((p) => [p.lo, p.hi, p.from, p.to, p.dir])).toEqual([
       [-Infinity, 0, 0, -Infinity, -1],
       [0, 1, Infinity, E, -1],

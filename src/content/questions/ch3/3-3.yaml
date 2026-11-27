@@ -1,335 +1,308 @@
-# Lesson 3.3 — the limit of a function: Cauchy's ε-δ definition.
+# Lesson 3.3 — the Cauchy criterion for series, grouping terms.
 # Objectives (src/course.ts):
-#   OBJ-3.3-1  state the ε-δ definition and explain it with a rectangle around the point
-#   OBJ-3.3-2  prove limits of simple functions from the definition, with δ depending on ε
-#   OBJ-3.3-3  explain why the value at the point does not affect the limit, and negate the definition
-# The definition used throughout: f is defined in a punctured neighbourhood of a, and lim_{x→a} f(x) = L
-# means ∀ε>0 ∃δ>0 ∀x: 0<|x−a|<δ ⇒ |f(x)−L|<ε.
+#   OBJ-3.3-1  state the Cauchy criterion for series and use it to prove convergence or divergence
+#   OBJ-3.3-2  grouping a convergent series keeps the sum; grouping a divergent series can create convergence
+#   OBJ-3.3-3  tell apart: convergence of the series, terms tending to 0, bounded partial sums
+# Keys recomputed in screens/tools/recompute-ch3.py.
 chapter: 3
 questions:
-  - id: Q-3.3-def
+  - id: Q-3.3-statement
     type: mc
     objectives: [OBJ-3.3-1]
     qualitative: true
     level: basic
     prompt: >-
-      $f$ מוגדרת בסביבה מנוקבת של $a$. איזה מהניסוחים הבאים הוא ההגדרה של $\lim_{x\to a}f(x)=L$?
+      איזה מהניסוחים הבאים הוא קריטריון קושי לטור $\sum a_n$ (התנאי ששקול להתכנסות)?
     choices:
-      - text: '$\forall\varepsilon>0\ \exists\delta>0\ \forall x:\ 0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$'
+      - text: 'לכל $\varepsilon>0$ קיים $N$ כך שלכל $m>n>N$ מתקיים $\left|a_{n+1}+\dots+a_m\right|<\varepsilon$'
         correct: true
         feedback: >-
-          נכון. קודם נבחר רוחב $\varepsilon$ סביב $L$, אחריו מבטיחים $\delta$ סביב $a$, והתנאי
-          $0<|x-a|$ מוציא את הנקודה $a$ עצמה.
-      - text: '$\exists\delta>0\ \forall\varepsilon>0\ \forall x:\ 0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$'
+          נכון. זה תנאי קושי (שיעור 2.10) לסדרת הסכומים החלקיים, כי $S_m-S_n=a_{n+1}+\dots+a_m$.
+      - text: 'לכל $\varepsilon>0$ קיים $N$ כך שלכל $n>N$ מתקיים $|a_{n+1}|<\varepsilon$'
         feedback: >-
-          כאן אותו $\delta$ צריך להתאים לכל $\varepsilon$ בבת אחת. אז $|f(x)-L|$ קטן מכל מספר חיובי, כלומר
-          $f(x)=L$ לכל $x$ בסביבה המנוקבת: זו טענה על פונקציה קבועה ליד $a$, לא הגדרת גבול.
-        misconception: MC-limit-delta-before-epsilon
-      - text: '$\forall\varepsilon>0\ \exists\delta>0\ \forall x:\ |x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$'
+          זה רק $a_n\to0$, התנאי ההכרחי. הטור ההרמוני מקיים אותו ומתבדר: קושי שולט בסכומים של קטעים ארוכים, לא
+          באיבר בודד.
+        misconception: MC-c3-terms-to-zero-enough
+      - text: 'לכל $p\in\mathbb{N}$ קבוע, $a_{n+1}+\dots+a_{n+p}\to0$ כש-$n\to\infty$'
         feedback: >-
-          בלי התנאי $0<|x-a|$ גם $x=a$ נכלל, ואז ההגדרה דורשת $|f(a)-L|<\varepsilon$ לכל $\varepsilon$, כלומר
-          $f(a)=L$. ההגדרה הזו לא חלה כש-$f$ לא מוגדרת ב-$a$, ונכשלת כשמשנים את $f(a)$. (זו כמעט הגדרת הרציפות,
-          שיעור 4.1.)
-        misconception: MC-function-limit-is-value
-      - text: '$\forall\varepsilon>0\ \exists\delta>0\ \forall x:\ |f(x)-L|<\varepsilon\Rightarrow0<|x-a|<\delta$'
+          כאן אורך הקטע קבוע. בטור ההרמוני $a_{n+1}+\dots+a_{n+p}\le\frac{p}{n+1}\to0$ לכל $p$, והטור מתבדר. קושי
+          דורש $N$ אחד שמתאים לכל האורכים יחד.
+        misconception: MC-cauchy-consecutive-terms
+      - text: 'קיים $\varepsilon>0$ כך שלכל $N$ יש $m>n>N$ עם $\left|a_{n+1}+\dots+a_m\right|<\varepsilon$'
         feedback: >-
-          כיוון הגרירה הפוך. ההגדרה אומרת ש-$x$ קרוב ל-$a$ מבטיח ש-$f(x)$ קרוב ל-$L$. לפונקציה קבועה $f\equiv L$
-          יש גבול $L$, אבל כל $x$ מקיים $|f(x)-L|<\varepsilon$, גם $x$ רחוק מאוד מ-$a$.
-        misconception: MC-limit-implication-reversed
+          הכמתים הפוכים: זה מתקיים כמעט לכל טור (למשל לכל טור שאיבריו שואפים ל-$0$, עם $m=n+1$), ואינו מבטיח דבר.
+        misconception: MC-cauchy-consecutive-terms
 
-  - id: Q-3.3-rect
+  - id: Q-3.3-grandi
     type: mc
+    objectives: [OBJ-3.3-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $(1-1)+(1-1)+\dots=0$, ואילו $1+(-1+1)+(-1+1)+\dots=1$. מה נכון לגבי הטור $\sum_{n=1}^{\infty}(-1)^{n+1}$?
+    choices:
+      - text: 'הוא מתבדר; קיבוץ של טור מתבדר יכול לתת טורים מתכנסים עם סכומים שונים'
+        correct: true
+        feedback: >-
+          נכון. הסכומים החלקיים $1,0,1,0,\dots$ אינם מתכנסים, והאיברים אינם שואפים ל-$0$. כל קיבוץ בוחר תת-סדרה של
+          $S_n$, ולסדרה מתבדרת יכולות להיות תת-סדרות עם גבולות שונים.
+      - text: 'הסכום הוא $\frac12$, הממוצע של שתי התוצאות'
+        feedback: >-
+          לטור מתבדר אין סכום. $\frac12$ הוא הגבול של ממוצעי צ'זרו של $S_n$, וזה מושג אחר מהתכנסות.
+        misconception: MC-c3-divergent-has-sum
+      - text: 'הסכום הוא $0$: קיבוץ לא משנה את הסכום'
+        feedback: >-
+          קיבוץ לא משנה את הסכום של טור **מתכנס**. כאן הטור מתבדר, ושני קיבוצים שונים נותנים תוצאות שונות.
+        misconception: MC-c3-grouping-always-allowed
+      - text: 'הסכום הוא $1$, כי האיבר הראשון הוא $1$ וכל השאר מצטמצם'
+        feedback: >-
+          זה שוב קיבוץ מסוים, $1+(-1+1)+\dots$. קיבוץ אחר נותן $0$, ושום קיבוץ אינו "הנכון" כשהטור עצמו מתבדר.
+        misconception: MC-c3-grouping-always-allowed
+
+  - id: Q-3.3-three-notions
+    type: multi
+    objectives: [OBJ-3.3-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      אילו מהגרירות הבאות נכונות לכל טור $\sum a_n$? סמנו את כולן.
+    choices:
+      - text: 'הטור מתכנס $\Rightarrow$ $a_n\to0$'
+        correct: true
+        feedback: >-
+          נכון: התנאי ההכרחי, $a_n=S_n-S_{n-1}$.
+      - text: 'הטור מתכנס $\Rightarrow$ הסכומים החלקיים חסומים'
+        correct: true
+        feedback: >-
+          נכון: סדרה מתכנסת חסומה (שיעור 2.3).
+      - text: '$a_n\to0$ $\Rightarrow$ הטור מתכנס'
+        feedback: >-
+          הטור ההרמוני: $\frac1n\to0$ והטור מתבדר.
+        misconception: MC-c3-terms-to-zero-enough
+      - text: 'הסכומים החלקיים חסומים $\Rightarrow$ הטור מתכנס'
+        feedback: >-
+          $\sum(-1)^n$: הסכומים החלקיים $-1,0,-1,0,\dots$ חסומים, והטור מתבדר. זה נכון רק לטור חיובי (שיעור 3.4).
+        misconception: MC-c3-bounded-partial-sums-converge
+      - text: 'הסכומים החלקיים חסומים $\Rightarrow$ $a_n\to0$'
+        feedback: >-
+          שוב $\sum(-1)^n$: הסכומים החלקיים חסומים והאיברים $\pm1$.
+        misconception: MC-c3-bounded-partial-sums-converge
+
+  - id: Q-3.3-fixed-p
+    type: twotier
     objectives: [OBJ-3.3-1]
     qualitative: true
     level: mid
     prompt: >-
-      בציור של ההגדרה מסמנים על ציר ה-$y$ את סביבת ה-$\varepsilon$ של $L$, ועל ציר ה-$x$ את סביבת ה-$\delta$ של
-      $a$. מה אומרת ההגדרה במונחי הציור?
+      נכון או לא נכון: אם לכל $p\in\mathbb{N}$ קבוע מתקיים $S_{n+p}-S_n\to0$ כש-$n\to\infty$, אז הטור מתכנס.
     choices:
-      - text: >-
-          לכל סביבה של $L$ על ציר ה-$y$ יש סביבה של $a$ על ציר ה-$x$, כך שלכל $x$ בסביבה של $a$, פרט אולי ל-$a$
-          עצמה, הערך $f(x)$ נמצא בסביבה של $L$
+      - text: לא נכון
         correct: true
         feedback: >-
-          נכון. בציור: הגרף מעל הסביבה של $a$, פרט אולי לנקודה שמעל $a$, נמצא כולו בתוך ה"מלבן" שצלעותיו הן שתי
-          הסביבות. סביבה צרה יותר של $L$ מחייבת בדרך כלל סביבה צרה יותר של $a$.
-      - text: >-
-          לכל סביבה של $a$ על ציר ה-$x$ יש סביבה של $L$ על ציר ה-$y$ שמכילה את כל הערכים $f(x)$ של ה-$x$ בסביבה
-          של $a$
+          נכון. בתנאי קושי אורך הקטע $m-n$ יכול לגדול עם $n$.
+      - text: נכון
         feedback: >-
-          התפקידים הפוכים. בטענה הזו מותר לבחור סביבה של $L$ רחבה כרצוננו, ולכן היא מתקיימת לכל פונקציה חסומה
-          ולכל $L$. למשל, עבור $\sin\frac1x$ ב-0 הסביבה ברדיוס 5 של 0 מכילה את כל הערכים, ובכל זאת אין
-          לה גבול שם (שיעור 3.4). הטענה לא אומרת ש-$f(x)$ מתקרב ל-$L$.
-        misconception: MC-limit-implication-reversed
-      - text: >-
-          לכל סביבה של $L$ על ציר ה-$y$ יש סביבה של $a$ על ציר ה-$x$, כך שלכל $x$ בסביבה של $a$, כולל $a$ עצמה,
-          הערך $f(x)$ נמצא בסביבה של $L$
-        feedback: >-
-          "כולל $a$ עצמה" הופך את ההגדרה לדרישה ש-$f(a)$ יהיה מוגדר וקרוב ל-$L$ כרצוננו, כלומר
-          $f(a)=L$. הגבול לא מסתכל על $a$ עצמה.
-        misconception: MC-function-limit-is-value
-
-  - id: Q-3.3-smaller-delta
-    type: twotier
-    objectives: [OBJ-3.3-1, OBJ-3.3-2]
-    qualitative: true
-    level: basic
-    prompt: >-
-      בהוכחה ש-$\lim_{x\to a}f(x)=L$ מצאו שעבור $\varepsilon=0.1$ מתאים $\delta=0.02$. האם גם $\delta=0.01$ מתאים
-      לאותו $\varepsilon$?
-    choices:
-      - text: כן
-        correct: true
-        feedback: נכון. כל $\delta$ קטן יותר מ-$\delta$ שמתאים גם מתאים.
-      - text: לא בהכרח
-        feedback: >-
-          הקטנת $\delta$ רק מקטינה את קבוצת ה-$x$ שצריך לבדוק. אם התנאי מתקיים לכל $x$ עם $0<|x-a|<0.02$, הוא
-          מתקיים בפרט לכל $x$ עם $0<|x-a|<0.01$.
-        misconception: MC-delta-must-be-optimal
+          הטור ההרמוני: $S_{n+p}-S_n\le\frac{p}{n+1}\to0$ לכל $p$ קבוע, והטור מתבדר.
+        misconception: MC-cauchy-consecutive-terms
     reasons:
-      - text: 'כל $x$ עם $0<|x-a|<0.01$ מקיים גם $0<|x-a|<0.02$'
+      - text: 'בטור ההרמוני $S_{n+p}-S_n\le\frac{p}{n+1}\to0$ לכל $p$, אבל $S_{2n}-S_n\ge\frac12$: הקטע באורך $n$ לא קטן'
         correct: true
         feedback: >-
-          בדיוק. לכן מותר להקטין את $\delta$ כרצוננו, ובזה משתמשים כשבוחרים $\delta=\min(1,\dots)$.
-      - text: 'סביבה צרה יותר של $a$ נותנת סביבה רחבה יותר של $L$'
+          בדיוק. לכל $N$ הזוג $m=2n$, $n>N$ מפר את תנאי קושי עם $\varepsilon=\frac12$.
+      - text: 'התנאי לכל $p$ הוא אותו דבר כמו התנאי לכל $m>n$, כי כל $m$ הוא $n+p$ עבור $p$ כלשהו'
         feedback: >-
-          רדיוס הסביבה של $L$ הוא $\varepsilon$, והוא נתון. סביבה צרה יותר של $a$ מכילה פחות נקודות $x$, ולכן
-          קל יותר, לא קשה יותר, שכל הערכים $f(x)$ שלהן יהיו בסביבה של $L$.
-        misconception: MC-delta-must-be-optimal
-      - text: 'ההגדרה מבקשת את ה-$\delta$ הגדול ביותר שמתאים'
-        feedback: >-
-          ההגדרה אומרת "קיים $\delta$". כל $\delta$ שמתאים מספיק; אין צורך במקסימלי, ובדרך כלל גם לא מוצאים אותו.
-        misconception: MC-delta-must-be-optimal
+          ההבדל בסדר הכמתים: "לכל $p$ קיים $N$" מאפשר ל-$N$ לגדול עם $p$; קושי דורש "קיים $N$ לכל $p$". בטור
+          ההרמוני אין $N$ אחד כזה.
+        misconception: MC-cauchy-consecutive-terms
 
-  - id: Q-3.3-delta-linear
+  - id: Q-3.3-harmonic-eps
     type: numeric
-    objectives: [OBJ-3.3-2]
-    level: basic
+    objectives: [OBJ-3.3-1]
+    level: mid
     prompt: >-
-      עבור $f(x)=3x+1$, $a=2$, $L=7$ ו-$\varepsilon=0.06$: מהו ה-$\delta$ **הגדול ביותר** כך שלכל $x$ עם
-      $0<|x-2|<\delta$ מתקיים $|f(x)-7|<0.06$?
-    answer: 0.02
+      בטור ההרמוני נסמן $d_n=S_{2n}-S_n=\frac1{n+1}+\dots+\frac1{2n}$. ידוע ש-$d_{n+1}-d_n=\frac{1}{2(n+1)(2n+1)}>0$. מהו
+      המספר הגדול ביותר $\varepsilon_0$ כך ש-$d_n\ge\varepsilon_0$ לכל $n\in\mathbb{N}$? תשובה מדויקת.
+    answer: 0.5
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $|f(x)-7|=|3x-6|=3|x-2|$, ו-$3|x-2|<0.06 \iff |x-2|<0.02$. באופן כללי $\delta=\frac{\varepsilon}{3}$ מתאים
-      לכל $\varepsilon$.
+      נכון, $\frac12$. הסדרה $d_n$ עולה, ולכן הערך הקטן שלה הוא $d_1=\frac12$. עם $\varepsilon_0=\frac12$ הזוג
+      $m=2n$ מפר את תנאי קושי לכל $N$.
     wrongFeedback: >-
-      כתבו את $|f(x)-7|$ כביטוי ב-$|x-2|$ ובודדו את $|x-2|$.
+      סדרה עולה מקבלת את הערך הקטן ביותר שלה באיבר הראשון. חשבו את $d_1$.
     commonWrong:
-      - value: 0.06
+      - value: 1
         feedback: >-
-          לקחתם $\delta=\varepsilon$. אבל $f$ משנה מרחקים פי 3: $|f(x)-7|=3|x-2|$. עם $x=2.05$ מקבלים
-          $|f(x)-7|=0.15>0.06$.
-      - value: 0.18
-        feedback: >-
-          כפלתם ב-3 במקום לחלק. $3|x-2|<0.06$ נותן $|x-2|<\frac{0.06}{3}$.
+          $1=a_1=S_1$. אבל $d_1=S_2-S_1=a_2=\frac12$: הקטע מתחיל אחרי $S_n$.
 
-  - id: Q-3.3-delta-square
-    type: mc
-    objectives: [OBJ-3.3-2]
+  - id: Q-3.3-cauchy-proof
+    type: rank
+    objectives: [OBJ-3.3-1]
     level: mid
     prompt: >-
-      בהוכחה ש-$\lim_{x\to3}x^2=9$ כותבים $|x^2-9|=|x-3|\cdot|x+3|$. איזו בחירה של $\delta$ עובדת **לכל**
-      $\varepsilon>0$?
-    choices:
-      - text: '$\delta=\min\left(1,\frac{\varepsilon}{7}\right)$'
-        correct: true
-        feedback: >-
-          נכון. $\delta\le1$ מבטיח $2<x<4$, ולכן $|x+3|<7$; ו-$\delta\le\frac{\varepsilon}{7}$ נותן
-          $|x^2-9|<\frac{\varepsilon}{7}\cdot7=\varepsilon$.
-      - text: '$\delta=\frac{\varepsilon}{7}$'
-        feedback: >-
-          החסם $|x+3|<7$ נכון רק כש-$|x-3|<1$, ו-$\frac{\varepsilon}{7}$ לבדו לא מבטיח זאת. עם $\varepsilon=70$
-          מקבלים $\delta=10$, ו-$x=12$ מקיים $|x-3|<10$ אבל $|x^2-9|=135>70$.
-        misconception: MC-delta-forgets-local-bound
-      - text: '$\delta=\frac{\varepsilon}{|x+3|}$'
-        feedback: >-
-          $\delta$ חייב להיבחר לפני $x$: ההגדרה אומרת "קיים $\delta$ כך שלכל $x$". דלתא שתלויה ב-$x$ אינה
-          מספר אחד, ולכן אין לה משמעות בהגדרה.
-        misconception: MC-delta-depends-on-x
-      - text: '$\delta=1$'
-        feedback: >-
-          $\delta=1$ נותן רק $|x^2-9|<1\cdot7=7$. עבור $\varepsilon=0.01$, למשל, $x=3.5$ מקיים $|x-3|<1$ אבל
-          $|x^2-9|=3.25$. $\delta$ חייב להיות תלוי ב-$\varepsilon$.
-        misconception: MC-limit-delta-before-epsilon
-
-  - id: Q-3.3-proof
-    type: rank
-    objectives: [OBJ-3.3-2]
-    level: exam
-    prompt: >-
-      הוכיחו מהגדרת קושי ש-$\lim_{x\to3}x^2=9$.
+      תהי $(\sigma_n)$ סדרה כלשהי של סימנים, $\sigma_n\in\{1,-1\}$. הוכחה בעזרת קריטריון קושי שהטור $\sum_{n=1}^{\infty}\frac{\sigma_n}{2^n}$ מתכנס.
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
       - id: eps
-        label: 'יהי $\varepsilon>0$. נבחר $\delta=\min\left(1,\frac{\varepsilon}{7}\right)$, ואז $\delta>0$.'
-      - id: x
-        label: 'יהי $x$ עם $0<|x-3|<\delta$.'
-      - id: bound
-        label: 'כי $|x-3|<\delta\le1$, מתקיים $2<x<4$, ולכן $|x+3|<7$.'
-      - id: estimate
-        label: 'לכן $|x^2-9|=|x-3|\cdot|x+3|<\frac{\varepsilon}{7}\cdot7=\varepsilon$.'
+        label: 'יהי $\varepsilon>0$.'
+      - id: choose
+        label: 'נבחר $N$ כך ש-$\frac1{2^N}<\varepsilon$ (קיים, כי $\frac1{2^N}\to0$).'
+      - id: tri
+        label: 'לכל $m>n>N$, לפי אי-שוויון המשולש: $\left|\sum_{k=n+1}^{m}\frac{\sigma_k}{2^k}\right|\le\sum_{k=n+1}^{m}\frac1{2^k}$.'
+      - id: geo
+        label: '$\sum_{k=n+1}^{m}\frac1{2^k}=\frac1{2^n}-\frac1{2^m}<\frac1{2^n}<\frac1{2^N}<\varepsilon$.'
       - id: done
-        label: 'מצאנו לכל $\varepsilon>0$ מספר $\delta>0$ כנדרש, ולכן $\lim_{x\to3}x^2=9$.'
-    order: [eps, x, bound, estimate, done]
+        label: 'הטור מקיים את קריטריון קושי, ולכן מתכנס.'
+    order: [eps, choose, tri, geo, done]
     correctFeedback: >-
-      נכון. סדר השורות הוא סדר הכמתים בהגדרה: $\varepsilon$ נתון, $\delta$ נבחר, ורק אז $x$ כלשהו. את
-      הבחירה $\min(1,\frac{\varepsilon}{7})$ מוצאים בטיוטה, ובהוכחה עצמה היא מופיעה כבר בשורה הראשונה.
+      נכון. שימו לב שלא היינו צריכים לדעת מהו הסכום, והוא אכן תלוי בבחירת הסימנים: זה כל היתרון של קריטריון קושי.
     wrongFeedback: >-
-      עקבו אחרי הכמתים: "לכל $\varepsilon$", "קיים $\delta$", "לכל $x$". שורה שמשתמשת ב-$x$ לא יכולה לבוא לפני
-      שהוא נבחר, וחסם על $|x+3|$ צריך לבוא לפני השימוש בו.
+      הוכחת תנאי קושי בנויה כמו הוכחת גבול: בוחרים $\varepsilon$, מוצאים $N$, ורק אז בודקים כל זוג $m>n>N$.
 
-  - id: Q-3.3-largest-delta
-    type: numeric
+  - id: Q-3.3-grouping-proof
+    type: rank
     objectives: [OBJ-3.3-2]
     level: mid
     prompt: >-
-      עבור $f(x)=x^2$, $a=3$ ו-$\varepsilon=0.61$: מהו ה-$\delta$ הגדול ביותר כך שלכל $x$ עם $0<|x-3|<\delta$
-      מתקיים $|x^2-9|<0.61$?
-    answer: 0.1
+      הוכחה שקיבוץ איברים של טור מתכנס לא משנה את הסכום. הטור המקובץ הוא
+      $(a_1+\dots+a_{n_1})+(a_{n_1+1}+\dots+a_{n_2})+\dots$ עם $n_1<n_2<\dots$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: given
+        label: 'נניח ש-$S_n=a_1+\dots+a_n\to S$.'
+      - id: partial
+        label: 'הסכום החלקי ה-$k$-י של הטור המקובץ הוא $T_k=S_{n_k}$.'
+      - id: sub
+        label: '$(n_k)$ עולה ממש, ולכן $(S_{n_k})$ היא תת-סדרה של $(S_n)$.'
+      - id: limit
+        label: 'תת-סדרה של סדרה מתכנסת מתכנסת לאותו גבול (שיעור 2.9), ולכן $T_k\to S$.'
+    order: [given, partial, sub, limit]
+    correctFeedback: >-
+      נכון. ההוכחה גם מראה למה הכיוון ההפוך נכשל: מהתכנסות של תת-סדרה אחת אי אפשר להסיק את התכנסות כל הסדרה.
+    wrongFeedback: >-
+      מה הם הסכומים החלקיים של הטור המקובץ, במונחים של $S_n$? מכאן ההוכחה היא משפט על תת-סדרות.
+
+  - id: Q-3.3-ungroup
+    type: twotier
+    objectives: [OBJ-3.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ידוע שהטור המקובץ $\sum_{k=1}^{\infty}(a_{2k-1}+a_{2k})$ מתכנס ל-$S$, וש-$a_n\to0$. נכון או לא נכון: $\sum a_n$
+      מתכנס ל-$S$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. ההנחה $a_n\to0$ היא בדיוק מה שמאפשר לפתוח את הסוגריים כשבכל סוגריים שני איברים.
+      - text: לא נכון
+        feedback: >-
+          בלי $a_n\to0$ זה נכשל ($1-1+1-1\dots$), אבל כאן נתון ש-$a_n\to0$, והסכומים החלקיים האי-זוגיים לא יכולים
+          להתרחק מהזוגיים.
+        misconception: MC-c3-grouping-always-allowed
+    reasons:
+      - text: '$S_{2k}\to S$ נתון, ו-$S_{2k-1}=S_{2k}-a_{2k}\to S-0$; כששתי התת-סדרות (הזוגית והאי-זוגית) שואפות ל-$S$, גם $S_n\to S$'
+        correct: true
+        feedback: >-
+          בדיוק. אם הזוגיים והאי-זוגיים של סדרה שואפים לאותו גבול, כל הסדרה שואפת אליו: לכל $\varepsilon$ לוקחים
+          את המקסימום של שני ה-$N$-ים.
+      - text: 'קיבוץ ופתיחת סוגריים לא משנים אף פעם את הסכום'
+        feedback: >-
+          פתיחת סוגריים יכולה לשנות הכול: $(1-1)+(1-1)+\dots$ מתכנס, והטור בלי הסוגריים מתבדר. כאן זה עובד רק בזכות
+          $a_n\to0$.
+        misconception: MC-c3-grouping-always-allowed
+
+  - id: Q-3.3-group-value
+    type: numeric
+    objectives: [OBJ-3.3-2, OBJ-3.3-3]
+    level: mid
+    prompt: >-
+      חשבו את סכום הטור $1-\frac12+\frac12-\frac13+\frac13-\frac14+\dots$, כלומר $a_{2k-1}=\frac1k$ ו-$a_{2k}=-\frac1{k+1}$.
+      תשובה מדויקת.
+    answer: 1
     tolerance: 0.001
     correctFeedback: >-
-      נכון. ליד 3 (כש-$x>0$) התנאי הוא $8.39<x^2<9.61$, כלומר $\sqrt{8.39}<x<3.1$, ו-$\sqrt{8.39}\approx2.8966$.
-      המרחק מ-3 לקצה הימני הוא $0.1$ ולשמאלי בערך $0.1034$; $\delta$ צריך להתאים לשני הצדדים, ולכן
-      $\delta=0.1$. הנוסחה $\min(1,\frac{\varepsilon}{7})\approx0.087$ קטנה יותר, וזה בסדר.
+      נכון. $S_{2k}=1-\frac1{k+1}\to1$ ו-$S_{2k-1}=S_{2k}+\frac{1}{k+1}=1$, ולכן $S_n\to1$. כאן מותר לפתוח את
+      הסוגריים של הקיבוץ $\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\dots$ כי $a_n\to0$.
     wrongFeedback: >-
-      פתרו את $|x^2-9|<0.61$ כקטע סביב 3, ומדדו את המרחק מ-3 לכל אחד מקצותיו. $\delta$ הוא הקטן מבין שני
-      המרחקים.
+      חשבו את הסכומים החלקיים הזוגיים ואת האי-זוגיים בנפרד. אם שניהם שואפים לאותו מספר, זה הסכום.
     commonWrong:
-      - value: 0.08714285714285715
+      - value: 0
         feedback: >-
-          זה $\frac{\varepsilon}{7}$: הוא אכן מתאים, ובהוכחה הוא מספיק, אבל הוא לא הגדול ביותר. השאלה כאן
-          מבקשת את המקסימלי, ובשבילו צריך לפתור את אי-השוויון במדויק.
-      - value: 0.10166666666666667
-        feedback: >-
-          זה $\frac{\varepsilon}{6}$, הקירוב $|x+3|\approx6$. הוא קצת גדול מדי: ב-$x=3.1017$ מקבלים
-          $x^2\approx9.6205>9.61$. הקטע $|x^2-9|<0.61$ אינו סימטרי סביב 3, והצד הימני צר יותר.
-      - value: 0.10345
-        feedback: >-
-          זה המרחק לקצה השמאלי $\sqrt{8.39}$. אבל $\delta$ צריך להתאים גם מימין, ושם הקצה $3.1$ קרוב יותר.
+          לא הכול מצטמצם: $\frac12-\frac12$ מצטמצמים, אבל האיבר הראשון $1$ נשאר, והאחרון, $-\frac1{k+1}$, שואף
+          ל-$0$.
+        misconception: MC-c3-telescoping-cancel-all
 
-  - id: Q-3.3-value
-    type: twotier
-    objectives: [OBJ-3.3-3]
-    qualitative: true
-    level: mid
-    prompt: >-
-      $f(x)=x^2$ לכל $x\neq3$, ו-$f(3)=100$. האם $\lim_{x\to3}f(x)$ קיים?
-    choices:
-      - text: 'כן, והוא 9'
-        correct: true
-        feedback: >-
-          נכון. ההוכחה ש-$x^2\to9$ עובדת מילה במילה: היא לא בודקת אף פעם את $x=3$.
-      - text: 'כן, והוא 100'
-        feedback: >-
-          100 הוא הערך בנקודה, לא הגבול. עם $\varepsilon=1$: לכל $x\neq3$ קרוב ל-3 הערך $f(x)=x^2$ קרוב ל-9, רחוק
-          מאוד מ-100.
-        misconception: MC-function-limit-is-value
-      - text: 'לא'
-        feedback: >-
-          הערך המוזר ב-3 לא מפריע: הגבול נקבע רק לפי $x$ עם $0<|x-3|<\delta$, וכולם מקיימים $f(x)=x^2$.
-        misconception: MC-function-limit-is-value
-    reasons:
-      - text: 'ההגדרה בודקת רק $x$ עם $0<|x-3|<\delta$, ושם $f(x)=x^2$'
-        correct: true
-        feedback: >-
-          בדיוק. שינוי של $f$ בנקודה אחת, ואפילו מחיקה שלה מהתחום, לא משנה את הגבול באותה נקודה.
-      - text: 'הגבול בנקודה שווה תמיד לערך בה'
-        feedback: >-
-          זה נכון רק לפונקציות רציפות (שיעור 4.1), וזו בדיוק הנקודה: $f$ כאן אינה רציפה ב-3, ובכל זאת יש לה שם
-          גבול.
-        misconception: MC-function-limit-is-value
-      - text: 'כש-$f$ מוגדרת בשתי נוסחאות, הגבול קיים רק אם הן נותנות אותו ערך בנקודה'
-        feedback: >-
-          ב-3 עצמה יש ערך אחד, $f(3)=100$, אבל הוא לא משתתף בהגדרת הגבול. רק הערכים של $f$ ליד 3 קובעים.
-        misconception: MC-limit-needs-f-at-a
-
-  - id: Q-3.3-undefined
-    type: mc
-    objectives: [OBJ-3.3-3]
-    qualitative: true
-    level: basic
-    prompt: >-
-      $f(x)=\frac{x^2-4}{x-2}$, ו-$f$ אינה מוגדרת ב-2. מה אפשר לומר על $\lim_{x\to2}f(x)$?
-    choices:
-      - text: 'הגבול קיים ושווה ל-4'
-        correct: true
-        feedback: >-
-          נכון. לכל $x\neq2$ מתקיים $f(x)=x+2$, ולכן $|f(x)-4|=|x-2|$, ו-$\delta=\varepsilon$ מתאים. ההגדרה
-          דורשת ש-$f$ תהיה מוגדרת רק בסביבה **מנוקבת** של 2.
-      - text: 'הגבול אינו קיים, כי $f$ אינה מוגדרת ב-2'
-        feedback: >-
-          הגבול לא משתמש ב-$f(2)$ בכלל: ההגדרה בודקת רק $x$ עם $0<|x-2|<\delta$. רוב הגבולות החשובים בקורס הם
-          בנקודות כאלה, למשל $\frac{\sin x}{x}$ ב-0.
-        misconception: MC-limit-needs-f-at-a
-      - text: 'הגבול הוא 0, כי המונה שואף ל-0'
-        feedback: >-
-          גם המכנה שואף ל-0. "אפס חלקי אפס" אינו מספר, והצורה לבדה לא קובעת את הגבול: צריך לפשט. כאן
-          $\frac{x^2-4}{x-2}=x+2$ כש-$x\neq2$.
-        misconception: MC-indeterminate-form-value
-
-  - id: Q-3.3-negation
+  - id: Q-3.3-bounded-zero-diverge
     type: mc
     objectives: [OBJ-3.3-3]
     qualitative: true
     level: mid
     prompt: >-
-      מהי השלילה של "$\lim_{x\to a}f(x)=L$"?
+      איזה מהטורים הבאים הוא דוגמה לטור שהסכומים החלקיים שלו חסומים, האיברים שלו שואפים ל-$0$, והוא מתבדר?
     choices:
-      - text: '$\exists\varepsilon>0\ \forall\delta>0\ \exists x:\ 0<|x-a|<\delta\ \land\|f(x)-L|\ge\varepsilon$'
+      - text: '$1-1+\frac12+\frac12-\frac12-\frac12+\frac13+\frac13+\frac13-\frac13-\frac13-\frac13+\dots$'
         correct: true
         feedback: >-
-          נכון: כל כמת מתהפך, והגרירה $P\Rightarrow Q$ נשללת ל-"$P$ וגם לא $Q$". במילים: יש סביבה של $L$ כך
-          שבכל סביבה מנוקבת של $a$ יש נקודה שערכה מחוץ לסביבה.
-      - text: '$\forall\varepsilon>0\ \forall\delta>0\ \exists x:\ 0<|x-a|<\delta\ \land\|f(x)-L|\ge\varepsilon$'
+          נכון. בבלוק ה-$k$ יש $k$ איברים $\frac1k$ ואחריהם $k$ איברים $-\frac1k$: הסכומים החלקיים עולים ל-$1$ ויורדים
+          ל-$0$ בכל בלוק, ולכן חסומים ואינם מתכנסים, והאיברים $\pm\frac1k\to0$.
+      - text: '$\sum_{n=1}^{\infty}(-1)^n$'
         feedback: >-
-          את הכמת הראשון לא הפכו. הטענה הזו דורשת שערכים יצאו מ**כל** סביבה, גם מסביבה ברדיוס מיליון; פונקציה
-          חסומה לא מקיימת אותה אף פעם, גם כשאין לה גבול (למשל $\sin\frac1x$ ב-0, שיעור 3.4).
-        misconception: MC-negation-partial
-      - text: '$\exists\varepsilon>0\ \exists\delta>0\ \forall x:\ 0<|x-a|<\delta\Rightarrow|f(x)-L|\ge\varepsilon$'
+          הסכומים החלקיים חסומים והטור מתבדר, אבל האיברים אינם שואפים ל-$0$.
+      - text: '$\sum_{n=1}^{\infty}\frac1n$'
         feedback: >-
-          זה חזק מדי: כל הערכים בסביבה מסוימת רחוקים מ-$L$. ל-$\sin\frac1x$ אין גבול ב-0 (שיעור 3.4), ובכל זאת בכל סביבה של
-          0 יש נקודות שבהן היא שווה ל-0, ולכן עם $L=0$ הטענה הזו נכשלת.
-        misconception: MC-negation-partial
-      - text: '$\exists\varepsilon>0\ \forall\delta>0\ \exists x:\ 0<|x-a|<\delta\Rightarrow|f(x)-L|\ge\varepsilon$'
+          האיברים שואפים ל-$0$ והטור מתבדר, אבל הסכומים החלקיים אינם חסומים: $S_{2^k}\ge1+\frac k2$.
+      - text: 'אין טור כזה: סכומים חלקיים חסומים ואיברים ששואפים ל-$0$ מבטיחים התכנסות'
         feedback: >-
-          הכמתים נכונים, אבל גרירה נשללת ל"וגם", לא לגרירה. כש-$f$ מוגדרת ב-$a$ הטענה הזו מתקיימת תמיד: בוחרים $x=a$, שעבורו
-          ההנחה $0<|x-a|$ שקרית, והגרירה נכונה באופן ריק.
-        misconception: MC-implication-negation
-    explanation: >-
-      הסימן $\land$ פירושו "וגם". שלילה של גבול היא תמיד "קיים $\varepsilon$ רע": מספר אחד
-      שאף $\delta$ לא מצליח לטפל בו.
+          הדוגמה עם הבלוקים מראה שלא. חסימות ו-$a_n\to0$ מונעים קפיצות גדולות, אבל לא תנודה איטית בין $0$ ל-$1$.
+        misconception: MC-c3-bounded-partial-sums-converge
 
-  - id: Q-3.3-step
+  - id: Q-3.3-long-block
     type: twotier
-    objectives: [OBJ-3.3-3, OBJ-3.3-1]
+    objectives: [OBJ-3.3-1, OBJ-3.3-3]
     qualitative: true
     level: exam
     prompt: >-
-      $H(x)=1$ עבור $x>0$ ו-$H(x)=0$ עבור $x\le0$. האם $\lim_{x\to0}H(x)$ קיים?
+      נכון או לא נכון: אם $\sum a_n$ מתכנס, אז $a_{n+1}+a_{n+2}+\dots+a_{2n}\to0$.
     choices:
-      - text: לא
+      - text: נכון
         correct: true
-        feedback: נכון. מימין ל-0 הערכים 1 ומשמאל 0, ושום $L$ לא קרוב לשניהם.
-      - text: 'כן, והוא $H(0)=0$'
         feedback: >-
-          הערך $H(0)$ לא משתתף בגבול. ובכל סביבה של 0 יש נקודות חיוביות שבהן $H=1$, במרחק 1 מ-0.
-        misconception: MC-function-limit-is-value
+          נכון. זה מקרה פרטי של קריטריון קושי, עם $m=2n$.
+      - text: לא נכון
+        feedback: >-
+          אם הטור מתכנס, הוא מקיים את קריטריון קושי, וזה כולל כל זוג $m>n>N$, בפרט $m=2n$.
+        misconception: MC-cauchy-consecutive-terms
     reasons:
-      - text: >-
-          לכל $L$, עם $\varepsilon=\frac12$: בכל $(-\delta,\delta)$ יש $x=\frac{\delta}{2}$ עם $H=1$ ו-$x=-\frac{\delta}{2}$
-          עם $H=0$, ושניהם לא יכולים להיות במרחק פחות מ-$\frac12$ מ-$L$
+      - text: 'לכל $\varepsilon>0$ יש $N$ כך ש-$|S_m-S_n|<\varepsilon$ לכל $m>n>N$; עם $m=2n$ מקבלים $|a_{n+1}+\dots+a_{2n}|<\varepsilon$ לכל $n>N$'
         correct: true
         feedback: >-
-          בדיוק: אילו $|1-L|<\frac12$ וגם $|0-L|<\frac12$, אז לפי אי-השוויון המשולש $1=|1-0|\le|1-L|+|L-0|<1$,
-          סתירה. זו השלילה המדויקת: $\varepsilon$ אחד, ולכל $\delta$ נקודה רעה.
-      - text: 'עם $\varepsilon=\frac12$ ו-$\delta=\frac12$ התנאי נכשל, ולכן אין גבול'
+          בדיוק. (ההפך אינו נכון: יש טורים מתבדרים שבהם $S_{2n}-S_n\to0$. דוגמה כזו תופיע בשיעור 3.5.)
+      - text: 'כל אחד מ-$n$ המחוברים שואף ל-$0$, ולכן גם הסכום שלהם'
         feedback: >-
-          $\delta$ אחד שנכשל לא מספיק: השלילה דורשת שהתנאי ייכשל **לכל** $\delta>0$. אחרת אפשר היה "להפריך" כל
-          גבול בבחירת $\delta$ גדול מדי.
-        misconception: MC-negation-partial
-      - text: 'הגבול חייב להיות שווה ל-$H(0)=0$, ומימין הערכים 1'
-        feedback: >-
-          המסקנה נכונה, אבל הנימוק לא: הגבול לא חייב להיות שווה לערך בנקודה. ההוכחה צריכה לפסול **כל** $L$, לא
-          רק $L=0$.
-        misconception: MC-function-limit-is-value
+          מספר המחוברים גדל עם $n$, וחשבון הגבולות חל רק על מספר קבוע של מחוברים. בטור ההרמוני כל מחובר שואף ל-$0$
+          והסכום של $n$ מהם לפחות $\frac12$.
+        misconception: MC-c3-terms-to-zero-enough
+
+  - id: Q-3.3-cauchy-divergence
+    type: rank
+    objectives: [OBJ-3.3-1]
+    level: exam
+    prompt: >-
+      הוכחה בעזרת קריטריון קושי שהטור $\sum_{n=1}^{\infty}\frac{1}{n+\sqrt n}$ מתבדר.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: neg
+        label: 'מספיק להראות שתנאי קושי נכשל: יש $\varepsilon_0>0$ כך שלכל $N$ יש $m>n>N$ עם $|S_m-S_n|\ge\varepsilon_0$.'
+      - id: bound
+        label: 'לכל $k\le 2n$ מתקיים $k+\sqrt k\le 2n+\sqrt{2n}\le 4n$, ולכן $\frac1{k+\sqrt k}\ge\frac1{4n}$.'
+      - id: sum
+        label: 'מכאן $S_{2n}-S_n=\sum_{k=n+1}^{2n}\frac1{k+\sqrt k}\ge n\cdot\frac{1}{4n}=\frac14$.'
+      - id: any
+        label: 'יהי $N$ כלשהו; ניקח $n=N+1$ ו-$m=2n$, ונקבל $|S_m-S_n|\ge\frac14$.'
+      - id: done
+        label: 'עם $\varepsilon_0=\frac14$ תנאי קושי נכשל, ולכן הטור מתבדר.'
+    order: [neg, bound, sum, any, done]
+    correctFeedback: >-
+      נכון. החסם $\sqrt{2n}\le2n$ גס, אבל מספיק: כל מה שצריך הוא קבוע חיובי שאינו תלוי ב-$n$.
+    wrongFeedback: >-
+      התחילו בשלילת תנאי קושי, הוכיחו את החסם על כל מחובר, סכמו, ורק אז הראו שהזוג קיים לכל $N$.

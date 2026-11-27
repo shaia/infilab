@@ -1,5 +1,5 @@
 /**
- * The bookkeeping behind ContinuityLens (lesson 4.1), filed by accuracy category: the sampled largest δ against the
+ * The bookkeeping behind ContinuityLens (lesson 5.1), filed by accuracy category: the sampled largest δ against the
  * lesson's closed forms, the δ formulas the lesson proves, the presets where no δ fits, the Heine sequences against
  * the limits the lesson proves for them, and the numbers the lesson and its bank quote. Every number is computed
  * here, never copied.
@@ -54,7 +54,7 @@ describe('analytic limits: the sampled largest δ equals the lesson closed form'
     }
   });
 
-  it('x² at 3 with ε = 0.07 (bank Q-4.1-delta): δ* = √9.07 − 3 ≈ 0.011644, the nearer of the two ends', () => {
+  it('x² at 3 with ε = 0.07 (bank Q-5.1-delta): δ* = √9.07 − 3 ≈ 0.011644, the nearer of the two ends', () => {
     const right = Math.sqrt(9.07) - 3;
     const left = 3 - Math.sqrt(8.93);
     expect(right).toBeLessThan(left);
@@ -66,7 +66,7 @@ describe('analytic limits: the sampled largest δ equals the lesson closed form'
     expect(fitsAt(sq, 3, 9, 0.07, 0.07 / 6)).toBe(false);
   });
 
-  it('x² at −2 with ε = 0.05 (workbook W-4.1-02): δ* = √4.05 − 2 ≈ 0.012461, the formula gives 0.01', () => {
+  it('x² at −2 with ε = 0.05 (workbook W-5.1-02): δ* = √4.05 − 2 ≈ 0.012461, the formula gives 0.01', () => {
     const star = Math.sqrt(4.05) - 2;
     expect(star).toBeLessThan(2 - Math.sqrt(3.95));
     expect(relativeError(largestDelta(sq, -2, 4, 0.05, 1)!, star)).toBeLessThan(TOL);
@@ -89,7 +89,7 @@ describe('analytic limits: the δ formulas the lesson proves fit on the sample',
     }
   });
 
-  it('|x| at 0: δ = ε fits; sin and cos at any a: δ = ε fits (3.2.9)', () => {
+  it('|x| at 0: δ = ε fits; sin and cos at any a: δ = ε fits (4.2.9)', () => {
     for (const e of EPS_LADDER) {
       expect(fitsAt(Math.abs, 0, 0, e, e)).toBe(true);
       for (const a of [-2, 0, 0.7, 3]) {

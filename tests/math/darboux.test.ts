@@ -1,4 +1,4 @@
-/** The derivatives, signs and Darboux points behind lesson 5.7's figure, filed by accuracy category. */
+/** The derivatives, signs and Darboux points behind lesson 6.7's figure, filed by accuracy category. */
 
 import { describe, expect, it } from 'vitest';
 import { centralDiff, gridExtrema, relativeError } from '~/math/analysis';
@@ -21,7 +21,7 @@ describe('exact identities (the closed forms of f′ against an independent prob
     expect(worst).toBeLessThan(1e-6);
   });
 
-  it('x² sin(1/x): f′(0) = 0, because |f(h)/h| ≤ |h| (משפט 5.4.4)', () => {
+  it('x² sin(1/x): f′(0) = 0, because |f(h)/h| ≤ |h| (משפט 6.4.4)', () => {
     const P = PRESETS.x2sin;
     expect(P.df(0)).toBe(0);
     let worst = 0;
@@ -39,7 +39,7 @@ describe('exact identities (the closed forms of f′ against an independent prob
     }
   });
 
-  it('x³ − 12x: f′ = 3(x − 2)(x + 2) vanishes exactly at ±2 and decreases on [−2, 2], of length 4 (Q-5.7-decreasing)', () => {
+  it('x³ − 12x: f′ = 3(x − 2)(x + 2) vanishes exactly at ±2 and decreases on [−2, 2], of length 4 (Q-6.7-decreasing)', () => {
     expect(PRESETS.cubic12.df(2)).toBe(0);
     expect(PRESETS.cubic12.df(-2)).toBe(0);
     expect(signBetween('cubic12', -2, 2).sign).toBe('neg');
@@ -48,11 +48,11 @@ describe('exact identities (the closed forms of f′ against an independent prob
     expect(signBetween('cubic12', -3, 0.5).sign).toBe('mixed');
   });
 
-  it('x³ and ln(1 + x) − x + x²/2: f′ ≥ 0 vanishing only at 0, so strictly increasing (טענה 5.7.2 (ב))', () => {
+  it('x³ and ln(1 + x) − x + x²/2: f′ ≥ 0 vanishing only at 0, so strictly increasing (טענה 6.7.2 (ב))', () => {
     expect(signBetween('cube', -2, 2)).toEqual({ sign: 'pos-isolated', sampled: false, zeros: [0] });
     expect(signBetween('cube', 0, 2).sign).toBe('pos');
     expect(signBetween('ineq', 0, 3).sign).toBe('pos');
-    // the ranked proof Q-5.7-ineq-proof: g′(x) = 1/(1 + x) − 1 + x = x²/(1 + x)
+    // the ranked proof Q-6.7-ineq-proof: g′(x) = 1/(1 + x) − 1 + x = x²/(1 + x)
     let worst = 0;
     for (let x = 0.05; x < 3; x += 0.05) worst = Math.max(worst, relativeError(1 / (1 + x) - 1 + x, PRESETS.ineq.df(x)));
     expect(worst).toBeLessThan(1e-12);
@@ -113,7 +113,7 @@ describe('the lesson’s claims, recomputed', () => {
     expect(worst).toBeLessThan(1e-9);
   });
 
-  it('the inequalities of טענה 5.7.3 and example 3 hold on a grid of (0, 10] (evidence for the proofs)', () => {
+  it('the inequalities of טענה 6.7.3 and example 3 hold on a grid of (0, 10] (evidence for the proofs)', () => {
     const gaps = [
       (x: number) => Math.log1p(x) - (x - (x * x) / 2),
       (x: number) => x - Math.sin(x),

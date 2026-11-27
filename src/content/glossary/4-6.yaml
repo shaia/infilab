@@ -1,43 +1,27 @@
-# Terms first defined in lesson 4.6 (the exponential and the logarithm).
-- id: exponential-function
-  term: פונקציית המעריך
-  en: exponential function
-  symbol: 'e^x=\exp(x)'
+# Terms first defined in lesson 4.6.
+- id: one-sided-limit
+  term: גבול חד-צדדי
+  en: one-sided limit
+  symbol: '\lim_{x\to a^{+}} f(x)'
   definition: >-
-    $e^x$ לכל $x$ ממשי, עם $e$ משיעור 2.7, כשהחזקה הממשית היא זו של שיעור 1.7: הסופרמום של החזקות הרציונליות
-    $e^r$ עם $r\le x$. עולה ממש, רציפה, מקיימת $e^{x+y}=e^xe^y$, והתמונה שלה $(0,\infty)$ (משפט 4.6.3). ש-$e^x$
-    הוא גם הגבול של $\left(1+\frac xn\right)^n$ הוא משפט (4.6.8), לא הגדרה. באופן כללי, לכל בסיס $a>0$ הפונקציה
-    $a^x$ היא פונקציה מעריכית.
+    הגבול מימין, $\lim_{x\to a^+}f(x)=L$, פירושו שלכל $\varepsilon>0$ קיים $\delta>0$ כך ש-$a<x<a+\delta$ גורר
+    $|f(x)-L|<\varepsilon$; הגבול משמאל מוגדר עם $a-\delta<x<a$. הגבול הדו-צדדי קיים אם ורק אם שניהם קיימים
+    ושווים.
+  reject: [גבול חד צדדי]
   lesson: '4.6'
-- id: natural-logarithm
-  term: הלוגריתם הטבעי
-  en: natural logarithm
-  symbol: '\ln x'
+- id: limit-at-infinity
+  term: גבול באינסוף
+  en: limit at infinity
+  symbol: '\lim_{x\to\infty} f(x) = L'
   definition: >-
-    הפונקציה ההפוכה של $e^x$: לכל $y>0$, $\ln y$ הוא המספר היחיד $x$ עם $e^x=y$. מוגדרת ב-$(0,\infty)$, עולה
-    ממש, רציפה, ומקיימת $\ln(xy)=\ln x+\ln y$.
+    $\lim_{x\to\infty}f(x)=L$ פירושו שלכל $\varepsilon>0$ קיים $K$ כך שלכל $x>K$ מתקיים $|f(x)-L|<\varepsilon$.
+    הגבול ב-$-\infty$ מוגדר עם $x<K$ במקום $x>K$.
   lesson: '4.6'
-- id: logarithm
-  term: לוגריתם בבסיס a
-  en: logarithm to base a
-  symbol: '\log_a x'
+- id: infinite-limit
+  term: גבול אינסופי
+  en: infinite limit
+  symbol: '\lim_{x\to a} f(x) = \infty'
   definition: >-
-    לכל $a>0$ עם $a\ne1$: הפונקציה ההפוכה של $x\mapsto a^x$. לכל $y>0$, $\log_a y$ הוא המספר היחיד $x$ עם
-    $a^x=y$. מוגדר ב-$(0,\infty)$, ורציף שם. בבסיס $a=1$ אין לוגריתם, כי $1^x=1$ אינה חד-חד-ערכית.
-  lesson: '4.6'
-- id: power-function
-  term: פונקציית חזקה
-  en: power function
-  symbol: 'x^\alpha'
-  definition: >-
-    לכל $\alpha$ ממשי קבוע, הפונקציה $x\mapsto x^\alpha$ על $(0,\infty)$. לפי טענה 4.6.6 היא שווה ל-$e^{\alpha\ln x}$,
-    רציפה, עולה ממש כש-$\alpha>0$ ויורדת ממש כש-$\alpha<0$. יש ספרים שמגדירים אותה כ-$e^{\alpha\ln x}$; כאן זה משפט.
-  lesson: '4.6'
-- id: one-to-infinity-form
-  term: הצורה אחד בחזקת אינסוף
-  en: one to the power infinity form
-  symbol: '1^\infty'
-  definition: >-
-    גבול של $a_n^{b_n}$ כש-$a_n\to1$ ו-$b_n\to\infty$. זו צורה לא מוגדרת: $\left(1+\frac an\right)^n\to e^a$,
-    ו-$\left(1+\frac1n\right)^{n^2}\to\infty$. כותבים $a_n^{b_n}=e^{b_n\ln a_n}$ ומחשבים את גבול המעריך.
+    לכל $M$ קיים $\delta>0$ כך ש-$0<|x-a|<\delta$ גורר $f(x)>M$. גבול אינסופי אינו מספר: כש-$f(x)\to\infty$
+    אין ל-$f$ גבול סופי ב-$a$, וחשבון הגבולות הרגיל לא חל עליו.
   lesson: '4.6'

@@ -1,5 +1,5 @@
 /**
- * TailSup: lesson 6.1's figure, the tails of a sequence and its lim sup / lim inf (הגדרה 6.1.3, משפט 6.1.6). The terms
+ * TailSup: lesson 3.1's figure, the tails of a sequence and its lim sup / lim inf (הגדרה 3.1.3, משפט 3.1.6). The terms
  * aₙ, n = 1 … N, are points over n. A tail start n₀ (vertical line) splits them: the terms before it are faded, the
  * tail {a_k : k ≥ n₀} is drawn in full. The tail's supremum s_{n₀} and infimum i_{n₀} are horizontal lines (--eps,
  * solid and dashed) from n₀ to the right; the staircases n ↦ sₙ and n ↦ iₙ run across the window, thin; lim sup and
@@ -14,7 +14,7 @@
  * Use:   <Spread figure={TailSup} figureProps={{ preset: 'alt', presets: ['alt', 'sin3', 'pow', 'recip', 'alt-shift',
  *                                                'alt-frac'], N: 30, n0: 1, eps: 0.1, tasks: ['tail-sup', 'finite-above',
  *                                                'sup-vs-limsup'] }}>
- *        <Step fig="fig-6-1a" set={{ preset: 'alt', n0: 3, eps: 0.1, band: false }}>
+ *        <Step fig="fig-3-1a" set={{ preset: 'alt', n0: 3, eps: 0.1, band: false }}>
  *
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)
  *   preset    'alt' ((−1)ⁿ(1 + 1/n)) | 'sin3' (sin(nπ/3)) | 'pow' (n^((−1)ⁿ)) | 'recip' (1/n) | 'alt-shift'

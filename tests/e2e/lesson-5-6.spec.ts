@@ -3,7 +3,7 @@ import { freezeSteps, hydrated, inked, progress } from './helpers';
 
 const LESSON = '/lessons/5-6/';
 
-/** Set a range input as a student would: the value, then an input event. */
+/** Set a range input as a student would: the value, then an input event (the browser clamps it to [min, max]). */
 const slide = (s: Locator, v: number) =>
   s.evaluate((el: HTMLInputElement, value) => {
     el.value = String(value);
@@ -20,12 +20,12 @@ async function ready(page: Page, fig: string) {
   return f;
 }
 
-test.describe('lesson 5.6: the mean value theorem', () => {
-  test('all three figures draw, in LTR math space', async ({ page }) => {
+test.describe('lesson 5.6: the exponential and the logarithm', () => {
+  test('both figures draw, in LTR math space', async ({ page }) => {
     await page.goto(LESSON);
     const canvases = page.locator('.sim-stage canvas');
-    await expect(canvases).toHaveCount(3);
-    for (let i = 0; i < 3; i++) {
+    await expect(canvases).toHaveCount(2);
+    for (let i = 0; i < 2; i++) {
       const c = canvases.nth(i);
       await c.scrollIntoViewIfNeeded();
       await expect(c).toHaveCSS('direction', 'ltr');
@@ -33,81 +33,69 @@ test.describe('lesson 5.6: the mean value theorem', () => {
     }
   });
 
-  test('on x³ over [0, 2] the tangent is parallel to the chord at 2/√3 ≈ 1.155, not at the midpoint, and finding it ticks mvt-find', async ({ page }) => {
+  test('2^√2 from below: with Q = 5 the best is 7/5 (gap 0.02613), with Q = 20 it is 24/17 (gap 0.00452) and the task ticks', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-5-6a');
-    await expect(fig.locator('[data-readout="slope"]')).toContainText('4');
-    const c = fig.locator('input[type=range]').first();
-    await slide(c, 1);
-    await expect(fig.locator('[data-readout="verdict"]')).not.toContainText('נמצאה c');
-    await slide(c, 1.155);
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('נמצאה c');
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('מקביל');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-6a:mvt-find']).toBeTruthy();
+    await expect(fig.locator('[data-readout="sup"]')).toContainText('2.66514');
+    await expect(fig.locator('[data-readout="best"]')).toContainText('7/5');
+    await expect(fig.locator('[data-readout="best"]')).toContainText('0.02613');
+    const [, Q, cand] = [0, 1, 2].map((i) => fig.locator('input[type=range]').nth(i));
+    // the best power with Q = 5 is not close enough: no tick
+    await slide(cand, 1000);
+    await expect(fig.locator('[data-readout="cand"]')).toContainText('7/5');
+    expect((await progress(page))?.tasks?.['fig-5-6a:sup-approach']).toBeFalsy();
+    await slide(Q, 20);
+    await expect(fig.locator('[data-readout="best"]')).toContainText('24/17');
+    await slide(cand, 1000);
+    await expect(fig.locator('[data-readout="cand"]')).toContainText('24/17');
+    await expect(fig.locator('[data-readout="cand"]')).toContainText('0.00452');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-6a:sup-approach']).toBeTruthy();
   });
 
-  test('on |x| over [−1, 2] no c exists, the corner is not differentiable, and the sweep ticks mvt-abs', async ({ page }) => {
+  test('the mirror: t = 1.585 puts the mirror point over x = 3 and reads log₂3; base 1 has no logarithm', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-5-6a');
-    await fig.getByRole('button', { name: /\|x\|/ }).click();
-    const c = fig.locator('input[type=range]').first();
-    await slide(c, 0);
-    await expect(fig.locator('[data-readout="deriv"]')).toContainText('לא גזירה');
-    // one value in each fifth of (−1, 2)
-    for (const v of [-0.8, -0.1, 0.5, 1.1, 1.7]) {
-      await slide(c, v);
-      await expect(fig.locator('[data-readout="verdict"]')).not.toContainText('נמצאה c');
-    }
-    await expect(fig.locator('[data-readout="sweep"]')).toContainText('אין c כזו');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-6a:mvt-abs']).toBeTruthy();
+    await fig.getByRole('button', { name: 'המעריכית והלוגריתם' }).click();
+    const t = fig.locator('input[type=range]').first();
+    await slide(t, 1.585);
+    await expect(fig.locator('[data-readout="mirror"]')).toContainText('3.0001');
+    await expect(fig.locator('[data-readout="mirror"]')).toContainText('= 1.585');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-6a:mirror-log']).toBeTruthy();
+    // the base chips read "⁦a = 2⁩", "⁦a = 1/2⁩", "⁦a = 1⁩" (LTR isolates); pick exactly the last
+    await fig.locator('button.toggle').filter({ hasText: /^⁦?a = 1⁩?$/ }).click();
+    await expect(fig.locator('[data-readout="mirror"]')).toContainText('אין לוגריתם בבסיס 1');
   });
 
-  test('on ln(1 + x) the point c moves with b: c = b/ln(1 + b) − 1, found for two values of b ticks mvt-move', async ({ page }) => {
-    await page.goto(LESSON);
-    const fig = await ready(page, 'fig-5-6a');
-    await fig.getByRole('button', { name: /ln\(1 \+ x\)/ }).click();
-    const [c, b] = [fig.locator('input[type=range]').nth(0), fig.locator('input[type=range]').nth(1)];
-    // b = 1: c = 1/ln 2 − 1 ≈ 0.4427 (not the midpoint 0.5)
-    await slide(b, 1);
-    await slide(c, 0.5);
-    await expect(fig.locator('[data-readout="verdict"]')).not.toContainText('נמצאה c');
-    await slide(c, 0.443);
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('נמצאה c');
-    // b = 3: c = 3/ln 4 − 1 ≈ 1.1640
-    await slide(b, 3);
-    await slide(c, 1.164);
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('נמצאה c');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-6a:mvt-move']).toBeTruthy();
-  });
-
-  test("Cauchy's point for t², t³ on [1, 2] is 14/9, and finding it ticks cauchy-find", async ({ page }) => {
+  test('1^∞: a = 2, b = 1 gives the line e² ≈ 7.38906 and ticks the task; a = −3 is undefined up to n = 3', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-5-6b');
-    const c = fig.locator('input[type=range]').first();
-    // 3/2 is Lagrange's point for f = t² alone: not Cauchy's
-    await slide(c, 1.5);
-    await expect(fig.locator('[data-readout="verdict"]')).not.toContainText('נמצאה c');
-    await slide(c, 1.556);
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('נמצאה c');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-6b:cauchy-find']).toBeTruthy();
+    const [a, b] = [0, 1].map((i) => fig.locator('input[type=range]').nth(i));
+    await expect(fig.locator('[data-readout="limit"]')).toContainText('2.71828');
+    await slide(a, 2);
+    await expect(fig.locator('[data-readout="limit"]')).toContainText('7.38906');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-6b:one-inf']).toBeTruthy();
+    await slide(a, -3);
+    await slide(b, -1);
+    await expect(fig.locator('[data-readout="seq"]')).toContainText('n = 4');
+    await expect(fig.locator('[data-readout="limit"]')).toContainText('20.08554');
   });
 
-  test('a text step never ticks a task, even one that sets the figure to the answer', async ({ page }) => {
+  test('a text step never ticks a task', async ({ page }) => {
     await page.goto(LESSON);
-    // the step "lagrange-statement" sets x³ with c = 1.155: exactly the mvt-find answer
-    for (const step of await page.locator('.step[data-fig="fig-5-6a"], .step[data-fig="fig-5-6b"]').all()) {
-      await step.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(120);
+    for (const fig of ['fig-5-6a', 'fig-5-6b']) {
+      for (const step of await page.locator(`.step[data-fig="${fig}"]`).all()) {
+        await step.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(120);
+      }
     }
     await page.waitForTimeout(400);
     const tasks = (await progress(page))?.tasks ?? {};
-    expect(tasks['fig-5-6a:mvt-find']).toBeFalsy();
-    expect(tasks['fig-5-6b:cauchy-find']).toBeFalsy();
+    for (const t of ['fig-5-6a:sup-approach', 'fig-5-6a:mirror-log', 'fig-5-6b:one-inf']) expect(tasks[t]).toBeFalsy();
   });
 
   test('the Check has the six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-5.6-statement', 'Q-5.6-proof', 'Q-5.6-cauchy-c', 'Q-5.6-sqrt', 'Q-5.6-const-where', 'Q-5.6-deriv-limit']) {
+    for (const id of ['Q-5.6-def-sup', 'Q-5.6-monotone', 'Q-5.6-image', 'Q-5.6-ln-prop', 'Q-5.6-lim-e3', 'Q-5.6-lim-log']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-5-6-"]');

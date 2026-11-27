@@ -1,9 +1,8 @@
-# Lesson 7.2 — the Cauchy criterion for series, grouping terms.
+# Lesson 7.2 — L'Hôpital's rule.
 # Objectives (src/course.ts):
-#   OBJ-7.2-1  state the Cauchy criterion for series and use it to prove convergence or divergence
-#   OBJ-7.2-2  grouping a convergent series keeps the sum; grouping a divergent series can create convergence
-#   OBJ-7.2-3  tell apart: convergence of the series, terms tending to 0, bounded partial sums
-# Keys recomputed in screens/tools/recompute-ch7.py.
+#   OBJ-7.2-1  state and prove L'Hôpital's rule for 0/0, using Cauchy's mean value theorem
+#   OBJ-7.2-2  use it for ∞/∞ and for other forms after rewriting
+#   OBJ-7.2-3  recognise when the rule does not apply or does not help
 chapter: 7
 questions:
   - id: Q-7.2-statement
@@ -12,297 +11,372 @@ questions:
     qualitative: true
     level: basic
     prompt: >-
-      איזה מהניסוחים הבאים הוא קריטריון קושי לטור $\sum a_n$ (התנאי ששקול להתכנסות)?
+      $f(x),g(x)\to0$ כש-$x\to a$, וכל שאר ההנחות של כלל לופיטל מתקיימות. בגבול של איזה ביטוי הכלל מחליף את
+      הגבול של $\frac{f(x)}{g(x)}$?
     choices:
-      - text: 'לכל $\varepsilon>0$ קיים $N$ כך שלכל $m>n>N$ מתקיים $\left|a_{n+1}+\dots+a_m\right|<\varepsilon$'
+      - text: '$\frac{f''(x)}{g''(x)}$'
         correct: true
         feedback: >-
-          נכון. זה תנאי קושי (שיעור 2.10) לסדרת הסכומים החלקיים, כי $S_m-S_n=a_{n+1}+\dots+a_m$.
-      - text: 'לכל $\varepsilon>0$ קיים $N$ כך שלכל $n>N$ מתקיים $|a_{n+1}|<\varepsilon$'
+          נכון. גוזרים את המונה ואת המכנה כל אחד בנפרד, ומחשבים את הגבול של המנה שלהן.
+      - text: '$\left(\frac{f}{g}\right)''(x) = \frac{f''(x)g(x)-f(x)g''(x)}{g(x)^2}$'
         feedback: >-
-          זה רק $a_n\to0$, התנאי ההכרחי. הטור ההרמוני מקיים אותו ומתבדר: קושי שולט בסכומים של קטעים ארוכים, לא
-          באיבר בודד.
-        misconception: MC-c7-terms-to-zero-enough
-      - text: 'לכל $p\in\mathbb{N}$ קבוע, $a_{n+1}+\dots+a_{n+p}\to0$ כש-$n\to\infty$'
+          זו הנגזרת של המנה, ביטוי אחר לגמרי. עם $f(x)=x$, $g(x)=2x$: $\frac fg = \frac12$, ואילו
+          $\left(\frac fg\right)' = 0$.
+        misconception: MC-lhopital-quotient-rule
+      - text: '$\frac{f''(a)}{g''(a)}$'
         feedback: >-
-          כאן אורך הקטע קבוע. בטור ההרמוני $a_{n+1}+\dots+a_{n+p}\le\frac{p}{n+1}\to0$ לכל $p$, והטור מתבדר. קושי
-          דורש $N$ אחד שמתאים לכל האורכים יחד.
-        misconception: MC-cauchy-consecutive-terms
-      - text: 'קיים $\varepsilon>0$ כך שלכל $N$ יש $m>n>N$ עם $\left|a_{n+1}+\dots+a_m\right|<\varepsilon$'
-        feedback: >-
-          הכמתים הפוכים: זה מתקיים כמעט לכל טור (למשל לכל טור שאיבריו שואפים ל-$0$, עם $m=n+1$), ואינו מבטיח דבר.
-        misconception: MC-cauchy-consecutive-terms
+          הכלל מדבר על הגבול של מנת הנגזרות, לא על ערכן ב-$a$, שאולי בכלל אינו מוגדר.
+        misconception: MC-lhopital-needs-value-at-point
 
-  - id: Q-7.2-grandi
-    type: mc
-    objectives: [OBJ-7.2-2]
-    qualitative: true
-    level: basic
-    prompt: >-
-      $(1-1)+(1-1)+\dots=0$, ואילו $1+(-1+1)+(-1+1)+\dots=1$. מה נכון לגבי הטור $\sum_{n=1}^{\infty}(-1)^{n+1}$?
-    choices:
-      - text: 'הוא מתבדר; קיבוץ של טור מתבדר יכול לתת טורים מתכנסים עם סכומים שונים'
-        correct: true
-        feedback: >-
-          נכון. הסכומים החלקיים $1,0,1,0,\dots$ אינם מתכנסים, והאיברים אינם שואפים ל-$0$. כל קיבוץ בוחר תת-סדרה של
-          $S_n$, ולסדרה מתבדרת יכולות להיות תת-סדרות עם גבולות שונים.
-      - text: 'הסכום הוא $\frac12$, הממוצע של שתי התוצאות'
-        feedback: >-
-          לטור מתבדר אין סכום. $\frac12$ הוא הגבול של ממוצעי צ'זרו של $S_n$, וזה מושג אחר מהתכנסות.
-        misconception: MC-c7-divergent-has-sum
-      - text: 'הסכום הוא $0$: קיבוץ לא משנה את הסכום'
-        feedback: >-
-          קיבוץ לא משנה את הסכום של טור **מתכנס**. כאן הטור מתבדר, ושני קיבוצים שונים נותנים תוצאות שונות.
-        misconception: MC-c7-grouping-always-allowed
-      - text: 'הסכום הוא $1$, כי האיבר הראשון הוא $1$ וכל השאר מצטמצם'
-        feedback: >-
-          זה שוב קיבוץ מסוים, $1+(-1+1)+\dots$. קיבוץ אחר נותן $0$, ושום קיבוץ אינו "הנכון" כשהטור עצמו מתבדר.
-        misconception: MC-c7-grouping-always-allowed
-
-  - id: Q-7.2-three-notions
+  - id: Q-7.2-hyps
     type: multi
-    objectives: [OBJ-7.2-3]
-    qualitative: true
-    level: basic
-    prompt: >-
-      אילו מהגרירות הבאות נכונות לכל טור $\sum a_n$? סמנו את כולן.
-    choices:
-      - text: 'הטור מתכנס $\Rightarrow$ $a_n\to0$'
-        correct: true
-        feedback: >-
-          נכון: התנאי ההכרחי, $a_n=S_n-S_{n-1}$.
-      - text: 'הטור מתכנס $\Rightarrow$ הסכומים החלקיים חסומים'
-        correct: true
-        feedback: >-
-          נכון: סדרה מתכנסת חסומה (שיעור 2.3).
-      - text: '$a_n\to0$ $\Rightarrow$ הטור מתכנס'
-        feedback: >-
-          הטור ההרמוני: $\frac1n\to0$ והטור מתבדר.
-        misconception: MC-c7-terms-to-zero-enough
-      - text: 'הסכומים החלקיים חסומים $\Rightarrow$ הטור מתכנס'
-        feedback: >-
-          $\sum(-1)^n$: הסכומים החלקיים $-1,0,-1,0,\dots$ חסומים, והטור מתבדר. זה נכון רק לטור חיובי (שיעור 7.3).
-        misconception: MC-c7-bounded-partial-sums-converge
-      - text: 'הסכומים החלקיים חסומים $\Rightarrow$ $a_n\to0$'
-        feedback: >-
-          שוב $\sum(-1)^n$: הסכומים החלקיים חסומים והאיברים $\pm1$.
-        misconception: MC-c7-bounded-partial-sums-converge
-
-  - id: Q-7.2-fixed-p
-    type: twotier
     objectives: [OBJ-7.2-1]
     qualitative: true
     level: mid
     prompt: >-
-      נכון או לא נכון: אם לכל $p\in\mathbb{N}$ קבוע מתקיים $S_{n+p}-S_n\to0$ כש-$n\to\infty$, אז הטור מתכנס.
+      רוצים להסיק $\lim_{x\to a}\frac{f(x)}{g(x)} = L$ מכלל לופיטל במקרה של אפס חלקי אפס. אילו מהבאים הם
+      הנחות של הכלל? סמנו את כולם.
     choices:
-      - text: לא נכון
+      - text: '$\lim_{x\to a} f(x) = \lim_{x\to a} g(x) = 0$'
         correct: true
         feedback: >-
-          נכון. בתנאי קושי אורך הקטע $m-n$ יכול לגדול עם $n$.
-      - text: נכון
-        feedback: >-
-          הטור ההרמוני: $S_{n+p}-S_n\le\frac{p}{n+1}\to0$ לכל $p$ קבוע, והטור מתבדר.
-        misconception: MC-cauchy-consecutive-terms
-    reasons:
-      - text: 'בטור ההרמוני $S_{n+p}-S_n\le\frac{p}{n+1}\to0$ לכל $p$, אבל $S_{2n}-S_n\ge\frac12$: הקטע באורך $n$ לא קטן'
+          נכון. זו הצורה אפס חלקי אפס. בלעדיה הכלל נותן תשובות שגויות.
+      - text: '$f$ ו-$g$ גזירות בסביבה מנוקבת של $a$'
         correct: true
         feedback: >-
-          בדיוק. לכל $N$ הזוג $m=2n$, $n>N$ מפר את תנאי קושי עם $\varepsilon=\frac12$.
-      - text: 'התנאי לכל $p$ הוא אותו דבר כמו התנאי לכל $m>n$, כי כל $m$ הוא $n+p$ עבור $p$ כלשהו'
+          נכון. צריך נגזרות כדי לכתוב את $\frac{f'}{g'}$, ואת משפט קושי מפעילים על קטעים שקצה אחד שלהם $a$.
+      - text: '$g''(x)\ne0$ לכל $x$ בסביבה מנוקבת של $a$'
+        correct: true
         feedback: >-
-          ההבדל בסדר הכמתים: "לכל $p$ קיים $N$" מאפשר ל-$N$ לגדול עם $p$; קושי דורש "קיים $N$ לכל $p$". בטור
-          ההרמוני אין $N$ אחד כזה.
-        misconception: MC-cauchy-consecutive-terms
+          נכון. בלי זה מנת הנגזרות אינה מוגדרת, ובהוכחה זה גם מבטיח (דרך רול) ש-$g(x)\ne0$ ליד $a$.
+      - text: '$\lim_{x\to a}\frac{f''(x)}{g''(x)} = L$ קיים (סופי או אינסופי)'
+        correct: true
+        feedback: >-
+          נכון. זו ההנחה המרכזית: הכלל מעביר את הגבול ממנת הנגזרות למנת הפונקציות.
+      - text: '$f(a)=g(a)=0$, ו-$f,g$ גזירות ב-$a$'
+        feedback: >-
+          הכלל עוסק בגבול, ולכן הערכים ב-$a$ לא משנים דבר. בהוכחה מגדירים מחדש $f(a)=g(a)=0$, וזה מותר
+          בדיוק משום שהגבול לא תלוי בהם.
+        misconception: MC-lhopital-needs-value-at-point
+      - text: '$f''$ ו-$g''$ רציפות ב-$a$'
+        feedback: >-
+          לא נדרש. ההוכחה משתמשת רק בגבול של $\frac{f'}{g'}$, לא ברציפות של הנגזרות ולא בערכים שלהן ב-$a$.
+        misconception: MC-lhopital-needs-value-at-point
+      - text: '$\lim_{x\to a}\frac{f(x)}{g(x)}$ קיים'
+        feedback: >-
+          זו המסקנה, לא הנחה. הכלל מוכיח שגבול המנה קיים.
+        misconception: MC-lhopital-circular
 
-  - id: Q-7.2-harmonic-eps
+  - id: Q-7.2-proof
+    type: rank
+    objectives: [OBJ-7.2-1]
+    level: exam
+    prompt: >-
+      הוכחת כלל לופיטל לגבול חד-צדדי מימין: $f,g$ גזירות ב-$(a,a+r)$, $g'\ne0$ שם,
+      $f(x),g(x)\to0$ ו-$\frac{f'(x)}{g'(x)}\to L$ כש-$x\to a^+$. צריך להראות ש-$\frac{f(x)}{g(x)}\to L$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: extend
+        label: 'מגדירים $f(a)=g(a)=0$. כעת $f,g$ רציפות בכל קטע $[a,x]$ עם $a<x<a+r$, וגזירות בפנים שלו.'
+      - id: rolle
+        label: '$g(x)\ne0$ לכל $x\in(a,a+r)$: אחרת, לפי רול ב-$[a,x]$, הייתה נקודה שבה $g''=0$.'
+      - id: cauchy
+        label: 'לפי משפט קושי ב-$[a,x]$ יש $c_x\in(a,x)$ עם $\frac{f(x)}{g(x)} = \frac{f(x)-f(a)}{g(x)-g(a)} = \frac{f''(c_x)}{g''(c_x)}$.'
+      - id: eps
+        label: 'יהי $\varepsilon>0$. מההנחה יש $\eta>0$ כך ש-$\left|\frac{f''(t)}{g''(t)}-L\right|<\varepsilon$ לכל $t\in(a,a+\eta)$, ובפרט בכל נקודה $c_x$ של השוויון הקודם עם $x<a+\eta$.'
+      - id: conclude
+        label: 'לכן לכל $x\in(a,a+\eta)$, כיוון ש-$c_x\in(a,x)\subset(a,a+\eta)$, מתקיים $\left|\frac{f(x)}{g(x)}-L\right|=\left|\frac{f''(c_x)}{g''(c_x)}-L\right|<\varepsilon$.'
+    order: [extend, rolle, cauchy, eps, conclude]
+    correctFeedback: >-
+      נכון. כל הנחה נכנסת פעם אחת: הגבולות $0$ מאפשרים להגדיר את $f(a),g(a)$ ברציפות, $g'\ne0$ נותן
+      $g(x)\ne0$ ואת משפט קושי, וגבול מנת הנגזרות נותן את ה-$\eta$.
+    wrongFeedback: >-
+      כל שלב משתמש בקודם לו. רול על $[a,x]$ צריך רציפות בקצה $a$, ולכן קודם ההרחבה. השוויון של קושי מחלק
+      ב-$g(x)$, ולכן קודם צריך את $g(x)\ne0$ מרול. בחירת $\eta$ מופעלת על הנקודות $c_x$ שמשפט קושי סיפק,
+      ולכן היא באה אחריו. והמסקנה משתמשת גם בשוויון וגם ב-$\eta$, ולכן היא אחרונה.
+
+  - id: Q-7.2-cx
+    type: mc
+    objectives: [OBJ-7.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בהוכחת כלל לופיטל מקבלים $\frac{f(x)}{g(x)} = \frac{f'(c_x)}{g'(c_x)}$ עם $c_x\in(a,x)$. למה מזה נובע
+      ש-$\frac{f(x)}{g(x)}\to L$ כש-$x\to a^+$?
+    choices:
+      - text: 'כי לכל $\varepsilon$ יש $\eta$ כך שמנת הנגזרות קרובה ל-$L$ בכל $(a,a+\eta)$, ו-$c_x$ נמצאת שם לכל $x<a+\eta$'
+        correct: true
+        feedback: >-
+          נכון. לא צריך לדעת על $c_x$ דבר מלבד $a<c_x<x$: ההגדרה של גבול מנת הנגזרות שולטת בכל נקודה בקטע.
+      - text: 'כי $c_x$ היא האמצע $\frac{a+x}{2}$, ולכן $c_x\to a$'
+        feedback: >-
+          משפט קושי לא אומר איפה $c_x$, רק שהיא בקטע. והמיקום המדויק לא נחוץ: מספיק $a<c_x<x$.
+        misconception: MC-mvt-c-midpoint
+      - text: 'כי $f''$ ו-$g''$ רציפות ב-$a$, ולכן $\frac{f''(c_x)}{g''(c_x)}\to\frac{f''(a)}{g''(a)}$'
+        feedback: >-
+          הנגזרות לא חייבות להיות מוגדרות ב-$a$, ובוודאי לא רציפות שם. ההוכחה משתמשת רק בגבול של מנת הנגזרות.
+        misconception: MC-lhopital-needs-value-at-point
+
+  - id: Q-7.2-cos
     type: numeric
     objectives: [OBJ-7.2-1]
     level: mid
     prompt: >-
-      בטור ההרמוני נסמן $d_n=S_{2n}-S_n=\frac1{n+1}+\dots+\frac1{2n}$. ידוע ש-$d_{n+1}-d_n=\frac{1}{2(n+1)(2n+1)}>0$. מהו
-      המספר הגדול ביותר $\varepsilon_0$ כך ש-$d_n\ge\varepsilon_0$ לכל $n\in\mathbb{N}$? תשובה מדויקת.
+      חשבו את $\lim_{x\to0}\frac{1-\cos x}{x^2}$.
     answer: 0.5
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $\frac12$. הסדרה $d_n$ עולה, ולכן הערך הקטן שלה הוא $d_1=\frac12$. עם $\varepsilon_0=\frac12$ הזוג
-      $m=2n$ מפר את תנאי קושי לכל $N$.
+      נכון, $\frac12$. אפס חלקי אפס; אחרי גזירה $\frac{\sin x}{2x}$, שוב אפס חלקי אפס, ואחרי גזירה נוספת
+      $\frac{\cos x}{2}\to\frac12$. (או בלי לופיטל: $\frac{\sin x}{2x}\to\frac12$ מהגבול של שיעור 4.5.) שימו לב:
+      זה חישוב נכון, אבל לא הוכחה של הגבול. ההוכחה של הנגזרות של סינוס וקוסינוס (טענה 6.1.4) השתמשה בגבול הזה עצמו,
+      ולכן ההוכחה שלו היא זו של מסקנה 4.5.11 (ג), בלי נגזרות (טענה 7.2.5 (ד)).
     wrongFeedback: >-
-      סדרה עולה מקבלת את הערך הקטן ביותר שלה באיבר הראשון. חשבו את $d_1$.
+      בדקו שהצורה אפס חלקי אפס, גזרו את המונה ואת המכנה בנפרד, ובדקו שוב את הצורה לפני כל הפעלה נוספת.
     commonWrong:
       - value: 1
         feedback: >-
-          $1=a_1=S_1$. אבל $d_1=S_2-S_1=a_2=\frac12$: הקטע מתחיל אחרי $S_n$.
+          הנגזרת של $x^2$ היא $2x$, לא $x$. אחרי ההפעלה הראשונה המנה היא $\frac{\sin x}{2x}$.
+      - value: -0.5
+        feedback: >-
+          הנגזרת של $1-\cos x$ היא $+\sin x$: הנגזרת של $\cos x$ היא $-\sin x$, ויש מינוס לפניה.
 
-  - id: Q-7.2-cauchy-proof
-    type: rank
-    objectives: [OBJ-7.2-1]
+  - id: Q-7.2-logexp
+    type: numeric
+    objectives: [OBJ-7.2-2]
+    level: basic
+    prompt: >-
+      חשבו את $\lim_{x\to\infty}\frac{\ln\left(1+e^{2x}\right)}{x}$.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. אינסוף חלקי אינסוף, ומנת הנגזרות היא $\frac{2e^{2x}}{1+e^{2x}} = \frac{2}{e^{-2x}+1}\to 2$.
+    wrongFeedback: >-
+      גזרו את $\ln\left(1+e^{2x}\right)$ בכלל השרשרת (פעמיים), ואחרי זה חלקו מונה ומכנה ב-$e^{2x}$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          הנגזרת של $e^{2x}$ היא $2e^{2x}$: שכחתם את הגורם $2$ של השרשרת הפנימית.
+      - value: 0
+        feedback: >-
+          הנגזרת של $\ln(1+u)$ היא $\frac{u'}{1+u}$, לא $\frac{1}{1+u}$. בלי $u' = 2e^{2x}$ במונה מקבלים אפס.
+
+  - id: Q-7.2-xlnx
+    type: mc
+    objectives: [OBJ-7.2-2, OBJ-7.2-3]
+    qualitative: true
     level: mid
     prompt: >-
-      תהי $(\sigma_n)$ סדרה כלשהי של סימנים, $\sigma_n\in\{1,-1\}$. הוכחה בעזרת קריטריון קושי שהטור $\sum_{n=1}^{\infty}\frac{\sigma_n}{2^n}$ מתכנס.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: eps
-        label: 'יהי $\varepsilon>0$.'
-      - id: choose
-        label: 'נבחר $N$ כך ש-$\frac1{2^N}<\varepsilon$ (קיים, כי $\frac1{2^N}\to0$).'
-      - id: tri
-        label: 'לכל $m>n>N$, לפי אי-שוויון המשולש: $\left|\sum_{k=n+1}^{m}\frac{\sigma_k}{2^k}\right|\le\sum_{k=n+1}^{m}\frac1{2^k}$.'
-      - id: geo
-        label: '$\sum_{k=n+1}^{m}\frac1{2^k}=\frac1{2^n}-\frac1{2^m}<\frac1{2^n}<\frac1{2^N}<\varepsilon$.'
-      - id: done
-        label: 'הטור מקיים את קריטריון קושי, ולכן מתכנס.'
-    order: [eps, choose, tri, geo, done]
-    correctFeedback: >-
-      נכון. שימו לב שלא היינו צריכים לדעת מהו הסכום, והוא אכן תלוי בבחירת הסימנים: זה כל היתרון של קריטריון קושי.
-    wrongFeedback: >-
-      הוכחת תנאי קושי בנויה כמו הוכחת גבול: בוחרים $\varepsilon$, מוצאים $N$, ורק אז בודקים כל זוג $m>n>N$.
+      רוצים לחשב את $\lim_{x\to0^+} \sqrt x\,\ln x$, צורה של אפס כפול מינוס אינסוף. איזו דרך מגיעה לתשובה
+      בהפעלה אחת של כלל לופיטל?
+    choices:
+      - text: 'כותבים $\frac{\ln x}{x^{-1/2}}$, אינסוף חלקי אינסוף; מנת הנגזרות $\frac{1/x}{-\frac12x^{-3/2}} = -2\sqrt x\to 0$'
+        correct: true
+        feedback: >-
+          נכון, הגבול $0$. המכנה $g(x)=x^{-1/2}\to\infty$ ו-$g'(x)=-\frac12x^{-3/2}\ne0$, ולכן משפט 7.2.3 חל.
+          בהעברה למנה כדאי להשאיר במונה את הגורם שהנגזרת שלו פשוטה יותר, כאן $\ln x$.
+      - text: 'כותבים $\frac{\sqrt x}{1/\ln x}$, אפס חלקי אפס, ומפעילים את הכלל'
+        feedback: >-
+          הצורה נכונה, אבל הנגזרת של $\frac1{\ln x}$ היא $-\frac{1}{x\ln^2 x}$, ומנת הנגזרות היא
+          $-\frac12\sqrt x\,\ln^2 x$: גבול קשה יותר מהמקורי. העברה חוקית יכולה לא לעזור.
+        misconception: MC-lhopital-always-helps
+      - text: 'גוזרים כל גורם: $(\sqrt x)''\cdot(\ln x)'' = \frac{1}{2x\sqrt x}\to\infty$'
+        feedback: >-
+          הכלל חל על מנה של שתי פונקציות ששתיהן שואפות לאפס או לאינסוף, לא על מכפלה. קודם מעבירים למנה.
+        misconception: MC-lhopital-no-indeterminate
+      - text: 'אין צורך לחשב: אפס כפול אינסוף הוא אפס'
+        feedback: >-
+          התשובה כאן אכן $0$, אבל אפס כפול אינסוף היא צורה לא מוגדרת: $\sqrt x\cdot\frac{1}{\sqrt x} = 1$,
+          ו-$\sqrt x\cdot\frac{1}{x}\to\infty$ כש-$x\to0^+$.
+        misconception: MC-indeterminate-form-value
 
-  - id: Q-7.2-grouping-proof
-    type: rank
+  - id: Q-7.2-one-inf
+    type: numeric
     objectives: [OBJ-7.2-2]
     level: mid
     prompt: >-
-      הוכחה שקיבוץ איברים של טור מתכנס לא משנה את הסכום. הטור המקובץ הוא
-      $(a_1+\dots+a_{n_1})+(a_{n_1+1}+\dots+a_{n_2})+\dots$ עם $n_1<n_2<\dots$.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: given
-        label: 'נניח ש-$S_n=a_1+\dots+a_n\to S$.'
-      - id: partial
-        label: 'הסכום החלקי ה-$k$-י של הטור המקובץ הוא $T_k=S_{n_k}$.'
-      - id: sub
-        label: '$(n_k)$ עולה ממש, ולכן $(S_{n_k})$ היא תת-סדרה של $(S_n)$.'
-      - id: limit
-        label: 'תת-סדרה של סדרה מתכנסת מתכנסת לאותו גבול (שיעור 2.9), ולכן $T_k\to S$.'
-    order: [given, partial, sub, limit]
+      חשבו את $\lim_{x\to0}\left(1+3x\right)^{1/x}$ (עד שלוש ספרות אחרי הנקודה).
+    answer: 20.085537
+    tolerance: 0.001
     correctFeedback: >-
-      נכון. ההוכחה גם מראה למה הכיוון ההפוך נכשל: מהתכנסות של תת-סדרה אחת אי אפשר להסיק את התכנסות כל הסדרה.
+      נכון, $e^3\approx 20.086$. כותבים $\left(1+3x\right)^{1/x} = e^{\ln(1+3x)/x}$ (כש-$x>-\frac13$, $x\ne0$).
+      המעריך הוא אפס חלקי אפס, ולפי לופיטל $\frac{3/(1+3x)}{1}\to 3$. האקספוננט רציף, ולכן הגבול $e^3$.
     wrongFeedback: >-
-      מה הם הסכומים החלקיים של הטור המקובץ, במונחים של $S_n$? מכאן ההוכחה היא משפט על תת-סדרות.
+      זו צורה של אחד בחזקת אינסוף. כתבו את הביטוי כ-$e$ בחזקת לוגריתם, חשבו את הגבול של המעריך, ורק אז
+      הפעילו את האקספוננט.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          אחד בחזקת אינסוף היא צורה לא מוגדרת. הבסיס שואף ל-$1$, אבל המעריך גדל מהר מספיק כדי לשנות את התוצאה.
+        misconception: MC-one-power-infinity-is-one
+      - value: 3
+        feedback: >-
+          $3$ הוא הגבול של המעריך $\frac{\ln(1+3x)}{x}$. הגבול המבוקש הוא $e^3$.
+      - value: 2.718282
+        feedback: >-
+          זה $e$, הגבול של $(1+x)^{1/x}$. הנגזרת של $\ln(1+3x)$ היא $\frac{3}{1+3x}$: שכחתם את ה-$3$ של כלל
+          השרשרת.
 
-  - id: Q-7.2-ungroup
-    type: twotier
+  - id: Q-7.2-inf-minus
+    type: numeric
+    objectives: [OBJ-7.2-2]
+    level: exam
+    prompt: >-
+      חשבו את $\lim_{x\to0}\left(\frac{1}{x\sin x}-\frac{1}{x^2}\right)$ (עד שלוש ספרות אחרי הנקודה).
+    answer: 0.166667
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac16$. במכנה משותף, בסביבה המנוקבת $0<|x|<\frac\pi2$: $\frac{x-\sin x}{x^2\sin x}$, אפס חלקי
+      אפס. המכנה $g(x)=x^2\sin x$ ו-$g'(x)=x\,(2\sin x+x\cos x)\ne0$ שם, כי $x$ ו-$2\sin x+x\cos x$ באותו
+      סימן. מנת הנגזרות:
+
+      $$\frac{1-\cos x}{x\,(2\sin x+x\cos x)}=\frac{1-\cos x}{x^2}\cdot\frac{1}{2\cdot\frac{\sin x}{x}+\cos x}\to\frac12\cdot\frac13=\frac16$$
+
+      לפי מסקנה 4.5.11 (ג) ומשפט 4.5.9. הפעלה אחת של הכלל ואלגברה; אין צורך בהפעלה שנייה.
+    wrongFeedback: >-
+      אינסוף פחות אינסוף אינה צורה שהכלל חל עליה. העבירו למכנה משותף, בדקו שהתקבל אפס חלקי אפס ושהנגזרת
+      של המכנה אינה מתאפסת ליד $0$, ואחרי הפעלה אחת פרקו את מנת הנגזרות לגורמים שהגבולות שלהם ידועים.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          אינסוף פחות אינסוף אינו אפס: שני המחוברים גדלים, וההפרש ביניהם יכול לשאוף לכל דבר.
+        misconception: MC-indeterminate-form-value
+      - value: -0.166667
+        feedback: >-
+          הסימן הפוך: חישבתם את $\frac1{x^2}-\frac1{x\sin x}$. המונה במכנה המשותף הוא $x-\sin x$, ולא
+          $\sin x-x$.
+      - value: 0.5
+        feedback: >-
+          בנגזרת של המכנה חסר מחובר: לפי כלל המכפלה $(x^2\sin x)'=2x\sin x+x^2\cos x$. עם $x^2\cos x$ בלבד
+          מקבלים $\frac{1-\cos x}{x^2\cos x}\to\frac12$.
+
+  - id: Q-7.2-sequence
+    type: mc
     objectives: [OBJ-7.2-2]
     qualitative: true
     level: mid
     prompt: >-
-      ידוע שהטור המקובץ $\sum_{k=1}^{\infty}(a_{2k-1}+a_{2k})$ מתכנס ל-$S$, וש-$a_n\to0$. נכון או לא נכון: $\sum a_n$
-      מתכנס ל-$S$.
+      איך מחשבים נכון את $\lim_{n\to\infty}\frac{\ln n}{n}$ בעזרת כלל לופיטל?
     choices:
-      - text: נכון
+      - text: 'מחשבים $\lim_{x\to\infty}\frac{\ln x}{x} = \lim_{x\to\infty}\frac{1/x}{1} = 0$, ולפי היינה גם הסדרה שואפת ל-$0$'
         correct: true
         feedback: >-
-          נכון. ההנחה $a_n\to0$ היא בדיוק מה שמאפשר לפתוח את הסוגריים כשבכל סוגריים שני איברים.
-      - text: לא נכון
+          נכון. לפי היינה באינסוף (טענה 4.6.5 (א)), אם $f(x)\to L$ כש-$x\to\infty$, אז $f(x_n)\to L$ לכל סדרה
+          $x_n\to\infty$, ובפרט לסדרה $x_n = n$.
+      - text: 'גוזרים לפי $n$: $\frac{(\ln n)''}{(n)''} = \frac1n \to 0$'
         feedback: >-
-          בלי $a_n\to0$ זה נכשל ($1-1+1-1\dots$), אבל כאן נתון ש-$a_n\to0$, והסכומים החלקיים האי-זוגיים לא יכולים
-          להתרחק מהזוגיים.
-        misconception: MC-c7-grouping-always-allowed
-    reasons:
-      - text: '$S_{2k}\to S$ נתון, ו-$S_{2k-1}=S_{2k}-a_{2k}\to S-0$; כששתי התת-סדרות (הזוגית והאי-זוגית) שואפות ל-$S$, גם $S_n\to S$'
-        correct: true
+          התשובה נכונה, אבל לסדרה אין נגזרת לפי $n$: היא מוגדרת רק על הטבעיים. החישוב הזה נכון רק דרך
+          הפונקציה $\frac{\ln x}{x}$ והיינה.
+        misconception: MC-lhopital-differentiate-sequence
+      - text: 'הגבול $1$, כי מונה ומכנה שואפים שניהם לאינסוף'
         feedback: >-
-          בדיוק. אם הזוגיים והאי-זוגיים של סדרה שואפים לאותו גבול, כל הסדרה שואפת אליו: לכל $\varepsilon$ לוקחים
-          את המקסימום של שני ה-$N$-ים.
-      - text: 'קיבוץ ופתיחת סוגריים לא משנים אף פעם את הסכום'
-        feedback: >-
-          פתיחת סוגריים יכולה לשנות הכול: $(1-1)+(1-1)+\dots$ מתכנס, והטור בלי הסוגריים מתבדר. כאן זה עובד רק בזכות
-          $a_n\to0$.
-        misconception: MC-c7-grouping-always-allowed
+          אינסוף חלקי אינסוף היא צורה לא מוגדרת, לא $1$. כאן הלוגריתם גדל הרבה יותר לאט מ-$n$.
+        misconception: MC-indeterminate-form-value
 
-  - id: Q-7.2-group-value
-    type: numeric
-    objectives: [OBJ-7.2-2, OBJ-7.2-3]
+  - id: Q-7.2-no-f-hyp
+    type: mc
+    objectives: [OBJ-7.2-2]
+    qualitative: true
     level: mid
     prompt: >-
-      חשבו את סכום הטור $1-\frac12+\frac12-\frac13+\frac13-\frac14+\dots$, כלומר $a_{2k-1}=\frac1k$ ו-$a_{2k}=-\frac1{k+1}$.
-      תשובה מדויקת.
-    answer: 1
+      תהי $f$ גזירה בקרן $(1,\infty)$, עם $f'(x)\to0$ כש-$x\to\infty$. על $f(x)$ עצמה לא ידוע דבר: אולי היא
+      שואפת לאינסוף, אולי היא מתנודדת. מה נכון לגבי $\lim_{x\to\infty}\frac{f(x)}{x}$?
+    choices:
+      - text: 'הגבול $0$, לפי משפט 7.2.3 עם $g(x)=x$'
+        correct: true
+        feedback: >-
+          נכון. $|g(x)|=x\to\infty$, $g'=1\ne0$, ו-$\frac{f'(x)}{g'(x)}=f'(x)\to0$. משפט 7.2.3 אינו מניח דבר על
+          המונה, ולכן אין צורך לדעת איך $f$ מתנהגת.
+      - text: 'אי אפשר להפעיל את משפט 7.2.3: באינסוף חלקי אינסוף גם המונה חייב לשאוף לאינסוף'
+        feedback: >-
+          משפט 7.2.3 מניח רק $|g|\to\infty$, $g'\ne0$ וגבול של $\frac{f'}{g'}$. דוגמה: $f(x)=\sin\sqrt x$
+          אינה שואפת לשום דבר, $f'(x)=\frac{\cos\sqrt x}{2\sqrt x}\to0$, ואכן $\frac{f(x)}{x}\to0$.
+        misconception: MC-lhopital-numerator-must-diverge
+      - text: 'אין בהכרח גבול: אם $f$ מתנודדת, גם $\frac{f(x)}{x}$ מתנודדת'
+        feedback: >-
+          התנודות של $f$ קטנות ביחס ל-$x$, וזה בדיוק מה שהמשפט מבטיח. עם $f(x)=\sin\sqrt x$,
+          $\left|\frac{f(x)}{x}\right|\le\frac1x\to0$. המשפט לא צריך שום דבר על $f(x)$, רק על $f'(x)$.
+        misconception: MC-lhopital-numerator-must-diverge
+      - text: 'הגבול $0$ רק אם $f$ חסומה, כי אז חסומה חלקי $x$ שואפת ל-$0$'
+        feedback: >-
+          חסומה חלקי $x$ אכן שואפת ל-$0$, אבל $f$ לא חייבת להיות חסומה: $f(x)=\sqrt x$ מקיימת
+          $f'(x)=\frac{1}{2\sqrt x}\to0$ ואינה חסומה, ובכל זאת $\frac{f(x)}{x}=\frac{1}{\sqrt x}\to0$. משפט
+          7.2.3 נותן $0$ בלי שום הנחה על $f$.
+        misconception: MC-lhopital-numerator-must-diverge
+
+  - id: Q-7.2-converse
+    type: twotier
+    objectives: [OBJ-7.2-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      סטודנט חישב את $\lim_{x\to\infty}\frac{x+\cos x}{x}$ כך: "אינסוף חלקי אינסוף; מנת הנגזרות $1-\sin x$
+      אינה מתכנסת, ולכן הגבול אינו קיים". האם המסקנה נכונה?
+    choices:
+      - text: לא, הגבול קיים ושווה ל-$1$
+        correct: true
+        feedback: >-
+          נכון. לכל $x>0$, $\frac{x+\cos x}{x} = 1+\frac{\cos x}{x}$, ו-$\left|\frac{\cos x}{x}\right|\le\frac1x\to0$.
+          ואכן מנת הנגזרות אינה מתכנסת: $1-\sin x$ שווה ל-$0$ בנקודות $\frac\pi2+2\pi n$ ול-$2$ בנקודות
+          $\frac{3\pi}2+2\pi n$.
+      - text: כן, הגבול אינו קיים
+        feedback: >-
+          $1+\frac{\cos x}{x}\to1$: אפס כפול חסומה (באינסוף, טענה 4.6.5 (ג)). הכלל לא הוכיח שהגבול לא קיים.
+        misconception: MC-lhopital-converse
+    reasons:
+      - text: 'הכלל אומר "אם גבול מנת הנגזרות קיים אז..."; כשהוא לא קיים, הכלל לא אומר דבר'
+        correct: true
+        feedback: >-
+          בדיוק. ההנחה "גבול מנת הנגזרות קיים" לא מתקיימת, ולכן הכלל לא חל, בשום כיוון. מחשבים בדרך אחרת.
+      - text: 'הסטודנט היה צריך לגזור פעם נוספת'
+        feedback: >-
+          מנת הנגזרות $\frac{1-\sin x}{1}$ אינה צורה לא מוגדרת, ולכן אין מה לגזור שוב; וגזירה נוספת נותנת
+          $-\cos x$, שגם הוא לא מתכנס.
+        misconception: MC-lhopital-always-helps
+      - text: 'הכלל לא חל כי הצורה אינה אינסוף חלקי אינסוף'
+        feedback: >-
+          הצורה כן אינסוף חלקי אינסוף: $x+\cos x\ge x-1\to\infty$. מה שנכשל הוא ההנחה על גבול מנת הנגזרות.
+        misconception: MC-lhopital-no-indeterminate
+
+  - id: Q-7.2-not-indet
+    type: numeric
+    objectives: [OBJ-7.2-3]
+    level: basic
+    prompt: >-
+      חשבו את $\lim_{x\to1}\frac{x^2+1}{x+2}$.
+    answer: 0.666667
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $S_{2k}=1-\frac1{k+1}\to1$ ו-$S_{2k-1}=S_{2k}+\frac{1}{k+1}=1$, ולכן $S_n\to1$. כאן מותר לפתוח את
-      הסוגריים של הקיבוץ $\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\dots$ כי $a_n\to0$.
+      נכון, $\frac23$. המנה רציפה ב-$1$ (המכנה $3\ne0$, מסקנה 4.5.2), ולכן מציבים: $\frac{1+1}{1+2} = \frac23$.
     wrongFeedback: >-
-      חשבו את הסכומים החלקיים הזוגיים ואת האי-זוגיים בנפרד. אם שניהם שואפים לאותו מספר, זה הסכום.
+      לפני כל שימוש בכלל לופיטל בודקים את הצורה. כאן המונה שואף ל-$2$ והמכנה ל-$3$: אין כאן צורה לא מוגדרת,
+      ומציבים.
     commonWrong:
-      - value: 0
+      - value: 2
         feedback: >-
-          לא הכול מצטמצם: $\frac12-\frac12$ מצטמצמים, אבל האיבר הראשון $1$ נשאר, והאחרון, $-\frac1{k+1}$, שואף
-          ל-$0$.
-        misconception: MC-c7-telescoping-cancel-all
+          $2 = \lim\frac{2x}{1}$ היא מנת הנגזרות, אבל הכלל לא חל: הצורה אינה אפס חלקי אפס ולא אינסוף חלקי
+          אינסוף.
+        misconception: MC-lhopital-no-indeterminate
 
-  - id: Q-7.2-bounded-zero-diverge
+  - id: Q-7.2-cycle
     type: mc
     objectives: [OBJ-7.2-3]
     qualitative: true
     level: mid
     prompt: >-
-      איזה מהטורים הבאים הוא דוגמה לטור שהסכומים החלקיים שלו חסומים, האיברים שלו שואפים ל-$0$, והוא מתבדר?
+      מפעילים את כלל לופיטל על $\lim_{x\to\infty}\frac{\sqrt{9x^2+1}}{x}$ ומקבלים
+      $\frac{9x/\sqrt{9x^2+1}}{1} = \frac{9x}{\sqrt{9x^2+1}}$. הפעלה נוספת, על הזוג $9x$ ו-$\sqrt{9x^2+1}$, מחזירה
+      $\frac{9}{9x/\sqrt{9x^2+1}}=\frac{\sqrt{9x^2+1}}{x}$. מה נכון?
     choices:
-      - text: '$1-1+\frac12+\frac12-\frac12-\frac12+\frac13+\frac13+\frac13-\frac13-\frac13-\frac13+\dots$'
+      - text: 'הכלל לא עוזר כאן; מחלקים ב-$x$ ומקבלים $\sqrt{9+\frac{1}{x^2}}\to3$'
         correct: true
         feedback: >-
-          נכון. בבלוק ה-$k$ יש $k$ איברים $\frac1k$ ואחריהם $k$ איברים $-\frac1k$: הסכומים החלקיים עולים ל-$1$ ויורדים
-          ל-$0$ בכל בלוק, ולכן חסומים ואינם מתכנסים, והאיברים $\pm\frac1k\to0$.
-      - text: '$\sum_{n=1}^{\infty}(-1)^n$'
+          נכון. ההפעלות מחזירות זו את זו, ולכן חוזרים לכלים של שיעורים 4.5 ו-4.6: מחלקים בחזקה המובילה (כאן
+          $x=\sqrt{x^2}$ כי $x>0$), $\frac{1}{x^2}\to0$ באינסוף, והשורש רציף ב-$9$.
+      - text: 'הגבול אינו קיים, כי כלל לופיטל לא מסתיים'
         feedback: >-
-          הסכומים החלקיים חסומים והטור מתבדר, אבל האיברים אינם שואפים ל-$0$.
-      - text: '$\sum_{n=1}^{\infty}\frac1n$'
+          כשהכלל לא עוזר, הוא פשוט לא אומר דבר על הגבול. הגבול כאן קיים ושווה ל-$3$.
+        misconception: MC-lhopital-converse
+      - text: 'ממשיכים להפעיל את הכלל; אחרי מספיק הפעלות מגיעים לתשובה'
         feedback: >-
-          האיברים שואפים ל-$0$ והטור מתבדר, אבל הסכומים החלקיים אינם חסומים: $S_{2^k}\ge1+\frac k2$.
-      - text: 'אין טור כזה: סכומים חלקיים חסומים ואיברים ששואפים ל-$0$ מבטיחים התכנסות'
-        feedback: >-
-          הדוגמה עם הבלוקים מראה שלא. חסימות ו-$a_n\to0$ מונעים קפיצות גדולות, אבל לא תנודה איטית בין $0$ ל-$1$.
-        misconception: MC-c7-bounded-partial-sums-converge
-
-  - id: Q-7.2-long-block
-    type: twotier
-    objectives: [OBJ-7.2-1, OBJ-7.2-3]
-    qualitative: true
-    level: exam
-    prompt: >-
-      נכון או לא נכון: אם $\sum a_n$ מתכנס, אז $a_{n+1}+a_{n+2}+\dots+a_{2n}\to0$.
-    choices:
-      - text: נכון
-        correct: true
-        feedback: >-
-          נכון. זה מקרה פרטי של קריטריון קושי, עם $m=2n$.
-      - text: לא נכון
-        feedback: >-
-          אם הטור מתכנס, הוא מקיים את קריטריון קושי, וזה כולל כל זוג $m>n>N$, בפרט $m=2n$.
-        misconception: MC-cauchy-consecutive-terms
-    reasons:
-      - text: 'לכל $\varepsilon>0$ יש $N$ כך ש-$|S_m-S_n|<\varepsilon$ לכל $m>n>N$; עם $m=2n$ מקבלים $|a_{n+1}+\dots+a_{2n}|<\varepsilon$ לכל $n>N$'
-        correct: true
-        feedback: >-
-          בדיוק. (ההפך אינו נכון: יש טורים מתבדרים שבהם $S_{2n}-S_n\to0$. דוגמה כזו תופיע בשיעור 7.4.)
-      - text: 'כל אחד מ-$n$ המחוברים שואף ל-$0$, ולכן גם הסכום שלהם'
-        feedback: >-
-          מספר המחוברים גדל עם $n$, וחשבון הגבולות חל רק על מספר קבוע של מחוברים. בטור ההרמוני כל מחובר שואף ל-$0$
-          והסכום של $n$ מהם לפחות $\frac12$.
-        misconception: MC-c7-terms-to-zero-enough
-
-  - id: Q-7.2-cauchy-divergence
-    type: rank
-    objectives: [OBJ-7.2-1]
-    level: exam
-    prompt: >-
-      הוכחה בעזרת קריטריון קושי שהטור $\sum_{n=1}^{\infty}\frac{1}{n+\sqrt n}$ מתבדר.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: neg
-        label: 'מספיק להראות שתנאי קושי נכשל: יש $\varepsilon_0>0$ כך שלכל $N$ יש $m>n>N$ עם $|S_m-S_n|\ge\varepsilon_0$.'
-      - id: bound
-        label: 'לכל $k\le 2n$ מתקיים $k+\sqrt k\le 2n+\sqrt{2n}\le 4n$, ולכן $\frac1{k+\sqrt k}\ge\frac1{4n}$.'
-      - id: sum
-        label: 'מכאן $S_{2n}-S_n=\sum_{k=n+1}^{2n}\frac1{k+\sqrt k}\ge n\cdot\frac{1}{4n}=\frac14$.'
-      - id: any
-        label: 'יהי $N$ כלשהו; ניקח $n=N+1$ ו-$m=2n$, ונקבל $|S_m-S_n|\ge\frac14$.'
-      - id: done
-        label: 'עם $\varepsilon_0=\frac14$ תנאי קושי נכשל, ולכן הטור מתבדר.'
-    order: [neg, bound, sum, any, done]
-    correctFeedback: >-
-      נכון. החסם $\sqrt{2n}\le2n$ גס, אבל מספיק: כל מה שצריך הוא קבוע חיובי שאינו תלוי ב-$n$.
-    wrongFeedback: >-
-      התחילו בשלילת תנאי קושי, הוכיחו את החסם על כל מחובר, סכמו, ורק אז הראו שהזוג קיים לכל $N$.
+          המנה חוזרת על עצמה כל שתי הפעלות, ולכן שום מספר של הפעלות לא יסיים.
+        misconception: MC-lhopital-always-helps

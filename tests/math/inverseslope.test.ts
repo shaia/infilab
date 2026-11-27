@@ -1,4 +1,4 @@
-/** The slope of an inverse function behind lesson 5.3's figure (InverseSlope), filed by accuracy category. */
+/** The slope of an inverse function behind lesson 6.3's figure (InverseSlope), filed by accuracy category. */
 
 import { describe, expect, it } from 'vitest';
 import { centralDiff, relativeError } from '~/math/analysis';

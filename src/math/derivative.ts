@@ -1,16 +1,16 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        the functions the figure `SecantToTangent` shows (lesson 5.1), each f defined on a neighbourhood
+ * System:        the functions the figure `SecantToTangent` shows (lesson 6.1), each f defined on a neighbourhood
  *                of a point x₀ (√x: on (0, ∞) ∋ 4), with the point P = (x₀, f(x₀)) and, for a signed h ≠ 0, the
- *                point Q = (x₀ + h, f(x₀ + h)). The bookkeeping of הגדרה 5.1.1 it draws:
+ *                point Q = (x₀ + h, f(x₀ + h)). The bookkeeping of הגדרה 6.1.1 it draws:
  *                - the difference quotient q(h) = (f(x₀ + h) − f(x₀)) / h, the slope of the secant PQ, computed by
  *                  `diffQuotient` of analysis.ts (the definition's own formula), and its closed form per preset
  *                  (`quotient`), which the lesson derives by algebra;
  *                - what the lesson **proves** about the limit of q(h) as h → 0 (`deriv`, `right`, `left`): a number,
- *                  +∞, or "no limit" (null). These are not computed here: they are the values of טענות 5.1.3,
- *                  5.1.4, 5.1.7, and the tests check each against a window of quotients;
- *                - the tangent y = f(x₀) + f′(x₀)(x − x₀) where f′(x₀) exists (הגדרה 5.1.2).
+ *                  +∞, or "no limit" (null). These are not computed here: they are the values of טענות 6.1.3,
+ *                  6.1.4, 6.1.7, and the tests check each against a window of quotients;
+ *                - the tangent y = f(x₀) + f′(x₀)(x − x₀) where f′(x₀) exists (הגדרה 6.1.2).
  *                Presets: x3 x³ at 1 · sq x² at 3 · sqrt4 √x at 4 · sin0 sin at 0 · abs |x| at 0 ·
  *                xsin x sin(1/x), 0 at 0, at 0 · cbrt ∛x at 0.
  * Dynamics:      none. h moves on a ladder (`hAt`): |h| = 10^((|p| − 301)/100) rounded to 3 significant digits,
@@ -76,7 +76,7 @@ export const PRESETS: Record<SecantId, SecantPreset> = {
     deriv: 3,
     right: 3,
     left: 3,
-    cite: 'טענה 5.1.3 (ב)',
+    cite: 'טענה 6.1.3 (ב)',
     xWin: [-2.4, 2.1],
     yWin: [-9, 9],
   },
@@ -90,7 +90,7 @@ export const PRESETS: Record<SecantId, SecantPreset> = {
     deriv: 6,
     right: 6,
     left: 6,
-    cite: 'טענה 5.1.3 (ב)',
+    cite: 'טענה 6.1.3 (ב)',
     xWin: [0, 5],
     yWin: [-3, 25],
   },
@@ -104,7 +104,7 @@ export const PRESETS: Record<SecantId, SecantPreset> = {
     deriv: 0.25,
     right: 0.25,
     left: 0.25,
-    cite: 'טענה 5.1.3 (ד)',
+    cite: 'טענה 6.1.3 (ד)',
     xWin: [-5, 9],
     yWin: [-0.6, 3.6],
     domainMin: 0,
@@ -119,7 +119,7 @@ export const PRESETS: Record<SecantId, SecantPreset> = {
     deriv: 1,
     right: 1,
     left: 1,
-    cite: 'טענה 5.1.4',
+    cite: 'טענה 6.1.4',
     xWin: [-4, 4],
     yWin: [-1.8, 1.8],
   },
@@ -134,7 +134,7 @@ export const PRESETS: Record<SecantId, SecantPreset> = {
     right: 1,
     left: -1,
     why: 'הנגזרת מימין היא 1 והנגזרת משמאל היא ⁦−1⁩: הגבולות החד-צדדיים של המנה שונים',
-    cite: 'טענה 5.1.7 (א)',
+    cite: 'טענה 6.1.7 (א)',
     xWin: [-1.5, 1.5],
     yWin: [-0.6, 1.6],
   },
@@ -149,7 +149,7 @@ export const PRESETS: Record<SecantId, SecantPreset> = {
     right: null,
     left: null,
     why: 'המנה היא ⁦sin(1/h)⁩, והיא מקבלת את הערכים 1 ו-⁦−1⁩ בכל סביבה של 0, מכל צד: אין לה גבול',
-    cite: 'טענה 5.1.7 (ב)',
+    cite: 'טענה 6.1.7 (ב)',
     xWin: [-1.2, 1.2],
     yWin: [-0.6, 1.1],
     sketchy: true,
@@ -165,7 +165,7 @@ export const PRESETS: Record<SecantId, SecantPreset> = {
     right: Infinity,
     left: Infinity,
     why: 'המנה ⁦1/∛(h²)⁩ שואפת לאינסוף משני הצדדים: אין גבול סופי',
-    cite: 'טענה 5.1.7 (ג)',
+    cite: 'טענה 6.1.7 (ג)',
     xWin: [-1.5, 1.5],
     yWin: [-1.4, 1.4],
     vertical: true,

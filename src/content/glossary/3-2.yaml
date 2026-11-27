@@ -1,93 +1,49 @@
-# Terms first defined in lesson 3.2 (polynomial and rational function are first used in 2.4).
-- id: polynomial
-  term: פולינום
-  en: polynomial
+# Terms first defined in lesson 3.2 (series and partial sums). The partial sum and the telescoping sum are terms of
+# lesson 2.10 (partial-sums, telescoping-sum) and are reused, not redefined.
+- id: series
+  term: טור
+  en: series
+  symbol: '\sum_{n=1}^{\infty}a_n'
   definition: >-
-    פונקציה מהצורה $p(x)=a_nx^n+\dots+a_1x+a_0$ עם מקדמים ממשיים. אם $a_n\neq0$, המעלה של $p$ היא $n$, ולפולינום
-    ממעלה $n\ge1$ יש לכל היותר $n$ שורשים ממשיים.
-  reject: [פולינם]
-  lesson: '2.4'
-- id: rational-function
-  term: פונקציה רציונלית
-  en: rational function
-  definition: >-
-    מנה $\frac{p(x)}{q(x)}$ של שני פולינומים, כש-$q$ אינו פולינום האפס. תחום ההגדרה הטבעי שלה הוא כל
-    הנקודות שבהן $q(x)\neq0$.
-  lesson: '2.4'
-- id: inverse-trig-function
-  term: פונקציה טריגונומטרית הפוכה
-  en: inverse trigonometric function
-  definition: >-
-    ההפוכה של פונקציה טריגונומטרית שתחומה צומצם כך שתהיה חד-חד-ערכית: $\arcsin:[-1,1]\to[-\frac{\pi}{2},\frac{\pi}{2}]$,
-    $\arccos:[-1,1]\to[0,\pi]$ ו-$\arctan:\mathbb{R}\to(-\frac{\pi}{2},\frac{\pi}{2})$.
+    הביטוי $\sum_{n=1}^{\infty}a_n$ שמתאים לסדרה $(a_n)$ את סדרת הסכומים החלקיים $S_n=a_1+\dots+a_n$. הטור
+    **מתכנס** אם $(S_n)$ מתכנסת, ו**מתבדר** אחרת. $a_n$ נקרא האיבר הכללי של הטור.
+  reject: []
   lesson: '3.2'
-- id: dirichlet-function
-  term: פונקציית דיריכלה
-  en: Dirichlet function
-  symbol: 'D(x)'
+
+- id: series-sum
+  term: סכום של טור
+  en: sum of a series
   definition: >-
-    $D(x)=1$ כש-$x$ רציונלי ו-$D(x)=0$ כש-$x$ אי-רציונלי. בכל קטע, קטן ככל שיהיה, היא מקבלת את שני הערכים, ולכן
-    אין לה גבול באף נקודה.
-  reject: [דירכלה, דיריכלט]
+    כשהטור $\sum_{n=1}^{\infty}a_n$ מתכנס, הסכום שלו הוא הגבול $\lim_{n\to\infty}S_n$ של סדרת הסכומים החלקיים, ומסמנים
+    אותו באותו סימן: $\sum_{n=1}^{\infty}a_n=\lim_{n\to\infty}S_n$. לטור מתבדר אין סכום.
+  reject: []
   lesson: '3.2'
-- id: riemann-function
-  term: פונקציית רימן
-  en: Riemann (Thomae) function
-  symbol: 'R(x)'
+
+- id: geometric-series
+  term: טור הנדסי
+  en: geometric series
+  symbol: '\sum_{n=0}^{\infty}q^n'
   definition: >-
-    $R\left(\frac{p}{q}\right)=\frac1q$ כש-$\frac{p}{q}$ שבר מצומצם עם $q>0$, $R(0)=1$, ו-$R(x)=0$ כש-$x$
-    אי-רציונלי. בספרים באנגלית היא נקראת גם על שם תומה.
-  reject: [רימאן]
+    הטור $\sum_{n=0}^{\infty}q^n$. הסכום החלקי הוא $\frac{1-q^{n+1}}{1-q}$ כש-$q\ne1$, ולכן הטור מתכנס אם ורק אם
+    $|q|<1$, ואז סכומו $\frac1{1-q}$. טור שמתחיל ב-$q^k$ סכומו $\frac{q^k}{1-q}$: האיבר הראשון חלקי $1-q$.
+  reject: []
   lesson: '3.2'
-- id: polynomial-root
-  term: שורש של פולינום
-  en: root (zero) of a polynomial
+
+- id: telescoping-series
+  term: טור טלסקופי
+  en: telescoping series
   definition: >-
-    מספר $a$ שמקיים $p(a)=0$. זה מושג אחר מהשורש $\sqrt[n]{x}$ של שיעור 1.7: למשל $\sqrt2$ הוא שורש של הפולינום
-    $x^2-2$, אבל ל-$x^2+1$ אין שורש ממשי. לפולינום ממעלה $n$ יש לכל היותר $n$ שורשים.
+    טור שהאיבר הכללי שלו הפרש $a_n=b_n-b_{n+1}$. הסכום החלקי הוא סכום טלסקופי, $S_n=b_1-b_{n+1}$, ולכן הטור מתכנס
+    אם ורק אם $(b_n)$ מתכנסת, ואז סכומו $b_1-\lim b_n$. דוגמה: $\frac1{n(n+1)}=\frac1n-\frac1{n+1}$, והסכום $1$.
+  reject: []
   lesson: '3.2'
-- id: unit-circle
-  term: מעגל היחידה
-  en: unit circle
+
+- id: harmonic-series
+  term: הטור ההרמוני
+  en: harmonic series
+  symbol: '\sum_{n=1}^{\infty}\frac1n'
   definition: >-
-    המעגל שמרכזו בראשית ורדיוסו 1: כל הנקודות $(a,b)$ במישור עם $a^2+b^2=1$. אורך חצי ממנו הוא $\pi$.
-  lesson: '3.2'
-- id: radian
-  term: רדיאן
-  en: radian
-  definition: >-
-    מידת זווית לפי אורך הקשת שהיא חותכת ממעגל היחידה: זווית ישרה היא $\frac{\pi}{2}$, וסיבוב שלם $2\pi$. בקורס
-    הזוויות תמיד ברדיאנים.
-  lesson: '3.2'
-- id: sine
-  term: סינוס
-  en: sine
-  symbol: '\sin x'
-  definition: >-
-    הקואורדינטה השנייה של הנקודה במעגל היחידה שמגיעים אליה מ-$(1,0)$ בקשת באורך $|x|$, נגד כיוון השעון כש-$x>0$
-    ועם כיוון השעון כש-$x<0$. הקואורדינטה הראשונה היא הקוסינוס.
-  lesson: '3.2'
-- id: cosine
-  term: קוסינוס
-  en: cosine
-  symbol: '\cos x'
-  definition: >-
-    הקואורדינטה הראשונה של הנקודה במעגל היחידה שמגיעים אליה מ-$(1,0)$ בקשת באורך $|x|$; הקואורדינטה השנייה היא
-    הסינוס.
-  lesson: '3.2'
-- id: tangent-function
-  term: טנגנס
-  en: tangent
-  symbol: '\tan x'
-  definition: >-
-    $\tan x=\frac{\sin x}{\cos x}$, מוגדר בכל נקודה שבה $\cos x\neq0$, כלומר פרט ל-$x=\frac{\pi}{2}+k\pi$ עם $k$ שלם.
-    באותו אופן $\cot x=\frac{\cos x}{\sin x}$ כש-$\sin x\neq0$.
-  reject: [טנג'נס]
-  lesson: '3.2'
-- id: circular-sector
-  term: גזרה
-  en: circular sector
-  definition: >-
-    החלק של עיגול שבין שני רדיוסים לבין הקשת שביניהם. בעיגול היחידה, שטח הגזרה של זווית $x$ (ברדיאנים) הוא
-    $\frac{x}{2}$.
+    הטור $\sum_{n=1}^{\infty}\frac1n$. האיבר הכללי שואף ל-$0$, ובכל זאת הטור מתבדר: $S_{2n}-S_n\ge n\cdot\frac{1}{2n}=\frac12$
+    לכל $n$. זו הדוגמה הנגדית לכך ש-$a_n\to0$ מספיק להתכנסות.
+  reject: []
   lesson: '3.2'

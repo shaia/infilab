@@ -1,15 +1,15 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        the functions the figure `EpsDeltaBox` shows (lessons 3.3, 3.5, 3.6), each with the point a (a real
+ * System:        the functions the figure `EpsDeltaBox` shows (lessons 4.3, 4.5, 4.6), each with the point a (a real
  *                number, or ±∞), the limit the lesson claims for it (a number, ±∞, or none) and, where it exists in
  *                closed form, the largest δ (or smallest K) the definition allows. The bookkeeping of the
  *                definitions it draws:
- *                - limit (3.3.2):        0 < |x − a| < δ ⇒ |f(x) − L| < ε;
- *                - one-sided (3.6.1):    a < x < a + δ (right) or a − δ < x < a (left) ⇒ |f(x) − L| < ε;
- *                - at ±∞ (3.6.4):        x > K (at ∞) or x < K (at −∞) ⇒ |f(x) − L| < ε;
- *                - infinite (3.6.7):     0 < |x − a| < δ (or one side, or x > K) ⇒ f(x) > M (→ ∞) or f(x) < M (→ −∞);
- *                - squeeze (3.5.5):      the same δ-check for the lower, middle and upper function of a triple.
+ *                - limit (4.3.2):        0 < |x − a| < δ ⇒ |f(x) − L| < ε;
+ *                - one-sided (4.6.1):    a < x < a + δ (right) or a − δ < x < a (left) ⇒ |f(x) − L| < ε;
+ *                - at ±∞ (4.6.4):        x > K (at ∞) or x < K (at −∞) ⇒ |f(x) − L| < ε;
+ *                - infinite (4.6.7):     0 < |x − a| < δ (or one side, or x > K) ⇒ f(x) > M (→ ∞) or f(x) < M (→ −∞);
+ *                - squeeze (4.5.5):      the same δ-check for the lower, middle and upper function of a triple.
  * Dynamics:      none.
  * Boundary:      every check runs on a **finite sample** of the set the definition quantifies over: the open strip
  *                (a − δ, a) ∪ (a, a + δ), or one side of it, sampled uniformly (400 points a side), clustered
@@ -29,7 +29,7 @@
  *                critical points do not list (true for every preset: each is monotone between its listed points,
  *                or oscillates only at the listed peaks).
  * Failure modes: a violation narrower than the sample spacing and not listed as critical is missed; bisection
- *                assumes "δ fits" is monotone in δ (3.3.3), which holds for the definition but only roughly for a
+ *                assumes "δ fits" is monotone in δ (4.3.3), which holds for the definition but only roughly for a
  *                sample of an oscillating function (x sin(1/x)); a ray is checked only up to its reach, so a
  *                function that leaves the band later looks as if it had a limit.
  */
@@ -177,7 +177,7 @@ export interface Extreme {
 const ITER = 64;
 
 /**
- * The fitting value nearest the hard end of [lo, hi], where `fits` holds at the easy end and, by 3.3.3, on a
+ * The fitting value nearest the hard end of [lo, hi], where `fits` holds at the easy end and, by 4.3.3, on a
  * whole interval from it. easy = 'lo' for δ (a smaller δ fits whenever a larger one does) and for K at −∞;
  * easy = 'hi' for K at +∞.
  */
@@ -252,17 +252,17 @@ export const xsinPeaks: Critical = (lo, hi) => {
 // presets
 
 export type PresetId =
-  // lesson 3.3
+  // lesson 4.3
   | 'lin'
   | 'sq3'
   | 'hole'
   | 'removable'
   | 'recip2'
   | 'step'
-  // lesson 3.5
+  // lesson 4.5
   | 'sinc'
   | 'sin3x'
-  // lesson 3.6
+  // lesson 4.6
   | 'floor2'
   | 'sqrt0'
   | 'mono-jump'
@@ -545,7 +545,7 @@ export const PRESETS: Record<PresetId, FnPreset> = {
     k0: -3,
   },
   // x sin x: 0 at every nπ and ±(π/2 + 2nπ) at the peaks, so for any L and ε no K fits (no limit at ∞), and for
-  // any M ≥ 0 the zeros after K fail f(x) > M (not → ∞), although f is not bounded above on any ray (3.6.8 (ד))
+  // any M ≥ 0 the zeros after K fail f(x) > M (not → ∞), although f is not bounded above on any ray (4.6.8 (ד))
   xsinx: {
     id: 'xsinx',
     name: '⁦x sin x⁩',
@@ -631,7 +631,7 @@ export interface TriplePreset {
 }
 
 export const TRIPLES: Record<TripleId, TriplePreset> = {
-  // 3.2.8 (ב): cos x < sin x / x < 1 for 0 < |x| < π/2; |cos x − 1| < ε ⇔ |x| < arccos(1 − ε) there
+  // 4.2.8 (ב): cos x < sin x / x < 1 for 0 < |x| < π/2; |cos x − 1| < ε ⇔ |x| < arccos(1 − ε) there
   'sinc-squeeze': {
     id: 'sinc-squeeze',
     name: '⁦cos x ≤ sin x / x ≤ 1⁩',

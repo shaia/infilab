@@ -1,11 +1,11 @@
-/** Convexity behind lesson 5.9 and its figure (ChordAbove), filed by accuracy category. */
+/** Convexity behind lesson 6.9 and its figure (ChordAbove), filed by accuracy category. */
 
 import { describe, expect, it } from 'vitest';
 import { centralDiff, relativeError, secondDiff } from '~/math/analysis';
 import { IDS, PRESETS, chordHeight, chordPoint, curvature, gap, minGapOnGrid, signRuns, slope, sqGap, tangent } from '~/math/convexity';
 
 describe('exact identities (the lesson’s algebra)', () => {
-  it('the gap of x² is t(1 − t)(x − y)² (טענה 5.9.1ב (ב)), on a grid of x, y, t', () => {
+  it('the gap of x² is t(1 − t)(x − y)² (טענה 6.9.1ב (ב)), on a grid of x, y, t', () => {
     const sq = PRESETS.sq.f;
     let worst = 0;
     for (const x of [-2, -1.3, 0, 0.7, 2, 4.5])
@@ -17,7 +17,7 @@ describe('exact identities (the lesson’s algebra)', () => {
     expect(worst).toBeLessThan(1e-12);
   });
 
-  it('x = 0, y = 4, t = 1/4 on x²: z = 3, chord 12, graph 9, gap 3 (Q-5.9-gap, task chord-gap)', () => {
+  it('x = 0, y = 4, t = 1/4 on x²: z = 3, chord 12, graph 9, gap 3 (Q-6.9-gap, task chord-gap)', () => {
     expect(chordPoint(0, 4, 0.25)).toBe(3);
     expect(chordHeight(PRESETS.sq.f, 0, 4, 0.25)).toBe(12);
     expect(gap(PRESETS.sq.f, 0, 4, 0.25)).toBe(3);
@@ -25,17 +25,17 @@ describe('exact identities (the lesson’s algebra)', () => {
     expect(chordHeight(PRESETS.sq.f, 0, 4, 0.25) - PRESETS.sq.f(chordPoint(4, 0, 0.25))).toBe(11);
   });
 
-  it('x³ with x = −2, y = 0, t = 1/2: chord −4 below the graph −1 (Q-5.9-closure, the predict)', () => {
+  it('x³ with x = −2, y = 0, t = 1/2: chord −4 below the graph −1 (Q-6.9-closure, the predict)', () => {
     expect(gap(PRESETS.cube.f, -2, 0, 0.5)).toBe(-3);
   });
 
-  it('Q-5.9-bound: 1 = ¾·0 + ¼·4, and ¾·1 + ¼·9 = 3 (weights swapped: 7; midpoint: 5)', () => {
+  it('Q-6.9-bound: 1 = ¾·0 + ¼·4, and ¾·1 + ¼·9 = 3 (weights swapped: 7; midpoint: 5)', () => {
     expect(chordPoint(0, 4, 0.75)).toBe(1);
     expect(0.75 * 1 + 0.25 * 9).toBe(3);
     expect(0.25 * 1 + 0.75 * 9).toBe(7);
   });
 
-  it('the chord line through (x, f(x)) and (y, f(y)) has height t·f(x) + (1 − t)·f(y) over z (טענה 5.9.1א)', () => {
+  it('the chord line through (x, f(x)) and (y, f(y)) has height t·f(x) + (1 − t)·f(y) over z (טענה 6.9.1א)', () => {
     let worst = 0;
     for (const id of IDS) {
       const { f, a, b } = PRESETS[id];
@@ -75,7 +75,7 @@ describe('analytic derivatives (exact formulas against numerical probes)', () =>
     expect(PRESETS.xexp.d1(1)).toBe(0);
   });
 
-  it('x³ − 6x² + 5 has f″ = 6x − 12, of the sign of x − 2 (Q-5.9-where-convex)', () => {
+  it('x³ − 6x² + 5 has f″ = 6x − 12, of the sign of x − 2 (Q-6.9-where-convex)', () => {
     const f = (x: number) => x ** 3 - 6 * x * x + 5;
     let worst = 0;
     for (const x of [-1, 0, 1.5, 1.99, 2.01, 3, 5]) worst = Math.max(worst, Math.abs(secondDiff(f, x) - (6 * x - 12)));

@@ -1,0 +1,18 @@
+# Terms first defined in lesson 3.7 (alternating series and the Leibniz test).
+- id: alternating-series
+  term: טור מתחלף
+  en: alternating series
+  symbol: '\sum_{n=1}^{\infty}(-1)^{n+1}b_n'
+  definition: >-
+    טור מהצורה $\sum(-1)^{n+1}b_n$ (או $\sum(-1)^nb_n$) עם $b_n\ge0$: הסימנים של האיברים מתחלפים.
+  reject: []
+  lesson: '3.7'
+
+- id: leibniz-series
+  term: טור לייבניץ
+  en: Leibniz series
+  definition: >-
+    טור מתחלף $\sum(-1)^{n+1}b_n$ שבו $(b_n)$ יורדת ושואפת ל-$0$. לפי משפט לייבניץ הוא מתכנס, הסכום $S$ נמצא בין
+    כל שני סכומים חלקיים עוקבים, ו-$|S-S_N|\le b_{N+1}$.
+  reject: [לייבניז]
+  lesson: '3.7'

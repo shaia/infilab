@@ -1,26 +1,28 @@
-- id: v-4-1-definition
-  youtubeId: 9y7T2Nmpv24
-  title: ארז שיינר מציג - רציפות
+# Both ids verified by oEmbed (HTTP 200, title and channel as below) on 2026-11-27; length, captions and the chapter
+# list read from the watch page the same day.
+- id: v-4-1-graph
+  youtubeId: XP-SwmSlTUc
+  title: ארז שיינר מציג - מבוא לפונקציות
   channel: Erez Sheiner
+  lang: he
+  captions: [he]
+  start: 0
+  end: 372
+  minutes: 6
+  why: >-
+    לפי פרקי הסרטון: הגדרת פונקציה באמצעות יחס (0:00), דוגמאות לפונקציות בין קבוצות (1:50), והקשר בין פונקציה לגרף
+    שלה (4:35). הקטע עד 6:12 מתאים להגדרה 4.1.1 ולמבחן הקו האנכי, טענה 4.1.2; ההמשך עוסק בקבוצות חזקה, שאינן
+    חלק מהשיעור.
+  verified: 2026-11-27
+- id: v-4-1-inverse-mirror
+  youtubeId: WTvl832gkDo
+  title: גרף של פונקציה הפוכה - שיקוף הגרף של הפונקציה המקורית
+  channel: הטכניון מלמדים - TECHNION TEACHES
   lang: he
   captions: []
   start: 0
-  minutes: 8
+  minutes: 6
   why: >-
-    לפי פרקי הסרטון: רציפות כהיעדר ניתוקים בגרף (0:00), הגדרת רציפות בנקודה (2:13), רציפות בקטע ובקצותיו (2:47),
-    ורציפות וגבול של סדרת נקודות (4:07). השוו את החלק על הקצוות לטענה 4.1.5 (ב), ואת החלק על סדרות לצורת היינה,
-    טענה 4.1.2.
-  verified: 2026-11-27
-- id: v-4-1-epsilon-delta
-  youtubeId: O98eOlHyWmQ
-  title: This is the Epsilon Delta Definition of Continuity | Real Analysis
-  channel: Wrath of Math
-  lang: en
-  captions: []
-  start: 0
-  minutes: 12
-  why: >-
-    לפי פרקי הסרטון: ההגדרה (1:01), למה לא דורשים $|x-c|>0$ (3:25), מה קורה כש-$c$ היא נקודה מבודדת של התחום
-    (4:12), הגדרות שקולות (5:37), הצורה עם סדרות (7:07), הוכחה עם אפסילון ודלתא ש-$f(x)=x$ רציפה (8:19) וכללי
-    החשבון (9:56). השוו להגדרה 4.1.1, לטענות 4.1.2 ו-4.1.3 (ב) ולמשפט 4.1.6.
+    לפי הכותרת והתיאור: סרטון מפרק המבוא לפונקציות של קורס ההכנה במתמטיקה של הטכניון (ד"ר אביב צנזור), על הגרף של
+    פונקציה הפוכה כשיקוף של הגרף המקורי. זו טענה 4.1.17 בשיעור.
   verified: 2026-11-27

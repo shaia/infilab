@@ -1,6 +1,6 @@
 /**
- * DerivativeLadder: lesson 5.4's figure, higher derivatives (הגדרה 5.4.1) and differentiable vs continuously
- * differentiable (משפט 5.4.4, טענה 5.4.5). Stacked panels share one x-axis, each drawn from the preset's **exact
+ * DerivativeLadder: lesson 6.4's figure, higher derivatives (הגדרה 6.4.1) and differentiable vs continuously
+ * differentiable (משפט 6.4.4, טענה 6.4.5). Stacked panels share one x-axis, each drawn from the preset's **exact
  * formulas** (src/math/higher.ts), never by numerical differentiation.
  *   - Zoom presets (x² sin(1/x), x³ sin(1/x), x|x|): three panels f, f′, f″ around x = 0, and a zoom ×1 … ×1000 that
  *     shrinks the x-window and each panel's y-window by the power with which that panel's function vanishes at 0
@@ -12,7 +12,7 @@
  *
  * Use:   <Spread figure={DerivativeLadder} figureProps={{ preset: 'x2sin', presets: ['x2sin', 'x3sin', 'xabs', 'sin'],
  *                                                         tasks: ['zoom-oscillate', 'c1-family', 'sin-cycle'] }}>
- *        <Step fig="fig-5-4a" set={{ preset: 'x2sin', zoom: 100 }}>
+ *        <Step fig="fig-6-4a" set={{ preset: 'x2sin', zoom: 100 }}>
  *
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)
  *   preset    'x2sin' | 'x3sin' | 'xabs' | 'sin' | 'geom' | 'xex'. Default 'x2sin'.
@@ -64,9 +64,9 @@ const TASK_LABEL: Record<string, string> = {
 
 /** the facts the lesson proves about each zoom preset at 0 */
 const FACTS: Record<string, string> = {
-  x2sin: 'f גזירה בכל הישר ו-⁦f′(0) = 0⁩, אבל ⁦f′⁩ אינה רציפה ב-0, ו-⁦f″(0)⁩ לא קיימת (משפט 5.4.4).',
-  x3sin: '⁦f′(0) = 0⁩ ו-⁦f′⁩ רציפה ב-0: f גזירה ברציפות; ⁦f″(0)⁩ לא קיימת (משפט 5.4.4 (ג)).',
-  xabs: '⁦f′ = 2|x|⁩ רציפה: f גזירה ברציפות; ⁦f″(0)⁩ לא קיימת, כי הנגזרות החד-צדדיות של ⁦f′⁩ ב-0 הן 2 ו-⁦−2⁩ (טענה 5.4.5).',
+  x2sin: 'f גזירה בכל הישר ו-⁦f′(0) = 0⁩, אבל ⁦f′⁩ אינה רציפה ב-0, ו-⁦f″(0)⁩ לא קיימת (משפט 6.4.4).',
+  x3sin: '⁦f′(0) = 0⁩ ו-⁦f′⁩ רציפה ב-0: f גזירה ברציפות; ⁦f″(0)⁩ לא קיימת (משפט 6.4.4 (ג)).',
+  xabs: '⁦f′ = 2|x|⁩ רציפה: f גזירה ברציפות; ⁦f″(0)⁩ לא קיימת, כי הנגזרות החד-צדדיות של ⁦f′⁩ ב-0 הן 2 ו-⁦−2⁩ (טענה 6.4.5).',
 };
 const PANEL = ['f', 'f′', 'f″'];
 /** the n-th derivative as the lesson writes it, f⁽ⁿ⁾: a bare superscript (f²) would read as a power */

@@ -1,17 +1,17 @@
 /**
- * CauchyCurve: lesson 6.3's figure, כלל לופיטל. Two functions f, g near a point a drawn as the parametric curve
+ * CauchyCurve: lesson 7.2's figure, כלל לופיטל. Two functions f, g near a point a drawn as the parametric curve
  * t ↦ (g(t), f(t)) in the plane whose horizontal axis is g and vertical axis is f. For the slider's point x: the point
  * P = (g(x), f(x)) (hollow circle), the ray from the origin to P (slope f(x)/g(x), solid, --eps) and, for a finite a,
  * Cauchy's point C = (g(c), f(c)) with a < c < x (filled dot) and the tangent there (dashed, --delta), parallel to the
  * chord from the start point (g(a), f(a)) to P. When f(a) = g(a) = 0 the start point is the origin, the chord is the
- * ray, and f(x)/g(x) = f′(c)/g′(c) (משפט 6.3.1). A strip under the plot shows the parameter: a (square), c (filled
+ * ray, and f(x)/g(x) = f′(c)/g′(c) (משפט 7.2.1). A strip under the plot shows the parameter: a (square), c (filled
  * dot) and x (hollow circle). At ∞ there is no interval [a, x]: the tangent is drawn at P itself, with slope f′(x)/g′(x).
  * Mathematics: src/math/lhopital.ts (closed forms of f, g, f′, g′; c by bisection). The readouts are values at one x:
  * evidence, never a proof. The caption says so.
  *
  * Use:   <Spread figure={CauchyCurve} figureProps={{ preset: 'cos', presets: ['cos', 'sin', 'exp', 'osc', 'notindet'],
  *                                                    tasks: ['parallel', 'squeeze-c', 'not-indeterminate'] }}>
- *        <Step fig="fig-6-3a" set={{ preset: 'cos', x: 0.5, showC: true }}>
+ *        <Step fig="fig-7-2a" set={{ preset: 'cos', x: 0.5, showC: true }}>
  *
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)
  *   preset     'cos' ((1 − cos x)/x² at 0⁺) | 'sin' (sin x / x at 0⁺) | 'exp' ((eˣ − 1 − x)/x² at 0⁺) |

@@ -1,14 +1,14 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        the bisection proof of the intermediate value theorem (lesson 4.3, משפטים 4.3.1–4.3.3) run on a
+ * System:        the bisection proof of the intermediate value theorem (lesson 5.3, משפטים 5.3.1–5.3.3) run on a
  *                function f on a closed interval [a, b] and a target value y: the intervals [aₙ, bₙ] with
  *                [a₀, b₀] = [a, b], each a closed half of the one before, and the error bound (b − a)/2ⁿ.
  * Dynamics:      none. A path is a string of choices, '0' = the left half [aₙ, mₙ], '1' = the right half [mₙ, bₙ],
  *                with mₙ = (aₙ + bₙ)/2. The proof's rule (`ruleHalf`) keeps the half that preserves the invariant of
  *                the lesson: with g = f − y and the orientation s = +1 when g(a) < 0 (s = −1 when g(a) > 0),
  *                s·g(aₙ) < 0 ≤ s·g(bₙ). If s·g(mₙ) < 0 the right half is kept, otherwise the left half. This is the
- *                bank's rule for f(a) < 0 (Q-4.3-bisect): "f(m) < 0: replace the left end".
+ *                bank's rule for f(a) < 0 (Q-5.3-bisect): "f(m) < 0: replace the left end".
  * Boundary:      the depth is at most K_MAX = 30, so every endpoint is a dyadic combination of a and b; for the
  *                presets with dyadic ends ([0, 1], [1, 2], [−2, 2]) the endpoints are exact in floating point and
  *                the lengths are exactly (b − a)/2ⁿ. For cos x − x on [0, π/2] the ends carry the rounding of π/2
@@ -152,7 +152,7 @@ export function orientation(f: Fn, a: number, y: number): -1 | 0 | 1 {
   return g < 0 ? 1 : g > 0 ? -1 : 0;
 }
 
-/** y strictly between f(a) and f(b): the hypothesis of משפט 4.3.2 on the values */
+/** y strictly between f(a) and f(b): the hypothesis of משפט 5.3.2 on the values */
 export const strictlyBetween = (f: Fn, a: number, b: number, y: number) => (f(a) - y) * (f(b) - y) < 0;
 
 /** The proof's rule: keep the right half when s·(f(m) − y) < 0, else the left half (s = 0 is treated as +1). */
@@ -178,8 +178,8 @@ export function rulePath(f: Fn, a: number, b: number, y: number, n: number): str
 export const boundAfter = (a: number, b: number, n: number) => (b - a) / 2 ** n;
 
 /**
- * The smallest n with (b − a)/2ⁿ < tol, found by doubling (no logarithm: the course defines log only in 4.6).
- * For the midpoint, whose distance is at most half of that (טענה 4.3.3 (ב)), use `stepsFor(len / 2, tol)`.
+ * The smallest n with (b − a)/2ⁿ < tol, found by doubling (no logarithm: the course defines log only in 5.6).
+ * For the midpoint, whose distance is at most half of that (טענה 5.3.3 (ב)), use `stepsFor(len / 2, tol)`.
  */
 export function stepsFor(len: number, tol: number): number {
   let n = 0;

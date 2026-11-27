@@ -10,7 +10,7 @@ const slide = (s: Locator, v: number) =>
     el.dispatchEvent(new Event('input', { bubbles: true }));
   }, v);
 
-/** Bring the figure into view, wait for its island, stop text steps from driving it, and reset it. */
+/** Bring a figure into view, wait for its island, stop text steps from driving it, and reset it. */
 async function ready(page: Page, fig: string) {
   const f = page.locator(`#${fig}`);
   await f.scrollIntoViewIfNeeded();
@@ -20,59 +20,62 @@ async function ready(page: Page, fig: string) {
   return f;
 }
 
-/** The order slider is the first range input ("n: הסדר"); in remainder mode x₁ and the tolerance follow the zoom. */
-const nSlider = (fig: Locator) => fig.locator('input[type=range]').first();
-
-test.describe('lesson 6.5: the Taylor remainder and error estimates', () => {
-  test('the figure draws, in LTR math space, in remainder mode', async ({ page }) => {
+test.describe('lesson 6.5: Fermat and Rolle', () => {
+  test('both figures draw, in LTR math space', async ({ page }) => {
     await page.goto(LESSON);
     const canvases = page.locator('.sim-stage canvas');
-    await expect(canvases).toHaveCount(1);
-    const c = canvases.first();
-    await c.scrollIntoViewIfNeeded();
-    await expect(c).toHaveCSS('direction', 'ltr');
-    await expect.poll(() => inked(c)).toBeGreaterThan(200);
-    await expect(page.locator('#fig-6-5a [data-readout="bound"]')).toBeVisible();
+    await expect(canvases).toHaveCount(2);
+    for (let i = 0; i < 2; i++) {
+      const c = canvases.nth(i);
+      await c.scrollIntoViewIfNeeded();
+      await expect(c).toHaveCSS('direction', 'ltr');
+      await expect.poll(() => inked(c)).toBeGreaterThan(200);
+    }
   });
 
-  test('for eˣ at x₁ = 1 the bound needs n = 7 for 10⁻⁴, and choosing it ticks reach-tol', async ({ page }) => {
+  test('on x³ − 3x the tangent is horizontal at c = 1 and at c = −1, and finding one ticks rolle-find', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-6-5a');
-    // the reset state is the Spread's: exp, n = 3, x₁ = 1, tol 10⁻⁴; the bound is 3/4! = 0.125
-    await expect(fig.locator('[data-readout="bound"]')).toContainText('0.125');
-    await expect(fig.locator('[data-readout="tol"]')).toContainText(/n\s=\s7/); // L() writes no-break spaces
-    await slide(nSlider(fig), 7);
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-6-5a:reach-tol']).toBeTruthy();
+    const c = fig.locator('input[type=range]').first();
+    await slide(c, 0.3);
+    await expect(fig.locator('[data-readout="verdict"]')).not.toContainText('נמצאה c');
+    await slide(c, 1);
+    await expect(fig.locator('[data-readout="verdict"]')).toContainText('נמצאה c');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-6-5a:rolle-find']).toBeTruthy();
+    await slide(c, -1);
+    await expect(fig.locator('[data-readout="verdict"]')).toContainText('נמצאה c');
   });
 
-  test('for ln(1 + x) at x₁ = 0.5 and n = 6 the bound exceeds the true error, and arriving there ticks bound-vs-true', async ({ page }) => {
+  test('on |x| the probe finds no c anywhere, the corner says "not differentiable", and the sweep ticks rolle-break', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-6-5a');
-    await fig.getByRole('button', { name: 'ln(1 + x)' }).click();
-    await slide(nSlider(fig), 6);
-    // the preset's default x₁ is 0.5 (src/math/taylor.ts); bound 0.5⁷/7 ≈ 0.001116 (num() writes 6 decimals above 10⁻³),
-    // true error ≈ 7.78·10⁻⁴ (scientific below 10⁻³)
-    await expect(fig.locator('[data-readout="point"]')).toContainText('0.5');
-    await expect(fig.locator('[data-readout="bound"]')).toContainText('0.001116');
-    await expect(fig.locator('[data-readout="error"]')).toContainText('7.78');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-6-5a:bound-vs-true']).toBeTruthy();
+    await fig.getByRole('button', { name: /\|x\|/ }).click();
+    const c = fig.locator('input[type=range]').first();
+    await slide(c, 0);
+    await expect(fig.locator('[data-readout="deriv"]')).toContainText('לא גזירה');
+    for (const v of [-0.9, -0.5, 0.1, 0.5, 0.9]) {
+      await slide(c, v);
+      await expect(fig.locator('[data-readout="verdict"]')).not.toContainText('נמצאה c');
+    }
+    await expect(fig.locator('[data-readout="sweep"]')).toContainText('אין c כזו');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-6-5a:rolle-break']).toBeTruthy();
   });
 
-  test('a text step never ticks a task, even one that sets the figure near the answer', async ({ page }) => {
+  test('a text step never ticks a task, even one that puts the probe on c = 1', async ({ page }) => {
     await page.goto(LESSON);
-    for (const step of await page.locator('.step[data-fig="fig-6-5a"]').all()) {
+    // the second step of 6.5א sets c = 1 on x³ − 3x: exactly the rolle-find answer
+    for (const step of await page.locator('#fig-6-5a ~ * .step, .step[data-fig="fig-6-5a"]').all()) {
       await step.scrollIntoViewIfNeeded();
       await page.waitForTimeout(120);
     }
     await page.waitForTimeout(400);
-    const tasks = (await progress(page))?.tasks ?? {};
-    expect(tasks['fig-6-5a:reach-tol']).toBeFalsy();
-    expect(tasks['fig-6-5a:bound-vs-true']).toBeFalsy();
+    expect((await progress(page))?.tasks?.['fig-6-5a:rolle-find']).toBeFalsy();
+    expect((await progress(page))?.tasks?.['fig-6-5a:rolle-break']).toBeFalsy();
   });
 
   test('the Check has the six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-6.5-form', 'Q-6.5-c-depends', 'Q-6.5-sin-bound', 'Q-6.5-e-degree', 'Q-6.5-cos-ineq', 'Q-6.5-sinx']) {
+    for (const id of ['Q-6.5-converse', 'Q-6.5-endpoint', 'Q-6.5-rolle-statement', 'Q-6.5-abs', 'Q-6.5-jump', 'Q-6.5-count']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-6-5-"]');

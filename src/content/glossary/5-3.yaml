@@ -1,24 +1,43 @@
-# Terms first defined in lesson 5.3.
-- id: chain-rule
-  term: כלל השרשרת
-  en: chain rule
-  symbol: '(f\circ g)''(x)=f''(g(x))\,g''(x)'
+# Terms first defined in lesson 5.3 (the intermediate value theorem).
+- id: intermediate-value-theorem
+  term: משפט ערך הביניים
+  en: intermediate value theorem
   definition: >-
-    אם $g$ גזירה ב-$x$ ו-$f$ גזירה ב-$g(x)$, אז $f\circ g$ גזירה ב-$x$, ו-$(f\circ g)'(x)=f'(g(x))\,g'(x)$.
-  reject: [חוק השרשרת]
+    אם $f$ רציפה בקטע $[a,b]$, אז לכל $y$ שבין $f(a)$ ל-$f(b)$ יש $c\in[a,b]$ עם $f(c)=y$. בפרט, אם
+    $f(a)<0<f(b)$ יש $c\in(a,b)$ עם $f(c)=0$. המשפט נותן קיום, לא יחידות.
+  reject: [משפט ערך הבינים]
   lesson: '5.3'
-- id: inverse-derivative
-  term: נגזרת של פונקציה הפוכה
-  en: derivative of an inverse function
-  symbol: '(f^{-1})''(y_0)=\frac{1}{f''(x_0)}'
+- id: fixed-point
+  term: נקודת שבת
+  en: fixed point
   definition: >-
-    אם $f$ רציפה ומונוטונית ממש בקטע פתוח, גזירה ב-$x_0$ ו-$f'(x_0)\neq0$, אז $f^{-1}$ גזירה ב-$y_0=f(x_0)$, ו-$(f^{-1})'(y_0)=\frac{1}{f'(x_0)}$.
+    נקודה $c$ שבה $f(c)=c$ (נקראת גם נקודה קבועה). לכל פונקציה רציפה $f:[0,1]\to[0,1]$ יש נקודת שבת.
   lesson: '5.3'
-- id: logarithmic-differentiation
-  term: גזירה לוגריתמית
-  en: logarithmic differentiation
-  symbol: 'u^{v}=e^{v\ln u}'
+- id: bisection-method
+  term: שיטת החציה
+  en: bisection method
   definition: >-
-    גזירה של חזקה שבה הבסיס $u>0$ והמעריך $v$ משתנים: כותבים $u^v=e^{v\ln u}$ וגוזרים לפי כלל השרשרת וכלל המכפלה,
-    $\left(u^v\right)'=u^v\left(v'\ln u+\frac{vu'}{u}\right)$. למשל $\left(x^x\right)'=x^x(\ln x+1)$.
+    חוצים את הקטע $[a,b]$, שבקצותיו $f$ בסימנים הפוכים, ובוחרים את החצי שבקצותיו הסימנים עדיין הפוכים. אחרי $n$
+    שלבים הקטע באורך $\frac{b-a}{2^n}$, ואם $f$ רציפה הקצוות שואפים לשורש של $f$.
+  lesson: '5.3'
+- id: bolzano-theorem
+  term: משפט בולצאנו
+  en: Bolzano's theorem
+  definition: >-
+    הצורה של משפט ערך הביניים עם הערך 0: אם $f$ רציפה בקטע $[a,b]$ ו-$f(a)<0<f(b)$, יש $c\in(a,b)$ עם
+    $f(c)=0$. נקרא גם משפט האפס. אין לבלבל עם משפט בולצאנו-ויירשטראס על סדרות חסומות.
+  lesson: '5.3'
+- id: betweenness-property
+  term: תכונת הבין
+  en: betweenness property (convexity of a subset of the line)
+  definition: >-
+    לקבוצה $I\subseteq\mathbb{R}$ יש תכונת הבין אם לכל $x,y\in I$ ולכל $z$ עם $x<z<y$ מתקיים $z\in I$. קבוצה עם
+    לפחות שתי נקודות היא קטע אם ורק אם יש לה תכונת הבין (טענה 5.3.5א).
+  lesson: '5.3'
+- id: intermediate-value-property
+  term: תכונת ערך הביניים
+  en: intermediate value property
+  definition: >-
+    לפונקציה $f$ המוגדרת על קטע $I$ יש תכונת ערך הביניים אם לכל $u<v$ ב-$I$ ולכל $y$ בין $f(u)$ ל-$f(v)$ יש
+    $c\in[u,v]$ עם $f(c)=y$ (הגדרה 5.3.10). לכל פונקציה רציפה על קטע יש אותה (משפט 5.3.2).
   lesson: '5.3'

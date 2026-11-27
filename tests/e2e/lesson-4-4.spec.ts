@@ -1,14 +1,7 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { freezeSteps, hydrated, inked, progress } from './helpers';
 
 const LESSON = '/lessons/4-4/';
-
-/** Set a range input as a student would: the value, then an input event. */
-const slide = (s: Locator, v: number) =>
-  s.evaluate((el: HTMLInputElement, value) => {
-    el.value = String(value);
-    el.dispatchEvent(new Event('input', { bubbles: true }));
-  }, v);
 
 /** Bring a figure into view, wait for its island, stop text steps from driving it, and reset it. */
 async function ready(page: Page, fig: string) {
@@ -20,7 +13,10 @@ async function ready(page: Page, fig: string) {
   return f;
 }
 
-test.describe('lesson 4.4: the Weierstrass theorems', () => {
+const slotA = (fig: ReturnType<Page['locator']>) => fig.getByRole('group', { name: 'הסדרה הראשונה, בעיגולים' });
+const slotB = (fig: ReturnType<Page['locator']>) => fig.getByRole('group', { name: 'הסדרה השנייה, בריבועים' });
+
+test.describe('lesson 4.4: Heine’s definition', () => {
   test('both figures draw, in LTR math space', async ({ page }) => {
     await page.goto(LESSON);
     const canvases = page.locator('.sim-stage canvas');
@@ -33,64 +29,53 @@ test.describe('lesson 4.4: the Weierstrass theorems', () => {
     }
   });
 
-  test('x² − 2x on [0, 3]: the maximum 3 is at x = 3, marking it ticks the task, and opening the end loses it', async ({ page }) => {
+  test('sin(π/x): 1/n gives 0, 2/(4n + 1) gives 1, the verdict cites 4.4.3 (א), and choosing it ticks the task', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-4-4a');
-    await expect(fig.locator('[data-readout="sup"]')).toContainText('זה המקסימום');
-    await expect(fig.locator('[data-readout="inf"]')).toContainText('−1');
-    const x = fig.locator('input[type=range]').first();
-    // far from the maximum: not accepted
-    await slide(x, 2);
-    await fig.locator('[data-action="mark-max"]').click();
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('עדיין לא');
-    expect((await progress(page))?.tasks?.['fig-4-4a:attain-closed']).toBeFalsy();
-    // at x = 3 (the slider runs over [0, 3] in steps of 0.003)
-    await slide(x, 3);
-    await fig.locator('[data-action="mark-max"]').click();
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('נכון');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-4a:attain-closed']).toBeTruthy();
-    // open the right end: sup 3 stays, the maximum is gone
-    await fig.locator('[data-end="right-open"]').click();
-    await expect(fig.locator('[data-readout="sup"]')).toContainText('אינו מתקבל');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-4a:break-open']).toBeTruthy();
+    await expect(fig.locator('[data-readout="seqA"]')).toContainText('f(xₙ) → 0');
+    await slotB(fig).getByRole('button', { name: '2/(4n + 1)' }).click();
+    await expect(fig.locator('[data-readout="seqB"]')).toContainText('f(xₙ) → 1');
+    await expect(fig.locator('[data-readout="verdict"]')).toContainText('4.4.3 (א)');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-4a:one-not-enough']).toBeTruthy();
   });
 
-  test('the jump on [0, 1]: closed interval, sup 1 not attained, and saying so near x = 1 ticks the task', async ({ page }) => {
+  test('the spike: the constant sequence 0 is flagged as not allowed, and choosing it ticks the task', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-4-4a');
-    await fig.getByRole('button', { name: 'קפיצה' }).click();
-    await expect(fig.locator('[data-readout="domain"]')).toContainText('[0, 1]');
-    await expect(fig.locator('[data-readout="sup"]')).toContainText('אינו מתקבל');
-    const x = fig.locator('input[type=range]').first();
-    await slide(x, 0.995);
-    await fig.locator('[data-action="no-max"]').click();
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('נכון');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-4a:break-jump']).toBeTruthy();
+    await fig.getByRole('button', { name: '0 מחוץ ל-0, 1 ב-0' }).click();
+    await slotA(fig).getByRole('button', { name: 'הקבועה' }).click();
+    await expect(fig.locator('[data-readout="verdict"]')).toContainText('אסורה');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-4a:xn-eq-a']).toBeTruthy();
   });
 
-  test('the proof overlay on 1/x over (0, 1] says the limit of the subsequence is not in the domain', async ({ page }) => {
+  test('a text step never ticks a task, even one that sets the figure to an answer', async ({ page }) => {
     await page.goto(LESSON);
-    const fig = await ready(page, 'fig-4-4b');
-    // Preset labels are wrapped in bidi isolates (U+2066 … U+2069); anchor on them so 'x·sin(1/x)' does not match.
-    await fig.getByRole('button', { name: /^⁦?1\/x⁩?$/ }).click();
-    await expect(fig.locator('[data-readout="sup"]')).toContainText('אינם חסומים');
-    await expect(fig.locator('[data-readout="bw"]')).toContainText('אינו בתחום');
-  });
-
-  test('a text step never ticks a task', async ({ page }) => {
-    await page.goto(LESSON);
+    // the third step of 4.4א sets 1/n and 2/(4n + 1) on sin(π/x): exactly a one-not-enough answer
     for (const step of await page.locator('.step[data-fig="fig-4-4a"]').all()) {
       await step.scrollIntoViewIfNeeded();
       await page.waitForTimeout(120);
     }
     await page.waitForTimeout(400);
     const tasks = (await progress(page))?.tasks ?? {};
-    for (const t of ['attain-closed', 'break-open', 'break-jump']) expect(tasks[`fig-4-4a:${t}`]).toBeFalsy();
+    expect(tasks['fig-4-4a:one-not-enough']).toBeFalsy();
+    expect(tasks['fig-4-4a:two-limits']).toBeFalsy();
+    expect(tasks['fig-4-4a:xn-eq-a']).toBeFalsy();
   });
 
-  test('the Check has the six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+  test('x·D at 1: rationals give 1, irrationals give 0, and the student’s own choice ticks the task', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-4.4-statement', 'Q-4.4-where-closed', 'Q-4.4-open', 'Q-4.4-noncont', 'Q-4.4-image', 'Q-4.4-image-length']) {
+    const fig = await ready(page, 'fig-4-4b');
+    await expect(fig.locator('[data-readout="seqB"]')).toContainText('f(xₙ) → 0');
+    // the chip of a + c/n, not of a + c/n² (the label is wrapped in LRI … PDI)
+    await slotA(fig).getByRole('button', { name: /^⁦?a \+ c\/n⁩?$/ }).click();
+    await expect(fig.locator('[data-readout="seqA"]')).toContainText('f(xₙ) → 1');
+    await expect(fig.locator('[data-readout="verdict"]')).toContainText('4.4.3 (א)');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-4b:xd-split']).toBeTruthy();
+  });
+
+  test('the Check has its six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+    await page.goto(LESSON);
+    for (const id of ['Q-4.4-def', 'Q-4.4-candidate', 'Q-4.4-one-sequence', 'Q-4.4-xn-ne-a', 'Q-4.4-sin-recip', 'Q-4.4-limit-of-image']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-4-4-"]');

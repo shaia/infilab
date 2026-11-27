@@ -1,14 +1,14 @@
 /**
- * InverseSlope: lesson 5.3's figure. The graph of a strictly increasing differentiable f and its mirror image in the
- * line y = x, which is the graph of f⁻¹ (טענה 4.5.5); a point P = (x₀, f(x₀)) on f that the student moves, the
- * tangent to f at P with slope m = f′(x₀), and its mirror image at P′ = (f(x₀), x₀), a line with slope 1/m (משפט 5.3.2),
- * or a vertical line when m = 0 (then f⁻¹ is not differentiable at f(x₀): 5.3.2 (ב)). Mathematics:
+ * InverseSlope: lesson 6.3's figure. The graph of a strictly increasing differentiable f and its mirror image in the
+ * line y = x, which is the graph of f⁻¹ (טענה 5.5.5); a point P = (x₀, f(x₀)) on f that the student moves, the
+ * tangent to f at P with slope m = f′(x₀), and its mirror image at P′ = (f(x₀), x₀), a line with slope 1/m (משפט 6.3.2),
+ * or a vertical line when m = 0 (then f⁻¹ is not differentiable at f(x₀): 6.3.2 (ב)). Mathematics:
  * src/math/inverseslope.ts (exact f′ per preset, f⁻¹ by bisection). The figure samples the curves and reads slopes at
  * grid points: it is evidence, never a proof, and the caption says so.
  *
  * Use:   <Spread figure={InverseSlope} figureProps={{ preset: 'cubicx', presets: ['cubicx', 'cube', 'sin', 'exp', 'tan'],
  *                                                    x: 0.4, tasks: ['mirror-slope', 'vertical', 'arcsin-slope'] }}>
- *        <Step fig="fig-5-3a" set={{ preset: 'cube', x: 0 }}>
+ *        <Step fig="fig-6-3a" set={{ preset: 'cube', x: 0 }}>
  * The canvas is math space (LTR, x grows to the right, the same scale on both axes); Hebrew text stays outside it.
  *
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)
@@ -61,8 +61,8 @@ const NAME: Record<SlopeId, string> = {
 /** The default x₀ of each preset: a generic point, never the answer of a task. */
 const START: Record<SlopeId, number> = { cubicx: 0.4, cube: 0.8, sin: -0.5, exp: 0.5, tan: 0.6 };
 
-/** The theorem of lesson 5.3 that proves the closed form of each named inverse. */
-const THEOREM: Partial<Record<SlopeId, string>> = { exp: '5.3.3', sin: '5.3.5', tan: '5.3.5' };
+/** The theorem of lesson 6.3 that proves the closed form of each named inverse. */
+const THEOREM: Partial<Record<SlopeId, string>> = { exp: '6.3.3', sin: '6.3.5', tan: '6.3.5' };
 
 interface State {
   preset: SlopeId;
@@ -209,7 +209,7 @@ export default function InverseSlope(props: InverseSlopeProps) {
 function inverseText(fn: SlopeFn, s: State): string {
   const r = reading(fn, s.x);
   if (r.inv === null) {
-    return `${iso('f′(x₀) = 0')}: הישר המשוקף אנכי, ואין לו שיפוע. ההפוכה אינה גזירה ב-${iso(`y₀ = ${num(r.y0)}`)} (משפט 5.3.2 (ב)).`;
+    return `${iso('f′(x₀) = 0')}: הישר המשוקף אנכי, ואין לו שיפוע. ההפוכה אינה גזירה ב-${iso(`y₀ = ${num(r.y0)}`)} (משפט 6.3.2 (ב)).`;
   }
   return `שיפוע הישר המשוקף ב-P′: ${iso(`(f⁻¹)′(${num(r.y0)}) = 1/m = ${num(r.inv)}`)}`;
 }

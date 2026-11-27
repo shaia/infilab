@@ -1,381 +1,422 @@
-# Chapter 6 — review questions over the whole chapter, easy to hard. Each names the lesson to go back to.
+# Chapter 6 — review questions over the whole chapter (lessons 6.1–6.10), easy to hard.
+# Several combine lessons, and some reach back to chapter 5 (continuity, the intermediate value theorem).
 chapter: 6
 questions:
   - id: Q-6-review-01
     type: numeric
-    objectives: [OBJ-6.1-1]
+    objectives: [OBJ-6.1-2]
     level: basic
     prompt: >-
-      חשבו את $\liminf_{n\to\infty} a_n$ עבור $a_n = (-1)^n-\frac1n$.
-    answer: -1
+      כתבו את משוואת המשיק לגרף של $f(x)=x^3$ בנקודה $x_0=1$ בצורה $y=mx+n$. מהו $n$?
+    answer: -2
     tolerance: 0.001
     correctFeedback: >-
-      נכון. האיברים הזוגיים $1-\frac1n\to1$ והאי-זוגיים $-1-\frac1n\to-1$, ולכן הגבולות החלקיים $\pm1$, והקטן
-      שבהם $-1$.
+      נכון. $f(1)=1$ ו-$f'(1)=3$, ולכן המשיק $y=f(1)+f'(1)(x-1)=1+3(x-1)=3x-2$.
     wrongFeedback: >-
-      פצלו לאיברים זוגיים ואי-זוגיים, וקחו את הקטן מבין הגבולות החלקיים.
+      משוואת המשיק היא $y=f(x_0)+f'(x_0)(x-x_0)$. הציבו $x_0=1$ ופתחו סוגריים.
     commonWrong:
-      - value: -2
-        feedback: >-
-          $-2 = a_1$ הוא האינפימום של כל האיברים. הגבול התחתון תלוי רק בזנבות, ואיבר בודד בהתחלה לא משנה אותו.
-        misconception: MC-limsup-is-sup
       - value: 1
         feedback: >-
-          $1$ הוא הגבול **העליון**. השאלה שואלת על התחתון.
+          זה מתקבל מ-$y=f(x_0)+f'(x_0)\,x=1+3x$. הישר הזה לא עובר בנקודה $(1,1)$: צריך $x-x_0$, לא $x$.
+        misconception: MC-tangent-line-formula
+      - value: -3
+        feedback: >-
+          זה מתקבל מ-$y=f'(x_0)(x-x_0)=3x-3$, בלי $f(x_0)$. בדקו: ב-$x=1$ הישר הזה נותן $0$, ולא $f(1)=1$.
+        misconception: MC-tangent-line-formula
     hints:
-      - 'חזרו לשיעור 6.1: הגבול התחתון הוא הגבול החלקי הקטן ביותר.'
+      - 'חזרו לשיעור 6.1: הנגזרת כשיפוע המשיק ומשוואת המשיק.'
 
   - id: Q-6-review-02
-    type: mc
-    objectives: [OBJ-6.2-2, OBJ-6.2-3]
-    level: basic
+    type: twotier
+    objectives: [OBJ-6.1-3, OBJ-5.1-1]
     qualitative: true
+    level: basic
     prompt: >-
-      איזו מהפונקציות הבאות רציפה במידה שווה בקטע $(0,1)$?
+      $f$ רציפה בנקודה $x_0$. האם $f$ בהכרח גזירה ב-$x_0$?
     choices:
-      - text: '$x\sin\frac1x$'
+      - text: לא
+        correct: true
+        feedback: נכון. גזירות גוררת רציפות, אבל לא להפך.
+      - text: כן
+        feedback: >-
+          $|x|$ רציפה ב-$0$, אבל מנות ההפרשים $\frac{|h|}{h}$ שוות ל-$1$ מימין ול-$-1$ משמאל, ואין להן גבול.
+        misconception: MC-continuous-implies-differentiable
+    reasons:
+      - text: '$|x|$ רציפה ב-$0$ ואינה גזירה שם'
         correct: true
         feedback: >-
-          נכון. $\left|x\sin\frac1x\right|\le x\to0$, ולכן אפשר להגדיר אותה $0$ ב-$0$ ו-$\sin 1$ ב-$1$ ולקבל
-          פונקציה רציפה ב-$[0,1]$. לפי קנטור היא רציפה שם במידה שווה, ובפרט ב-$(0,1)$.
-      - text: '$\frac1x$'
+          בדיוק. רציפות אומרת ש-$f(x_0+h)-f(x_0)\to0$; גזירות דורשת יותר: שהמנה $\frac{f(x_0+h)-f(x_0)}{h}$ תתכנס.
+      - text: 'רציפות פירושה שאין בגרף "שבירות", ולכן יש משיק'
         feedback: >-
-          $\frac1n$ ו-$\frac1{n+1}$ קרובות כרצוננו, וההפרש בערכים $1$. היא רציפה בקטע חסום, וזה לא מספיק.
-        misconception: MC-continuous-implies-uc
-      - text: '$\sin\frac1x$'
+          לגרף של $|x|$ אין קפיצה, אבל יש לו פינה ב-$0$, ושם אין משיק. רציפות שוללת קפיצות, לא פינות.
+        misconception: MC-continuous-implies-differentiable
+      - text: '$x^2\sin\frac1x$ (עם $0$ ב-$0$) רציפה ב-$0$ ואינה גזירה שם'
         feedback: >-
-          ליד $0$ היא מתנודדת בין $-1$ ל-$1$ בקטעים קצרים יותר ויותר, ואין לה גבול ב-$0$: אי אפשר להאריך אותה
-          ברציפות.
-        misconception: MC-continuous-implies-uc
-      - text: '$\frac{1}{1-x}$'
-        feedback: >-
-          כמו $\frac1x$, רק בקצה השני: היא לא חסומה ליד $1$, ונקודות קרובות ליד $1$ נותנות ערכים רחוקים.
-        misconception: MC-continuous-implies-uc
+          היא דווקא גזירה ב-$0$: $\frac{h^2\sin(1/h)}{h}=h\sin\frac1h\to0$, כי $h\to0$ ו-$\sin\frac1h$ חסומה. הגורם המתנודד לא מונע גבול.
+        misconception: MC-bounded-factor-blocks-limit
     hints:
-      - 'חזרו לשיעור 6.2: מתי פונקציה רציפה בקטע פתוח ניתנת להרחבה רציפה לקטע הסגור.'
+      - 'חזרו לשיעור 6.1: גזירה בנקודה גוררת רציפה בה, ולא להפך.'
 
   - id: Q-6-review-03
     type: numeric
-    objectives: [OBJ-6.3-1, OBJ-6.4-3]
+    objectives: [OBJ-6.2-1, OBJ-6.3-1]
     level: basic
     prompt: >-
-      חשבו את $\lim_{x\to0}\frac{e^x-1-x}{x^2}$, בכלל לופיטל או בטיילור.
-    answer: 0.5
+      חשבו $f'(1)$ עבור $f(x)=x\,(x^2+1)^3$.
+    answer: 32
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $\frac12$. בטיילור: $e^x = 1+x+\frac{x^2}{2}+o(x^2)$, והמונה $\frac{x^2}{2}+o(x^2)$. בלופיטל:
-      $\frac{e^x-1}{2x}$, ושוב: $\frac{e^x}{2}\to\frac12$. שתי הדרכים חייבות לתת אותה תשובה.
+      נכון. לפי כלל המכפלה וכלל השרשרת: $f'(x)=(x^2+1)^3+x\cdot3(x^2+1)^2\cdot2x$, ולכן $f'(1)=8+1\cdot3\cdot4\cdot2=32$.
     wrongFeedback: >-
-      פתחו את $e^x$ עד $x^2$, או הפעילו את לופיטל פעמיים ובדקו את הצורה לפני כל הפעלה.
+      זו מכפלה של $x$ ושל $(x^2+1)^3$; את הגורם השני גוזרים בכלל השרשרת, עם הנגזרת הפנימית $2x$.
     commonWrong:
-      - value: 1
+      - value: 24
         feedback: >-
-          המקדם של $x^2$ בפיתוח של $e^x$ הוא $\frac{1}{2!}$, לא $1$.
-        misconception: MC-taylor-forget-factorial
-      - value: 0
+          $24$ הוא רק המחובר $x\cdot\bigl((x^2+1)^3\bigr)'$ ב-$x=1$. כלל המכפלה הוא $(uv)'=u'v+uv'$: חסר המחובר $u'v=(x^2+1)^3=8$.
+        misconception: MC-product-rule-naive
+      - value: 20
         feedback: >-
-          פיתוח עד סדר $1$, $e^x = 1+x+o(x)$, נותן במונה רק $o(x)$, ומחלוקה ב-$x^2$ לא נשאר מידע.
-        misconception: MC-taylor-order-too-low
+          $20=8+12$ מתקבל כששוכחים את הנגזרת הפנימית: $\bigl((x^2+1)^3\bigr)'=3(x^2+1)^2\cdot2x$, לא $3(x^2+1)^2$.
+        misconception: MC-chain-forget-inner
     hints:
-      - 'חזרו לשיעור 6.4: חישוב גבולות בעזרת טיילור. (או לשיעור 6.3: לופיטל פעמיים.)'
+      - 'חזרו לשיעור 6.2 (כלל המכפלה) ולשיעור 6.3 (כלל השרשרת).'
 
   - id: Q-6-review-04
-    type: mc
-    objectives: [OBJ-6.4-1, OBJ-5.3-3]
+    type: numeric
+    objectives: [OBJ-6.3-2]
     level: basic
     prompt: >-
-      מהו פולינום טיילור מסדר $3$ של $\ln x$ סביב $a=1$?
-    choices:
-      - text: '$(x-1)-\frac{(x-1)^2}{2}+\frac{(x-1)^3}{3}$'
-        correct: true
+      $f(x)=x^5+x^3+x$ עולה ממש ב-$\mathbb{R}$, ולכן יש לה פונקציה הפוכה $f^{-1}$. חשבו את $(f^{-1})'(3)$.
+    answer: 0.1111111111
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $f(1)=3$ ו-$f'(x)=5x^4+3x^2+1$, ולכן $(f^{-1})'(3)=\frac{1}{f'(1)}=\frac{1}{5+3+1}=\frac19$.
+    wrongFeedback: >-
+      מצאו קודם את $x_0$ שבו $f(x_0)=3$. הנגזרת של ההפוכה ב-$f(x_0)$ היא $\frac{1}{f'(x_0)}$.
+    commonWrong:
+      - value: 0.0023094688
         feedback: >-
-          נכון. $\ln 1 = 0$, $(\ln)'(1) = 1$, $(\ln)''(1) = -1$, $(\ln)'''(1) = 2$, ולכן המקדמים $1$, $-\frac12$,
-          $\frac26 = \frac13$. זה הפיתוח של $\ln(1+u)$ עם $u = x-1$.
-      - text: '$x-\frac{x^2}{2}+\frac{x^3}{3}$'
+          $\frac{1}{433}=\frac{1}{f'(3)}$: גזרתם את $f$ בנקודה $3$, שהיא נקודה של **ההפוכה**. צריך $f'(1)$, כי $f(1)=3$.
+        misconception: MC-inverse-deriv-wrong-point
+      - value: 9
+        feedback: '$9=f''(1)$. הנגזרת של ההפוכה היא ההופכי שלו, $\frac19$.'
+        misconception: MC-inverse-deriv-no-reciprocal
+      - value: 433
         feedback: >-
-          זה פיתוח סביב $0$, ושם $\ln x$ אינה מוגדרת. סביב $1$ כותבים בחזקות של $x-1$.
-        misconception: MC-taylor-center-zero
-      - text: '$(x-1)-(x-1)^2+2(x-1)^3$'
-        feedback: >-
-          אלה הנגזרות ב-$1$ בלי החלוקה ב-$k!$: $\frac{-1}{2!} = -\frac12$ ו-$\frac{2}{3!} = \frac13$.
-        misconception: MC-taylor-forget-factorial
-      - text: '$1+(x-1)-\frac{(x-1)^2}{2}+\frac{(x-1)^3}{3}$'
-        feedback: >-
-          האיבר החופשי הוא $\ln 1 = 0$.
-        misconception: MC-taylor-pattern-guess
+          $433=f'(3)$: גם הנקודה לא נכונה וגם חסר ההופכי.
+        misconception: MC-inverse-deriv-wrong-point
     hints:
-      - 'חזרו לשיעור 6.4: פולינום טיילור סביב נקודה כלשהי.'
+      - 'חזרו לשיעור 6.3: הנגזרת של פונקציה הפוכה.'
 
   - id: Q-6-review-05
+    type: numeric
+    objectives: [OBJ-6.4-3, OBJ-6.4-1]
+    level: mid
+    prompt: >-
+      חשבו את $g^{(7)}(0)$, הנגזרת השביעית ב-$0$ של $g(x)=x^2\sin x$.
+    answer: 42
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפי לייבניץ $g^{(7)}=\sum_{k=0}^{7}\binom{7}{k}(x^2)^{(k)}(\sin x)^{(7-k)}$. רק $k\le2$ נותנים מחוברים
+      שאינם אפס, וב-$x=0$ נשאר רק $k=2$: $\binom{7}{2}\cdot2\cdot\sin^{(5)}(0)=21\cdot2\cdot\cos0=42$.
+    wrongFeedback: >-
+      השתמשו בנוסחת לייבניץ: הנגזרות של $x^2$ מתאפסות מהשלישית והלאה, וב-$x=0$ גם $x^2$ ו-$2x$ מתאפסים. את
+      $\sin^{(5)}$ מקבלים מהמחזור של ארבע הנגזרות של $\sin$.
+    commonWrong:
+      - value: 21
+        feedback: >-
+          $21=\binom{7}{2}$. חסר הגורם $(x^2)''=2$.
+      - value: 2
+        feedback: >-
+          $2=(x^2)''$ בלי המקדם הבינומי $\binom{7}{2}$. בנוסחת לייבניץ כל מחובר מוכפל ב-$\binom{n}{k}$.
+        misconception: MC-leibniz-no-binomial
+      - value: -42
+        feedback: >-
+          הסימן: $\sin^{(5)}=\cos$ (המחזור הוא $\sin,\cos,-\sin,-\cos$), ולכן $\sin^{(5)}(0)=1$, לא $-1$.
+        misconception: MC-trig-nth-period-two
+    hints:
+      - 'חזרו לשיעור 6.4: נוסחת לייבניץ לנגזרת ה-n-ית של מכפלה.'
+
+  - id: Q-6-review-06
+    type: numeric
+    objectives: [OBJ-6.2-3, OBJ-6.1-3]
+    level: mid
+    prompt: >-
+      $f(x)=x^2$ ל-$x\le1$, ו-$f(x)=ax+b$ ל-$x>1$. מצאו את $b$ שעבורו (יחד עם $a$ מתאים) $f$ גזירה ב-$x=1$.
+    answer: -1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. גזירות גוררת רציפות, ולכן $a+b=1$. הנגזרת השמאלית ב-$1$ היא $2$ והימנית $a$, ולכן $a=2$ ו-$b=-1$.
+    wrongFeedback: >-
+      שני תנאים: רציפות ב-$1$ (הגבול מימין שווה ל-$f(1)=1$) ושוויון הנגזרות החד-צדדיות. משני התנאים מוצאים את $a$ ואת $b$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          השוואת נגזרות החלקים נותנת רק $a=2$. בלי תנאי הרציפות $a+b=1$ אין דבר שקובע את $b$, ובלי רציפות אין גזירות.
+        misconception: MC-seam-piece-derivatives
+      - value: 1
+        feedback: >-
+          תנאי הרציפות הוא $a\cdot1+b=1$, לא $b=1$. עם $a=2$ מקבלים $b=-1$.
+    hints:
+      - 'חזרו לשיעור 6.2: גזירות בנקודת התפר, ולשיעור 6.1: גזירה גוררת רציפה.'
+
+  - id: Q-6-review-07
     type: twotier
-    objectives: [OBJ-6.3-3, OBJ-3.5-2, OBJ-5.1-1]
+    objectives: [OBJ-6.4-2, OBJ-6.7-2, OBJ-6.7-3]
     qualitative: true
     level: mid
     prompt: >-
-      "הוכחה" ש-$\lim_{x\to0}\frac{\sin x}{x} = 1$: זו צורה של אפס חלקי אפס, ולפי כלל לופיטל
-      $\lim_{x\to0}\frac{\cos x}{1} = 1$. האם זו הוכחה תקפה בקורס?
+      $f(x)=x^2\sin\frac1x$ ל-$x\neq0$ ו-$f(0)=0$ גזירה בכל $\mathbb{R}$, ו-$f'$ אינה רציפה ב-$0$. האם זה סותר את משפט דרבו?
     choices:
       - text: לא
         correct: true
         feedback: >-
-          נכון. החישוב נכון, אבל כהוכחה הוא מעגלי.
+          נכון. דרבו לא טוען שנגזרת רציפה, אלא שיש לה תכונת ערך הביניים, ושאין לה קפיצות.
       - text: כן
         feedback: >-
-          כל ההנחות של הכלל מתקיימות, אבל כדי לדעת ש-$(\sin x)' = \cos x$ השתמשנו כבר בגבול שרוצים להוכיח.
-        misconception: MC-lhopital-circular
+          דרבו מבטיח תכונת ערך הביניים, לא רציפות. הנגזרת $2x\sin\frac1x-\cos\frac1x$ מקבלת כל ערך בין $-1$ ל-$1$ בכל
+          סביבה של $0$, ולכן אין סתירה.
+        misconception: MC-ivt-property-implies-continuous
     reasons:
-      - text: 'הנגזרת של סינוס ב-$0$ היא בהגדרה $\lim_{h\to0}\frac{\sin h}{h}$, ולכן הכלל מניח את מה שמוכיחים'
+      - text: 'אי-הרציפות של $f''$ ב-$0$ היא מהסוג השני: לגבולות החד-צדדיים אין קיום, ואין קפיצה'
         correct: true
         feedback: >-
-          בדיוק. ההוכחה התקפה היא הגאומטרית של שיעור 3.5, עם $\sin x < x < \tan x$ וסנדוויץ'.
-      - text: 'הכלל לא חל, כי הצורה אינה אפס חלקי אפס'
+          בדיוק. דרבו פוסל קפיצות (וגם אי-רציפות סליקה); אי-רציפות שבה הגבולות החד-צדדיים לא קיימים מותרת.
+      - text: 'דרבו אומר שלנגזרת יש תכונת ערך הביניים, ולכן היא רציפה'
         feedback: >-
-          הצורה כן אפס חלקי אפס: $\sin x\to0$ ו-$x\to0$. הבעיה אינה בהנחות אלא במעגליות.
-        misconception: MC-lhopital-no-indeterminate
-      - text: 'הכלל לא חל, כי $\frac{\cos x}{1}$ לא מוגדרת ב-$0$'
+          תכונת ערך הביניים אינה גוררת רציפות: $f'$ כאן היא בדיוק דוגמה לפונקציה עם התכונה שאינה רציפה.
+        misconception: MC-ivt-property-implies-continuous
+      - text: 'בעצם $f''$ רציפה ב-$0$, כי $f''(0)=0$'
         feedback: >-
-          היא מוגדרת ורציפה ב-$0$. ובכל מקרה הכלל צריך רק את הגבול של מנת הנגזרות, לא ערך בנקודה.
-        misconception: MC-lhopital-needs-value-at-point
+          $f'(0)=0$ נכון, אבל $\lim_{x\to0}f'(x)$ לא קיים: המחובר $\cos\frac1x$ מתנודד בין $-1$ ל-$1$.
+        misconception: MC-derivative-always-continuous
     hints:
-      - 'חזרו לשיעור 6.3: ההנחות של כלל לופיטל, ומה צריך לדעת כבר כדי לגזור.'
-
-  - id: Q-6-review-06
-    type: numeric
-    objectives: [OBJ-6.1-1, OBJ-2.7-3, OBJ-4.6-3]
-    level: mid
-    prompt: >-
-      חשבו את $\limsup_{n\to\infty}\left(1+\frac{(-1)^n}{n}\right)^n$ (עד שלוש ספרות אחרי הנקודה).
-    answer: 2.718282
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $e$. לאיברים הזוגיים $\left(1+\frac1n\right)^n\to e$, ולאי-זוגיים $\left(1-\frac1n\right)^n\to\frac1e$.
-      הגבולות החלקיים $e$ ו-$\frac1e$, והגדול שבהם $e$.
-    wrongFeedback: >-
-      פצלו לזוגיים ולאי-זוגיים. כל תת-סדרה היא צורה של אחד בחזקת אינסוף, שאת הגבול שלה מכירים מפרקים 2 ו-4.
-    commonWrong:
-      - value: 1
-        feedback: >-
-          אחד בחזקת אינסוף אינו אחד: $\left(1+\frac1n\right)^n\to e$.
-        misconception: MC-one-power-infinity-is-one
-      - value: 0.367879
-        feedback: >-
-          $\frac1e$ הוא הגבול של האיברים האי-זוגיים, כלומר הגבול **התחתון**.
-    hints:
-      - 'חזרו לשיעור 6.1: הגבול העליון הוא הגבול החלקי הגדול ביותר; ולשיעור 2.7: המספר e.'
-
-  - id: Q-6-review-07
-    type: twotier
-    objectives: [OBJ-6.2-3, OBJ-6.3-2]
-    level: mid
-    prompt: >-
-      האם $f(x) = x\ln x$ רציפה במידה שווה בקטע $(0,1]$?
-    choices:
-      - text: כן
-        correct: true
-        feedback: >-
-          נכון. אף שהנגזרת $\ln x+1$ אינה חסומה ליד $0$.
-      - text: לא, כי $\ln x$ אינה מוגדרת ב-$0$ והקטע אינו סגור
-        feedback: >-
-          זה אומר רק שמשפט קנטור לא חל ישירות. הגבול של $x\ln x$ ב-$0$ קיים, ולכן אפשר לסגור את הקטע.
-        misconception: MC-cantor-converse
-    reasons:
-      - text: 'לפי לופיטל $\lim_{x\to0^+}\frac{\ln x}{1/x} = \lim_{x\to0^+}(-x) = 0$; מגדירים $f(0)=0$, מקבלים פונקציה רציפה ב-$[0,1]$, ומשתמשים בקנטור'
-        correct: true
-        feedback: >-
-          בדיוק: לופיטל נותן את הגבול בקצה, והגבול מאפשר להאריך לקטע סגור.
-      - text: 'הנגזרת $\ln x+1$ אינה חסומה, ולכן $f$ אינה ליפשיץ ואינה רציפה במידה שווה'
-        feedback: >-
-          "אינה ליפשיץ" נכון, אבל רציפות במידה שווה אינה דורשת ליפשיץ: גם $\sqrt x$ אינה ליפשיץ ב-$[0,1]$
-          ורציפה בו במידה שווה.
-        misconception: MC-uc-implies-lipschitz
-    hints:
-      - 'חזרו לשיעור 6.2: הארכה לקטע סגור ומשפט קנטור; ולשיעור 6.3: אפס כפול אינסוף.'
+      - 'חזרו לשיעור 6.4 (גזירה ולא גזירה ברציפות) ולשיעור 6.7 (משפט דרבו).'
 
   - id: Q-6-review-08
     type: twotier
-    objectives: [OBJ-6.2-2, OBJ-5.6-3]
+    objectives: [OBJ-6.5-2, OBJ-5.3-2]
+    qualitative: true
     level: mid
     prompt: >-
-      האם $\arctan x$ רציפה במידה שווה על כל הישר $\mathbb{R}$?
+      האם למשוואה $x^5+x-1=0$ יש בדיוק פתרון ממשי אחד?
     choices:
       - text: כן
         correct: true
+        feedback: נכון. יש לפחות אחד ולכל היותר אחד.
+      - text: לא, ייתכנו עד חמישה
         feedback: >-
-          נכון, אף שהתחום אינו חסום.
-      - text: לא, כי $\mathbb{R}$ אינו קטע סגור וחסום
-        feedback: >-
-          זה אומר רק שקנטור לא חל. יש דרכים אחרות להוכיח רציפות במידה שווה.
-        misconception: MC-cantor-converse
+          לפולינום ממעלה $5$ יש **לכל היותר** חמישה שורשים. כאן $f'(x)=5x^4+1>0$, ולפי רול אין שני שורשים.
+        misconception: MC-poly-exactly-n-roots
     reasons:
-      - text: '$|(\arctan)''(x)| = \frac{1}{1+x^2}\le1$, ולפי לגרנז'' $|\arctan x-\arctan y|\le|x-y|$; ליפשיץ גורר רציפות במידה שווה'
+      - text: 'קיום: $f(0)=-1<0<1=f(1)$ וערך הביניים. יחידות: שני שורשים היו נותנים לפי רול $c$ עם $f''(c)=0$, אבל $f''(x)=5x^4+1>0$'
         correct: true
         feedback: >-
-          בדיוק. $\delta = \varepsilon$ מתאים לכל הנקודות.
-      - text: 'לפי קנטור היא רציפה במידה שווה בכל קטע $[-n,n]$, ולכן על כל $\mathbb{R}$'
+          בדיוק. זו התבנית לכל שאלת "בדיוק פתרון אחד": ערך הביניים לקיום, ורול (או מונוטוניות ממש) ליחידות.
+      - text: 'לפולינום ממעלה אי-זוגית יש תמיד בדיוק שורש ממשי אחד'
         feedback: >-
-          זה לא נובע: $x^2$ רציפה במידה שווה בכל $[-n,n]$, ואינה רציפה במידה שווה על $\mathbb{R}$. ה-$\delta$
-          של $[-n,n]$ יכול לקטון כש-$n$ גדל.
-        misconception: MC-uc-is-pointwise
+          לפחות אחד, לא בדיוק אחד: ל-$x^3-3x+1$ יש שלושה. היחידות כאן נובעת מ-$f'>0$.
+        misconception: MC-ivt-unique-root
+      - text: '$f''>0$, ולכן $f$ עולה בלי הגבלה ובהכרח חוצה את $0$'
+        feedback: >-
+          נגזרת חיובית לא מבטיחה שהפונקציה לא חסומה ($\arctan x$), ולא מבטיחה שורש. לקיום צריך שני ערכים בסימנים שונים
+          ורציפות.
+        misconception: MC-increasing-means-unbounded
     hints:
-      - 'חזרו לשיעור 6.2: ליפשיץ גורר רציפות במידה שווה; ולשיעור 5.6: נגזרת חסומה גוררת ליפשיץ.'
+      - 'חזרו לשיעור 6.5 (רול וחסימת מספר השורשים) ולשיעור 5.3 (ערך הביניים).'
 
   - id: Q-6-review-09
-    type: numeric
-    objectives: [OBJ-6.4-1, OBJ-6.5-2]
-    level: mid
-    prompt: >-
-      מקרבים $\sqrt{1.1}\approx 1.05$ בעזרת $T_1(x) = 1+\frac x2$ של $f(x) = \sqrt{1+x}$ סביב $0$. מהו החסם
-      שצורת לגרנז' של $R_1$ נותנת על השגיאה, כשחוסמים את $|f''(t)|$ על $[0,\,0.1]$ בערכו ב-$t=0$?
-    answer: 0.00125
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\frac{1}{800}$. $f''(t) = -\frac14(1+t)^{-3/2}$, ולכן $|f''(t)|\le\frac14$ ב-$[0,0.1]$, ו-$|R_1(0.1)|\le\frac{1/4}{2!}\cdot0.1^2 = 0.00125$.
-      השגיאה האמיתית: $1.05-\sqrt{1.1}\approx 0.00119$.
-    wrongFeedback: >-
-      $|R_1(x)| = \frac{|f''(c)|}{2!}x^2$. גזרו פעמיים, חסמו את הנגזרת על הקטע (היא הגדולה ביותר ב-$t=0$) והציבו.
-    commonWrong:
-      - value: 0.0025
-        feedback: >-
-          שכחתם לחלק ב-$2!$.
-        misconception: MC-taylor-forget-factorial
-      - value: 0.05
-        feedback: >-
-          $0.05 = \frac{0.1}{2}$ הוא האיבר האחרון של $T_1$, לא השארית. השארית מסדר $2$: $0.1^2$.
-        misconception: MC-remainder-wrong-order
-    hints:
-      - 'חזרו לשיעור 6.5: צורת לגרנז'' של השארית וחסימת הנגזרת על הקטע.'
-
-  - id: Q-6-review-10
     type: mc
-    objectives: [OBJ-6.4-2, OBJ-6.5-3]
+    objectives: [OBJ-6.5-1, OBJ-6.5-3, OBJ-6.1-3]
+    qualitative: true
     level: mid
     prompt: >-
-      $f(x) = x\sin x - x^2$. מהו $f^{(4)}(0)$, ומה הנקודה $0$?
+      $f(x)=1-|x|$ ב-$[-1,1]$: $f(-1)=f(1)=0$, ול-$f$ יש מקסימום ב-$0$. אבל אין נקודה שבה $f'=0$. מה נכון?
     choices:
-      - text: '$f^{(4)}(0) = -4$, ו-$0$ נקודת מקסימום מקומי'
+      - text: 'אין סתירה: גם פרמה וגם רול דורשים גזירות בנקודות הפנימיות, ו-$f$ אינה גזירה ב-$0$'
         correct: true
         feedback: >-
-          נכון. $x\sin x = x^2-\frac{x^4}{6}+o(x^4)$, ולכן $f(x) = -\frac{x^4}{6}+o(x^4)$. לפי היחידות זה פיתוח
-          טיילור, ולכן $f'(0)=f''(0)=f'''(0)=0$ ו-$\frac{f^{(4)}(0)}{4!} = -\frac16$. סדר זוגי וסימן שלילי: מקסימום.
-      - text: '$f^{(4)}(0) = -\frac16$, ו-$0$ נקודת מקסימום מקומי'
+          נכון. זו בדיוק הדוגמה שמראה שהנחת הגזירות במשפט רול הכרחית.
+      - text: '$f''(0)=0$, כי $0$ נקודת מקסימום'
         feedback: >-
-          $-\frac16$ הוא המקדם של $x^4$. הנגזרת היא המקדם כפול $4! = 24$.
-        misconception: MC-taylor-forget-factorial
-      - text: '$0$ נקודת פיתול, כי $f''''(0)=0$'
+          ב-$0$ הנגזרות החד-צדדיות הן $1$ ו-$-1$, ולכן $f'(0)$ לא קיימת. פרמה חל רק על פונקציה **גזירה** בנקודת הקיצון.
+        misconception: MC-abs-derivative-sign
+      - text: 'לפי רול חייבת להיות $c$ עם $f''(c)=0$; לכן החישוב של $f''$ שגוי'
         feedback: >-
-          הנגזרת השנייה מתאפסת, אבל הראשונה שאינה אפס היא מסדר $4$, זוגי. וגם $f(x)\le f(0)$ ליד $0$.
-        misconception: MC-inflection-where-second-zero
-      - text: '$0$ אינה נקודת קיצון, כי $f''''''(0) = 0$'
+          רול לא חל כאן כי $f$ אינה גזירה ב-$0$. החישוב נכון: $f'=1$ ב-$(-1,0)$ ו-$f'=-1$ ב-$(0,1)$.
+        misconception: MC-mvt-no-differentiability
+      - text: 'יש סתירה למשפט רול, ולכן הוא דורש הנחה נוספת: שהפונקציה חלקה'
         feedback: >-
-          $f'''(0)=0$ רק אומר שממשיכים. אי-קיצון נובע מנגזרת ראשונה שאינה אפס מסדר **אי-זוגי**.
-        misconception: MC-odd-order-extremum
+          אין סתירה, כי ההנחה "גזירה ב-$(a,b)$" כבר חלק מהמשפט, והיא לא מתקיימת כאן. כשהנחה נכשלת, המשפט פשוט לא אומר דבר.
+        misconception: MC-mvt-no-differentiability
     hints:
-      - 'חזרו לשיעור 6.4: יחידות פולינום טיילור; ולשיעור 6.5: סיווג קיצון בנגזרות גבוהות.'
+      - 'חזרו לשיעור 6.5: משפט פרמה, משפט רול, ולמה כל הנחה הכרחית.'
+
+  - id: Q-6-review-10
+    type: twotier
+    objectives: [OBJ-6.6-2, OBJ-6.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      האם לכל $x>0$ מתקיים $\arctan x>\frac{x}{1+x^2}$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: נכון. זה אי-שוויון של לגרנז' עבור $\arctan$ בקטע $[0,x]$.
+      - text: לא
+        feedback: >-
+          בדקו ב-$x=1$: $\arctan1=\frac\pi4\approx0.785>\frac12$. וההוכחה הכללית היא לגרנז'.
+        misconception: MC-mvt-bound-direction
+    reasons:
+      - text: '$\arctan x=\frac{x}{1+c^2}$ עם $0<c<x$, ו-$1+c^2<1+x^2$'
+        correct: true
+        feedback: >-
+          בדיוק. $(\arctan t)'=\frac{1}{1+t^2}$ יורדת ב-$[0,\infty)$, ולכן הערך הקטן ביותר שלה בקטע $[0,x]$ הוא בקצה $x$.
+      - text: '$\arctan x=\frac{x}{1+(x/2)^2}$, וזה גדול מ-$\frac{x}{1+x^2}$'
+        feedback: >-
+          המשפט לא אומר ש-$c$ הוא אמצע הקטע. מותר להשתמש רק ב-$0<c<x$, וזה מספיק.
+        misconception: MC-mvt-c-midpoint
+      - text: '$(\arctan t)''\le1$, ולכן $\arctan x\le x$'
+        feedback: >-
+          זה נכון, אבל זה חסם **עליון**. כדי לחסום מלמטה צריך את הערך הקטן ביותר של הנגזרת בקטע, ב-$t=x$.
+        misconception: MC-mvt-bound-direction
+    hints:
+      - 'חזרו לשיעור 6.6: אי-שוויונות בעזרת משפט לגרנז''.'
+      - 'או לשיעור 6.7: הוכחת אי-שוויונות במונוטוניות (טענה 6.7.3).'
 
   - id: Q-6-review-11
     type: numeric
-    objectives: [OBJ-6.4-3, OBJ-6.3-1]
-    level: exam
+    objectives: [OBJ-6.8-2, OBJ-6.7-1, OBJ-6.3-3]
+    level: mid
     prompt: >-
-      חשבו את $\lim_{x\to0}\frac{e^x\sin x - x - x^2}{x^3}$.
-    answer: 0.3333333333
+      מצאו את המינימום המוחלט של $f(x)=x-2\ln x$ בקטע $(0,\infty)$.
+    answer: 0.6137056389
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $\frac13$. $e^x\sin x = \left(1+x+\frac{x^2}{2}+o(x^2)\right)\left(x-\frac{x^3}{6}+o(x^3)\right) = x+x^2+\left(\frac12-\frac16\right)x^3+o(x^3)$.
-      בלופיטל זה דורש שלוש הפעלות, עם בדיקת הצורה בכל אחת.
+      נכון. $f'(x)=1-\frac2x$: שלילית ב-$(0,2)$ וחיובית ב-$(2,\infty)$. לכן $f$ יורדת ממש ב-$(0,2]$ ועולה ממש ב-$[2,\infty)$,
+      והמינימום המוחלט $f(2)=2-2\ln2\approx0.614$.
     wrongFeedback: >-
-      כפלו את שני הפיתוחים ואספו את כל האיברים עד $x^3$. יש שתי דרכים לקבל $x^3$ במכפלה.
+      בקטע פתוח קובעים את קטעי המונוטוניות לפי הסימן של $f'$, ומהם מסיקים שהנקודה הקריטית היא מינימום של כל הקטע.
     commonWrong:
-      - value: 0.5
-        feedback: >-
-          פיתחתם את $\sin x$ רק עד $x$. האיבר $-\frac{x^3}{6}$ של סינוס תורם למכפלה $-\frac{x^3}{6}$.
-        misconception: MC-taylor-order-too-low
-      - value: -0.1666666667
-        feedback: >-
-          חסר האיבר $\frac{x^2}{2}\cdot x$ של המכפלה: המקדם של $x^3$ הוא $\frac12-\frac16$.
+      - value: 2
+        feedback: '$2$ היא נקודת המינימום. ערך המינימום הוא $f(2)=2-2\ln2$.'
+        misconception: MC-extremum-point-for-value
     hints:
-      - 'חזרו לשיעור 6.4: פיתוח של מכפלה, עד הסדר של המכנה.'
+      - 'חזרו לשיעור 6.7 (סימן הנגזרת ומונוטוניות) ולשיעור 6.8 (קיצון מוחלט בקטע פתוח).'
 
   - id: Q-6-review-12
-    type: twotier
-    objectives: [OBJ-6.1-3, OBJ-2.9-3]
-    qualitative: true
+    type: mc
+    objectives: [OBJ-6.9-3, OBJ-6.9-2, OBJ-6.3-3]
     level: exam
     prompt: >-
-      בשיעור 6.1 הוכחנו שלסדרה חסומה הגבול העליון הוא גבול חלקי, בעזרת הגדרת הסופרמום ומשפט ההתכנסות של
-      סדרה מונוטונית. האם מזה נובע משפט בולצאנו-ויירשטראס?
+      $g$ **קמורה** ב-$I$ אם $g\bigl(tx+(1-t)y\bigr)\le t\,g(x)+(1-t)\,g(y)$ לכל $x,y\in I$ ולכל $t\in[0,1]$. נתון
+      $g(x)=x\ln x$ ב-$(0,\infty)$. איזה אי-שוויון נכון לכל $a,b>0$?
     choices:
-      - text: כן
+      - text: '$\frac{a+b}{2}\ln\frac{a+b}{2}\le\frac{a\ln a+b\ln b}{2}$'
         correct: true
         feedback: >-
-          נכון. זו הוכחה נוספת של בולצאנו-ויירשטראס (שיעור 2.9 נתן שתיים: בחציה ובפסגות), שגם מראה איזה גבול חלקי מקבלים: הגדול ביותר.
-      - text: לא, כי לסדרה חסומה שמתבדרת אין גבול עליון
+          נכון. $g'(x)=\ln x+1$ ו-$g''(x)=\frac1x>0$, ולכן $g$ קמורה; מציבים $t=\frac12$ בהגדרה.
+      - text: '$\frac{a+b}{2}\ln\frac{a+b}{2}\ge\frac{a\ln a+b\ln b}{2}$'
         feedback: >-
-          לכל סדרה חסומה יש גבול עליון ממשי: סדרת הסופרמומים של הזנבות יורדת וחסומה.
-        misconception: MC-limsup-may-not-exist
-    reasons:
-      - text: 'הגבול העליון של סדרה חסומה הוא מספר ממשי ויש תת-סדרה ששואפת אליו: זו בדיוק התת-סדרה המתכנסת שהמשפט מבטיח'
-        correct: true
+          זה אי-השוויון של פונקציה קעורה. $g''=\frac1x>0$, כלומר $g$ קמורה. בדקו עם $a=1$, $b=3$: צד שמאל $2\ln2\approx1.39$,
+          צד ימין $\frac{3\ln3}{2}\approx1.65$.
+        misconception: MC-convex-concave-swapped
+      - text: '$(a+b)\ln(a+b)\le a\ln a+b\ln b$'
         feedback: >-
-          בדיוק. וההוכחה לא מעגלית: היא השתמשה בשלמות (דרך המשפט על סדרות מונוטוניות), לא בבולצאנו-ויירשטראס.
-      - text: 'כל סדרה חסומה שואפת לגבול העליון שלה'
+          בהגדרה עם $t=\frac12$ מופיעים ממוצעים, לא סכומים. עם $a=b=1$ צד שמאל $2\ln2>0$ וצד ימין $0$: אי-השוויון שגוי.
+        misconception: MC-jensen-misapplied
+      - text: '$\ln\frac{a+b}{2}\le\frac{\ln a+\ln b}{2}$'
         feedback: >-
-          לא: $(-1)^n$ חסומה ואינה מתכנסת. רק תת-סדרה שואפת לגבול העליון.
-        misconception: MC-limit-infinitely-often
-      - text: 'הגבול העליון שווה לסופרמום של הסדרה, ולכן יש איבר ששווה לו'
-        feedback: >-
-          הגבול העליון אינו הסופרמום: ב-$\frac1n$ הסופרמום $1$ והגבול העליון $0$.
-        misconception: MC-limsup-is-sup
+          זה הפוך מאי-שוויון הממוצעים, ולא נובע מהקמירות של $x\ln x$: $\ln$ קעורה, ולכן מתקיים $\ge$.
+        misconception: MC-convex-concave-swapped
     hints:
-      - 'חזרו לשיעור 6.1: הגבול העליון כגבול חלקי; ולשיעור 2.9: בולצאנו-ויירשטראס.'
+      - 'חזרו לשיעור 6.9: נגזרת שנייה וקמירות, ואי-שוויון ינסן לשתי נקודות.'
 
   - id: Q-6-review-13
-    type: mc
-    objectives: [OBJ-6.2-3, OBJ-5.1-3, OBJ-5.6-3]
+    type: numeric
+    objectives: [OBJ-6.10-3, OBJ-6.8-1, OBJ-5.3-2]
+    level: exam
+    prompt: >-
+      כמה פתרונות ממשיים יש למשוואה $\ln x=x-3$?
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $g(x)=x-3-\ln x$ ב-$(0,\infty)$: $g'(x)=1-\frac1x$, ולכן $g$ יורדת ממש ב-$(0,1]$ ועולה ממש ב-$[1,\infty)$, עם
+      מינימום $g(1)=-2<0$. כש-$x\to0^+$ וכש-$x\to\infty$, $g\to\infty$. בכל אחד משני הקטעים יש שורש אחד בדיוק (ערך הביניים
+      ומונוטוניות ממש): $x\approx0.0525$ ו-$x\approx4.505$.
+    wrongFeedback: >-
+      העבירו הכול לאגף אחד, $g(x)=x-3-\ln x$, מצאו את קטעי המונוטוניות ואת ערך המינימום, ובדקו את הגבולות בקצות התחום.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          קל למצוא את השורש שליד $4.5$, אבל יש עוד אחד ב-$(0,1)$: כש-$x\to0^+$, $-\ln x\to\infty$, ולכן $g$ חיובית שם.
+          בודקים כל קטע מונוטוניות בנפרד.
+        misconception: MC-solutions-forget-negative-branch
+      - value: 0
+        feedback: >-
+          $\ln x\le x-1$ לא שולל פתרון של $\ln x=x-3$: המינימום של $x-3-\ln x$ הוא $-2<0$, ולכן הגרף חוצה את $0$.
+    hints:
+      - 'חזרו לשיעור 6.10: מספר הפתרונות של משוואה בעזרת חקירה, ולשיעור 5.3: משפט ערך הביניים.'
+
+  - id: Q-6-review-14
+    type: twotier
+    objectives: [OBJ-6.10-1, OBJ-6.6-2]
     qualitative: true
     level: exam
     prompt: >-
-      $f$ גזירה בכל נקודה של $[0,1]$ (בקצוות חד-צדדית). מה תמיד נכון?
+      $f$ גזירה ב-$(0,\infty)$ ו-$\lim_{x\to\infty}f'(x)=1$. האם בהכרח יש לגרף של $f$ אסימפטוטה משופעת $y=x+b$ כש-$x\to\infty$?
     choices:
-      - text: '$f$ רציפה במידה שווה ב-$[0,1]$, אבל לא בהכרח מקיימת תנאי ליפשיץ'
+      - text: לא
         correct: true
         feedback: >-
-          נכון. גזירה גוררת רציפה (שיעור 5.1), וקנטור נותן רציפות במידה שווה. אבל $f(x) = x^2\sin\frac{1}{x^2}$,
-          $f(0)=0$, גזירה בכל $[0,1]$, והנגזרת $2x\sin\frac{1}{x^2}-\frac{2}{x}\cos\frac{1}{x^2}$ אינה חסומה
-          ליד $0$; לכן מנות ההפרשים אינן חסומות, ואין קבוע ליפשיץ.
-      - text: '$f$ מקיימת תנאי ליפשיץ, כי היא גזירה בקטע סגור'
+          נכון. $f(x)=x+\ln x$ מקיימת $f'(x)=1+\frac1x\to1$, אבל $f(x)-x=\ln x\to\infty$: אין $b$.
+      - text: כן
         feedback: >-
-          ליפשיץ נובע מנגזרת **חסומה**, וגזירות לא מבטיחה זאת: $x^2\sin\frac1{x^2}$ היא דוגמה נגדית.
-        misconception: MC-continuous-implies-lipschitz
-      - text: '$f$ לא בהכרח רציפה במידה שווה, כי הנגזרת יכולה להיות לא חסומה'
+          $f(x)=x+\ln x$ היא דוגמה נגדית: השיפוע שואף ל-$1$, אבל הגרף מתרחק מכל ישר $y=x+b$.
+        misconception: MC-asymptote-from-derivative-limit
+    reasons:
+      - text: 'מהנתון נובע $\frac{f(x)}{x}\to1$, אבל הגבול $\lim\bigl(f(x)-x\bigr)$ יכול לא להתקיים, כמו ב-$x+\ln x$'
+        correct: true
         feedback: >-
-          רציפות במידה שווה לא דורשת נגזרת חסומה: $f$ רציפה בקטע סגור, וזה מספיק לפי קנטור.
-        misconception: MC-uc-implies-lipschitz
+          בדיוק. השיפוע מתייצב, ובכל זאת הגרף יכול "לזחול" למעלה בלי סוף. אסימפטוטה צריכה את שני הגבולות, של $m$ ושל $b$.
+      - text: 'אם השיפוע של הגרף שואף ל-$1$, הגרף מתקרב לישר בשיפוע $1$'
+        feedback: >-
+          שיפוע ששואף ל-$1$ לא מבטיח ש-$f(x)-x$ מתכנס: ההפרש בין השיפוע ל-$1$ יכול להיות קטן מדי מכדי לשנות את $m$, וגדול
+          מספיק כדי ש-$f(x)-x$ יגדל בלי הגבלה.
+        misconception: MC-asymptote-from-derivative-limit
+      - text: 'לפי לגרנז'' $f(x)-f(1)=f''(c)(x-1)$ ו-$f''(c)\to1$, ולכן $f(x)-x$ מתכנס'
+        feedback: >-
+          $f(x)-x=f(1)+\bigl(f'(c)-1\bigr)(x-1)-1$, וזו מכפלה של גורם ששואף ל-$0$ בגורם ששואף לאינסוף: צורה לא מוגדרת. ב-$x+\ln x$ היא שואפת לאינסוף.
+        misconception: MC-asymptote-from-derivative-limit
     hints:
-      - 'חזרו לשיעור 6.2: משפט קנטור, וההבדל בין רציפות במידה שווה לליפשיץ.'
+      - 'חזרו לשיעור 6.10: איך מוצאים אסימפטוטה משופעת, $m$ ואחר כך $b$.'
 
-  - id: Q-6-review-14
-    type: numeric
-    objectives: [OBJ-6.1-1, OBJ-6.3-2]
+  - id: Q-6-review-15
+    type: mc
+    objectives: [OBJ-6.6-1, OBJ-6.7-2]
     level: exam
     prompt: >-
-      $a_n = n\left(2^{1/n}-1\right)$ ל-$n$ זוגי, ו-$a_n = n\left(3^{1/n}-1\right)$ ל-$n$ אי-זוגי. חשבו את
-      $\limsup a_n$ (עד שלוש ספרות אחרי הנקודה).
-    answer: 1.098612
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\ln 3$. לכל $b>0$: $\lim_{x\to\infty}x\left(b^{1/x}-1\right) = \lim_{t\to0^+}\frac{b^t-1}{t}$, אפס חלקי
-      אפס, ולפי לופיטל $\frac{b^t\ln b}{1}\to\ln b$. לפי היינה התת-סדרות שואפות ל-$\ln2$ ול-$\ln3$, וכל איבר
-      שייך לאחת מהן. הגדול מהגבולות החלקיים $\ln3\approx1.0986$.
-    wrongFeedback: >-
-      חשבו לכל תת-סדרה את הגבול בעזרת פונקציה של $x$ (הציבו $t = \frac1x$ ולופיטל), ואז קחו את הגדול.
-    commonWrong:
-      - value: 0.693147
+      $f$ גזירה ב-$[0,2]$, $f(0)=0$, $f(1)=2$ ו-$f(2)=2$. איזה טיעון מוכיח שקיימת $c\in(0,2)$ עם $f'(c)=\frac32$?
+    choices:
+      - text: >-
+          לגרנז' ב-$[0,1]$ נותן $c_1$ עם $f'(c_1)=2$, ולגרנז' ב-$[1,2]$ נותן $c_2$ עם $f'(c_2)=0$; לפי דרבו $f'$ מקבלת את $\frac32$
+          בין $c_1$ ל-$c_2$
+        correct: true
         feedback: >-
-          $\ln 2$ הוא הגבול של האיברים הזוגיים, הגבול התחתון.
-      - value: 0
+          נכון. $\frac32$ נמצא בין $0$ ל-$2$, ודרבו לא דורש ש-$f'$ תהיה רציפה.
+      - text: >-
+          לגרנז' ב-$[0,2]$ נותן $c$ עם $f'(c)=1$; $f'$ רציפה, ולכן לפי ערך הביניים היא מקבלת גם את $\frac32$
         feedback: >-
-          $b^{1/n}-1\to0$ ו-$n\to\infty$: אינסוף כפול אפס היא צורה לא מוגדרת, לא אפס.
-        misconception: MC-indeterminate-form-value
+          לא נתון ש-$f'$ רציפה, ונגזרת אינה בהכרח רציפה. וגם הערך $1$ לבדו לא נותן את $\frac32$: צריך ערך מעל $\frac32$ וערך מתחתיו.
+        misconception: MC-derivative-always-continuous
+      - text: 'רול ב-$[1,2]$'
+        feedback: >-
+          רול ב-$[1,2]$ (כי $f(1)=f(2)$) נותן רק נקודה שבה $f'=0$. כדי לקבל ערך אחר של $f'$ צריך את דרבו.
+        misconception: MC-darboux-confused-with-rolle
+      - text: >-
+          לגרנז' ב-$[0,1]$ וב-$[1,2]$ נותן $f'(c_1)=2$ ו-$f'(c_2)=0$, ולכן באמצע, ב-$\frac{c_1+c_2}{2}$, הנגזרת היא הממוצע $1$
+        feedback: >-
+          אין שום סיבה שהנגזרת בנקודת האמצע תהיה הממוצע של הערכים. מה שידוע הוא רק שהיא מקבלת כל ערך ביניים, במקום כלשהו.
+        misconception: MC-mvt-c-midpoint
     hints:
-      - 'חזרו לשיעור 6.3: אפס כפול אינסוף ולופיטל לסדרות דרך פונקציה; ולשיעור 6.1: הגבול העליון.'
+      - 'חזרו לשיעור 6.6 (משפט לגרנז'') ולשיעור 6.7 (משפט דרבו).'

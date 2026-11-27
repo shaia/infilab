@@ -1,385 +1,340 @@
-# Lesson 6.4 — the Taylor polynomial.
+# Lesson 6.4 — higher derivatives and continuous differentiability.
 # Objectives (src/course.ts):
-#   OBJ-6.4-1  define the Taylor polynomial and compute it for the elementary functions
-#   OBJ-6.4-2  prove that it is the unique polynomial approximating f to order n
-#   OBJ-6.4-3  use Taylor polynomials to compute limits
+#   OBJ-6.4-1  compute higher derivatives, including a general formula for the n-th derivative by induction
+#   OBJ-6.4-2  tell differentiable from continuously differentiable, with x² sin(1/x)
+#   OBJ-6.4-3  use Leibniz's formula for the n-th derivative of a product
 chapter: 6
 questions:
-  - id: Q-6.4-sin3
-    type: mc
+  - id: Q-6.4-poly
+    type: numeric
     objectives: [OBJ-6.4-1]
     level: basic
     prompt: >-
-      מהו פולינום טיילור מסדר $3$ של $\sin x$ סביב $0$?
-    choices:
-      - text: '$x-\frac{x^3}{6}$'
-        correct: true
-        feedback: >-
-          נכון. $\sin 0 = 0$, $\sin'(0) = \cos 0 = 1$, $\sin''(0) = -\sin 0 = 0$, $\sin'''(0) = -\cos 0 = -1$,
-          ולכן $T_3(x) = x + \frac{-1}{3!}x^3$.
-      - text: '$x-x^3$'
-        feedback: >-
-          המקדם של $x^3$ הוא $\frac{\sin'''(0)}{3!} = -\frac16$, לא $\sin'''(0) = -1$. שכחתם לחלק בעצרת.
-        misconception: MC-taylor-forget-factorial
-      - text: '$x-\frac{x^3}{3}$'
-        feedback: >-
-          המכנה $3$ מגיע מתבנית של פיתוח אחר (כמו $\ln(1+x)$). כאן המקדם הוא $\frac{-1}{3!} = -\frac16$.
-        misconception: MC-taylor-pattern-guess
-      - text: '$x+\frac{x^3}{6}$'
-        feedback: >-
-          הנגזרת השלישית של סינוס היא $-\cos x$, ולכן $\sin'''(0) = -1$ והמקדם שלילי.
-        misconception: MC-taylor-pattern-guess
-
-  - id: Q-6.4-even
-    type: twotier
-    objectives: [OBJ-6.4-1]
-    qualitative: true
-    level: basic
-    prompt: >-
-      $f(x) = x\sin x+x^4$ היא פונקציה זוגית, כי $x\sin x$ היא מכפלה של שתי פונקציות אי-זוגיות. האם בפולינום טיילור
-      מסדר $5$ שלה סביב $0$ יכול להופיע $x^3$ עם מקדם שונה מאפס?
-    choices:
-      - text: לא
-        correct: true
-        feedback: >-
-          נכון. כל החזקות האי-זוגיות נעלמות: $T_5(x) = x^2+\left(1-\frac16\right)x^4 = x^2+\frac56x^4$.
-      - text: כן
-        feedback: >-
-          המקדם של $x^3$ הוא $\frac{f'''(0)}{3!}$, ו-$f'''(x) = -3\sin x-x\cos x+24x$ מתאפסת ב-$0$. ב-$x\sin x$
-          יש גורם אי-זוגי, אבל המכפלה זוגית, והזוגיות של $f$ היא שקובעת.
-        misconception: MC-taylor-pattern-guess
-    reasons:
-      - text: 'הנגזרת של פונקציה זוגית היא אי-זוגית ולהפך, ולכן כל נגזרת מסדר אי-זוגי של $f$ אי-זוגית, ומתאפסת ב-$0$'
-        correct: true
-        feedback: >-
-          בדיוק. $f$ גזירה כמה פעמים שרוצים על כל הישר, ולכן כל נגזרת שלה מוגדרת ליד $0$ ואפשר לדבר על הזוגיות
-          שלה. פונקציה אי-זוגית $h$ מקיימת $h(0) = -h(0)$, כלומר $h(0)=0$. לכן $f^{(k)}(0) = 0$ לכל $k$ אי-זוגי.
-      - text: 'בפיתוח של סינוס הסימנים מתחלפים, ולכן כל איבר שני נעלם'
-        feedback: >-
-          סימנים מתחלפים אינם איברים שנעלמים: ב-$\sin x$ עצמה כל המקדמים האי-זוגיים שונים מאפס. הסיבה היא הזוגיות
-          של $f$: הנגזרות שלה מסדר אי-זוגי מתאפסות ב-$0$.
-        misconception: MC-taylor-pattern-guess
-
-  - id: Q-6.4-sqrt4
-    type: numeric
-    objectives: [OBJ-6.4-1]
-    level: mid
-    prompt: >-
-      מהו המקדם של $(x-4)^2$ בפולינום טיילור מסדר $2$ של $f(x) = \frac{1}{\sqrt x} = x^{-1/2}$ סביב $a=4$? כתבו
-      תשובה מדויקת, למשל כשבר.
-    answer: 0.01171875
-    tolerance: 0.0001
-    correctFeedback: >-
-      נכון, $\frac{3}{256}$. $f'(x) = -\frac12 x^{-3/2}$ ו-$f''(x) = \frac34 x^{-5/2}$. כיוון ש-$4^{5/2} = 32$,
-      $f''(4) = \frac34\cdot\frac1{32} = \frac3{128}$, והמקדם $\frac{f''(4)}{2!} = \frac{3}{256}$. כל הפולינום:
-      $T_2(x) = \frac12-\frac{x-4}{16}+\frac{3(x-4)^2}{256}$.
-    wrongFeedback: >-
-      גזרו פעמיים (טענה 5.4.3 (ה)), הציבו $x=4$ (שימו לב ש-$4^{5/2} = 32$) וחלקו ב-$2!$.
-    commonWrong:
-      - value: 0.0234375
-        feedback: >-
-          זו $f''(4) = \frac3{128}$ עצמה. המקדם הוא $\frac{f''(4)}{2!}$.
-        misconception: MC-taylor-forget-factorial
-      - value: 0.046875
-        feedback: >-
-          $\frac{3}{64}$ מתקבל מ-$4^{3/2} = 8$ במקום $4^{5/2} = 32$: בגזירה השנייה המעריך יורד מ-$-\frac32$
-          ל-$-\frac52$.
-      - value: -0.01171875
-        feedback: >-
-          הסימן: $f''(x) = \left(-\frac12\right)\left(-\frac32\right)x^{-5/2}$, מכפלה של שני שליליים, ולכן חיובית.
-
-  - id: Q-6.4-ln
-    type: mc
-    objectives: [OBJ-6.4-1]
-    level: mid
-    prompt: >-
-      מהו פולינום טיילור מסדר $3$ של $f(x)=\ln(1-x)$ סביב $0$?
-    choices:
-      - text: '$-x-\frac{x^2}{2}-\frac{x^3}{3}$'
-        correct: true
-        feedback: >-
-          נכון. לפי כלל השרשרת $f'(x) = -\frac{1}{1-x}$, $f''(x) = -\frac{1}{(1-x)^2}$, $f'''(x) = -\frac{2}{(1-x)^3}$, ולכן
-          $f'(0)=-1$, $f''(0)=-1$, $f'''(0)=-2$ והמקדמים $-1$, $-\frac12$, $-\frac26=-\frac13$. זה גם הפיתוח של
-          $\ln(1+u)$ עם $u=-x$: כל החזקות של $-x$ מסדר אי-זוגי שליליות.
-      - text: '$-x+\frac{x^2}{2}-\frac{x^3}{3}$'
-        feedback: >-
-          העתקתם את הסימנים המתחלפים של $\ln(1+x)$. כאן $f''(0) = -1$, ולכן המקדם של $x^2$ הוא $-\frac12$: כל הנגזרות
-          ב-$0$ שליליות.
-        misconception: MC-taylor-pattern-guess
-      - text: '$-x-\frac{x^2}{2!}-\frac{x^3}{3!}$'
-        feedback: >-
-          העתקתם את תבנית הפיתוח של $e^x$. המקדם של $x^3$ הוא $\frac{f'''(0)}{3!} = \frac{-2}{6} = -\frac13$: ה-$2$
-          שבנגזרת מצטמצם עם העצרת.
-        misconception: MC-taylor-pattern-guess
-      - text: '$-x-x^2-2x^3$'
-        feedback: >-
-          אלה הנגזרות עצמן, $f'(0)=-1$, $f''(0)=-1$, $f'''(0)=-2$. המקדם הוא $\frac{f^{(k)}(0)}{k!}$.
-        misconception: MC-taylor-forget-factorial
-
-  - id: Q-6.4-binom
-    type: numeric
-    objectives: [OBJ-6.4-1]
-    level: mid
-    prompt: >-
-      מהו המקדם של $x^2$ בפולינום טיילור מסדר $2$ של $\sqrt[3]{1+x} = (1+x)^{1/3}$ סביב $0$? כתבו תשובה מדויקת,
-      למשל כשבר.
-    answer: -0.1111111111
-    tolerance: 0.0001
-    correctFeedback: >-
-      נכון, $-\frac19$. עבור $(1+x)^\alpha$: $T_2 = 1+\alpha x+\frac{\alpha(\alpha-1)}{2}x^2$, ועם $\alpha=\frac13$
-      המקדם $\frac{\frac13\cdot\left(-\frac23\right)}{2} = -\frac19$.
-    wrongFeedback: >-
-      הנגזרת השנייה של $(1+x)^\alpha$ היא $\alpha(\alpha-1)(1+x)^{\alpha-2}$. הציבו $x=0$ וחלקו ב-$2!$.
-    commonWrong:
-      - value: -0.2222222222
-        feedback: >-
-          $-\frac29 = \alpha(\alpha-1)$ היא הנגזרת השנייה ב-$0$. המקדם הוא חצי ממנה.
-        misconception: MC-taylor-forget-factorial
-      - value: 0.1111111111
-        feedback: >-
-          $\alpha-1 = \frac13-1 = -\frac23$ שלילי, ולכן $\alpha(\alpha-1) = \frac13\cdot\left(-\frac23\right)$ שלילי.
-
-  - id: Q-6.4-little-o
-    type: multi
-    objectives: [OBJ-6.4-2]
-    qualitative: true
-    level: basic
-    prompt: >-
-      אילו מהפונקציות הבאות הן $o(x^2)$ כש-$x\to0$? סמנו את כולן.
-    choices:
-      - text: '$x\sin^2x$'
-        correct: true
-        feedback: 'נכון: $\frac{x\sin^2x}{x^2} = \sin x\cdot\frac{\sin x}{x}\to0\cdot1=0$.'
-      - text: '$x^3\sin\frac1x$ (עם הערך $0$ ב-$0$)'
-        correct: true
-        feedback: >-
-          נכון: $\frac{x^3\sin(1/x)}{x^2} = x\sin\frac1x\to0$, אפסה כפול חסומה. לסינוס עצמו אין גבול, וזה לא
-          מפריע.
-      - text: '$\ln(1+x^3)$'
-        correct: true
-        feedback: >-
-          נכון: $\frac{\ln(1+x^3)}{x^2} = x\cdot\frac{\ln(1+x^3)}{x^3}\to0\cdot1=0$ (הגבול
-          $\frac{\ln(1+u)}{u}\to1$ עם $u=x^3\ne0$).
-      - text: '$x^2\sin\frac1x$ (עם הערך $0$ ב-$0$)'
-        feedback: >-
-          המנה היא $\sin\frac1x$: היא חסומה, אבל אינה שואפת ל-$0$ (אין לה גבול בכלל). $o(x^2)$ דורש שהמנה תשאף
-          ל-$0$; חסימות של המנה אינה מספיקה.
-        misconception: MC-little-o-is-big-o
-      - text: '$1-\cos x$'
-        feedback: >-
-          $\frac{1-\cos x}{x^2}\to\frac12$, לא $0$. ליד $0$ הפונקציה מתנהגת כמו $\frac{x^2}{2}$, באותו סדר גודל
-          של $x^2$, ולכן אינה זניחה לעומתו.
-        misconception: MC-little-o-is-big-o
-
-  - id: Q-6.4-extra-term
-    type: twotier
-    objectives: [OBJ-6.4-2]
-    qualitative: true
-    level: exam
-    prompt: >-
-      $P(x) = 1-\frac{x^2}{2}+5x^3$ מקיים $\cos x - P(x) = o(x^2)$ כש-$x\to0$. האם $P$ הוא פולינום טיילור מסדר
-      $2$ של $\cos x$ סביב $0$?
-    choices:
-      - text: לא
-        correct: true
-        feedback: >-
-          נכון. $T_2(x) = 1-\frac{x^2}{2}$, ו-$P$ שונה ממנו.
-      - text: כן
-        feedback: >-
-          משפט היחידות מדבר על פולינומים ממעלה $2$ לכל היותר, ו-$P$ ממעלה $3$.
-        misconception: MC-taylor-uniqueness-any-degree
-    reasons:
-      - text: 'היחידות היא רק בין פולינומים ממעלה $\le 2$, ו-$5x^3$ הוא בעצמו $o(x^2)$, כך שאפשר להוסיף אותו בלי לקלקל את הקירוב'
-        correct: true
-        feedback: >-
-          בדיוק. לכן $\cos x - P(x) = \left(\cos x - T_2(x)\right) - 5x^3 = o(x^2)$. ההגבלה על המעלה היא חלק
-          מהמשפט, והמקדם הגדול $5$ לא משנה דבר: $\frac{5x^3}{x^2} = 5x\to0$.
-      - text: 'הקירוב $\cos x - P(x) = o(x^2)$ אינו נכון, כי $5x^3$ אינו זניח'
-        feedback: >-
-          $\frac{5x^3}{x^2} = 5x\to 0$, ולכן $5x^3 = o(x^2)$ והקירוב נכון. גודל המקדם לא קובע זניחות; החזקה
-          קובעת. הבעיה היא במעלה של $P$.
-        misconception: MC-little-o-is-big-o
-      - text: 'כל פולינום שמקרב את $\cos x$ עד $o(x^2)$ הוא פולינום טיילור, ולכן זה כן $T_2$'
-        feedback: >-
-          זה בדיוק המשפט בלי ההנחה על המעלה, והדוגמה הזו מראה שבלעדיה הוא לא נכון.
-        misconception: MC-taylor-uniqueness-any-degree
-
-  - id: Q-6.4-read-deriv
-    type: numeric
-    objectives: [OBJ-6.4-2]
-    level: mid
-    prompt: >-
-      תהי $f(x) = \frac{1}{1-x^2}$ על $(-1,1)$. הציבו $u = -x^2$ בפיתוח $\frac1{1+u} = 1-u+u^2+o(u^2)$, ובעזרת
-      משפט היחידות מצאו את $f^{(4)}(0)$ בלי לגזור.
-    answer: 24
+      חשבו את $f'''(1)$ עבור $f(x)=x^6-3x^4+x$.
+    answer: 48
     tolerance: 0.001
     correctFeedback: >-
-      נכון. ההצבה נותנת $f(x) = 1+x^2+x^4+o(x^4)$ (טענה 6.4.2 (ד), עם $|u| = |x|^2$). $f$ גזירה ארבע פעמים, ו-$1+x^2+x^4$
-      ממעלה $\le 4$, ולכן לפי משפט היחידות 6.4.5 זה $T_4$, ולפי מסקנה 6.4.5א (קריאת נגזרות) המקדם $1$ של $x^4$ הוא
-      $\frac{f^{(4)}(0)}{4!}$: $f^{(4)}(0) = 24$.
+      נכון. $f'(x)=6x^5-12x^3+1$, $f''(x)=30x^4-36x^2$, $f'''(x)=120x^3-72x$, וב-1 זה $120-72=48$.
     wrongFeedback: >-
-      כתבו את הפיתוח עד $x^4$. המקדם של $x^4$ בפולינום טיילור הוא $\frac{f^{(4)}(0)}{4!}$.
+      גזרו שלוש פעמים, ורק בסוף הציבו $x=1$.
+    commonWrong:
+      - value: -6
+        feedback: >-
+          זה $f''(1)=30-36$, הנגזרת השנייה. נשארה עוד גזירה אחת.
+      - value: 0
+        feedback: >-
+          הצבתם $x=1$ לפני שגזרתם: מספר קבוע נגזר לאפס. קודם גוזרים את הפונקציה, ורק בסוף מציבים.
+        misconception: MC-substitute-before-differentiating
+
+  - id: Q-6.4-sin
+    type: numeric
+    objectives: [OBJ-6.4-1]
+    level: basic
+    prompt: >-
+      חשבו את $\sin^{(2027)}(0)$, הנגזרת מסדר 2027 של $\sin$ בנקודה 0.
+    answer: -1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. הנגזרות של $\sin$ חוזרות במחזור של 4: $\sin,\ \cos,\ -\sin,\ -\cos$, ובאינדוקציה
+      $\sin^{(n)}(x)=\sin\left(x+\frac{n\pi}{2}\right)$. מכיוון ש-$2027=4\cdot506+3$, הנגזרת היא מינוס $\cos$, וב-0
+      ערכה מינוס 1.
+    wrongFeedback: >-
+      כתבו את ארבע הנגזרות הראשונות של $\sin$, ומצאו את השארית של 2027 בחלוקה ב-4.
     commonWrong:
       - value: 1
         feedback: >-
-          $1$ הוא המקדם של $x^4$. הנגזרת היא המקדם כפול $4! = 24$.
-        misconception: MC-taylor-forget-factorial
-      - value: -24
-        feedback: >-
-          הסימן: $u^2 = (-x^2)^2 = x^4$, חיובי, ולכן המקדם של $x^4$ הוא $+1$.
-      - value: 2
-        feedback: >-
-          $2 = f''(0)$, מהמקדם $1$ של $x^2$ כפול $2!$. השאלה היא על הנגזרת הרביעית.
-
-  - id: Q-6.4-unique-proof
-    type: rank
-    objectives: [OBJ-6.4-2]
-    level: exam
-    prompt: >-
-      הוכחת היחידות: אם $P,Q$ פולינומים ממעלה $n$ לכל היותר, ו-$f-P$ וגם $f-Q$ הם $o\left((x-a)^n\right)$
-      כש-$x\to a$, אז $P = Q$.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: diff
-        label: '$R = P-Q = (f-Q)-(f-P)$ הוא פולינום ממעלה $\le n$, ו-$R(x) = o\left((x-a)^n\right)$.'
-      - id: write
-        label: 'כותבים $R(x) = \sum_{k=0}^{n} c_k (x-a)^k$, ונניח בשלילה ש-$R\ne0$.'
-      - id: first
-        label: 'יהי $i\le n$ האינדקס הקטן ביותר עם $c_i\ne0$.'
-      - id: limit
-        label: '$\frac{R(x)}{(x-a)^i} = c_i + c_{i+1}(x-a)+\dots+c_n(x-a)^{n-i} \to c_i$ כש-$x\to a$.'
-      - id: zero
-        label: 'מצד שני $\frac{R(x)}{(x-a)^i} = \frac{R(x)}{(x-a)^n}\cdot(x-a)^{n-i}\to 0$, ולכן $c_i=0$: סתירה.'
-    order: [diff, write, first, limit, zero]
-    correctFeedback: >-
-      נכון. המעלה $\le n$ נכנסת בשלב האחרון: היא מבטיחה $i\le n$, כך ש-$(x-a)^{n-i}$ חסום ליד $a$.
-    wrongFeedback: >-
-      קודם מעבירים לפולינום אחד $R$ שהוא $o\left((x-a)^n\right)$, ואז מראים שהמקדם הראשון שלו שאינו אפס חייב
-      להיות אפס.
-
-  - id: Q-6.4-ln-lim
-    type: numeric
-    objectives: [OBJ-6.4-3]
-    level: basic
-    prompt: >-
-      חשבו בעזרת פיתוח טיילור את $\lim_{x\to0}\frac{x-\ln(1+x)}{x^2}$. כתבו את התשובה כשבר.
-    answer: 0.5
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\frac12$. $\ln(1+x) = x-\frac{x^2}{2}+o(x^2)$, ולכן המונה $\frac{x^2}{2}+o(x^2)$, ואחרי חלוקה
-      ב-$x^2$ נשאר $\frac12 + \frac{o(x^2)}{x^2}\to\frac12$.
-    wrongFeedback: >-
-      פתחו את $\ln(1+x)$ עד החזקה $x^2$ (כמו המכנה), ושימו לב לסימן אחרי ההחסרה.
-    commonWrong:
+          זה $\cos 0$: התעלמתם מהסימנים. המחזור הוא 4, לא 2: $\sin'=\cos$, אבל $\sin'''=-\cos$.
+        misconception: MC-trig-nth-period-two
       - value: 0
         feedback: >-
-          עם $\ln(1+x) \approx x$ המונה נראה כמו אפס, אבל $\ln(1+x) = x+o(x)$ נותן במונה רק $o(x)$, ומחלוקה
-          ב-$x^2$ לא נשאר מידע. צריך את האיבר של $x^2$.
-        misconception: MC-taylor-order-too-low
-      - value: -0.5
-        feedback: >-
-          הסימן: המונה הוא $x-\left(x-\frac{x^2}{2}\right) = +\frac{x^2}{2}$. מחסרים את כל הפיתוח, כולל האיבר השלילי.
+          נגזרת מסדר אי-זוגי של $\sin$ היא $\pm\cos$, וב-0 הערך שלה הוא 1 או מינוס 1, לא 0.
 
-  - id: Q-6.4-order
+  - id: Q-6.4-geom
     type: mc
-    objectives: [OBJ-6.4-3]
+    objectives: [OBJ-6.4-1]
+    level: mid
+    prompt: >-
+      מהי הנגזרת ה-$n$-ית של $f(x)=\frac{1}{1-x}$ (כש-$x\neq1$ ו-$n\in\mathbb{N}$)?
+    choices:
+      - text: '$\frac{n!}{(1-x)^{n+1}}$'
+        correct: true
+        feedback: >-
+          נכון. בדיקה: $f'(x)=\frac{1}{(1-x)^2}$ ו-$f''(x)=\frac{2}{(1-x)^3}$. ההוכחה הכללית באינדוקציה.
+      - text: '$\frac{(-1)^n\,n!}{(1-x)^{n+1}}$'
+        feedback: >-
+          הסימן מתהפך רק כששוכחים את הנגזרת הפנימית: $\left((1-x)^{-1}\right)'=(-1)(1-x)^{-2}\cdot(-1)$, ושני
+          המינוסים מבטלים זה את זה. לכן כל הנגזרות חיוביות כש-$x<1$.
+        misconception: MC-chain-forget-inner
+      - text: '$\frac{n!}{(1-x)^{n}}$'
+        feedback: >-
+          בדקו ב-$n=1$: הנוסחה נותנת $\frac{1}{1-x}$, שהיא $f$ עצמה ולא $f'$. נוסחה לנגזרת ה-$n$-ית בודקים קודם
+          במקרה הבסיס.
+        misconception: MC-nth-formula-not-checked
+
+  - id: Q-6.4-induction
+    type: rank
+    objectives: [OBJ-6.4-1]
+    level: mid
+    prompt: >-
+      סדרו את שלבי ההוכחה באינדוקציה ש-$f^{(n)}(x)=\frac{n!}{(1-x)^{n+1}}$ לכל $n\in\mathbb{N}$, עבור
+      $f(x)=\frac{1}{1-x}$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: a
+        label: >-
+          בסיס: $f'(x)=\frac{1}{(1-x)^2}=\frac{1!}{(1-x)^{2}}$.
+      - id: b
+        label: >-
+          הנחת האינדוקציה: עבור $n$ מסוים, $f^{(n)}(x)=n!\,(1-x)^{-(n+1)}$.
+      - id: c
+        label: >-
+          גוזרים את שני האגפים לפי כלל השרשרת: $f^{(n+1)}(x)=n!\cdot\left(-(n+1)\right)(1-x)^{-(n+2)}\cdot(-1)$.
+      - id: d
+        label: >-
+          מפשטים: $f^{(n+1)}(x)=\frac{(n+1)!}{(1-x)^{n+2}}$, זו הטענה עבור $n+1$, ולכן היא נכונה לכל $n$.
+    order: [a, b, c, d]
+    correctFeedback: >-
+      נכון. בשלב ג, $f^{(n+1)}$ היא הנגזרת של $f^{(n)}$ (הגדרה 6.4.1), ולכן מותר לגזור את הנוסחה מהנחת האינדוקציה.
+      הגורם $(-1)$ הוא הנגזרת הפנימית של $1-x$.
+    wrongFeedback: >-
+      הוכחה באינדוקציה: בסיס, הנחה עבור $n$, צעד שגוזר את הנוסחה של $f^{(n)}$, ומסקנה עבור $n+1$.
+
+  - id: Q-6.4-xabs
+    type: twotier
+    objectives: [OBJ-6.4-1]
     qualitative: true
     level: mid
     prompt: >-
-      בחישוב $\lim_{x\to0}\frac{\cos x - 1 + \frac{x^2}{2}}{x^4}$ בטיילור, מהו הסדר הנמוך ביותר שמספיק לפתח אליו את
-      $\cos x$?
+      $f(x)=x|x|$ גזירה בכל הישר. האם היא גזירה פעמיים בנקודה 0?
     choices:
-      - text: 'סדר $4$: $\cos x = 1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)$'
+      - text: לא
         correct: true
         feedback: >-
-          נכון. אחרי ש-$1-\frac{x^2}{2}$ מתבטל, האיבר הראשון שנשאר במונה צריך להופיע במפורש, והשארית צריכה להיות
-          $o(x^4)$, כמו המכנה. הגבול $\frac1{24}$.
-      - text: 'סדר $2$: $\cos x = 1-\frac{x^2}{2}+o(x^2)$'
+          נכון. $f$ גזירה בכל נקודה ו-$f'$ רציפה, כלומר $f$ גזירה ברציפות, אבל לא גזירה פעמיים ב-0.
+      - text: כן
         feedback: >-
-          אז המונה הוא $o(x^2)$, ו-$\frac{o(x^2)}{x^4}$ יכול להיות כל דבר (למשל $\frac{x^3}{x^4}$ אינה חסומה,
-          ו-$\frac{x^5}{x^4}\to0$). השארית בולעת את התשובה.
-        misconception: MC-taylor-order-too-low
-      - text: 'סדר $3$: $\cos x = 1-\frac{x^2}{2}+o(x^3)$'
+          $f'(x)=2|x|$ בכל נקודה (גם ב-0, שם $f'(0)=0$), ו-$2|x|$ אינה גזירה ב-0. לכן $f''(0)$ לא קיימת.
+        misconception: MC-differentiable-implies-twice
+    reasons:
+      - text: >-
+          $f'(x)=2|x|$ לכל $x$, והפונקציה $|x|$ אינה גזירה ב-0
+        correct: true
         feedback: >-
-          בקוסינוס $T_3 = T_2$, ולכן סדר $3$ לא מוסיף אף איבר מפורש: הוא רק משפר את השארית ל-$o(x^3)$. המונה יוצא
-          $o(x^3)$, ועדיין אי אפשר לחלק ב-$x^4$.
-        misconception: MC-taylor-order-too-low
+          בדיוק. $f''(0)$ היא הנגזרת של $f'$ ב-0, ומנת ההפרשים של $f'$ שם היא $\frac{2|h|}{h}=\pm2$.
+      - text: $f$ גזירה בכל נקודה, ולכן גם $f'$ גזירה
+        feedback: >-
+          גזירות של $f$ לא אומרת דבר על גזירות של $f'$. כאן $f'=2|x|$, ויש לה פינה ב-0.
+        misconception: MC-differentiable-implies-twice
+      - text: >-
+          $f''=2$ מימין ל-0 ו-$f''=-2$ משמאל, ולכן ב-0 הנגזרת השנייה היא הממוצע, 0
+        feedback: >-
+          ממוצע של שתי נגזרות חד-צדדיות אינו נגזרת. $f''(0)$ קיימת רק כששתי הנגזרות החד-צדדיות של $f'$ ב-0 שוות,
+          וכאן הן 2 ומינוס 2.
+        misconception: MC-deriv-symmetric-quotient
 
-  - id: Q-6.4-cos-binom
-    type: numeric
-    objectives: [OBJ-6.4-3]
+  - id: Q-6.4-c1
+    type: mc
+    objectives: [OBJ-6.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מה פירוש הטענה "$f$ גזירה ברציפות בקטע הפתוח $I$"?
+    choices:
+      - text: $f$ גזירה בכל נקודה של $I$, ופונקציית הנגזרת $f'$ רציפה ב-$I$
+        correct: true
+        feedback: >-
+          נכון. "ברציפות" מתאר את הנגזרת, לא את $f$. הרציפות של $f$ עצמה נובעת כבר מהגזירות.
+      - text: $f$ רציפה וגזירה בכל נקודה של $I$
+        feedback: >-
+          פונקציה גזירה רציפה ממילא (שיעור 6.1), ולכן זו רק "גזירה". $x^2\sin\frac1x$ (עם 0 ב-0) גזירה בכל
+          הישר, ובכל זאת אינה גזירה ברציפות: הנגזרת שלה אינה רציפה ב-0.
+        misconception: MC-derivative-always-continuous
+      - text: $f'$ קיימת בכל נקודה של $I$ וחסומה בה
+        feedback: >-
+          חסימות אינה רציפות: הנגזרת של $x^2\sin\frac1x$ חסומה ליד 0 (בערך מוחלט היא לכל היותר $2|x|+1$),
+          ואינה רציפה שם.
+        misconception: MC-derivative-always-continuous
+
+  - id: Q-6.4-x2sin-diff
+    type: twotier
+    objectives: [OBJ-6.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      תהי $f(x)=x^2\sin\frac1x$ עבור $x\neq0$, ו-$f(0)=0$. האם $f$ גזירה ב-0?
+    choices:
+      - text: כן, ו-$f'(0)=0$
+        correct: true
+        feedback: >-
+          נכון. יחד עם הנוסחה $f'(x)=2x\sin\frac1x-\cos\frac1x$ עבור $x\neq0$, $f$ גזירה בכל הישר.
+      - text: לא
+        feedback: >-
+          הגבול של $f'(x)$ כש-$x\to0$ אכן לא קיים, אבל $f'(0)$ מוגדרת כגבול של מנת ההפרשים, וזה גבול אחר, שכן
+          קיים.
+        misconception: MC-derivative-via-limit-of-derivative
+    reasons:
+      - text: >-
+          $\left|\frac{f(h)-f(0)}{h}\right|=\left|h\sin\frac1h\right|\le|h|$, ולפי כלל הסנדוויץ' המנה שואפת ל-0
+        correct: true
+        feedback: >-
+          בדיוק. בנקודת תפר, ובכל נקודה "מיוחדת", הולכים להגדרה: מנת ההפרשים בנקודה עצמה.
+      - text: >-
+          $f'(x)=2x\sin\frac1x-\cos\frac1x$ אין לה גבול ב-0, ולכן $f'(0)$ לא קיימת
+        feedback: >-
+          הנוסחה הזו נכונה רק כש-$x\neq0$, והגבול שלה ב-0 אינו $f'(0)$. מכך שאין לה גבול נובע רק ש-$f'$ אינה רציפה
+          ב-0, לא ש-$f'(0)$ לא קיימת.
+        misconception: MC-derivative-via-limit-of-derivative
+
+  - id: Q-6.4-x2sin-cont
+    type: twotier
+    objectives: [OBJ-6.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      עבור אותה $f$ ($f(x)=x^2\sin\frac1x$ כש-$x\neq0$, $f(0)=0$, ו-$f'(0)=0$): האם פונקציית הנגזרת $f'$ רציפה
+      ב-0?
+    choices:
+      - text: לא
+        correct: true
+        feedback: >-
+          נכון. זו פונקציה גזירה בכל הישר שאינה גזירה ברציפות.
+      - text: כן
+        feedback: >-
+          עבור $x\neq0$, $f'(x)=2x\sin\frac1x-\cos\frac1x$. המחובר הראשון שואף ל-0, אבל $\cos\frac1x$ מתנדנד בין
+          1 למינוס 1, ולכן ל-$f'$ אין גבול ב-0.
+        misconception: MC-derivative-always-continuous
+    reasons:
+      - text: >-
+          על $x_n=\frac{1}{2\pi n}\to0$ מתקיים $f'(x_n)=-\cos(2\pi n)=-1$, ולא 0
+        correct: true
+        feedback: >-
+          בדיוק. לפי היינה, סדרה אחת $x_n\to0$ שעליה $f'(x_n)$ אינה שואפת ל-$f'(0)$ מספיקה כדי להוכיח אי-רציפות.
+      - text: $f'$ מוגדרת בכל נקודה, ולכן היא רציפה
+        feedback: >-
+          פונקציה שמוגדרת בכל נקודה אינה בהכרח רציפה, וזה נכון גם לנגזרות. כאן $f'(x_n)=-1$ על $x_n=\frac{1}{2\pi n}$.
+        misconception: MC-derivative-always-continuous
+      - text: $f'$ חסומה ליד 0, ולכן יש לה גבול שם
+        feedback: >-
+          חסימות אינה גוררת גבול: $\cos\frac1x$ חסומה ומתנדנדת בכל סביבה של 0.
+        misconception: MC-bounded-implies-convergent
+
+  - id: Q-6.4-family
+    type: multi
+    objectives: [OBJ-6.4-2]
+    qualitative: true
     level: exam
     prompt: >-
-      חשבו את $\lim_{x\to0}\frac{1}{x^4}\left(\cos x - \frac{1}{\sqrt{1+x^2}}\right)$. כתבו את התשובה כשבר.
-    answer: -0.3333333333
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $-\frac13$. $\cos x = 1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)$. לפי טענה 6.4.6 (ה) עם $\alpha=-\frac12$,
-      $(1+u)^{-1/2} = 1-\frac u2+\frac38u^2+o(u^2)$, וההצבה $u=x^2$ (שונה מ-$0$ כש-$x\ne0$, $|u| = |x|^2$) נותנת
-      $\frac{1}{\sqrt{1+x^2}} = 1-\frac{x^2}{2}+\frac{3x^4}{8}+o(x^4)$. ההפרש
-      $\left(\frac1{24}-\frac9{24}\right)x^4+o(x^4) = -\frac{x^4}{3}+o(x^4)$.
-    wrongFeedback: >-
-      שני הפיתוחים מסכימים עד $x^2$, ולכן צריך את שניהם עד $x^4$. לפיתוח של $\frac{1}{\sqrt{1+x^2}}$ הציבו $u=x^2$
-      בפיתוח של $(1+u)^{-1/2}$.
-    commonWrong:
-      - value: 0
+      לכל $k\in\mathbb{N}$ תהי $f_k(x)=x^k\sin\frac1x$ עבור $x\neq0$, ו-$f_k(0)=0$. סמנו את כל הטענות הנכונות.
+    choices:
+      - text: $f_1$ רציפה ב-0 ואינה גזירה בה
+        correct: true
         feedback: >-
-          עד סדר $2$ שני הפיתוחים זהים, $1-\frac{x^2}{2}$, אבל ההפרש $o(x^2)$ אינו מספיק לחלוקה ב-$x^4$.
-        misconception: MC-taylor-order-too-low
-      - value: 0.4166666667
+          נכון. $|f_1(x)|\le|x|$, ומנת ההפרשים $\sin\frac1h$ אין לה גבול.
+      - text: $f_2$ גזירה בכל הישר, ו-$f_2'$ אינה רציפה ב-0
+        correct: true
         feedback: >-
-          המקדם $\binom{-1/2}{2} = \frac{\left(-\frac12\right)\left(-\frac32\right)}{2} = +\frac38$: מכפלה של שני
-          שליליים. עם $-\frac38$ מקבלים $\frac1{24}+\frac38 = \frac{5}{12}$.
-      - value: -0.7083333333
+          נכון, זו הדוגמה של השיעור: $f_2'(x)=2x\sin\frac1x-\cos\frac1x$ עבור $x\neq0$.
+      - text: $f_3$ גזירה ברציפות בכל הישר
+        correct: true
         feedback: >-
-          $\frac34 = \left(-\frac12\right)\left(-\frac32\right)$ הוא הנגזרת השנייה של $(1+u)^{-1/2}$ ב-$0$. המקדם של
-          $u^2$ הוא חצי ממנה, $\frac38$; בלי החילוק ב-$2!$ מקבלים $\frac1{24}-\frac34 = -\frac{17}{24}$.
-        misconception: MC-taylor-forget-factorial
+          נכון. $f_3'(0)=\lim h^2\sin\frac1h=0$, ועבור $x\neq0$, $f_3'(x)=3x^2\sin\frac1x-x\cos\frac1x$, ששואפת
+          ל-0 כש-$x\to0$.
+      - text: $f_3$ גזירה פעמיים ב-0
+        feedback: >-
+          לא. מנת ההפרשים של $f_3'$ ב-0 היא $\frac{f_3'(h)}{h}=3h\sin\frac1h-\cos\frac1h$, ואין לה גבול. כל חזקה
+          נוספת של $x$ "קונה" עוד סדר אחד של גזירות, לא שניים.
+        misconception: MC-differentiable-implies-twice
+      - text: $f_4$ גזירה פעמיים ב-0
+        correct: true
+        feedback: >-
+          נכון. $f_4'(x)=4x^3\sin\frac1x-x^2\cos\frac1x$ עבור $x\neq0$ ו-$f_4'(0)=0$, ולכן
+          $\frac{f_4'(h)}{h}=4h^2\sin\frac1h-h\cos\frac1h\to0$, כלומר $f_4''(0)=0$.
+      - text: $f_2$ גזירה פעמיים ב-0
+        feedback: >-
+          לא. $f_2'$ אינה רציפה ב-0, ופונקציה שאינה רציפה בנקודה אינה גזירה בה. לכן $f_2''(0)$ לא קיימת.
+        misconception: MC-differentiable-implies-twice
+    explanation: >-
+      $f_1$, $f_2$ ו-$f_3$ הן משפט 6.4.4, ו-$f_4$ היא דוגמה 5 של השיעור. מהן אפשר לנחש תבנית (בשיעור הוכחנו
+      אותה רק עד $k=4$): $f_{2m}$ גזירה $m$ פעמים ב-0 והנגזרת ה-$m$-ית שלה אינה רציפה שם; $f_{2m+1}$ גזירה $m$
+      פעמים ברציפות, ואינה גזירה פעם נוספת ב-0.
 
-  - id: Q-6.4-ln-diff
-    type: numeric
+  - id: Q-6.4-leibniz-form
+    type: mc
     objectives: [OBJ-6.4-3]
-    level: exam
+    qualitative: true
+    level: basic
     prompt: >-
-      חשבו את $\lim_{x\to0}\left(\frac{1}{x}-\frac{1}{\ln(1+x)}\right)$. כתבו את התשובה כשבר.
-    answer: -0.5
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $-\frac12$. במכנה משותף $\frac{\ln(1+x)-x}{x\ln(1+x)}$. המונה: $\ln(1+x)-x = -\frac{x^2}{2}+o(x^2)$.
-      המכנה: $x\ln(1+x) = x\left(x+o(x)\right) = x^2+o(x^2)$ (טענה 6.4.2 (ג)). לפי טענה 6.4.7 עם $p=2$,
-      $A=-\frac12$, $B=1$, הגבול $-\frac12$.
-    wrongFeedback: >-
-      העבירו למכנה משותף. המונה והמכנה מתחילים שניהם ב-$x^2$: פתחו כל אחד עד $x^2$ עם שארית $o(x^2)$.
-    commonWrong:
-      - value: 0
+      $f$ ו-$g$ גזירות $n$ פעמים. מהי $(fg)^{(n)}$ לפי נוסחת לייבניץ?
+    choices:
+      - text: '$\sum_{k=0}^{n}\binom{n}{k}f^{(k)}g^{(n-k)}$'
+        correct: true
         feedback: >-
-          אינסוף פחות אינסוף אינו אפס, אף ש-$\ln(1+x)$ "קרוב ל-$x$". אחרי מכנה משותף זו צורה של אפס חלקי אפס,
-          והערך נקבע מהאיבר של $x^2$.
-        misconception: MC-indeterminate-form-value
-      - value: 0.5
+          נכון. בדיקה עם $n=2$ ו-$f=g=x$: $(x^2)''=2$, ובנוסחה רק $k=1$ תורם, $\binom21\cdot1\cdot1=2$. המקדמים
+          הם המקדמים הבינומיים, כמו בפיתוח של $(a+b)^n$.
+      - text: '$f^{(n)}g^{(n)}$'
         feedback: >-
-          הסימן: המונה הוא $\ln(1+x)-x$, לא $x-\ln(1+x)$, כי $\frac1x-\frac1{\ln(1+x)} = \frac{\ln(1+x)-x}{x\ln(1+x)}$.
+          עם $n=2$ ו-$f=g=x$ זה נותן $0\cdot0=0$, אבל $(x^2)''=2$. כבר בסדר 1 נגזרת של מכפלה אינה מכפלת הנגזרות.
+        misconception: MC-product-rule-naive
+      - text: '$\sum_{k=0}^{n}f^{(k)}g^{(n-k)}$'
+        feedback: >-
+          חסרים המקדמים הבינומיים. עם $n=2$ ו-$f=g=x$ זה נותן 1 במקום 2: האיבר $f'g'$ מתקבל פעמיים, פעם מגזירת
+          $f'g$ ופעם מגזירת $fg'$.
+        misconception: MC-leibniz-no-binomial
+      - text: '$f^{(n)}g+fg^{(n)}$'
+        feedback: >-
+          חסרים כל האיברים האמצעיים. עם $n=2$ ו-$f=g=x$ זה נותן 0 במקום 2.
+        misconception: MC-leibniz-no-binomial
 
-  - id: Q-6.4-product
+  - id: Q-6.4-leibniz-num
     type: numeric
     objectives: [OBJ-6.4-3]
     level: mid
     prompt: >-
-      חשבו בעזרת מכפלה של פיתוחים את $\lim_{x\to0}\frac{e^x\ln(1+x)-x-\frac{x^2}{2}}{x^3}$. כתבו את התשובה כשבר.
-    answer: 0.3333333333
+      חשבו את $\left(x^2e^x\right)^{(10)}$ בנקודה $x=0$.
+    answer: 90
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $\frac13$. עד $o(x^3)$:
-      $e^x\ln(1+x) = \left(1+x+\frac{x^2}{2}+o(x^2)\right)\left(x-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3)\right)$. ל-$x^3$
-      יש שלושה מקורות: $1\cdot\frac{x^3}{3}$, $x\cdot\left(-\frac{x^2}{2}\right)$ ו-$\frac{x^2}{2}\cdot x$, ולכן המקדם
-      $\frac13-\frac12+\frac12 = \frac13$. המכפלה היא $x+\frac{x^2}{2}+\frac{x^3}{3}+o(x^3)$.
+      נכון. לפי לייבניץ, ומכיוון ש-$(x^2)^{(k)}=0$ כש-$k\ge3$:
+      $$\left(x^2e^x\right)^{(10)}=e^x\left(x^2+\binom{10}{1}2x+\binom{10}{2}\cdot2\right).$$
+      ב-0 נשאר רק $\binom{10}{2}\cdot2=45\cdot2=90$.
     wrongFeedback: >-
-      כפלו את שני הפיתוחים עד $x^3$, וחפשו את כל הזוגות של איברים שהחזקות שלהם מסתכמות ב-$3$.
+      $e^x$ נגזרת לעצמה, ולכן כל הנגזרות שלה ב-0 שוות ל-1. מ-$x^2$ רק שלוש נגזרות אינן אפס: $x^2$, $2x$ ו-$2$.
     commonWrong:
-      - value: 0.8333333333
+      - value: 2
         feedback: >-
-          חסר המקור $x\cdot\left(-\frac{x^2}{2}\right)$: המקדם של $x^3$ הוא $\frac13-\frac12+\frac12$, לא $\frac13+\frac12$.
-      - value: -0.1666666667
+          זה האיבר $(x^2)''\cdot(e^x)^{(8)}$ בלי המקדם הבינומי $\binom{10}{2}=45$.
+        misconception: MC-leibniz-no-binomial
+      - value: 45
         feedback: >-
-          חסר המקור $\frac{x^2}{2}\cdot x$, מהאיבר הריבועי של $e^x$: עם פיתוח של $e^x$ רק עד $x$ מאבדים אותו.
-        misconception: MC-taylor-order-too-low
+          המקדם $\binom{10}{2}=45$ נכון, אבל $(x^2)''=2$, לא 1.
+      - value: 0
+        feedback: >-
+          זה רק האיבר $k=0$, כלומר $x^2e^x$ ב-0. האיבר עם $(x^2)''=2$ אינו מתאפס ב-0.
+
+  - id: Q-6.4-leibniz-exam
+    type: numeric
+    objectives: [OBJ-6.4-1, OBJ-6.4-3]
+    level: exam
+    prompt: >-
+      חשבו את $f^{(20)}(0)$ עבור $f(x)=x^3\sin x$.
+    answer: 6840
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפי לייבניץ $f^{(20)}=\sum_{k=0}^{20}\binom{20}{k}(x^3)^{(k)}\sin^{(20-k)}$. ב-0 מתאפסים כל האיברים פרט
+      ל-$k=3$, כי $(x^3)^{(k)}$ מתאפסת ב-0 כש-$k\neq3$. נשאר
+      $$\binom{20}{3}\cdot3!\cdot\sin^{(17)}(0)=1140\cdot6\cdot\sin\left(\tfrac{17\pi}{2}\right)=6840.$$
+    wrongFeedback: >-
+      בדקו אילו איברים בנוסחת לייבניץ אינם מתאפסים ב-0: $(x^3)^{(k)}$ ב-0 שונה מאפס רק כש-$k=3$.
+    commonWrong:
+      - value: 1140
+        feedback: >-
+          זה $\binom{20}{3}$. חסר הגורם $(x^3)'''=3!=6$.
+      - value: -6840
+        feedback: >-
+          הסימן: $17=4\cdot4+1$, ולכן $\sin^{(17)}=\cos$, וב-0 ערכה 1, לא מינוס 1.
+      - value: 6
+        feedback: >-
+          חסר המקדם הבינומי $\binom{20}{3}=1140$.
+        misconception: MC-leibniz-no-binomial
+    hints:
+      - 'ב-0, $(x^3)^{(k)}$ שונה מאפס רק עבור $k=3$, ושם הוא $3!$.'

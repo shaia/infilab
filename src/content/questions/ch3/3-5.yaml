@@ -1,347 +1,360 @@
-# Lesson 3.5 — limit arithmetic for functions, the squeeze rule, sin x / x, and the limit of a composition.
+# Lesson 3.5 — the condensation test and the p-series.
 # Objectives (src/course.ts):
-#   OBJ-3.5-1  use limit arithmetic and the squeeze rule for functions, and prove them with Heine
-#   OBJ-3.5-2  prove that sin x / x → 1 at 0 and compute trigonometric limits with it
-#   OBJ-3.5-3  compute the limit of a composition and know the condition it needs
-# Continuity is defined only in lesson 4.1: the composition rule is stated here in limit terms
-# (g(x) ≠ b in a punctured neighbourhood of a, or f(b) = L).
+#   OBJ-3.5-1  state and prove Cauchy's condensation test for non-negative non-increasing terms
+#   OBJ-3.5-2  deduce when the series of 1/n^p converges, and use it as a comparison series
+#   OBJ-3.5-3  decide series with logarithms, such as 1/(n (ln n)^p)
+# No integrals: the p-series is decided by condensation. ln is used as the school function (ln(2^k) = k ln 2,
+# monotone) and with the growth scale of lesson 2.8 (a power of ln n grows slower than any positive power of n).
+# Keys recomputed in screens/tools/recompute-ch3.py.
 chapter: 3
 questions:
-  - id: Q-3.5-rational
-    type: numeric
-    objectives: [OBJ-3.5-1]
-    level: basic
-    prompt: >-
-      חשבו את $\displaystyle\lim_{x\to2}\frac{x^2-4}{x^2-3x+2}$.
-    answer: 4
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $\frac{x^2-4}{x^2-3x+2}=\frac{(x-2)(x+2)}{(x-2)(x-1)}=\frac{x+2}{x-1}$ לכל $x\neq1,2$. הגבול לא תלוי
-      בערך ב-2, ולפי כלל המנה (המכנה שואף ל-$1\neq0$) הוא $\frac{4}{1}=4$.
-    wrongFeedback: >-
-      הצבה ישירה נותנת "אפס חלקי אפס", שאינו מספר. פרקו את המונה ואת המכנה לגורמים וצמצמו את הגורם המשותף.
-    commonWrong:
-      - value: 1
-        feedback: >-
-          "אפס חלקי אפס" אינו 1. הצורה הזו לא קובעת את הגבול; צריך לצמצם את הגורם $(x-2)$ ואז להשתמש בכלל המנה.
-        misconception: MC-indeterminate-form-value
-      - value: 0
-        feedback: >-
-          המונה שואף ל-0, אבל גם המכנה. מנה של שני ביטויים ששואפים ל-0 יכולה לשאוף לכל דבר; כאן, אחרי צמצום, ל-4.
-        misconception: MC-indeterminate-form-value
-
-  - id: Q-3.5-squeeze
+  - id: Q-3.5-condensed-form
     type: mc
     objectives: [OBJ-3.5-1]
     qualitative: true
     level: basic
     prompt: >-
-      $D$ היא פונקציית דיריכלה. איזה נימוק מוכיח נכון ש-$\lim_{x\to0}x^2D(x)=0$?
+      $a_n\ge0$ ו-$(a_n)$ יורדת. לפי מבחן העיבוי, $\sum_{n=1}^{\infty}a_n$ מתכנס אם ורק אם מתכנס הטור:
     choices:
-      - text: '$0\le x^2D(x)\le x^2$ לכל $x$, ו-$x^2\to0$; לפי כלל הסנדוויץ'' הגבול 0'
+      - text: '$\sum_{k=0}^{\infty}2^ka_{2^k}$'
         correct: true
         feedback: >-
-          נכון. שני החסמים, $0$ ו-$x^2$, שואפים לאותו גבול 0, וזה מה שהסנדוויץ' דורש.
-      - text: '$\lim_{x\to0}x^2D(x)=\lim_{x\to0}x^2\cdot\lim_{x\to0}D(x)=0$'
+          נכון. הבלוק $2^k\le n<2^{k+1}$ מכיל $2^k$ איברים, כולם בין $a_{2^{k+1}}$ ל-$a_{2^k}$, ולכן סכומו בין
+          $2^ka_{2^{k+1}}$ ל-$2^ka_{2^k}$.
+      - text: '$\sum_{k=0}^{\infty}a_{2^k}$'
         feedback: >-
-          ל-$D$ אין גבול ב-0 (שיעור 3.4), ולכן כלל המכפלה לא חל. התוצאה נכונה, אבל הנימוק פסול.
-        misconception: MC-limit-rules-on-divergent
-      - text: '$0\le x^2D(x)\le1$ ליד 0, ולכן לפי כלל הסנדוויץ'' הגבול 0'
+          חסר המשקל $2^k$, מספר האיברים בבלוק. בלי המשקל, ל-$a_n=\frac1n$ מקבלים $\sum\frac1{2^k}$, שמתכנס, אבל הטור
+          ההרמוני מתבדר.
+        misconception: MC-c3-condensation-no-weight
+      - text: '$\sum_{k=1}^{\infty}2^ka_k$'
         feedback: >-
-          החסמים $0$ ו-$1$ שואפים לגבולות שונים, ולכן הסנדוויץ' לא אומר דבר. גם $D$ עצמה מקיימת $0\le D\le1$, ואין
-          לה גבול.
-        misconception: MC-squeeze-unequal-limits
+          כאן המשקל מוכפל באיבר הלא נכון: צריך את האיבר הראשון של הבלוק, $a_{2^k}$. ל-$a_k=\frac1{k^2}$ הטור
+          $\sum\frac{2^k}{k^2}$ מתבדר, בזמן ש-$\sum\frac1{n^2}$ מתכנס.
+        misconception: MC-c3-condensation-no-weight
 
-  - id: Q-3.5-product-bounded
-    type: twotier
-    objectives: [OBJ-3.5-1]
-    qualitative: true
-    level: mid
+  - id: Q-3.5-condensed-value
+    type: numeric
+    objectives: [OBJ-3.5-1, OBJ-3.5-2]
+    level: basic
     prompt: >-
-      סטודנט כתב: $\lim_{x\to0}x\sin\frac1x=\lim_{x\to0}x\cdot\lim_{x\to0}\sin\frac1x=0\cdot\lim_{x\to0}\sin\frac1x=0$. מה
-      דעתכם?
-    choices:
-      - text: 'התוצאה נכונה, אבל הנימוק פסול'
-        correct: true
-        feedback: >-
-          נכון. הגבול באמת 0, אבל כלל המכפלה דורש ששני הגבולות יהיו קיימים, ול-$\sin\frac1x$ אין גבול ב-0.
-      - text: 'התוצאה והנימוק נכונים'
-        feedback: >-
-          הביטוי $\lim_{x\to0}\sin\frac1x$ לא קיים (שיעור 3.4), ולכן אי אפשר לכפול אותו ב-0. אילו הכלל היה עובד גם
-          כך, הוא "היה מוכיח" גם ש-$x\cdot\frac{1}{x}\to0$, כי $x\to0$.
-        misconception: MC-limit-rules-on-divergent
-      - text: 'התוצאה שגויה: אין גבול, כי ל-$\sin\frac1x$ אין גבול ב-0'
-        feedback: >-
-          הגבול כן קיים: $\left|x\sin\frac1x\right|\le|x|$. גורם חסום כפול גורם ששואף ל-0 שואף ל-0, גם כשלגורם החסום
-          אין גבול.
-        misconception: MC-bounded-factor-blocks-limit
-    reasons:
-      - text: 'כלל המכפלה מניח ששני הגבולות קיימים; ההוכחה הנכונה היא $0\le\left|x\sin\frac1x\right|\le|x|$ וסנדוויץ'''
-        correct: true
-        feedback: >-
-          בדיוק. כשאחד הגורמים חסום ולא מתכנס, מחליפים את כלל המכפלה ב"שואף לאפס כפול חסום שואף לאפס".
-      - text: 'אפס כפול כל דבר הוא אפס'
-        feedback: >-
-          זה נכון למספרים, אבל $\lim\sin\frac1x$ אינו מספר: הוא לא קיים. וגם "אפס כפול חסום" נכון רק כשהגורם השני
-          חסום; $x\cdot\frac1x=1$ לא שואף ל-0.
-        misconception: MC-limit-rules-on-divergent
-      - text: 'כשאחד הגורמים מתנודד בלי גבול, גם למכפלה אין גבול'
-        feedback: >-
-          לא כשהגורם השני שואף ל-0. התנודות של $\sin\frac1x$ נלחצות בין $-|x|$ ל-$|x|$, ושני החסמים שואפים ל-0.
-        misconception: MC-bounded-factor-blocks-limit
-
-  - id: Q-3.5-sum-converse
-    type: twotier
-    objectives: [OBJ-3.5-1]
-    qualitative: true
-    level: mid
-    prompt: >-
-      האם הטענה נכונה: "אם $\lim_{x\to a}\left(f(x)+g(x)\right)$ קיים, אז גם $\lim_{x\to a}f(x)$ וגם $\lim_{x\to a}g(x)$
-      קיימים"?
-    choices:
-      - text: לא
-        correct: true
-        feedback: נכון. כלל הסכום עובד רק בכיוון אחד.
-      - text: כן
-        feedback: >-
-          עם $f(x)=\sin\frac1x$ ו-$g(x)=-\sin\frac1x$ הסכום הוא 0 לכל $x\neq0$, ולכן יש לו גבול ב-0, ולאף אחת מהן אין.
-        misconception: MC-sum-converges-parts-converge
-    reasons:
-      - text: '$f=\sin\frac1x$ ו-$g=-\sin\frac1x$: $f+g\equiv0$, ולאף אחת מהן אין גבול ב-0'
-        correct: true
-        feedback: >-
-          בדיוק. מה שכן נכון: אם ל-$f+g$ **ול-$g$** יש גבול, אז גם ל-$f=(f+g)-g$ יש.
-      - text: 'כלל הסכום אומר ש-$\lim(f+g)=\lim f+\lim g$, ולכן שני הגבולות מופיעים באגף ימין'
-        feedback: >-
-          הכלל אומר: **אם** $\lim f$ ו-$\lim g$ קיימים, אז $\lim(f+g)$ קיים ושווה לסכומם. הוא לא אומר דבר במקרה
-          ש-$\lim(f+g)$ קיים ואחד האחרים לא.
-        misconception: MC-sum-converges-parts-converge
-      - text: 'אם ל-$f$ אין גבול, הוספת $g$ לא יכולה לתקן את זה'
-        feedback: >-
-          זה נכון רק כשל-$g$ **יש** גבול. כש-$g$ עצמה מתבדרת, היא יכולה לבטל בדיוק את התנודות של $f$.
-        misconception: MC-sum-converges-parts-converge
-
-  - id: Q-3.5-heine-proof
-    type: rank
-    objectives: [OBJ-3.5-1]
-    level: exam
-    prompt: >-
-      הוכיחו בעזרת הגדרת היינה: אם $\lim_{x\to a}f(x)=L$ ו-$\lim_{x\to a}g(x)=M$, אז $\lim_{x\to a}f(x)g(x)=LM$.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: seq
-        label: 'תהי $x_n\to a$ סדרה כלשהי עם $x_n\neq a$ לכל $n$.'
-      - id: heine1
-        label: 'לפי היינה (הכיוון מגבול של פונקציה לגבול של סדרות): $f(x_n)\to L$ ו-$g(x_n)\to M$.'
-      - id: seqrule
-        label: 'לפי כלל המכפלה לסדרות (שיעור 2.4): $f(x_n)g(x_n)\to LM$.'
-      - id: heine2
-        label: 'הסדרה הייתה כלשהי, ולכן לפי היינה (הכיוון ההפוך): $\lim_{x\to a}f(x)g(x)=LM$.'
-    order: [seq, heine1, seqrule, heine2]
+      חשבו את סכום הטור המעובה $\sum_{k=0}^{\infty}2^ka_{2^k}$ של $a_n=\frac1{n^2}$. תשובה מדויקת.
+    answer: 2
+    tolerance: 0.001
     correctFeedback: >-
-      נכון. שקילות ההגדרות משמשת פעמיים: פעם כדי לעבור מפונקציות לסדרות, ופעם כדי לחזור. כך כל משפט על גבולות של
-      סדרות עובר לפונקציות, כולל הסנדוויץ'.
+      נכון. $2^k\cdot\frac{1}{4^k}=\frac1{2^k}$, והטור ההנדסי $\sum_{k=0}^{\infty}\frac1{2^k}=2$. ההוכחה של מבחן העיבוי
+      נותנת גם חסם: $\sum_{n=1}^{\infty}\frac1{n^2}\le2$.
     wrongFeedback: >-
-      ההוכחה מתחילה מסדרה כלשהי, עוברת לעולם הסדרות, משתמשת שם במשפט שכבר הוכח, וחוזרת.
+      הציבו $n=2^k$ ב-$a_n$, הכפילו ב-$2^k$, וסכמו את הטור ההנדסי שמתקבל מ-$k=0$.
+    commonWrong:
+      - value: 1.333333333333
+        feedback: >-
+          $\sum\frac1{4^k}=\frac43$: שכחתם להכפיל ב-$2^k$, מספר האיברים בבלוק.
+        misconception: MC-c3-condensation-no-weight
+      - value: 1
+        feedback: >-
+          זה הסכום מ-$k=1$. הבלוק הראשון, $k=0$, הוא $n=1$, והוא חלק מהטור המעובה.
+        misconception: MC-c3-geometric-first-term
 
-  - id: Q-3.5-sin3x
+  - id: Q-3.5-pseries
+    type: mc
+    objectives: [OBJ-3.5-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      לאילו ערכים של $p$ הטור $\sum_{n=1}^{\infty}\frac{1}{n^p}$ מתכנס?
+    choices:
+      - text: '$p>1$'
+        correct: true
+        feedback: >-
+          נכון. ל-$p>0$ הסדרה $\frac1{n^p}$ יורדת, והטור המעובה $\sum2^k\cdot2^{-kp}=\sum\left(2^{1-p}\right)^k$ הוא טור
+          הנדסי שמתכנס בדיוק כש-$2^{1-p}<1$, כלומר $p>1$. ל-$p\le0$ האיברים אינם שואפים ל-$0$.
+      - text: '$p\ge1$'
+        feedback: >-
+          ב-$p=1$ זה הטור ההרמוני, והטור המעובה הוא $\sum1$: מתבדר.
+        misconception: MC-c3-pseries-boundary
+      - text: '$p>0$'
+        feedback: >-
+          ל-$p>0$ האיברים שואפים ל-$0$, אבל זה התנאי ההכרחי בלבד. $p=\frac12$: $\frac{1}{\sqrt n}\ge\frac1n$, מתבדר.
+        misconception: MC-c3-terms-to-zero-enough
+      - text: '$p\ge2$'
+        feedback: >-
+          גם $1<p<2$ מתכנס: ל-$p=\frac32$ הטור המעובה הנדסי עם מנה $2^{-1/2}<1$. ההשוואה ל-$\frac1{n^2}$ (שיעור 3.4)
+          לא הכריעה את המקרים האלה; מבחן העיבוי כן.
+        misconception: MC-c3-pseries-boundary
+
+  - id: Q-3.5-condensed-ratio
     type: numeric
     objectives: [OBJ-3.5-2]
     level: basic
     prompt: >-
-      חשבו את $\displaystyle\lim_{x\to0}\frac{\sin 3x}{x}$.
-    answer: 3
+      הטור המעובה של $\sum\frac{1}{n^{3/2}}$ הוא טור הנדסי. מהי המנה שלו? תשובה מדויקת (אפשר שורש).
+    answer: 0.707106781187
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $\frac{\sin3x}{x}=3\cdot\frac{\sin 3x}{3x}$, ו-$\frac{\sin u}{u}\to1$ כש-$u=3x\to0$ (ו-$u\neq0$ כש-$x\neq0$).
+      נכון, $\frac1{\sqrt2}$. $2^k\cdot\left(2^k\right)^{-3/2}=\left(2^{-1/2}\right)^k$, והמנה $2^{-1/2}<1$: הטור מתכנס.
     wrongFeedback: >-
-      כדי להשתמש ב-$\frac{\sin u}{u}\to1$ צריך במכנה בדיוק את מה שבתוך הסינוס. כפלו וחלקו ב-3.
+      הציבו $n=2^k$: $2^k\cdot\frac{1}{(2^k)^{3/2}}=\left(2^{1-3/2}\right)^k$.
     commonWrong:
-      - value: 1
+      - value: 0.353553390593
         feedback: >-
-          $\frac{\sin u}{u}\to1$ דורש במכנה את אותו $u$ שבתוך הסינוס. כאן בתוך הסינוס $3x$ ובמכנה $x$, וחסר גורם 3.
-        misconception: MC-sin-kx-over-x-is-one
-      - value: 0.3333333333333333
+          $2^{-3/2}$ מתקבל בלי המשקל $2^k$. הטור המעובה הוא $\sum2^ka_{2^k}$.
+        misconception: MC-c3-condensation-no-weight
+      - value: 1.414213562373
         feedback: >-
-          הפכתם את המנה: $\frac{\sin3x}{x}=3\cdot\frac{\sin3x}{3x}$, לא $\frac13\cdot\frac{\sin3x}{3x}$. בדקו
-          במספר קטן: עבור $x=0.01$ הערך בערך $2.9996$.
+          $\sqrt2=2^{1/2}$: הסימן של המעריך התהפך. $1-\frac32=-\frac12$.
 
-  - id: Q-3.5-sin-ratio
-    type: numeric
-    objectives: [OBJ-3.5-2]
+  - id: Q-3.5-log
+    type: mc
+    objectives: [OBJ-3.5-3]
+    level: basic
+    prompt: >-
+      מה נותן מבחן העיבוי לטור $\sum_{n=2}^{\infty}\frac{1}{n\ln n}$?
+    choices:
+      - text: 'הטור המעובה הוא $\sum\frac{1}{k\ln2}$, ולכן הטור מתבדר'
+        correct: true
+        feedback: >-
+          נכון. $n\ln n$ עולה, ולכן $\frac1{n\ln n}$ יורדת וחיובית. $2^k\cdot\frac{1}{2^k\ln(2^k)}=\frac{1}{k\ln2}$: כפולה של
+          הטור ההרמוני.
+      - text: 'הטור המעובה הוא $\sum\frac{1}{2^kk\ln2}$, ולכן הטור מתכנס'
+        feedback: >-
+          חסר המשקל $2^k$. אחרי ההכפלה בו מקבלים את הטור ההרמוני.
+        misconception: MC-c3-condensation-no-weight
+      - text: 'המבחן לא חל, כי האיברים אינם מהצורה $\frac1{n^p}$'
+        feedback: >-
+          מבחן העיבוי חל על כל סדרה חיובית יורדת. בדיוק בשביל טורים עם לוגריתמים הוא שימושי: $\ln(2^k)=k\ln2$.
+        misconception: MC-c3-condensation-no-monotone
+
+  - id: Q-3.5-monotone-needed
+    type: twotier
+    objectives: [OBJ-3.5-1]
+    qualitative: true
     level: mid
     prompt: >-
-      חשבו את $\displaystyle\lim_{x\to0}\frac{\sin 3x}{\sin 5x}$.
-    answer: 0.6
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\frac35$. כותבים $\frac{\sin3x}{\sin5x}=\frac35\cdot\frac{\sin3x}{3x}\cdot\frac{5x}{\sin5x}$: הגורם
-      האמצעי שואף ל-1, והאחרון ל-$\frac{1}{1}=1$ לפי כלל המנה.
-    wrongFeedback: >-
-      חלקו מונה ומכנה ב-$x$, או הכניסו את $3x$ ואת $5x$ כך שכל סינוס יקבל "מכנה משלו".
-    commonWrong:
-      - value: 1
+      נכון או לא נכון: לכל טור עם $a_n>0$, $\sum a_n$ ו-$\sum2^ka_{2^k}$ מתכנסים או מתבדרים יחד.
+    choices:
+      - text: לא נכון
+        correct: true
         feedback: >-
-          מונה ומכנה שואפים שניהם ל-0, אבל בקצבים שונים: $\sin3x\approx3x$ ו-$\sin5x\approx5x$. היחס שואף ל-$\frac35$,
-          לא ל-1.
-        misconception: MC-sin-kx-over-x-is-one
-      - value: 1.6666666666666667
+          נכון. מבחן העיבוי דורש שהסדרה יורדת. הטור המעובה "דוגם" רק את האיברים במקומות $2^k$.
+      - text: נכון
         feedback: >-
-          הפכתם את היחס. במונה $\sin3x\approx3x$ ובמכנה $\sin5x\approx5x$, ולכן הגבול $\frac35$.
+          $a_n=\frac1n$ כש-$n$ חזקה של $2$ ו-$a_n=\frac1{n^2}$ אחרת: $\sum a_n$ מתכנס, והטור המעובה $\sum1$ מתבדר.
+        misconception: MC-c3-condensation-no-monotone
+    reasons:
+      - text: 'עם $a_n=\frac1n$ בחזקות של $2$ ו-$a_n=\frac1{n^2}$ אחרת, $\sum a_n\le\sum\frac1{n^2}+\sum\frac1{2^k}$ מתכנס, ו-$2^ka_{2^k}=1$'
+        correct: true
+        feedback: >-
+          בדיוק. הסכומים החלקיים של $\sum a_n$ חסומים בסכום של שני טורים מתכנסים, ולכן הוא מתכנס (שיעור 3.4). הסדרה
+          אינה יורדת: $a_4=\frac14>a_3=\frac19$.
+      - text: 'ההוכחה של מבחן העיבוי משתמשת רק ב-$a_n\ge0$'
+        feedback: >-
+          ההוכחה מחליפה כל איבר בבלוק באיבר הראשון או האחרון של הבלוק, וזה דורש שהסדרה יורדת.
+        misconception: MC-c3-condensation-no-monotone
 
-  - id: Q-3.5-one-minus-cos
-    type: numeric
-    objectives: [OBJ-3.5-2]
-    level: mid
-    prompt: >-
-      חשבו את $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}$.
-    answer: 0.5
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $1-\cos x=2\sin^2\frac{x}{2}$, ולכן $\frac{1-\cos x}{x^2}=\frac12\left(\frac{\sin(x/2)}{x/2}\right)^2\to\frac12\cdot1^2$.
-    wrongFeedback: >-
-      השתמשו בזהות $1-\cos x=2\sin^2\frac x2$, וכתבו את התוצאה בעזרת $\frac{\sin(x/2)}{x/2}$.
-    commonWrong:
-      - value: 0
-        feedback: >-
-          גם המונה וגם המכנה שואפים ל-0, והצורה "אפס חלקי אפס" לא קובעת את הגבול. צריך לחשב: $1-\cos x$ קטן בערך
-          כמו $\frac{x^2}{2}$, באותו סדר גודל כמו המכנה.
-        misconception: MC-indeterminate-form-value
-      - value: 0.25
-        feedback: >-
-          איבדתם את הגורם 2 שבזהות: $1-\cos x=2\sin^2\frac x2$, ו-$\frac{2\sin^2(x/2)}{x^2}=\frac{2}{4}\left(\frac{\sin(x/2)}{x/2}\right)^2$.
-      - value: 2
-        feedback: >-
-          הפכתם את היחס. $\frac{\sin^2(x/2)}{x^2}=\frac14\left(\frac{\sin(x/2)}{x/2}\right)^2$, ובסך הכל מקבלים $\frac24=\frac12$.
-
-  - id: Q-3.5-at-pi
+  - id: Q-3.5-variable-exponent
     type: twotier
     objectives: [OBJ-3.5-2]
     qualitative: true
     level: mid
     prompt: >-
-      מהו $\displaystyle\lim_{x\to\pi}\frac{\sin x}{x}$?
+      נכון או לא נכון: הטור $\sum_{n=1}^{\infty}\frac{1}{n^{1+1/n}}$ מתכנס, כי לכל $n$ המעריך $1+\frac1n$ גדול מ-$1$.
     choices:
-      - text: '$0$'
+      - text: לא נכון
         correct: true
-        feedback: נכון. המונה שואף ל-$\sin\pi=0$ והמכנה ל-$\pi$.
-      - text: '$1$'
         feedback: >-
-          $\frac{\sin x}{x}\to1$ הוא גבול **ב-0**. ב-$\pi$ אין שום צורה לא מוגדרת: המכנה שואף ל-$\pi\neq0$.
-        misconception: MC-sinx-over-x-everywhere
+          נכון. הטור מתבדר: המעריך שואף ל-$1$, והאיברים מתנהגים כמו $\frac1n$.
+      - text: נכון
+        feedback: >-
+          התוצאה על הטור של $p$ היא למעריך קבוע. כאן $\frac{1/n^{1+1/n}}{1/n}=\frac1{\sqrt[n]n}\to1$, ולכן הטור מתבדר
+          יחד עם הטור ההרמוני.
+        misconception: MC-c3-pseries-variable-exponent
     reasons:
-      - text: '$\sin x\to\sin\pi=0$ (כי $|\sin x-\sin\pi|\le|x-\pi|$) ו-$x\to\pi\neq0$, ולכן לפי כלל המנה הגבול $\frac0\pi=0$'
+      - text: '$\sqrt[n]{n}\to1$ (שיעור 2.8), ולכן $\frac{1/n^{1+1/n}}{1/n}=\frac{1}{\sqrt[n]n}\to1$; מבחן ההשוואה הגבולי עם $\sum\frac1n$'
         correct: true
         feedback: >-
-          בדיוק. האי-שוויון $|\sin x-\sin y|\le|x-y|$ משיעור 3.2 נותן $\lim_{x\to a}\sin x=\sin a$ בכל נקודה, עם
-          $\delta=\varepsilon$.
-      - text: '$\frac{\sin x}{x}\to1$ הוא כלל כללי'
+          בדיוק. גבול חיובי סופי, והטור ההרמוני מתבדר.
+      - text: 'לכל $n$ האיבר קטן מ-$\frac1n$, ולכן הטור מתכנס'
         feedback: >-
-          הכלל הוא $\frac{\sin u}{u}\to1$ כש-$u\to0$. כאן $x\to\pi$, ואז $\frac{\sin x}{x}$ קרוב ל-$\frac{0}{\pi}$.
-        misconception: MC-sinx-over-x-everywhere
-      - text: 'ליד הנקודה $\sin x\approx x$, ולכן המנה קרובה ל-1'
-        feedback: >-
-          הקירוב $\sin x\approx x$ נכון רק ליד 0. ליד $\pi$ דווקא $\sin x\approx0$, בעוד $x\approx3.14$.
-        misconception: MC-sinx-over-x-everywhere
+          חסם מלעיל מתבדר לא אומר דבר (שיעור 3.4); וכאן האיבר גם לא קטן מספיק: הוא לפחות $\frac1{2n}$, כי $\sqrt[n]n\le2$.
+        misconception: MC-c3-comparison-wrong-direction
 
-  - id: Q-3.5-sinx-proof
-    type: rank
+  - id: Q-3.5-compare-p
+    type: multi
     objectives: [OBJ-3.5-2]
-    level: exam
+    level: mid
     prompt: >-
-      הוכיחו ש-$\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1$.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: areas
-        label: 'עבור $0<x<\frac{\pi}{2}$, השוואת שטחים במעגל היחידה (משולש, גזרה, משולש חוסם) נותנת $\sin x<x<\tan x$.'
-      - id: divide
-        label: 'מחלקים ב-$\sin x>0$: $1<\frac{x}{\sin x}<\frac{1}{\cos x}$, ולכן $\cos x<\frac{\sin x}{x}<1$.'
-      - id: even
-        label: '$\cos x$ ו-$\frac{\sin x}{x}$ זוגיות, ולכן אותו אי-שוויון נכון גם עבור $-\frac{\pi}{2}<x<0$.'
-      - id: cos
-        label: 'עכשיו, כשהחסמים נכונים לכל $0<|x|<\frac{\pi}{2}$, בודקים שהחסם התחתון שואף ל-1: $0\le1-\cos x=2\sin^2\frac{x}{2}\le\frac{x^2}{2}$, ולכן $\cos x\to1$.'
-      - id: squeeze
-        label: 'לפי כלל הסנדוויץ'', $\frac{\sin x}{x}\to1$.'
-    order: [areas, divide, even, cos, squeeze]
-    correctFeedback: >-
-      נכון. שימו לב: אי-השוויון $\sin t<t$ משיעור 3.2 משמש פעמיים, פעם בצעד הראשון ופעם, בצורה $|\sin t|\le|t|$
-      (מסקנה 3.2.8), כדי להראות ש-$\cos x\to1$. (בשיעור 3.5 אפשר גם לצטט את טענה 3.5.8: $\cos x\to\cos0=1$.)
-    wrongFeedback: >-
-      קודם אי-שוויון גאומטרי בין שלושה ביטויים, אחר כך מסדרים אותו כך ש-$\frac{\sin x}{x}$ באמצע, מרחיבים לשני
-      הצדדים של 0, ובסוף סנדוויץ'. מה צריך לדעת על החסם התחתון לפני הסנדוויץ'?
+      אילו מהטורים הבאים מתכנסים? סמנו את כולם.
+    choices:
+      - text: '$\sum\frac{\sqrt n}{n^2+1}$'
+        correct: true
+        feedback: >-
+          נכון. $\frac{\sqrt n/(n^2+1)}{1/n^{3/2}}=\frac{n^2}{n^2+1}\to1$, ו-$\frac32>1$.
+      - text: '$\sum\frac{1}{\sqrt{n^3+1}}$'
+        correct: true
+        feedback: >-
+          נכון. $\sqrt{n^3+1}>n^{3/2}$, ולכן האיבר קטן מ-$\frac1{n^{3/2}}$.
+      - text: '$\sum\frac{\sqrt{n+1}-\sqrt n}{n}$'
+        correct: true
+        feedback: >-
+          נכון. אחרי כפל בצמוד האיבר $\frac{1}{n(\sqrt{n+1}+\sqrt n)}\le\frac1{2n^{3/2}}$.
+      - text: '$\sum\left(\sqrt{n+1}-\sqrt n\right)$'
+        feedback: >-
+          $\sqrt{n+1}-\sqrt n=\frac{1}{\sqrt{n+1}+\sqrt n}\ge\frac{1}{2\sqrt{n+1}}$, מסדר $\frac1{\sqrt n}$: מתבדר. (וגם
+          ישירות: זה טור טלסקופי עם $S_N=\sqrt{N+1}-1\to\infty$.)
+        misconception: MC-c3-terms-to-zero-enough
+      - text: '$\sum\frac1{n^{0.99}}$'
+        feedback: >-
+          $p=0.99\le1$: מתבדר. אין הבדל "קטן" בין $0.99$ ל-$1$ מבחינת ההתכנסות; הגבול הוא $p>1$.
+        misconception: MC-c3-pseries-boundary
 
-  - id: Q-3.5-composition-condition
+  - id: Q-3.5-log-p
+    type: mc
+    objectives: [OBJ-3.5-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לאילו ערכים של $p>0$ הטור $\sum_{n=2}^{\infty}\frac{1}{n(\ln n)^p}$ מתכנס?
+    choices:
+      - text: '$p>1$'
+        correct: true
+        feedback: >-
+          נכון. הטור המעובה $\sum\frac{2^k}{2^k(k\ln2)^p}=\frac{1}{(\ln2)^p}\sum\frac1{k^p}$, טור של $p$.
+      - text: 'לכל $p>0$, כי $\frac{1}{n(\ln n)^p}$ קטן בהרבה מ-$\frac1n$'
+        feedback: >-
+          ב-$p=1$ (ולכל $0<p\le1$) הטור המעובה הוא כפולה של $\sum\frac1{k^p}$, שמתבדר. "קטן בהרבה מ-$\frac1n$" לא
+          מספיק.
+        misconception: MC-c3-faster-than-harmonic
+      - text: '$p\ge1$'
+        feedback: >-
+          ב-$p=1$ הטור המעובה הוא $\frac1{\ln2}\sum\frac1k$: מתבדר.
+        misconception: MC-c3-pseries-boundary
+
+  - id: Q-3.5-faster
     type: twotier
     objectives: [OBJ-3.5-3]
     qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $a_n>0$ ו-$na_n\to0$ אז $\sum a_n$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. אין "גבול" בין טורים מתכנסים למתבדרים שעובר בדיוק ב-$\frac1n$.
+      - text: נכון
+        feedback: >-
+          $a_n=\frac1{n\ln n}$: $na_n=\frac1{\ln n}\to0$, והטור מתבדר לפי מבחן העיבוי.
+        misconception: MC-c3-faster-than-harmonic
+    reasons:
+      - text: 'עם $a_n=\frac1{n\ln n}$ ($n\ge2$) מתקיים $na_n=\frac{1}{\ln n}\to0$, והטור המעובה $\sum\frac1{k\ln2}$ מתבדר'
+        correct: true
+        feedback: >-
+          בדיוק. ($\ln n\to\infty$, ולכן $\frac1{\ln n}\to0$.)
+      - text: 'מאיזשהו מקום $a_n\le\frac1n$, ומבחן ההשוואה'
+        feedback: >-
+          זה נכון אבל לא מוכיח דבר: חסם מלעיל מתבדר לא נותן מסקנה.
+        misconception: MC-c3-comparison-wrong-direction
+
+  - id: Q-3.5-proof
+    type: rank
+    objectives: [OBJ-3.5-1]
     level: exam
     prompt: >-
-      ידוע ש-$\lim_{x\to a}g(x)=b$ ו-$\lim_{y\to b}f(y)=L$. האם תמיד $\lim_{x\to a}f(g(x))=L$?
-    choices:
-      - text: לא
-        correct: true
-        feedback: נכון. צריך תנאי נוסף.
-      - text: כן
-        feedback: >-
-          ההצבה $y=g(x)$ נכשלת כש-$g(x)=b$ בנקודות קרובות ל-$a$, כי אז $f(g(x))=f(b)$, והגבול של $f$ ב-$b$ לא אומר
-          דבר על הערך $f(b)$.
-        misconception: MC-composition-limit-no-condition
-    reasons:
-      - text: >-
-          $g\equiv0$ ו-$f(y)=1$ כש-$y\neq0$, $f(0)=0$: אז $\lim_{y\to0}f(y)=1$, אבל $f(g(x))=f(0)=0$ לכל $x$
-        correct: true
-        feedback: >-
-          בדיוק. התנאי שמציל את הטענה: $g(x)\neq b$ לכל $x$ בסביבה מנוקבת של $a$, **או** ש-$f$ מוגדרת ב-$b$
-          ו-$f(b)=L$. כאן שני התנאים נכשלים.
-      - text: 'מציבים $y=g(x)$; כש-$x\to a$ גם $y\to b$, ולכן $f(y)\to L$'
-        feedback: >-
-          ההגדרה של $\lim_{y\to b}f(y)$ מדברת רק על $y$ עם $0<|y-b|$. כשהערך $y=g(x)$ שווה ל-$b$, היא לא אומרת על
-          $f(y)$ דבר.
-        misconception: MC-composition-limit-no-condition
-      - text: 'הגבול של הרכבה הוא תמיד $f(b)$'
-        feedback: >-
-          $f$ אולי בכלל לא מוגדרת ב-$b$. ואם $g(x)\neq b$ ליד $a$, הגבול הוא $L$, ולא קשור לערך $f(b)$.
-        misconception: MC-function-limit-is-value
+      הוכחת הכיוון: אם $a_n\ge0$, $(a_n)$ יורדת, והטור $\sum_{k=0}^{\infty}2^ka_{2^k}$ מתכנס לסכום $T$, אז
+      $\sum_{n=1}^{\infty}a_n$ מתכנס.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: block
+        label: 'לכל $j\ge0$: הבלוק $2^j\le n\le2^{j+1}-1$ מכיל $2^j$ איברים, וכל אחד מהם לכל היותר $a_{2^j}$, כי הסדרה יורדת.'
+      - id: sumblock
+        label: 'לכן $S_{2^{k+1}-1}=\sum_{j=0}^{k}\sum_{n=2^j}^{2^{j+1}-1}a_n\le\sum_{j=0}^{k}2^ja_{2^j}\le T$.'
+      - id: anyn
+        label: 'לכל $n$ יש $k$ עם $n\le2^{k+1}-1$, ו-$(S_n)$ עולה כי $a_n\ge0$; לכן $S_n\le S_{2^{k+1}-1}\le T$.'
+      - id: done
+        label: 'הסכומים החלקיים חסומים והאיברים אי-שליליים, ולכן הטור מתכנס (שיעור 3.4).'
+    order: [block, sumblock, anyn, done]
+    correctFeedback: >-
+      נכון. הכיוון השני בונה בלוקים $2^{j-1}<n\le2^j$ וחוסם כל איבר בהם מלמטה ב-$a_{2^j}$, ומקבל
+      $S_{2^k}\ge\frac12\sum_{j=1}^{k}2^ja_{2^j}$.
+    wrongFeedback: >-
+      מתחילים מחסם על בלוק אחד, סוכמים בלוקים, ורק אז עוברים מסכום חלקי של אורך מיוחד לסכום חלקי כלשהו.
 
-  - id: Q-3.5-composition-compute
-    type: numeric
+  - id: Q-3.5-ln-power
+    type: twotier
     objectives: [OBJ-3.5-3, OBJ-3.5-2]
-    level: mid
+    qualitative: true
+    level: exam
     prompt: >-
-      חשבו את $\displaystyle\lim_{x\to0}\frac{\sin(x^2)}{x}$.
-    answer: 0
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $\frac{\sin(x^2)}{x}=x\cdot\frac{\sin(x^2)}{x^2}$. הגורם השני שואף ל-1 לפי גבול של הרכבה: $u=x^2\to0$,
-      ו-$x^2\neq0$ כש-$x\neq0$, כך שהתנאי מתקיים. לכן הגבול $0\cdot1=0$.
-    wrongFeedback: >-
-      כתבו את הביטוי כמכפלה של $x$ בביטוי מהצורה $\frac{\sin u}{u}$, ובדקו את התנאי של גבול ההרכבה.
-    commonWrong:
-      - value: 1
-        feedback: >-
-          $\frac{\sin u}{u}\to1$ דורש במכנה בדיוק את $u=x^2$. כאן במכנה רק $x$: $\frac{\sin(x^2)}{x}=x\cdot\frac{\sin(x^2)}{x^2}$,
-          ונשאר גורם $x\to0$.
-        misconception: MC-sin-kx-over-x-is-one
-
-  - id: Q-3.5-composition-which
-    type: mc
-    objectives: [OBJ-3.5-3]
-    level: mid
-    prompt: >-
-      $\lim_{x\to a}g(x)=b$ ו-$\lim_{y\to b}f(y)=L$. איזה מהתנאים הבאים מבטיח ש-$\lim_{x\to a}f(g(x))=L$?
+      נכון או לא נכון: הטור $\sum_{n=1}^{\infty}\frac{(\ln n)^{100}}{n^{1.01}}$ מתכנס.
     choices:
-      - text: 'קיים $\delta>0$ כך ש-$g(x)\neq b$ לכל $x$ עם $0<|x-a|<\delta$'
+      - text: נכון
         correct: true
         feedback: >-
-          נכון. אז לכל $x$ קרוב מספיק ל-$a$ הערך $y=g(x)$ קרוב ל-$b$ **ושונה** ממנו, ובדיוק עליו מדברת ההנחה על $f$.
-          (גם $f(b)=L$ מספיק, אבל הוא לא בין האפשרויות.)
-      - text: 'יש לפחות נקודה אחת $x$ קרובה ל-$a$ שבה $g(x)\neq b$'
+          נכון. כל חזקה של $\ln n$ גדלה לאט יותר מכל חזקה חיובית של $n$, ולכן "מבזבזים" חלק קטן מהמעריך $0.01$ כדי
+          לבלוע את הלוגריתם.
+      - text: לא נכון
         feedback: >-
-          נקודה אחת לא מספיקה. עם $g(x)=x\cdot D(x)$ ו-$b=0$, הערך $g(x)\neq0$ ברציונליים, אבל $g(x)=0$ בכל
-          האי-רציונליים, ושם $f(g(x))=f(0)$.
-        misconception: MC-composition-limit-no-condition
-      - text: '$f$ מוגדרת ב-$b$'
+          המונה גדל, אבל לאט מאוד: $(\ln n)^{100}\le n^{0.005}$ מאיזשהו מקום, ואז האיבר קטן מ-$\frac{1}{n^{1.005}}$.
+        misconception: MC-c3-limit-comparison-zero
+    reasons:
+      - text: '$\frac{(\ln n)^{100}/n^{1.01}}{1/n^{1.005}}=\frac{(\ln n)^{100}}{n^{0.005}}\to0$ (שיעור 2.8), ו-$\sum\frac1{n^{1.005}}$ מתכנס'
+        correct: true
         feedback: >-
-          לא מספיק ש-$f(b)$ קיים; צריך ש-$f(b)=L$. בדוגמה $g\equiv0$, $f(y)=1$ כש-$y\neq0$ ו-$f(0)=0$, הפונקציה
-          מוגדרת ב-0 וההרכבה שואפת ל-0, לא ל-1.
-        misconception: MC-composition-limit-no-condition
+          בדיוק. גבול $0$ עם טור מתכנס במכנה: מאיזשהו מקום $a_n\le b_n$, ומבחן ההשוואה.
+      - text: 'השוואה גבולית ל-$\frac1{n^{1.01}}$ נותנת $(\ln n)^{100}\to\infty$, ולכן הטור מתבדר'
+        feedback: >-
+          גבול $\infty$ מול טור **מתכנס** לא אומר דבר: הוא אומר רק ש-$a_n$ גדול מ-$b_n$. בוחרים טור השוואה עם מעריך
+          קטן מעט יותר, $1.005$.
+        misconception: MC-c3-limit-comparison-zero
+
+  - id: Q-3.5-which
+    type: multi
+    objectives: [OBJ-3.5-3]
+    level: exam
+    prompt: >-
+      אילו מהטורים הבאים (מ-$n=3$) מתכנסים? סמנו את כולם.
+    choices:
+      - text: '$\sum\frac{1}{n(\ln n)^2}$'
+        correct: true
+        feedback: >-
+          נכון: הטור המעובה הוא $\frac1{(\ln2)^2}\sum\frac1{k^2}$.
+      - text: '$\sum\frac{1}{(\ln n)^{\ln n}}$'
+        correct: true
+        feedback: >-
+          נכון. $(\ln n)^{\ln n}=e^{\ln n\cdot\ln\ln n}=n^{\ln\ln n}$, ומאיזשהו מקום (כש-$\ln\ln n\ge2$, כלומר
+          $n\ge e^{e^2}\approx1618$) זה לפחות $n^2$: האיבר לכל היותר $\frac1{n^2}$.
+      - text: '$\sum\frac{1}{(\ln n)^2}$'
+        feedback: >-
+          $(\ln n)^2\le n$ מאיזשהו מקום (שיעור 2.8), ולכן האיבר לפחות $\frac1n$: מתבדר. לוגריתם בחזקה קבועה במכנה
+          לא מספיק.
+        misconception: MC-c3-terms-to-zero-enough
+      - text: '$\sum\frac{1}{\sqrt n\,\ln n}$'
+        feedback: >-
+          $\ln n\le\sqrt n$ מאיזשהו מקום, ולכן האיבר לפחות $\frac1n$: מתבדר.
+        misconception: MC-c3-faster-than-harmonic
+
+  - id: Q-3.5-cauchy-window
+    type: twotier
+    objectives: [OBJ-3.5-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $a_n\ge0$, $(a_n)$ יורדת, ו-$a_{n+1}+a_{n+2}+\dots+a_{2n}\to0$, אז $\sum a_n$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. (ההפך נכון: טור מתכנס מקיים את זה, לפי קריטריון קושי עם $m=2n$.)
+      - text: נכון
+        feedback: >-
+          $a_n=\frac1{n\ln n}$ יורדת, $a_{n+1}+\dots+a_{2n}\le\frac{n}{n\ln n}=\frac{1}{\ln n}\to0$, והטור מתבדר.
+        misconception: MC-cauchy-consecutive-terms
+    reasons:
+      - text: 'עם $a_n=\frac1{n\ln n}$ כל אחד מ-$n$ המחוברים לכל היותר $\frac{1}{n\ln n}$, והסכום לכל היותר $\frac1{\ln n}\to0$; והטור מתבדר לפי מבחן העיבוי'
+        correct: true
+        feedback: >-
+          בדיוק. קריטריון קושי דורש שליטה בכל זוג $m>n$, לא רק ב-$m=2n$. כאן הטור מתבדר, ולכן תנאי קושי נכשל בזוגות אחרים, ארוכים יותר.
+      - text: 'זה קריטריון קושי עם $m=2n$, ולכן הטור מתכנס'
+        feedback: >-
+          קריטריון קושי מדבר על **כל** $m>n>N$. זוג מיוחד אחד לכל $n$ הוא תנאי חלש יותר.
+        misconception: MC-cauchy-consecutive-terms

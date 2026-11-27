@@ -1,23 +1,23 @@
 /**
- * TaylorFit: the shared figure of lessons 6.4 (mode 'approx') and 6.5 (mode 'remainder').
+ * TaylorFit: the shared figure of lessons 7.3 (mode 'approx') and 7.4 (mode 'remainder').
  *   approx     the graph of f (--curve, solid) and of its Taylor polynomial Tₙ around a (--curve-2, dashed, with hollow
  *              squares along it: shape as well as colour), the centre (a, f(a)) marked; an n slider 0…12 and a zoom
  *              slider (the window [a − zoom, a + zoom]); the readout writes Tₙ with exact coefficients and the largest
  *              |f − Tₙ| on the window (a grid of 2001 points: evidence). With showRatio, a lower panel draws
- *              (f − Tₙ)(x)/(x − a)ⁿ near a, which tends to 0 (משפט 6.4.4, Peano), with a hollow ring at (a, 0).
+ *              (f − Tₙ)(x)/(x − a)ⁿ near a, which tends to 0 (משפט 7.3.4, Peano), with a hollow ring at (a, 0).
  *   remainder  the graph with an evaluation point x₁ (slider, or a click on the graph); at x₁ the true error
- *              |f(x₁) − Tₙ(x₁)| and the Lagrange bound M·|x₁ − a|^{n+1}/(n + 1)! side by side (מסקנה 6.5.2, M per
+ *              |f(x₁) − Tₙ(x₁)| and the Lagrange bound M·|x₁ − a|^{n+1}/(n + 1)! side by side (מסקנה 7.4.2, M per
  *              preset, documented in src/math/taylor.ts); with showBound, the band Tₙ ± bound between a and x₁
  *              (--eps-band) and an error bar at x₁. A lower panel plots, on a log scale, the true error (filled dot)
  *              and the bound (hollow triangle) for n = 0…12, the tolerance as a dashed --limit line, and marks the
  *              smallest n whose bound is below the tolerance (the bank's n = 7 for e and for ln 1.5).
  * Mathematics: src/math/taylor.ts (closed-form coefficients, never numerical derivatives). The graph is computed from
  * the exact coefficients; the ratio panel, the grid maximum and the error readout are evidence, the theorems are
- * 6.4.4 and 6.5.1. Each lesson's caption says so.
+ * 7.3.4 and 7.4.1. Each lesson's caption says so.
  *
  * Use:   <Spread figure={TaylorFit} figureProps={{ preset: 'sin', mode: 'approx', n: 3,
  *                                                  tasks: ['match-sin', 'move-centre', 'flat-trap'] }}>
- *        <Step fig="fig-6-4a" set={{ preset: 'sqrt-at-4', a: 4, n: 1, zoom: 4, showRatio: false }}>
+ *        <Step fig="fig-7-3a" set={{ preset: 'sqrt-at-4', a: 4, n: 1, zoom: 4, showRatio: false }}>
  *        <Spread figure={TaylorFit} figureProps={{ preset: 'exp', mode: 'remainder', n: 3, x1: 1, tol: 1e-4,
  *                                                  tasks: ['reach-tol', 'bound-vs-true'] }}>
  *

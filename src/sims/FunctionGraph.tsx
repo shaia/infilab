@@ -1,5 +1,5 @@
 /**
- * FunctionGraph: lesson 3.1's figure. One or two graphs on a grid, in four modes: a function with its domain and
+ * FunctionGraph: lesson 4.1's figure. One or two graphs on a grid, in four modes: a function with its domain and
  * image (`graph`), its mirror images in the y-axis and in the origin (`symmetry`), a composition f∘g with the part of
  * dom g that g sends outside dom f (`compose`), and a restriction with its reflection in y = x (`inverse`).
  * Mathematics: src/math/functions.ts. Domains, images, parities, the domain of f∘g, the witness of non-injectivity and
@@ -8,7 +8,7 @@
  *
  * Use:   <Spread figure={FunctionGraph} figureProps={{ mode: 'graph', fn: 'hole', fns: ['hole', 'line', 'piecewise'],
  *                                                       tasks: ['seams'] }}>
- *        <Step fig="fig-3-1a" set={{ mode: 'symmetry', fn: 'xpx2', x0: 1 }}>
+ *        <Step fig="fig-4-1a" set={{ mode: 'symmetry', fn: 'xpx2', x0: 1 }}>
  * The canvas is math space (LTR, x grows to the right, y up); Hebrew text stays outside the canvas.
  *
  * ---------------------------------------------------------------------------------------------------------------
@@ -44,7 +44,7 @@
  *
  * MODES
  *   graph     The pieces of f (--curve), each closed end of a piece a filled dot and each open end a hollow ring (shape,
- *             not only colour); the probe's vertical line x = x₀ (the vertical line test, 3.1.2) and its one point on
+ *             not only colour); the probe's vertical line x = x₀ (the vertical line test, 4.1.2) and its one point on
  *             the graph (filled, on a paper halo), or a hollow ring on the axis when x₀ is not in the domain. With showSets: the domain as a strip
  *             along the bottom edge and the image as a strip along the left edge (closed end filled, open end hollow,
  *             single values as dots), inside the window only.

@@ -1,4 +1,4 @@
-/** The bookkeeping behind lesson 3.2's figure (FunctionZoo) and its worked numbers, filed by accuracy category. */
+/** The bookkeeping behind lesson 4.2's figure (FunctionZoo) and its worked numbers, filed by accuracy category. */
 
 import { describe, expect, it } from 'vitest';
 import { bisect, relativeError } from '~/math/analysis';
@@ -26,7 +26,7 @@ import {
 
 const PI = Math.PI;
 
-describe('exact counts by formula (3.2.16): the special points of sin(1/x)', () => {
+describe('exact counts by formula (4.2.16): the special points of sin(1/x)', () => {
   it('in (1/(100π), 1/π) sin(1/x) is 0 at 98 points, 1 at 49 and −1 at 50 (worked example 6)', () => {
     const a = 1 / (100 * PI);
     const b = 1 / PI;
@@ -76,7 +76,7 @@ describe('exact counts by formula (3.2.16): the special points of sin(1/x)', () 
   });
 });
 
-describe('exact counts in integers (3.2.15): Riemann’s function on [0, 1]', () => {
+describe('exact counts in integers (4.2.15): Riemann’s function on [0, 1]', () => {
   it('R(6/8) = 1/4, R(0.5) = 1/2, R(0) = 1, R(7/20) = 1/20, R(4/10) = 1/5 (lowest terms first)', () => {
     expect(riemannAt(6, 8)).toBe(1 / 4);
     expect(riemannAt(1, 2)).toBe(1 / 2);
@@ -121,7 +121,7 @@ describe('exact counts in integers (3.2.15): Riemann’s function on [0, 1]', ()
   });
 });
 
-describe('exact identities (3.2.2, 3.2.11)', () => {
+describe('exact identities (4.2.2, 4.2.11)', () => {
   it('x³ − 2x² − 5x + 6 = (x − 1)(x² − x − 6), and its roots are 1, −2, 3 (worked example 1)', () => {
     const p = [6, -5, -2, 1];
     expect(divideLinear(p, 1)).toEqual({ q: [-6, -1, 1], r: 0 });
@@ -159,7 +159,7 @@ describe('exact identities (3.2.2, 3.2.11)', () => {
   });
 });
 
-describe('analytic inequalities, probed (3.2.7, 3.2.8): evidence for what the lesson proves', () => {
+describe('analytic inequalities, probed (4.2.7, 4.2.8): evidence for what the lesson proves', () => {
   it('sin x/2 < x/2 < tan x/2 on a grid of (0, π/2), and no comparison outside it', () => {
     for (let x = 0.001; x < PI / 2; x += 0.001) {
       const A = circleAreas(x)!;

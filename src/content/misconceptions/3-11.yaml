@@ -1,0 +1,29 @@
+# Misconceptions first detected in lesson 3.11 (infinite products, enrichment).
+- id: MC-c3-product-zero-converges
+  title: קוראים למכפלה אינסופית שהמכפלות החלקיות שלה שואפות לאפס מתכנסת
+  belief: >-
+    אם המכפלות החלקיות $P_N=\prod_{n\le N}(1+a_n)$ שואפות ל-$0$, המכפלה מתכנסת ל-$0$.
+  truth: >-
+    מכפלה אינסופית בלי גורם אפס מתכנסת כש-$P_N\to P$ עם $P\ne0$. שאיפה ל-$0$ נחשבת התבדרות, כי אז
+    $\sum\ln(1+a_n)\to-\infty$. למשל ב-$\prod_{n=2}^{\infty}\left(1-\frac1n\right)$ מתקיים $P_N=\frac1N\to0$, והמכפלה
+    מתבדרת.
+  remedy: { lesson: '3.11', label: 'הגדרת ההתכנסות של מכפלה אינסופית' }
+
+- id: MC-c3-product-factors-to-one-enough
+  title: חושבים שמספיק שהגורמים של מכפלה אינסופית שואפים לאחת
+  belief: >-
+    אם $1+a_n\to1$, המכפלה $\prod(1+a_n)$ מתכנסת.
+  truth: >-
+    $1+a_n\to1$ הוא תנאי הכרחי בלבד, כמו $a_n\to0$ בטורים. ב-$\prod\left(1+\frac1n\right)$ הגורמים שואפים ל-$1$
+    והמכפלות החלקיות $N+1\to\infty$. כש-$a_n\ge0$ המכפלה מתכנסת אם ורק אם $\sum a_n$ מתכנס.
+  remedy: { lesson: '3.11', label: 'מכפלה של אחד ועוד מספר חיובי וטור המספרים' }
+
+- id: MC-c3-product-like-series-signed
+  title: מפעילים את הקשר בין המכפלה לטור גם כשהאיברים מחליפים סימן
+  belief: >-
+    לכל סדרה $a_n$, $\prod(1+a_n)$ מתכנסת אם ורק אם $\sum a_n$ מתכנס.
+  truth: >-
+    המשפט הוא לאיברים בעלי סימן קבוע. עם סימנים מתחלפים, $\ln(1+x)=x-\frac{x^2}{2}+O(x^3)$, ולכן עבור
+    $a_n=\frac{(-1)^n}{\sqrt n}$ הטור $\sum a_n$ מתכנס אבל $\sum\ln(1+a_n)$ מתבדר ל-$-\infty$ בגלל המחובר
+    $-\frac{1}{2n}$, והמכפלות החלקיות שואפות ל-$0$.
+  remedy: { lesson: '3.11', label: 'מכפלה וטור של לוגריתמים' }

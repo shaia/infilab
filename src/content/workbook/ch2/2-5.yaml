@@ -3,7 +3,7 @@
 #   OBJ-2.5-1  prove and use the squeeze theorem
 #   OBJ-2.5-2  limits keep weak inequalities; an example where a strict one is lost
 #   OBJ-2.5-3  a null sequence times a bounded sequence tends to 0, and its uses
-# sin and cos are used only through |sin x| ≤ 1, |cos x| ≤ 1 (a school fact, proved in lesson 3.2).
+# sin and cos are used only through |sin x| ≤ 1, |cos x| ≤ 1 (a school fact, proved in lesson 4.2).
 # Every number below was recomputed by a command (npx tsx), 2026-11-17.
 lesson: '2.5'
 practice:
@@ -11,7 +11,7 @@ practice:
     level: basic
     objectives: [OBJ-2.5-3]
     prompt: >-
-      הוכיחו ש-$\frac{n\cos(3n)+2}{n^2+1}\to0$. מותר להשתמש בעובדה מבית הספר $|\cos x|\le1$ לכל $x\in\mathbb{R}$ (מוכח בשיעור 3.2).
+      הוכיחו ש-$\frac{n\cos(3n)+2}{n^2+1}\to0$. מותר להשתמש בעובדה מבית הספר $|\cos x|\le1$ לכל $x\in\mathbb{R}$ (מוכח בשיעור 4.2).
     answer: >-
       מפרקים ל-$\frac{n}{n^2+1}\cdot\cos(3n)+\frac{2}{n^2+1}$: המחובר הראשון הוא סדרה אפסה כפול סדרה חסומה, והשני
       שואף ל-$0$.
@@ -262,7 +262,7 @@ practice:
     prompt: >-
       נגדיר
       $$a_n=\frac{n^2\sin n+3n^3}{n^3+n\cos^2 n}.$$
-      מותר להשתמש בעובדה מבית הספר: $|\sin x|\le1$ ו-$|\cos x|\le1$ לכל $x$ (מוכח בשיעור 3.2).
+      מותר להשתמש בעובדה מבית הספר: $|\sin x|\le1$ ו-$|\cos x|\le1$ לכל $x$ (מוכח בשיעור 4.2).
 
       (א) הוכיחו ש-$a_n\to3$.
 

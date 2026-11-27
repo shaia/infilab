@@ -2,7 +2,7 @@
  * MODEL SPECIFICATION
  *
  * System:        the real power aˣ of lesson 1.7 (aˣ = sup{aʳ : r ∈ ℚ, r ≤ x} for a > 1), its logarithm, and
- *                the "one to the power infinity" sequences (1 + x/n)ⁿ and (1 + a/n)^{bn} of lesson 4.6.
+ *                the "one to the power infinity" sequences (1 + x/n)ⁿ and (1 + a/n)^{bn} of lesson 5.6.
  * Dynamics:      none.
  * Boundary:      a rational power a^{p/q} is computed without exp or log: the q-th root by bisection (the
  *                proof of 1.7.2 run to 1e-15), then an integer power by repeated squaring. The sup that
@@ -15,8 +15,8 @@
  *                order q·1e-15; (1 + x/n)ⁿ for n near 10⁷ loses about 7 digits to the rounding of 1 + x/n.
  * Valid when:    a > 0, q ≤ 10⁴, |p| ≤ 10⁴, n ≤ 10⁶ for the compound sequence (the tests stay there).
  * Failure modes: a gap aˣ − (best lower estimate) that looks small on the window says nothing about the sup
- *                (the lesson's 4.6.1 is the proof); a sequence that looks increasing up to N may turn
- *                (the lesson proves 4.6.8 instead); 1 + a/n ≤ 0 for n ≤ −a, where (1 + a/n)^{bn} is undefined
+ *                (the lesson's 5.6.1 is the proof); a sequence that looks increasing up to N may turn
+ *                (the lesson proves 5.6.8 instead); 1 + a/n ≤ 0 for n ≤ −a, where (1 + a/n)^{bn} is undefined
  *                and `oneInf` returns NaN.
  */
 
@@ -106,12 +106,12 @@ export function oneInf(a: number, b: number, n: number): number {
 /** The smallest n ∈ ℕ with 1 + a/n > 0: from there on the sequence (1 + a/n)^{bn} is defined. */
 export const firstDefined = (a: number): number => (a >= 0 ? 1 : Math.floor(-a) + 1);
 
-/** log_a y = ln y / ln a (4.6.5 (ד)), for the figure's readouts; a > 0, a ≠ 1, y > 0. */
+/** log_a y = ln y / ln a (5.6.5 (ד)), for the figure's readouts; a > 0, a ≠ 1, y > 0. */
 export const logBase = (a: number, y: number): number => Math.log(y) / Math.log(a);
 
 /**
  * The value t with a^t = y, by bisection on the increasing (a > 1) or decreasing (0 < a < 1) function t ↦ aᵗ,
- * starting from the bracket [−n, n] of the proof of 4.6.3 (aⁿ > y > a⁻ⁿ for a > 1). The constructive face of
+ * starting from the bracket [−n, n] of the proof of 5.6.3 (aⁿ > y > a⁻ⁿ for a > 1). The constructive face of
  * "the image of aˣ is (0, ∞)".
  */
 export function logByBisection(a: number, y: number, tol = 1e-13): number {
@@ -129,7 +129,7 @@ export function logByBisection(a: number, y: number, tol = 1e-13): number {
   return (lo + hi) / 2;
 }
 
-/** The first n ≥ n0 (≤ N) at which (1 + x/n)ⁿ fails to increase, or null: evidence for 4.6.8's monotonicity remark. */
+/** The first n ≥ n0 (≤ N) at which (1 + x/n)ⁿ fails to increase, or null: evidence for 5.6.8's monotonicity remark. */
 export function firstDecrease(x: number, n0: number, N: number): number | null {
   let prev = compound(x, n0);
   for (let n = n0 + 1; n <= N; n++) {
@@ -153,7 +153,7 @@ export const BASES: Record<BaseId, { a: number; name: string }> = {
   '1': { a: 1, name: '⁦a = 1⁩' },
 };
 
-/** The task targets of fig-4-6a/b, recomputed here and in the tests. */
+/** The task targets of fig-5-6a/b, recomputed here and in the tests. */
 export const TARGETS = {
   /** 2^{√2} */
   supValue: Math.pow(2, Math.SQRT2),

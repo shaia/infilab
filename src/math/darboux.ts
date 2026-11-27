@@ -1,11 +1,11 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        lesson 5.7's figure (DarbouxProbe): a differentiable function f on a window of the x-axis, drawn
+ * System:        lesson 6.7's figure (DarbouxProbe): a differentiable function f on a window of the x-axis, drawn
  *                with its derivative f′ (both from exact formulas per preset), in two modes. `monotone`: the sign of
- *                f′ on the open interval between two markers, read from the exact zeros of f′ (טענה 5.7.2 says what
+ *                f′ on the open interval between two markers, read from the exact zeros of f′ (טענה 6.7.2 says what
  *                it implies for f). `darboux`: for a target y strictly between f′(a) and f′(b) on the preset's
- *                interval [a, b], the auxiliary g(x) = f(x) − yx of the proof of משפט 5.7.4 and the point c where g
+ *                interval [a, b], the auxiliary g(x) = f(x) − yx of the proof of משפט 6.7.4 and the point c where g
  *                takes its minimum on [a, b] (its maximum when f′(a) > f′(b)), at which f′(c) = y.
  * Dynamics:      none.
  * Boundary:      f and f′ are closed forms; nothing is differentiated numerically. The zeros of f′ in the window are
@@ -118,9 +118,9 @@ export const isId = (v: unknown): v is DarbouxId => typeof v === 'string' && v i
 
 /**
  * The sign of f′ on the open interval (lo, hi):
- *   'pos' / 'neg'                f′ > 0 (< 0) at every point (טענה 5.7.2 (א): f strictly monotone on [lo, hi]);
- *   'pos-isolated' / 'neg-isolated'  f′ ≥ 0 (≤ 0) and it vanishes only at the listed zeros (טענה 5.7.2 (ב));
- *   'mixed'                      f′ takes both signs (then f is not monotone there, משפט 5.7.1 (א)).
+ *   'pos' / 'neg'                f′ > 0 (< 0) at every point (טענה 6.7.2 (א): f strictly monotone on [lo, hi]);
+ *   'pos-isolated' / 'neg-isolated'  f′ ≥ 0 (≤ 0) and it vanishes only at the listed zeros (טענה 6.7.2 (ב));
+ *   'mixed'                      f′ takes both signs (then f is not monotone there, משפט 6.7.1 (א)).
  * For an exact preset the pieces between consecutive zeros keep one sign (f′ is continuous and has no zero inside
  * them, IVT), so one evaluation per piece decides it. For `x2sin` the verdict comes from a sample: `sampled` is true.
  */
@@ -186,7 +186,7 @@ export interface DarbouxPoint {
 }
 
 /**
- * The extreme point c of g = f − yx on [a, b] that the proof of משפט 5.7.4 uses: a grid search, then a refinement
+ * The extreme point c of g = f − yx on [a, b] that the proof of משפט 6.7.4 uses: a grid search, then a refinement
  * inside the grid bracket around it (bisection on ±g′ when it changes sign there, else golden section on ±g).
  */
 export function darbouxPoint(id: DarbouxId, y: number, samples = 20_001): DarbouxPoint {

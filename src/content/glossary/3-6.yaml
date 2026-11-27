@@ -1,27 +1,20 @@
-# Terms first defined in lesson 3.6.
-- id: one-sided-limit
-  term: גבול חד-צדדי
-  en: one-sided limit
-  symbol: '\lim_{x\to a^{+}} f(x)'
+# Terms first defined in lesson 3.6 (the ratio and root tests for series). The tests for sequences are terms of
+# lesson 2.8 (ratio-test-sequences, root-test-sequences).
+- id: ratio-test-series
+  term: מבחן המנה לטורים
+  en: ratio test (d'Alembert)
   definition: >-
-    הגבול מימין, $\lim_{x\to a^+}f(x)=L$, פירושו שלכל $\varepsilon>0$ קיים $\delta>0$ כך ש-$a<x<a+\delta$ גורר
-    $|f(x)-L|<\varepsilon$; הגבול משמאל מוגדר עם $a-\delta<x<a$. הגבול הדו-צדדי קיים אם ורק אם שניהם קיימים
-    ושווים.
-  reject: [גבול חד צדדי]
+    מבחן המנה של ד'אלמבר: לטור עם $a_n>0$, אם $\frac{a_{n+1}}{a_n}\to L$ אז הטור מתכנס כש-$L<1$ ומתבדר כש-$L>1$;
+    כש-$L=1$ המבחן לא מכריע. בגרסת הגבול העליון: $\limsup\frac{a_{n+1}}{a_n}<1$ גורר התכנסות, ו-$\liminf\frac{a_{n+1}}{a_n}>1$
+    גורר התבדרות.
+  reject: [מבחן דלמבר, מבחן דאלמבר]
   lesson: '3.6'
-- id: limit-at-infinity
-  term: גבול באינסוף
-  en: limit at infinity
-  symbol: '\lim_{x\to\infty} f(x) = L'
+
+- id: root-test-series
+  term: מבחן השורש לטורים
+  en: root test (Cauchy)
   definition: >-
-    $\lim_{x\to\infty}f(x)=L$ פירושו שלכל $\varepsilon>0$ קיים $K$ כך שלכל $x>K$ מתקיים $|f(x)-L|<\varepsilon$.
-    הגבול ב-$-\infty$ מוגדר עם $x<K$ במקום $x>K$.
-  lesson: '3.6'
-- id: infinite-limit
-  term: גבול אינסופי
-  en: infinite limit
-  symbol: '\lim_{x\to a} f(x) = \infty'
-  definition: >-
-    לכל $M$ קיים $\delta>0$ כך ש-$0<|x-a|<\delta$ גורר $f(x)>M$. גבול אינסופי אינו מספר: כש-$f(x)\to\infty$
-    אין ל-$f$ גבול סופי ב-$a$, וחשבון הגבולות הרגיל לא חל עליו.
+    מבחן השורש של קושי: לטור עם $a_n\ge0$ נסמן $L=\limsup\sqrt[n]{a_n}$ (כשהגבול $\lim\sqrt[n]{a_n}$ קיים, $L$ שווה לו).
+    אם $L<1$ הטור מתכנס, ואם $L>1$ האיברים אינם שואפים ל-$0$ והטור מתבדר. כש-$L=1$ המבחן לא מכריע.
+  reject: []
   lesson: '3.6'

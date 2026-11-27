@@ -1,12 +1,12 @@
 /**
- * FunctionZoo: lesson 3.2's figure. Four tabs, one function each, and what the lesson proves about it. Every count
+ * FunctionZoo: lesson 4.2's figure. Four tabs, one function each, and what the lesson proves about it. Every count
  * and every witness comes from src/math/zoo.ts by formula (exact); the curves are samples, and near 0 the curve of
  * sin(1/x) is replaced by the band its values fill (no picture can show infinitely many oscillations). The figure is
  * evidence and illustration, never a proof, and the captions say so.
  *
  * Use:   <Spread figure={FunctionZoo} figureProps={{ tab: 'circle', tabs: ['circle', 'sin-recip', 'riemann', 'dirichlet'],
  *                                                     x: 0.6, tasks: ['angle', 'zoom', 'riemann-eps'] }}>
- *        <Step fig="fig-3-2a" set={{ tab: 'sin-recip', fn: 'sin', delta: 0.1 }}>
+ *        <Step fig="fig-4-2a" set={{ tab: 'sin-recip', fn: 'sin', delta: 0.1 }}>
  * The canvas is math space (LTR, x grows to the right); Hebrew text stays outside the canvas, except short labels.
  *
  * ---------------------------------------------------------------------------------------------------------------
@@ -36,19 +36,19 @@
  *   circle     The unit circle, the arc of length |x| from A = (1, 0) (counter-clockwise for x > 0; drawn on a slowly
  *              widening spiral so that turns beyond 2π stay visible), the point B = (cos x, sin x) with its two
  *              projections. For 0 < x < π/2 also the triangle OAB, the sector OAB and the triangle OAC, C = (1, tan x)
- *              (definition 3.2.4, fact (ט8), theorem 3.2.7), and below them their areas sin x/2, x/2, tan x/2 as three
+ *              (definition 4.2.4, fact (ט8), theorem 4.2.7), and below them their areas sin x/2, x/2, tan x/2 as three
  *              labelled bars.
- *   sin-recip  sin(1/x) on (−δ, δ) with the lines y = ±1, or x·sin(1/x) with the envelope y = ±|x| (3.2.16). The
+ *   sin-recip  sin(1/x) on (−δ, δ) with the lines y = ±1, or x·sin(1/x) with the envelope y = ±|x| (4.2.16). The
  *              right half-window (δ/2, δ) is shaded (--delta-band); in it the zeros 1/(nπ) are dots on the axis, the
  *              points where sin(1/x) = 1 small ▲ and = −1 small ▼ (where they are at least 6 px apart). Readout: the
  *              exact numbers of the three kinds of points in (δ/2, δ), and the first index n₀ from which every 1/(nπ)
  *              lies in (0, δ).
  *   riemann    The points (p/q, 1/q) of [0, 1], q ≤ 60, the band 0 ≤ y < ε (--eps-band) and the line y = ε. Points on
  *              or above the line are hollow rings (--point-out), the others small filled dots. Readout: the exact
- *              number of points of [0, 1] with R ≥ ε (3.2.15 (ב)), listed when there are at most 15.
+ *              number of points of [0, 1] with R ≥ ε (4.2.15 (ב)), listed when there are at most 15.
  *   dirichlet  Two dotted lines y = 1 and y = 0 over the window (c − w/2, c + w/2), c = 1/√2, and the two witnesses that
  *              the window holds a rational (1.6.7: m/n, a filled dot at height 1) and an irrational (1.6.9: m′/n′ + √2,
- *              a filled square at height 0). The picture is the same at every width: that is the point (3.2.13).
+ *              a filled square at height 0). The picture is the same at every width: that is the point (4.2.13).
  *
  * TASKS (ticked only by the learner's own move of the control the task is about, never in a state a text step set)
  *   angle        tab circle: x moved to an angle of (0, π/2) with tan x − x > 0.5.
@@ -599,7 +599,7 @@ function drawCircle(ctx: CanvasRenderingContext2D, full: Box, p: Palette, x: num
   const lx = plot.px(c) + (leftOfB ? -10 : 10);
   text(ctx, p, narrow ? 'B' : 'B = (cos x, sin x)', lx, plot.py(sn) + (sn >= 0 ? -12 : 12), p.curve, leftOfB ? 'right' : 'left');
 
-  // the bars: the three areas of 3.2.7
+  // the bars: the three areas of 4.2.7
   const bars = insetBox({ x: full.x, y: full.y + topH, w: full.w, h: full.h - topH }, { l: narrow ? 92 : 120, r: 18, t: 8, b: 10 });
   if (A) {
     const max = Math.max(A.outer, 0.8);

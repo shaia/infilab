@@ -1,13 +1,13 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        the tails of a sequence (lesson 6.1): sₙ = sup{a_k : k ≥ n} and iₙ = inf{a_k : k ≥ n} (in the
- *                extended sense, הגדרה 6.1.1, so sₙ = ∞ for a sequence not bounded above), the lim sup = lim sₙ and
- *                lim inf = lim iₙ (הגדרה 6.1.3), and, for an ε from a fixed ladder of rationals, the places n with
- *                aₙ > L + ε above the band around L = lim sup (משפט 6.1.6 (א): finitely many of them).
+ * System:        the tails of a sequence (lesson 3.1): sₙ = sup{a_k : k ≥ n} and iₙ = inf{a_k : k ≥ n} (in the
+ *                extended sense, הגדרה 3.1.1, so sₙ = ∞ for a sequence not bounded above), the lim sup = lim sₙ and
+ *                lim inf = lim iₙ (הגדרה 3.1.3), and, for an ε from a fixed ladder of rationals, the places n with
+ *                aₙ > L + ε above the band around L = lim sup (משפט 3.1.6 (א): finitely many of them).
  * Dynamics:      none. Every quantity is a closed form of the preset, proved in the lesson or in the comment beside
  *                it: sₙ and iₙ are suprema over infinitely many terms, and are **never** computed from a window.
- * Boundary:      the presets are six sequences of lesson 6.1. ε is one of EPS_LADDER = 1/2, 3/10, 1/5, 1/10, 1/20,
+ * Boundary:      the presets are six sequences of lesson 3.1. ε is one of EPS_LADDER = 1/2, 3/10, 1/5, 1/10, 1/20,
  *                1/50, 1/100, held as a fraction p/q, so that "aₙ > L + ε" is decided by an integer inequality
  *                (for (−1)ⁿ(1 + 1/n), n even and pn < q), never by comparing two doubles that may be equal.
  * Ignored:       nothing in the exact parts. The doubles returned by `a`, `sup`, `inf` are for drawing; the text

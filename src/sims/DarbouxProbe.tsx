@@ -1,19 +1,19 @@
 /**
- * DarbouxProbe: lesson 5.7's figure, מונוטוניות ומשפט דרבו. Two stacked panels share one x-axis: a function on top
+ * DarbouxProbe: lesson 6.7's figure, מונוטוניות ומשפט דרבו. Two stacked panels share one x-axis: a function on top
  * and its derivative f′ below, both from exact formulas per preset.
  *   mode 'monotone': on the f′ panel the region between f′ and the axis is filled where f′ > 0 (solid) and hatched
  *     where f′ < 0; on the f panel the rising pieces of the graph are solid with a ↗ glyph and the falling pieces
  *     dashed with a ↘ glyph (shape, not only colour). The student sets two markers m₁, m₂; the readout states what
- *     the sign of f′ between them says about f (משפט 5.7.1, טענה 5.7.2).
+ *     the sign of f′ between them says about f (משפט 6.7.1, טענה 6.7.2).
  *   mode 'darboux': on the preset's interval [a, b] a target y strictly between f′(a) and f′(b) (a slider, or a drag
  *     on the f′ panel) is a horizontal line on the f′ panel; the top panel shows the auxiliary g(x) = f(x) − yx of
- *     the proof of משפט 5.7.4 with short tangent stubs at a and b (slopes f′(a) − y and f′(b) − y), and its minimum
+ *     the proof of משפט 6.7.4 with short tangent stubs at a and b (slopes f′(a) − y and f′(b) − y), and its minimum
  *     point c (filled), joined by a vertical line to the point (c, f′(c)) on the f′ panel, where f′(c) = y.
  * Mathematics: src/math/darboux.ts. The point c is found on a grid and refined; the caption says it is evidence.
  *
  * Use:   <Spread figure={DarbouxProbe} figureProps={{ mode: 'monotone', fn: 'cubic12', fns: ['cubic12', 'cube', 'x2sin', 'ineq'],
  *                                                     tasks: ['mark-decreasing', 'flat-cube', 'darboux-hit'] }}>
- *        <Step fig="fig-5-7a" set={{ mode: 'darboux', fn: 'cubic12', y: 0 }}>
+ *        <Step fig="fig-6-7a" set={{ mode: 'darboux', fn: 'cubic12', y: 0 }}>
  *
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)
  *   mode     'monotone' | 'darboux'. Default 'monotone'.
@@ -137,15 +137,15 @@ function betweenText(fn: DarbouxId, lo: number, hi: number, v: SignVerdict): str
   if (hi - lo < 1e-12) return 'שני הסמנים באותה נקודה: הזיזו אחד מהם.';
   switch (v.sign) {
     case 'pos':
-      return `${v.sampled ? 'בדגימה, ' : ''}בכל הקטע הפתוח בין הסמנים ⁦f′ > 0⁩, ולכן f עולה ממש בקטע הסגור ${I} (טענה 5.7.2 (א)).`;
+      return `${v.sampled ? 'בדגימה, ' : ''}בכל הקטע הפתוח בין הסמנים ⁦f′ > 0⁩, ולכן f עולה ממש בקטע הסגור ${I} (טענה 6.7.2 (א)).`;
     case 'neg':
-      return `${v.sampled ? 'בדגימה, ' : ''}בכל הקטע הפתוח בין הסמנים ⁦f′ < 0⁩, ולכן f יורדת ממש בקטע הסגור ${I} (טענה 5.7.2 (א)).`;
+      return `${v.sampled ? 'בדגימה, ' : ''}בכל הקטע הפתוח בין הסמנים ⁦f′ < 0⁩, ולכן f יורדת ממש בקטע הסגור ${I} (טענה 6.7.2 (א)).`;
     case 'pos-isolated':
-      return `בין הסמנים ⁦f′ ≥ 0⁩, והיא מתאפסת רק ב-${zs}: לכן f עולה ממש ב-${I} (טענה 5.7.2 (ב)).`;
+      return `בין הסמנים ⁦f′ ≥ 0⁩, והיא מתאפסת רק ב-${zs}: לכן f עולה ממש ב-${I} (טענה 6.7.2 (ב)).`;
     case 'neg-isolated':
-      return `בין הסמנים ⁦f′ ≤ 0⁩, והיא מתאפסת רק ב-${zs}: לכן f יורדת ממש ב-${I} (טענה 5.7.2 (ב)).`;
+      return `בין הסמנים ⁦f′ ≤ 0⁩, והיא מתאפסת רק ב-${zs}: לכן f יורדת ממש ב-${I} (טענה 6.7.2 (ב)).`;
     default:
-      return `בין הסמנים f′ מקבלת ערכים חיוביים וגם שליליים${v.sampled ? ' (בדגימה)' : ''}: f אינה מונוטונית ב-${I} (משפט 5.7.1).`;
+      return `בין הסמנים f′ מקבלת ערכים חיוביים וגם שליליים${v.sampled ? ' (בדגימה)' : ''}: f אינה מונוטונית ב-${I} (משפט 6.7.1).`;
   }
 }
 
@@ -316,7 +316,7 @@ export default function DarbouxProbe(props: DarbouxProbeProps) {
   const dec = decimals(s.fn);
   const flatText =
     flatAt >= 0
-      ? `בסמן ${iso(`m${flatAt === 0 ? '₁' : '₂'} = ${num(s.m[flatAt], 2)}`)} הנגזרת ${iso(`f′ = ${num(P.df(s.m[flatAt]), 4)}`)} קרובה לאפס, וב-${iso('x = 0')} היא אפס. ובכל זאת ${iso('x³')} עולה ממש בכל הקטע: ${iso('f′ ≥ 0')}, והיא מתאפסת רק ב-${iso('x = 0')} (טענה 5.7.2 (ב)).`
+      ? `בסמן ${iso(`m${flatAt === 0 ? '₁' : '₂'} = ${num(s.m[flatAt], 2)}`)} הנגזרת ${iso(`f′ = ${num(P.df(s.m[flatAt]), 4)}`)} קרובה לאפס, וב-${iso('x = 0')} היא אפס. ובכל זאת ${iso('x³')} עולה ממש בכל הקטע: ${iso('f′ ≥ 0')}, והיא מתאפסת רק ב-${iso('x = 0')} (טענה 6.7.2 (ב)).`
       : '';
   const label =
     s.mode === 'monotone'

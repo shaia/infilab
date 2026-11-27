@@ -1,5 +1,5 @@
 /**
- * BisectionIVT: lesson 4.3's figure, the bisection proof of the intermediate value theorem (משפטים 4.3.1–4.3.3) played
+ * BisectionIVT: lesson 5.3's figure, the bisection proof of the intermediate value theorem (משפטים 5.3.1–5.3.3) played
  * by hand. The graph of f on [a, b], the horizontal line y = target, and the current interval [aₙ, bₙ] shaded as a
  * vertical band. Each move halves the interval: "צעד חציה" keeps the half the proof's rule keeps (the one whose ends
  * still differ in sign for f − y), and the two other buttons let the student keep a half of their own choice. A table
@@ -9,7 +9,7 @@
  *
  * Use:   <Spread figure={BisectionIVT} figureProps={{ preset: 'quintic', presets: ['quintic', 'cos', 'sqrt2', 'step', 'cubic'],
  *                                                     tasks: ['bisect-accuracy', 'choose-halves', 'jump-trap'] }}>
- *        <Step fig="fig-4-3a" set={{ preset: 'quintic', steps: 3, y: 0 }}>
+ *        <Step fig="fig-5-3a" set={{ preset: 'quintic', steps: 3, y: 0 }}>
  * The canvas is math space (LTR, x grows to the right, y up); Hebrew text stays outside the canvas.
  *
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)
@@ -186,7 +186,7 @@ export default function BisectionIVT(props: BisectionIVTProps) {
   const verdict = (): string => unbroken(verdictRaw());
   const verdictRaw = (): string => {
     if (P.continuous && !s.rationals && (gLo === 0 || gHi === 0)) return `קצה של הקטע הוא נקודה שבה ⁦f = ${num(s.y)}⁩ בדיוק.`;
-    if (!hyp && n === 0) return `ערך המטרה אינו נמצא ממש בין ⁦f(a)⁩ ל-⁦f(b)⁩: משפט 4.3.2 לא אומר כאן דבר.`;
+    if (!hyp && n === 0) return `ערך המטרה אינו נמצא ממש בין ⁦f(a)⁩ ל-⁦f(b)⁩: משפט 5.3.2 לא אומר כאן דבר.`;
     if (s.preset === 'step')
       return sure
         ? `בקצות הקטע ⁦f − y⁩ מחליפה סימן, אבל f אינה רציפה: הקטעים מתכווצים לנקודת הקפיצה ⁦1/3⁩, ו-f מקבלת רק את הערכים ⁦−1⁩ ו-⁦1⁩. אין נקודה שבה ⁦f = ${num(s.y)}⁩.`
@@ -194,7 +194,7 @@ export default function BisectionIVT(props: BisectionIVTProps) {
     if (s.rationals)
       return `בתחום ⁦ℚ ∩ [1, 2]⁩ אין נקודה שבה ⁦x² − 2 = 0⁩: הקטעים מתכווצים ל-⁦√2⁩, שאינו רציונלי (משפט 1.3.15). הטבעת החלולה מסמנת את החור.`;
     return sure
-      ? `בקצות הקטע ⁦f − y⁩ מחליפה סימן, ו-f רציפה: לפי משפט 4.3.2 יש בקטע נקודה c עם ⁦f(c) = ${num(s.y)}⁩.`
+      ? `בקצות הקטע ⁦f − y⁩ מחליפה סימן, ו-f רציפה: לפי משפט 5.3.2 יש בקטע נקודה c עם ⁦f(c) = ${num(s.y)}⁩.`
       : 'בקצות הקטע הזה אין החלפת סימן: המשפט לא מבטיח בו נקודה. חזרו צעד, או בחרו את החצי השני.';
   };
 

@@ -20,7 +20,7 @@ async function ready(page: Page, fig: string) {
   return f;
 }
 
-test.describe('lesson 5.5: Fermat and Rolle', () => {
+test.describe('lesson 5.5: continuity of monotone and inverse functions', () => {
   test('both figures draw, in LTR math space', async ({ page }) => {
     await page.goto(LESSON);
     const canvases = page.locator('.sim-stage canvas');
@@ -33,49 +33,58 @@ test.describe('lesson 5.5: Fermat and Rolle', () => {
     }
   });
 
-  test('on x³ − 3x the tangent is horizontal at c = 1 and at c = −1, and finding one ticks rolle-find', async ({ page }) => {
+  test('on x³ + x, moving P to x = 1 reaches f(x) = 2, so f⁻¹(2) = 1, and ticks mirror-point', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-5-5a');
-    const c = fig.locator('input[type=range]').first();
-    await slide(c, 0.3);
-    await expect(fig.locator('[data-readout="verdict"]')).not.toContainText('נמצאה c');
-    await slide(c, 1);
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('נמצאה c');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-5a:rolle-find']).toBeTruthy();
-    await slide(c, -1);
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('נמצאה c');
+    const x = fig.locator('input[type=range]').nth(0);
+    await slide(x, 0.8);
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-5a:mirror-point']).toBeFalsy();
+    await slide(x, 1);
+    await expect(fig.locator('[data-readout="point"]')).toContainText('P = (1, 2)');
+    await expect(fig.locator('[data-readout="point"]')).toContainText('P′ = (2, 1)');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-5a:mirror-point']).toBeTruthy();
   });
 
-  test('on |x| the probe finds no c anywhere, the corner says "not differentiable", and the sweep ticks rolle-break', async ({ page }) => {
+  test('on the jump preset, a level in the gap [1, 2) has no preimage, and finding one ticks find-gap', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-5-5a');
-    await fig.getByRole('button', { name: /\|x\|/ }).click();
-    const c = fig.locator('input[type=range]').first();
-    await slide(c, 0);
-    await expect(fig.locator('[data-readout="deriv"]')).toContainText('לא גזירה');
-    for (const v of [-0.9, -0.5, 0.1, 0.5, 0.9]) {
-      await slide(c, v);
-      await expect(fig.locator('[data-readout="verdict"]')).not.toContainText('נמצאה c');
-    }
-    await expect(fig.locator('[data-readout="sweep"]')).toContainText('אין c כזו');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-5a:rolle-break']).toBeTruthy();
+    await fig.getByRole('button', { name: 'קפיצה' }).click();
+    await expect(fig.locator('[data-readout="image"]')).toContainText('[0, 1) ∪ [2, 3]');
+    const y = fig.locator('input[type=range]').nth(1);
+    await slide(y, 2.5);
+    // the formula is an LTR isolate (LRI … PDI) inside the Hebrew sentence
+    await expect(fig.locator('[data-readout="level"]')).toContainText('בתמונה: \u2066f⁻¹(2.5) = 1.5\u2069');
+    await slide(y, 1.5);
+    await expect(fig.locator('[data-readout="level"]')).toContainText('אינו בתמונה');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-5a:find-gap']).toBeTruthy();
   });
 
-  test('a text step never ticks a task, even one that puts the probe on c = 1', async ({ page }) => {
+  test('on the two-piece example the image is [0, 2] and f⁻¹ jumps at 1, which ticks inverse-jump', async ({ page }) => {
     await page.goto(LESSON);
-    // the second step of 5.5א sets c = 1 on x³ − 3x: exactly the rolle-find answer
-    for (const step of await page.locator('#fig-5-5a ~ * .step, .step[data-fig="fig-5-5a"]').all()) {
+    const fig = await ready(page, 'fig-5-5a');
+    await fig.getByRole('button', { name: 'שני חלקים' }).click();
+    await expect(fig.locator('[data-readout="image"]')).toContainText('f(I) = [0, 2]');
+    const y = fig.locator('input[type=range]').nth(1);
+    await slide(y, 1);
+    await expect(fig.locator('[data-readout="jump"]')).toContainText('קופצת');
+    await expect(fig.locator('[data-readout="jump"]')).toContainText('f⁻¹(1.01) = 2.01');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-5-5a:inverse-jump']).toBeTruthy();
+  });
+
+  test('a text step never ticks a task, even one that sets the figure to the answer', async ({ page }) => {
+    await page.goto(LESSON);
+    for (const step of await page.locator('.step[data-fig="fig-5-5a"], .step[data-fig="fig-5-5b"]').all()) {
       await step.scrollIntoViewIfNeeded();
       await page.waitForTimeout(120);
     }
     await page.waitForTimeout(400);
-    expect((await progress(page))?.tasks?.['fig-5-5a:rolle-find']).toBeFalsy();
-    expect((await progress(page))?.tasks?.['fig-5-5a:rolle-break']).toBeFalsy();
+    const tasks = (await progress(page))?.tasks ?? {};
+    for (const t of ['mirror-point', 'find-gap', 'inverse-jump']) expect(tasks[`fig-5-5a:${t}`]).toBeFalsy();
   });
 
   test('the Check has the six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-5.5-converse', 'Q-5.5-endpoint', 'Q-5.5-rolle-statement', 'Q-5.5-abs', 'Q-5.5-jump', 'Q-5.5-count']) {
+    for (const id of ['Q-5.5-monotone-jump', 'Q-5.5-monotone-image', 'Q-5.5-injective-mono', 'Q-5.5-inverse-cont', 'Q-5.5-sqrt', 'Q-5.5-arctan']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-5-5-"]');

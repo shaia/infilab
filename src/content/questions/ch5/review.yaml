@@ -1,422 +1,401 @@
-# Chapter 5 — review questions over the whole chapter (lessons 5.1–5.10), easy to hard.
-# Several combine lessons, and some reach back to chapter 4 (continuity, the intermediate value theorem).
+# Chapter 5 (continuity): review questions over the whole chapter, from easy to hard.
+# Each has a hint that names the lesson to go back to. Questions 04 and 06–14 combine two or more lessons.
 chapter: 5
 questions:
   - id: Q-5-review-01
-    type: numeric
-    objectives: [OBJ-5.1-2]
+    type: mc
+    objectives: [OBJ-5.1-1]
+    qualitative: true
     level: basic
     prompt: >-
-      כתבו את משוואת המשיק לגרף של $f(x)=x^3$ בנקודה $x_0=1$ בצורה $y=mx+n$. מהו $n$?
-    answer: -2
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $f(1)=1$ ו-$f'(1)=3$, ולכן המשיק $y=f(1)+f'(1)(x-1)=1+3(x-1)=3x-2$.
-    wrongFeedback: >-
-      משוואת המשיק היא $y=f(x_0)+f'(x_0)(x-x_0)$. הציבו $x_0=1$ ופתחו סוגריים.
-    commonWrong:
-      - value: 1
+      מוכיחים מההגדרה ש-$f(x)=|x|$ רציפה ב-0. איזו בחירה של $\delta$ עובדת **לכל** $\varepsilon>0$?
+    choices:
+      - text: '$\delta=\varepsilon$'
+        correct: true
         feedback: >-
-          זה מתקבל מ-$y=f(x_0)+f'(x_0)\,x=1+3x$. הישר הזה לא עובר בנקודה $(1,1)$: צריך $x-x_0$, לא $x$.
-        misconception: MC-tangent-line-formula
-      - value: -3
+          נכון. $\big||x|-|0|\big|=|x|<\delta=\varepsilon$.
+      - text: '$\delta=2\varepsilon$'
         feedback: >-
-          זה מתקבל מ-$y=f'(x_0)(x-x_0)=3x-3$, בלי $f(x_0)$. בדקו: ב-$x=1$ הישר הזה נותן $0$, ולא $f(1)=1$.
-        misconception: MC-tangent-line-formula
+          גדול מדי: $x=1.5\varepsilon$ מקיים $|x|<\delta$, אבל $|x|=1.5\varepsilon>\varepsilon$.
+      - text: '$\delta=\varepsilon^2$'
+        feedback: >-
+          עובד רק כש-$\varepsilon\le1$. עם $\varepsilon=2$ מקבלים $\delta=4$, ו-$x=3$ נותן $|x|=3>2$.
+      - text: אין $\delta$ כזה, כי לגרף של $|x|$ יש "פינה" ב-0
+        feedback: >-
+          פינה אינה אי-רציפות: הגרף מצויר ב-0 בלי להרים את העיפרון, והגבול שווה לערך. פינה היא עניין של נגזרת
+          (פרק 6), לא של רציפות.
+        misconception: MC-corner-means-discontinuous
     hints:
-      - 'חזרו לשיעור 5.1: הנגזרת כשיפוע המשיק ומשוואת המשיק.'
+      - 'חזרו לשיעור 5.1: הגדרת אפסילון-דלתא לרציפות בנקודה. מה המרחק בין $f(x)$ ל-$f(0)$?'
 
   - id: Q-5-review-02
     type: twotier
-    objectives: [OBJ-5.1-3, OBJ-4.1-1]
+    objectives: [OBJ-5.3-2]
     qualitative: true
     level: basic
     prompt: >-
-      $f$ רציפה בנקודה $x_0$. האם $f$ בהכרח גזירה ב-$x_0$?
+      האם למשוואה $x^5+x-1=0$ יש פתרון בקטע $(0,1)$?
     choices:
-      - text: לא
-        correct: true
-        feedback: נכון. גזירות גוררת רציפות, אבל לא להפך.
       - text: כן
-        feedback: >-
-          $|x|$ רציפה ב-$0$, אבל מנות ההפרשים $\frac{|h|}{h}$ שוות ל-$1$ מימין ול-$-1$ משמאל, ואין להן גבול.
-        misconception: MC-continuous-implies-differentiable
-    reasons:
-      - text: '$|x|$ רציפה ב-$0$ ואינה גזירה שם'
         correct: true
+        feedback: נכון. (הפתרון בערך $0.7549$.)
+      - text: אי אפשר לדעת בלי לפתור את המשוואה
         feedback: >-
-          בדיוק. רציפות אומרת ש-$f(x_0+h)-f(x_0)\to0$; גזירות דורשת יותר: שהמנה $\frac{f(x_0+h)-f(x_0)}{h}$ תתכנס.
-      - text: 'רציפות פירושה שאין בגרף "שבירות", ולכן יש משיק'
+          משפט ערך הביניים נותן קיום בלי למצוא את הפתרון: מספיק לבדוק סימנים בקצוות.
+    reasons:
+      - text: '$p(x)=x^5+x-1$ רציפה, $p(0)=-1<0$ ו-$p(1)=1>0$'
+        correct: true
+        feedback: 'בדיוק: משפט ערך הביניים על $[0,1]$.'
+      - text: למשוואה ממעלה אי-זוגית יש תמיד פתרון
         feedback: >-
-          לגרף של $|x|$ אין קפיצה, אבל יש לו פינה ב-$0$, ושם אין משיק. רציפות שוללת קפיצות, לא פינות.
-        misconception: MC-continuous-implies-differentiable
-      - text: '$x^2\sin\frac1x$ (עם $0$ ב-$0$) רציפה ב-$0$ ואינה גזירה שם'
+          זה נכון, אבל לא אומר **איפה**. כדי לקבל פתרון ב-$(0,1)$ צריך לבדוק את הסימנים ב-0 וב-1.
+        misconception: MC-ivt-sign-change-unchecked
+      - text: '$p$ עולה ממש'
         feedback: >-
-          היא דווקא גזירה ב-$0$: $\frac{h^2\sin(1/h)}{h}=h\sin\frac1h\to0$, כי $h\to0$ ו-$\sin\frac1h$ חסומה. הגורם המתנודד לא מונע גבול.
-        misconception: MC-bounded-factor-blocks-limit
+          מונוטוניות נותנת **יחידות** של הפתרון, לא קיום. $x+5$ עולה ממש ואין לה שורש ב-$(0,1)$.
     hints:
-      - 'חזרו לשיעור 5.1: גזירה בנקודה גוררת רציפה בה, ולא להפך.'
+      - 'חזרו לשיעור 5.3: קיום פתרון למשוואה בעזרת משפט ערך הביניים.'
 
   - id: Q-5-review-03
-    type: numeric
-    objectives: [OBJ-5.2-1, OBJ-5.3-1]
+    type: multi
+    objectives: [OBJ-5.4-1, OBJ-5.4-2]
+    qualitative: true
     level: basic
     prompt: >-
-      חשבו $f'(1)$ עבור $f(x)=x\,(x^2+1)^3$.
-    answer: 32
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. לפי כלל המכפלה וכלל השרשרת: $f'(x)=(x^2+1)^3+x\cdot3(x^2+1)^2\cdot2x$, ולכן $f'(1)=8+1\cdot3\cdot4\cdot2=32$.
-    wrongFeedback: >-
-      זו מכפלה של $x$ ושל $(x^2+1)^3$; את הגורם השני גוזרים בכלל השרשרת, עם הנגזרת הפנימית $2x$.
-    commonWrong:
-      - value: 24
+      אילו מהפונקציות הבאות מקבלות מקסימום בתחום שלידן? סמנו את כולן.
+    choices:
+      - text: '$x^2$ ב-$[-1,2]$'
+        correct: true
+        feedback: נכון. רציפה בקטע סגור (ויירשטראס); המקסימום $4$, ב-$x=2$.
+      - text: '$\sin x$ ב-$(0,\pi)$'
+        correct: true
         feedback: >-
-          $24$ הוא רק המחובר $x\cdot\bigl((x^2+1)^3\bigr)'$ ב-$x=1$. כלל המכפלה הוא $(uv)'=u'v+uv'$: חסר המחובר $u'v=(x^2+1)^3=8$.
-        misconception: MC-product-rule-naive
-      - value: 20
+          נכון, אף שהקטע פתוח: $\sin\frac\pi2=1$. כשהנחה של ויירשטראס חסרה, המסקנה עדיין יכולה להתקיים.
+      - text: '$\frac1x$ ב-$[1,\infty)$'
+        correct: true
+        feedback: נכון. היא יורדת, והמקסימום $1$ מתקבל ב-$x=1$.
+      - text: '$x^2$ ב-$(-1,2)$'
         feedback: >-
-          $20=8+12$ מתקבל כששוכחים את הנגזרת הפנימית: $\bigl((x^2+1)^3\bigr)'=3(x^2+1)^2\cdot2x$, לא $3(x^2+1)^2$.
-        misconception: MC-chain-forget-inner
+          הסופרמום $4$ אינו מתקבל, כי $2\notin(-1,2)$, ובכל נקודה אחרת $x^2<4$. חסומה אינה אומרת מקבלת מקסימום.
+        misconception: MC-bounded-attains-bounds
+      - text: '$f(x)=x$ ל-$x\in[0,1)$ ו-$f(1)=0$, ב-$[0,1]$'
+        feedback: >-
+          הסופרמום 1 אינו מתקבל. הקטע סגור, אבל $f$ אינה רציפה ב-1, ולכן ויירשטראס לא חל.
+        misconception: MC-bounded-attains-bounds
     hints:
-      - 'חזרו לשיעור 5.2 (כלל המכפלה) ולשיעור 5.3 (כלל השרשרת).'
+      - 'חזרו לשיעור 5.4: משפט ויירשטראס ומה משתבש בלי כל אחת מההנחות.'
 
   - id: Q-5-review-04
-    type: numeric
-    objectives: [OBJ-5.3-2]
+    type: mc
+    objectives: [OBJ-5.1-2, OBJ-5.5-3]
+    qualitative: true
     level: basic
     prompt: >-
-      $f(x)=x^5+x^3+x$ עולה ממש ב-$\mathbb{R}$, ולכן יש לה פונקציה הפוכה $f^{-1}$. חשבו את $(f^{-1})'(3)$.
-    answer: 0.1111111111
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $f(1)=3$ ו-$f'(x)=5x^4+3x^2+1$, ולכן $(f^{-1})'(3)=\frac{1}{f'(1)}=\frac{1}{5+3+1}=\frac19$.
-    wrongFeedback: >-
-      מצאו קודם את $x_0$ שבו $f(x_0)=3$. הנגזרת של ההפוכה ב-$f(x_0)$ היא $\frac{1}{f'(x_0)}$.
-    commonWrong:
-      - value: 0.0023094688
+      היכן הפונקציה $f(x)=\sqrt{1+\sin^2 x}$ רציפה?
+    choices:
+      - text: בכל $\mathbb{R}$, כהרכבה של פונקציות רציפות
+        correct: true
         feedback: >-
-          $\frac{1}{433}=\frac{1}{f'(3)}$: גזרתם את $f$ בנקודה $3$, שהיא נקודה של **ההפוכה**. צריך $f'(1)$, כי $f(1)=3$.
-        misconception: MC-inverse-deriv-wrong-point
-      - value: 9
-        feedback: '$9=f''(1)$. הנגזרת של ההפוכה היא ההופכי שלו, $\frac19$.'
-        misconception: MC-inverse-deriv-no-reciprocal
-      - value: 433
+          נכון. $1+\sin^2x$ רציפה (חשבון של רציפות) וערכיה ב-$[1,2]$, ו-$\sqrt{\ }$ רציפה ב-$[0,\infty)$ (שיעור 5.5).
+          משפט ההרכבה נותן רציפות בכל $x$.
+      - text: 'רק ב-$[0,\infty)$, כי שם $\sqrt{\ }$ מוגדרת'
         feedback: >-
-          $433=f'(3)$: גם הנקודה לא נכונה וגם חסר ההופכי.
-        misconception: MC-inverse-deriv-wrong-point
+          התנאי הוא על **הביטוי שבתוך** השורש, לא על $x$: $1+\sin^2x\ge1>0$ לכל $x$, ולכן $f$ מוגדרת ורציפה בכל
+          הישר.
+        misconception: MC-composition-domain-one-function
+      - text: רק היכן ש-$\sin x\ne0$
+        feedback: >-
+          כש-$\sin x=0$ פשוט $f(x)=1$. אין שום בעיה בנקודות האלה: לא מכנה ולא שורש של מספר שלילי.
+        misconception: MC-cont-judged-by-formula
+      - text: באף נקודה שבה אי אפשר לחשב את $f$ במדויק
+        feedback: >-
+          רציפות אינה תלויה ביכולת לחשב ערך בצורה סגורה. $f(1)$ הוא מספר מוגדר היטב, גם אם הוא אי-רציונלי.
     hints:
-      - 'חזרו לשיעור 5.3: הנגזרת של פונקציה הפוכה.'
+      - 'חזרו לשיעור 5.1 (רציפות של הרכבה) ולשיעור 5.5 (רציפות השורש).'
 
   - id: Q-5-review-05
-    type: numeric
-    objectives: [OBJ-5.4-3, OBJ-5.4-1]
+    type: mc
+    objectives: [OBJ-5.2-1]
+    qualitative: true
     level: mid
     prompt: >-
-      חשבו את $g^{(7)}(0)$, הנגזרת השביעית ב-$0$ של $g(x)=x^2\sin x$.
-    answer: 42
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. לפי לייבניץ $g^{(7)}=\sum_{k=0}^{7}\binom{7}{k}(x^2)^{(k)}(\sin x)^{(7-k)}$. רק $k\le2$ נותנים מחוברים
-      שאינם אפס, וב-$x=0$ נשאר רק $k=2$: $\binom{7}{2}\cdot2\cdot\sin^{(5)}(0)=21\cdot2\cdot\cos0=42$.
-    wrongFeedback: >-
-      השתמשו בנוסחת לייבניץ: הנגזרות של $x^2$ מתאפסות מהשלישית והלאה, וב-$x=0$ גם $x^2$ ו-$2x$ מתאפסים. את
-      $\sin^{(5)}$ מקבלים מהמחזור של ארבע הנגזרות של $\sin$.
-    commonWrong:
-      - value: 21
+      $f(x)=\lfloor x\rfloor+\lfloor -x\rfloor$. איזו אי-רציפות יש ל-$f$ בכל מספר שלם $n$?
+    choices:
+      - text: סליקה
+        correct: true
         feedback: >-
-          $21=\binom{7}{2}$. חסר הגורם $(x^2)''=2$.
-      - value: 2
+          נכון. אם $x$ אינו שלם, $\lfloor -x\rfloor=-\lfloor x\rfloor-1$, ולכן $f(x)=-1$; ואם $x=n$ שלם, $f(n)=0$.
+          הגבול ב-$n$ הוא $-1$ והערך 0.
+      - text: קפיצה
         feedback: >-
-          $2=(x^2)''$ בלי המקדם הבינומי $\binom{7}{2}$. בנוסחת לייבניץ כל מחובר מוכפל ב-$\binom{n}{k}$.
-        misconception: MC-leibniz-no-binomial
-      - value: -42
+          שני הגבולות החד-צדדיים שווים ל-$-1$. הקפיצות של $\lfloor x\rfloor$ ושל $\lfloor -x\rfloor$ מתבטלות,
+          ונשאר רק ערך "לא במקום" בנקודה עצמה.
+        misconception: MC-jump-vs-removable
+      - text: אין אי-רציפות, כי הקפיצות מתבטלות
         feedback: >-
-          הסימן: $\sin^{(5)}=\cos$ (המחזור הוא $\sin,\cos,-\sin,-\cos$), ולכן $\sin^{(5)}(0)=1$, לא $-1$.
-        misconception: MC-trig-nth-period-two
+          הקפיצות מתבטלות בגבול, אבל $f(n)=0\ne-1$. לגבול יש ערך, והוא אינו שווה לערך בנקודה.
+        misconception: MC-cont-limit-exists-enough
+      - text: מסוג שני
+        feedback: >-
+          בסוג שני חסר גבול חד-צדדי. כאן שני הגבולות החד-צדדיים קיימים, ושניהם $-1$.
     hints:
-      - 'חזרו לשיעור 5.4: נוסחת לייבניץ לנגזרת ה-n-ית של מכפלה.'
+      - 'חזרו לשיעור 5.2: סיווג נקודות אי-רציפות. חשבו את $f(2.5)$ ואת $f(2)$.'
 
   - id: Q-5-review-06
     type: numeric
-    objectives: [OBJ-5.2-3, OBJ-5.1-3]
+    objectives: [OBJ-5.2-2, OBJ-4.5-2]
     level: mid
     prompt: >-
-      $f(x)=x^2$ ל-$x\le1$, ו-$f(x)=ax+b$ ל-$x>1$. מצאו את $b$ שעבורו (יחד עם $a$ מתאים) $f$ גזירה ב-$x=1$.
-    answer: -1
+      $f(x)=\frac{1-\cos x}{x^2}$ לכל $x\ne0$, ו-$f(0)=a$. לאיזה $a$ הפונקציה $f$ רציפה ב-0?
+    answer: 0.5
     tolerance: 0.001
     correctFeedback: >-
-      נכון. גזירות גוררת רציפות, ולכן $a+b=1$. הנגזרת השמאלית ב-$1$ היא $2$ והימנית $a$, ולכן $a=2$ ו-$b=-1$.
+      נכון. $1-\cos x=2\sin^2\frac x2$, ולכן $f(x)=\frac12\left(\frac{\sin(x/2)}{x/2}\right)^2\to\frac12$.
     wrongFeedback: >-
-      שני תנאים: רציפות ב-$1$ (הגבול מימין שווה ל-$f(1)=1$) ושוויון הנגזרות החד-צדדיות. משני התנאים מוצאים את $a$ ואת $b$.
+      השתמשו בזהות $1-\cos x=2\sin^2\frac x2$ והביאו את המנה לצורה $\frac{\sin t}{t}$ עם $t=\frac x2$.
     commonWrong:
       - value: 0
         feedback: >-
-          השוואת נגזרות החלקים נותנת רק $a=2$. בלי תנאי הרציפות $a+b=1$ אין דבר שקובע את $b$, ובלי רציפות אין גזירות.
-        misconception: MC-seam-piece-derivatives
+          הצבה נותנת $\frac00$, צורה לא מוגדרת, לא אפס.
+        misconception: MC-indeterminate-form-value
       - value: 1
         feedback: >-
-          תנאי הרציפות הוא $a\cdot1+b=1$, לא $b=1$. עם $a=2$ מקבלים $b=-1$.
+          $\frac{\sin t}{t}\to1$, אבל כאן יש עוד גורם: $f(x)=\frac12\left(\frac{\sin(x/2)}{x/2}\right)^2$.
+        misconception: MC-sin-kx-over-x-is-one
+      - value: 2
+        feedback: >-
+          המקדם התהפך: $2\sin^2\frac x2$ חלקי $x^2$ הוא $\frac{2}{4}\cdot\left(\frac{\sin(x/2)}{x/2}\right)^2$.
     hints:
-      - 'חזרו לשיעור 5.2: גזירות בנקודת התפר, ולשיעור 5.1: גזירה גוררת רציפה.'
+      - 'חזרו לשיעור 5.2: פרמטר שעושה פונקציה רציפה; ולשיעור 4.5: הגבול של סינוס x חלקי x.'
 
   - id: Q-5-review-07
     type: twotier
-    objectives: [OBJ-5.4-2, OBJ-5.7-2, OBJ-5.7-3]
+    objectives: [OBJ-5.3-1, OBJ-1.6-2]
     qualitative: true
     level: mid
     prompt: >-
-      $f(x)=x^2\sin\frac1x$ ל-$x\neq0$ ו-$f(0)=0$ גזירה בכל $\mathbb{R}$, ו-$f'$ אינה רציפה ב-$0$. האם זה סותר את משפט דרבו?
+      $f$ רציפה ב-$[0,1]$ וכל הערכים שלה רציונליים. האם $f$ בהכרח קבועה?
     choices:
-      - text: לא
-        correct: true
-        feedback: >-
-          נכון. דרבו לא טוען שנגזרת רציפה, אלא שיש לה תכונת ערך הביניים, ושאין לה קפיצות.
       - text: כן
+        correct: true
+        feedback: נכון. רציפות על קטע לא מאפשרת "לדלג" על האי-רציונליים.
+      - text: 'לא, למשל $\lfloor 2x\rfloor$'
         feedback: >-
-          דרבו מבטיח תכונת ערך הביניים, לא רציפות. הנגזרת $2x\sin\frac1x-\cos\frac1x$ מקבלת כל ערך בין $-1$ ל-$1$ בכל
-          סביבה של $0$, ולכן אין סתירה.
-        misconception: MC-ivt-property-implies-continuous
+          $\lfloor 2x\rfloor$ אכן מקבלת רק ערכים רציונליים (0, 1, 2), אבל היא קופצת ב-$\frac12$ וב-1, ולכן אינה
+          רציפה.
+        misconception: MC-piecewise-pieces-continuous
     reasons:
-      - text: 'אי-הרציפות של $f''$ ב-$0$ היא מהסוג השני: לגבולות החד-צדדיים אין קיום, ואין קפיצה'
+      - text: 'אם $f(a)<f(b)$, לפי ערך הביניים $f$ מקבלת כל ערך ביניהם, ובפרט אי-רציונלי (שיעור 1.6)'
         correct: true
         feedback: >-
-          בדיוק. דרבו פוסל קפיצות (וגם אי-רציפות סליקה); אי-רציפות שבה הגבולות החד-צדדיים לא קיימים מותרת.
-      - text: 'דרבו אומר שלנגזרת יש תכונת ערך הביניים, ולכן היא רציפה'
+          בדיוק. התמונה של קטע היא קטע; קטע עם יותר מנקודה אחת מכיל אי-רציונליים.
+      - text: הרציונליים "מעטים", ולכן הפונקציה אינה יכולה לזוז
         feedback: >-
-          תכונת ערך הביניים אינה גוררת רציפות: $f'$ כאן היא בדיוק דוגמה לפונקציה עם התכונה שאינה רציפה.
-        misconception: MC-ivt-property-implies-continuous
-      - text: 'בעצם $f''$ רציפה ב-$0$, כי $f''(0)=0$'
+          "מעטים" אינו נימוק. מה שעובד הוא ערך הביניים יחד עם הצפיפות של האי-רציונליים.
+      - text: פונקציה עם ערכים רציונליים בלבד אינה רציפה באף נקודה, כמו דיריכלה
         feedback: >-
-          $f'(0)=0$ נכון, אבל $\lim_{x\to0}f'(x)$ לא קיים: המחובר $\cos\frac1x$ מתנודד בין $-1$ ל-$1$.
-        misconception: MC-derivative-always-continuous
+          פונקציה קבועה רציונלית רציפה בכל נקודה. הטענה היא שזו האפשרות היחידה.
+        misconception: MC-dirichlet-cont-somewhere
     hints:
-      - 'חזרו לשיעור 5.4 (גזירה ולא גזירה ברציפות) ולשיעור 5.7 (משפט דרבו).'
+      - 'חזרו לשיעור 5.3 (משפט ערך הביניים) ולשיעור 1.6 (בין כל שני ממשיים יש אי-רציונלי).'
 
   - id: Q-5-review-08
-    type: twotier
-    objectives: [OBJ-5.5-2, OBJ-4.3-2]
+    type: mc
+    objectives: [OBJ-5.1-2, OBJ-5.6-2]
     qualitative: true
     level: mid
     prompt: >-
-      האם למשוואה $x^5+x-1=0$ יש בדיוק פתרון ממשי אחד?
+      $f(x)=x^x$ ב-$(0,\infty)$. מהו הנימוק הנכון לרציפות של $f$?
     choices:
-      - text: כן
-        correct: true
-        feedback: נכון. יש לפחות אחד ולכל היותר אחד.
-      - text: לא, ייתכנו עד חמישה
-        feedback: >-
-          לפולינום ממעלה $5$ יש **לכל היותר** חמישה שורשים. כאן $f'(x)=5x^4+1>0$, ולפי רול אין שני שורשים.
-        misconception: MC-poly-exactly-n-roots
-    reasons:
-      - text: 'קיום: $f(0)=-1<0<1=f(1)$ וערך הביניים. יחידות: שני שורשים היו נותנים לפי רול $c$ עם $f''(c)=0$, אבל $f''(x)=5x^4+1>0$'
+      - text: '$x^x=e^{x\ln x}$: המכפלה $x\ln x$ רציפה, ו-$e^t$ רציפה, ולכן ההרכבה רציפה'
         correct: true
         feedback: >-
-          בדיוק. זו התבנית לכל שאלת "בדיוק פתרון אחד": ערך הביניים לקיום, ורול (או מונוטוניות ממש) ליחידות.
-      - text: 'לפולינום ממעלה אי-זוגית יש תמיד בדיוק שורש ממשי אחד'
+          נכון. כך מטפלים בכל חזקה שבה גם הבסיס וגם המעריך משתנים: $u(x)^{v(x)}=e^{v(x)\ln u(x)}$.
+      - text: '$x^x$ היא חזקה, וחזקות $x^r$ רציפות'
         feedback: >-
-          לפחות אחד, לא בדיוק אחד: ל-$x^3-3x+1$ יש שלושה. היחידות כאן נובעת מ-$f'>0$.
-        misconception: MC-ivt-unique-root
-      - text: '$f''>0$, ולכן $f$ עולה בלי הגבלה ובהכרח חוצה את $0$'
+          $x^r$ עם $r$ **קבוע** רציפה. כאן המעריך משתנה עם $x$, וזו כבר לא אותה פונקציה.
+      - text: היא אינה רציפה, כי $0^0$ אינו מוגדר
         feedback: >-
-          נגזרת חיובית לא מבטיחה שהפונקציה לא חסומה ($\arctan x$), ולא מבטיחה שורש. לקיום צריך שני ערכים בסימנים שונים
-          ורציפות.
-        misconception: MC-increasing-means-unbounded
+          0 אינו בתחום $(0,\infty)$, ולכן אין שם שאלה של רציפות.
+        misconception: MC-cont-means-whole-line
+      - text: היא עולה, ולכן רציפה
+        feedback: >-
+          היא אינה מונוטונית: $(\frac14)^{1/4}=(\frac12)^{1/2}\approx0.707$. וגם פונקציה מונוטונית אינה בהכרח רציפה.
+        misconception: MC-monotone-is-continuous
     hints:
-      - 'חזרו לשיעור 5.5 (רול וחסימת מספר השורשים) ולשיעור 4.3 (ערך הביניים).'
+      - 'חזרו לשיעור 5.6 (המעריכית והלוגריתם) ולשיעור 5.1 (רציפות של מכפלה והרכבה).'
 
   - id: Q-5-review-09
-    type: mc
-    objectives: [OBJ-5.5-1, OBJ-5.5-3, OBJ-5.1-3]
-    qualitative: true
-    level: mid
-    prompt: >-
-      $f(x)=1-|x|$ ב-$[-1,1]$: $f(-1)=f(1)=0$, ול-$f$ יש מקסימום ב-$0$. אבל אין נקודה שבה $f'=0$. מה נכון?
-    choices:
-      - text: 'אין סתירה: גם פרמה וגם רול דורשים גזירות בנקודות הפנימיות, ו-$f$ אינה גזירה ב-$0$'
-        correct: true
-        feedback: >-
-          נכון. זו בדיוק הדוגמה שמראה שהנחת הגזירות במשפט רול הכרחית.
-      - text: '$f''(0)=0$, כי $0$ נקודת מקסימום'
-        feedback: >-
-          ב-$0$ הנגזרות החד-צדדיות הן $1$ ו-$-1$, ולכן $f'(0)$ לא קיימת. פרמה חל רק על פונקציה **גזירה** בנקודת הקיצון.
-        misconception: MC-abs-derivative-sign
-      - text: 'לפי רול חייבת להיות $c$ עם $f''(c)=0$; לכן החישוב של $f''$ שגוי'
-        feedback: >-
-          רול לא חל כאן כי $f$ אינה גזירה ב-$0$. החישוב נכון: $f'=1$ ב-$(-1,0)$ ו-$f'=-1$ ב-$(0,1)$.
-        misconception: MC-mvt-no-differentiability
-      - text: 'יש סתירה למשפט רול, ולכן הוא דורש הנחה נוספת: שהפונקציה חלקה'
-        feedback: >-
-          אין סתירה, כי ההנחה "גזירה ב-$(a,b)$" כבר חלק מהמשפט, והיא לא מתקיימת כאן. כשהנחה נכשלת, המשפט פשוט לא אומר דבר.
-        misconception: MC-mvt-no-differentiability
-    hints:
-      - 'חזרו לשיעור 5.5: משפט פרמה, משפט רול, ולמה כל הנחה הכרחית.'
-
-  - id: Q-5-review-10
-    type: twotier
-    objectives: [OBJ-5.6-2, OBJ-5.3-3]
-    qualitative: true
-    level: mid
-    prompt: >-
-      האם לכל $x>0$ מתקיים $\arctan x>\frac{x}{1+x^2}$?
-    choices:
-      - text: כן
-        correct: true
-        feedback: נכון. זה אי-שוויון של לגרנז' עבור $\arctan$ בקטע $[0,x]$.
-      - text: לא
-        feedback: >-
-          בדקו ב-$x=1$: $\arctan1=\frac\pi4\approx0.785>\frac12$. וההוכחה הכללית היא לגרנז'.
-        misconception: MC-mvt-bound-direction
-    reasons:
-      - text: '$\arctan x=\frac{x}{1+c^2}$ עם $0<c<x$, ו-$1+c^2<1+x^2$'
-        correct: true
-        feedback: >-
-          בדיוק. $(\arctan t)'=\frac{1}{1+t^2}$ יורדת ב-$[0,\infty)$, ולכן הערך הקטן ביותר שלה בקטע $[0,x]$ הוא בקצה $x$.
-      - text: '$\arctan x=\frac{x}{1+(x/2)^2}$, וזה גדול מ-$\frac{x}{1+x^2}$'
-        feedback: >-
-          המשפט לא אומר ש-$c$ הוא אמצע הקטע. מותר להשתמש רק ב-$0<c<x$, וזה מספיק.
-        misconception: MC-mvt-c-midpoint
-      - text: '$(\arctan t)''\le1$, ולכן $\arctan x\le x$'
-        feedback: >-
-          זה נכון, אבל זה חסם **עליון**. כדי לחסום מלמטה צריך את הערך הקטן ביותר של הנגזרת בקטע, ב-$t=x$.
-        misconception: MC-mvt-bound-direction
-    hints:
-      - 'חזרו לשיעור 5.6: אי-שוויונות בעזרת משפט לגרנז''.'
-      - 'או לשיעור 5.7: הוכחת אי-שוויונות במונוטוניות (טענה 5.7.3).'
-
-  - id: Q-5-review-11
     type: numeric
-    objectives: [OBJ-5.8-2, OBJ-5.7-1, OBJ-5.3-3]
+    objectives: [OBJ-5.6-3, OBJ-2.7-3]
     level: mid
     prompt: >-
-      מצאו את המינימום המוחלט של $f(x)=x-2\ln x$ בקטע $(0,\infty)$.
-    answer: 0.6137056389
+      חשבו את $\lim_{n\to\infty}\left(\frac{n}{n+1}\right)^n$ ותנו את התשובה בארבע ספרות משמעותיות.
+    answer: 0.367879
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $f'(x)=1-\frac2x$: שלילית ב-$(0,2)$ וחיובית ב-$(2,\infty)$. לכן $f$ יורדת ממש ב-$(0,2]$ ועולה ממש ב-$[2,\infty)$,
-      והמינימום המוחלט $f(2)=2-2\ln2\approx0.614$.
+      נכון, $\frac1e\approx0.3679$: $\left(\frac{n}{n+1}\right)^n=\frac{1}{\left(1+\frac1n\right)^n}\to\frac1e$.
     wrongFeedback: >-
-      בקטע פתוח קובעים את קטעי המונוטוניות לפי הסימן של $f'$, ומהם מסיקים שהנקודה הקריטית היא מינימום של כל הקטע.
-    commonWrong:
-      - value: 2
-        feedback: '$2$ היא נקודת המינימום. ערך המינימום הוא $f(2)=2-2\ln2$.'
-        misconception: MC-extremum-point-for-value
-    hints:
-      - 'חזרו לשיעור 5.7 (סימן הנגזרת ומונוטוניות) ולשיעור 5.8 (קיצון מוחלט בקטע פתוח).'
-
-  - id: Q-5-review-12
-    type: mc
-    objectives: [OBJ-5.9-3, OBJ-5.9-2, OBJ-5.3-3]
-    level: exam
-    prompt: >-
-      $g$ **קמורה** ב-$I$ אם $g\bigl(tx+(1-t)y\bigr)\le t\,g(x)+(1-t)\,g(y)$ לכל $x,y\in I$ ולכל $t\in[0,1]$. נתון
-      $g(x)=x\ln x$ ב-$(0,\infty)$. איזה אי-שוויון נכון לכל $a,b>0$?
-    choices:
-      - text: '$\frac{a+b}{2}\ln\frac{a+b}{2}\le\frac{a\ln a+b\ln b}{2}$'
-        correct: true
-        feedback: >-
-          נכון. $g'(x)=\ln x+1$ ו-$g''(x)=\frac1x>0$, ולכן $g$ קמורה; מציבים $t=\frac12$ בהגדרה.
-      - text: '$\frac{a+b}{2}\ln\frac{a+b}{2}\ge\frac{a\ln a+b\ln b}{2}$'
-        feedback: >-
-          זה אי-השוויון של פונקציה קעורה. $g''=\frac1x>0$, כלומר $g$ קמורה. בדקו עם $a=1$, $b=3$: צד שמאל $2\ln2\approx1.39$,
-          צד ימין $\frac{3\ln3}{2}\approx1.65$.
-        misconception: MC-convex-concave-swapped
-      - text: '$(a+b)\ln(a+b)\le a\ln a+b\ln b$'
-        feedback: >-
-          בהגדרה עם $t=\frac12$ מופיעים ממוצעים, לא סכומים. עם $a=b=1$ צד שמאל $2\ln2>0$ וצד ימין $0$: אי-השוויון שגוי.
-        misconception: MC-jensen-misapplied
-      - text: '$\ln\frac{a+b}{2}\le\frac{\ln a+\ln b}{2}$'
-        feedback: >-
-          זה הפוך מאי-שוויון הממוצעים, ולא נובע מהקמירות של $x\ln x$: $\ln$ קעורה, ולכן מתקיים $\ge$.
-        misconception: MC-convex-concave-swapped
-    hints:
-      - 'חזרו לשיעור 5.9: נגזרת שנייה וקמירות, ואי-שוויון ינסן לשתי נקודות.'
-
-  - id: Q-5-review-13
-    type: numeric
-    objectives: [OBJ-5.10-3, OBJ-5.8-1, OBJ-4.3-2]
-    level: exam
-    prompt: >-
-      כמה פתרונות ממשיים יש למשוואה $\ln x=x-3$?
-    answer: 2
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $g(x)=x-3-\ln x$ ב-$(0,\infty)$: $g'(x)=1-\frac1x$, ולכן $g$ יורדת ממש ב-$(0,1]$ ועולה ממש ב-$[1,\infty)$, עם
-      מינימום $g(1)=-2<0$. כש-$x\to0^+$ וכש-$x\to\infty$, $g\to\infty$. בכל אחד משני הקטעים יש שורש אחד בדיוק (ערך הביניים
-      ומונוטוניות ממש): $x\approx0.0525$ ו-$x\approx4.505$.
-    wrongFeedback: >-
-      העבירו הכול לאגף אחד, $g(x)=x-3-\ln x$, מצאו את קטעי המונוטוניות ואת ערך המינימום, ובדקו את הגבולות בקצות התחום.
+      הפכו את השבר: $\frac{n}{n+1}=\frac{1}{1+\frac1n}$, והשתמשו בהגדרת $e$.
     commonWrong:
       - value: 1
         feedback: >-
-          קל למצוא את השורש שליד $4.5$, אבל יש עוד אחד ב-$(0,1)$: כש-$x\to0^+$, $-\ln x\to\infty$, ולכן $g$ חיובית שם.
-          בודקים כל קטע מונוטוניות בנפרד.
-        misconception: MC-solutions-forget-negative-branch
-      - value: 0
+          הבסיס שואף ל-1 והמעריך לאינסוף: צורה לא מוגדרת, לא 1.
+        misconception: MC-one-power-infinity-is-one
+      - value: 2.718282
         feedback: >-
-          $\ln x\le x-1$ לא שולל פתרון של $\ln x=x-3$: המינימום של $x-3-\ln x$ הוא $-2<0$, ולכן הגרף חוצה את $0$.
+          זה $e$, הגבול של $\left(\frac{n+1}{n}\right)^n$. כאן השבר הפוך, ולכן הגבול $\frac1e$.
     hints:
-      - 'חזרו לשיעור 5.10: מספר הפתרונות של משוואה בעזרת חקירה, ולשיעור 4.3: משפט ערך הביניים.'
+      - 'חזרו לשיעור 2.7 (הגדרת $e$) ולשיעור 5.6 (גבולות עם חזקות).'
 
-  - id: Q-5-review-14
+  - id: Q-5-review-10
     type: twotier
-    objectives: [OBJ-5.10-1, OBJ-5.6-2]
+    objectives: [OBJ-5.4-1, OBJ-5.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f$ רציפה ב-$[0,1]$ ו-$f(x)>0$ לכל $x\in[0,1]$. האם קיים $c>0$ כך ש-$f(x)\ge c$ לכל $x\in[0,1]$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: נכון.
+      - text: 'לא, למשל $f(x)=x$'
+        feedback: >-
+          $f(x)=x$ אינה חיובית ב-0. על $(0,1]$ היא חיובית בלי חסם מלרע חיובי, אבל $(0,1]$ אינו קטע סגור.
+    reasons:
+      - text: '$f$ מקבלת מינימום בנקודה $x_1$ (ויירשטראס), ו-$c=f(x_1)>0$'
+        correct: true
+        feedback: >-
+          בדיוק. המינימום הוא אחד מהערכים של $f$, ולכן חיובי.
+      - text: האינפימום של קבוצת מספרים חיוביים תמיד חיובי
+        feedback: >-
+          לא נכון: $\inf\{\frac1n\}=0$. בלי ויירשטראס האינפימום יכול להיות 0, כמו אצל $x$ על $(0,1]$.
+        misconception: MC-positive-function-inf-positive
+      - text: '$f$ חסומה, ולכן חסומה מלרע במספר חיובי'
+        feedback: >-
+          חסומה פירושו שיש חסם מלרע כלשהו, אולי 0 או שלילי. כדי לקבל חסם **חיובי** צריך שהאינפימום יתקבל.
+        misconception: MC-positive-function-inf-positive
+    hints:
+      - 'חזרו לשיעור 5.4: משפט ויירשטראס השני, ומה משתבש בקטע שאינו סגור.'
+
+  - id: Q-5-review-11
+    type: rank
+    objectives: [OBJ-5.3-2, OBJ-5.1-2]
+    level: exam
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    prompt: >-
+      הטענה: אם $f$ רציפה ב-$[0,2]$ ו-$f(0)=f(2)$, יש $x\in[0,1]$ עם $f(x)=f(x+1)$. סדרו את שלבי ההוכחה.
+    items:
+      - id: s1
+        label: 'נגדיר $g(x)=f(x+1)-f(x)$ על $[0,1]$; היא רציפה, כהפרש של רציפות (ו-$f(x+1)$ רציפה כהרכבה).'
+      - id: s2
+        label: '$g(0)+g(1)=\big(f(1)-f(0)\big)+\big(f(2)-f(1)\big)=f(2)-f(0)=0$.'
+      - id: s3
+        label: 'אם $g(0)=0$, אז $x=0$ מתאים. אחרת $g(1)=-g(0)$, ולשני הערכים סימנים הפוכים.'
+      - id: s4
+        label: 'לפי משפט ערך הביניים יש $c\in(0,1)$ עם $g(c)=0$, כלומר $f(c)=f(c+1)$.'
+    order: [s1, s2, s3, s4]
+    correctFeedback: >-
+      נכון. הדפוס חוזר בהרבה שאלות מבחן: מגדירים פונקציית עזר שהשורש שלה הוא מה שמחפשים, ומוצאים שני ערכים
+      שלה בסימנים הפוכים.
+    wrongFeedback: >-
+      התחילו מפונקציית העזר שהשורש שלה הוא $f(x)=f(x+1)$, ואז חשבו את הסכום של ערכיה בקצוות.
+    hints:
+      - 'חזרו לשיעור 5.3: נקודת שבת ופונקציית עזר. ולשיעור 5.1: רציפות של הרכבה.'
+
+  - id: Q-5-review-12
+    type: multi
+    objectives: [OBJ-5.5-1, OBJ-5.2-1]
     qualitative: true
     level: exam
     prompt: >-
-      $f$ גזירה ב-$(0,\infty)$ ו-$\lim_{x\to\infty}f'(x)=1$. האם בהכרח יש לגרף של $f$ אסימפטוטה משופעת $y=x+b$ כש-$x\to\infty$?
+      $f$ עולה (במובן החלש) בקטע $[0,1]$. אילו מהמצבים הבאים **אפשריים**? סמנו את כולם.
     choices:
-      - text: לא
+      - text: $f$ קופצת בנקודה $\frac12$
         correct: true
-        feedback: >-
-          נכון. $f(x)=x+\ln x$ מקיימת $f'(x)=1+\frac1x\to1$, אבל $f(x)-x=\ln x\to\infty$: אין $b$.
-      - text: כן
-        feedback: >-
-          $f(x)=x+\ln x$ היא דוגמה נגדית: השיפוע שואף ל-$1$, אבל הגרף מתרחק מכל ישר $y=x+b$.
-        misconception: MC-asymptote-from-derivative-limit
-    reasons:
-      - text: 'מהנתון נובע $\frac{f(x)}{x}\to1$, אבל הגבול $\lim\bigl(f(x)-x\bigr)$ יכול לא להתקיים, כמו ב-$x+\ln x$'
+        feedback: נכון, למשל $f=0$ ב-$[0,\frac12)$ ו-$f=1$ ב-$[\frac12,1]$.
+      - text: $f$ אינה רציפה גם ב-$\frac13$ וגם ב-$\frac12$
         correct: true
+        feedback: 'נכון: פונקציית מדרגות עם שתי מדרגות, ב-$\frac13$ וב-$\frac12$.'
+      - text: $f$ רציפה והתמונה שלה $\{3\}$
+        correct: true
+        feedback: 'נכון: הפונקציה הקבועה 3 עולה במובן החלש.'
+      - text: ל-$f$ יש אי-רציפות סליקה ב-$\frac12$
         feedback: >-
-          בדיוק. השיפוע מתייצב, ובכל זאת הגרף יכול "לזחול" למעלה בלי סוף. אסימפטוטה צריכה את שני הגבולות, של $m$ ושל $b$.
-      - text: 'אם השיפוע של הגרף שואף ל-$1$, הגרף מתקרב לישר בשיפוע $1$'
+          אצל פונקציה עולה $f(\frac12^-)\le f(\frac12)\le f(\frac12^+)$. אם שני הגבולות שווים, הערך שווה להם,
+          ו-$f$ רציפה שם.
+        misconception: MC-monotone-any-discontinuity
+      - text: ל-$f$ יש אי-רציפות מסוג שני ב-$\frac12$
         feedback: >-
-          שיפוע ששואף ל-$1$ לא מבטיח ש-$f(x)-x$ מתכנס: ההפרש בין השיפוע ל-$1$ יכול להיות קטן מדי מכדי לשנות את $m$, וגדול
-          מספיק כדי ש-$f(x)-x$ יגדל בלי הגבלה.
-        misconception: MC-asymptote-from-derivative-limit
-      - text: 'לפי לגרנז'' $f(x)-f(1)=f''(c)(x-1)$ ו-$f''(c)\to1$, ולכן $f(x)-x$ מתכנס'
+          לפונקציה מונוטונית יש גבולות חד-צדדיים בכל נקודה (שיעור 4.6), ולכן אין לה אי-רציפות מסוג שני.
+        misconception: MC-monotone-any-discontinuity
+      - text: '$f([0,1])=[0,1]$ ו-$f$ אינה רציפה ב-$\frac12$'
         feedback: >-
-          $f(x)-x=f(1)+\bigl(f'(c)-1\bigr)(x-1)-1$, וזו מכפלה של גורם ששואף ל-$0$ בגורם ששואף לאינסוף: צורה לא מוגדרת. ב-$x+\ln x$ היא שואפת לאינסוף.
-        misconception: MC-asymptote-from-derivative-limit
+          פונקציה מונוטונית שהתמונה שלה קטע רציפה (שיעור 5.5): קפיצה הייתה משאירה חור בתמונה.
+        misconception: MC-interval-image-implies-continuous
     hints:
-      - 'חזרו לשיעור 5.10: איך מוצאים אסימפטוטה משופעת, $m$ ואחר כך $b$.'
+      - 'חזרו לשיעור 5.5 (פונקציה מונוטונית שהתמונה שלה קטע) ולשיעור 5.2 (סוגי אי-רציפות).'
 
-  - id: Q-5-review-15
-    type: mc
-    objectives: [OBJ-5.6-1, OBJ-5.7-2]
+  - id: Q-5-review-13
+    type: twotier
+    objectives: [OBJ-5.3-2, OBJ-4.6-2]
+    qualitative: true
     level: exam
     prompt: >-
-      $f$ גזירה ב-$[0,2]$, $f(0)=0$, $f(1)=2$ ו-$f(2)=2$. איזה טיעון מוכיח שקיימת $c\in(0,2)$ עם $f'(c)=\frac32$?
+      $f$ רציפה ב-$\mathbb{R}$, $\lim_{x\to\infty}f(x)=\lim_{x\to-\infty}f(x)=\infty$, ו-$f(0)=-1$. האם למשוואה
+      $f(x)=0$ יש בהכרח לפחות שני פתרונות?
     choices:
-      - text: >-
-          לגרנז' ב-$[0,1]$ נותן $c_1$ עם $f'(c_1)=2$, ולגרנז' ב-$[1,2]$ נותן $c_2$ עם $f'(c_2)=0$; לפי דרבו $f'$ מקבלת את $\frac32$
-          בין $c_1$ ל-$c_2$
+      - text: כן
+        correct: true
+        feedback: נכון. אחד משמאל ל-0 ואחד מימינו.
+      - text: לא, משפט ערך הביניים נותן רק פתרון אחד
+        feedback: >-
+          המשפט נותן פתרון אחד **בכל קטע** שבקצותיו יש החלפת סימן. כאן יש שני קטעים זרים כאלה.
+        misconception: MC-ivt-unique-root
+    reasons:
+      - text: 'יש $R>0$ עם $f(R)>0$ ו-$f(-R)>0$; ערך הביניים ב-$[-R,0]$ וב-$[0,R]$ נותן שורשים ב-$(-R,0)$ וב-$(0,R)$'
         correct: true
         feedback: >-
-          נכון. $\frac32$ נמצא בין $0$ ל-$2$, ודרבו לא דורש ש-$f'$ תהיה רציפה.
-      - text: >-
-          לגרנז' ב-$[0,2]$ נותן $c$ עם $f'(c)=1$; $f'$ רציפה, ולכן לפי ערך הביניים היא מקבלת גם את $\frac32$
+          בדיוק. הגבולות באינסוף נותנים את $R$ (עם "$M=1$" בהגדרת הגבול האינסופי), והקטעים הפתוחים זרים, כך
+          שהשורשים שונים.
+      - text: '$\mathbb{R}$ אינו קטע סגור, ולכן המשפט לא חל'
         feedback: >-
-          לא נתון ש-$f'$ רציפה, ונגזרת אינה בהכרח רציפה. וגם הערך $1$ לבדו לא נותן את $\frac32$: צריך ערך מעל $\frac32$ וערך מתחתיו.
-        misconception: MC-derivative-always-continuous
-      - text: 'רול ב-$[1,2]$'
+          המשפט חל על כל קטע סגור **בתוך** $\mathbb{R}$, וזה כל מה שצריך: בוחרים קטעים מתאימים.
+        misconception: MC-theorem-hypotheses-necessary
+      - text: יש בדיוק שני פתרונות
         feedback: >-
-          רול ב-$[1,2]$ (כי $f(1)=f(2)$) נותן רק נקודה שבה $f'=0$. כדי לקבל ערך אחר של $f'$ צריך את דרבו.
-        misconception: MC-darboux-confused-with-rolle
-      - text: >-
-          לגרנז' ב-$[0,1]$ וב-$[1,2]$ נותן $f'(c_1)=2$ ו-$f'(c_2)=0$, ולכן באמצע, ב-$\frac{c_1+c_2}{2}$, הנגזרת היא הממוצע $1$
-        feedback: >-
-          אין שום סיבה שהנגזרת בנקודת האמצע תהיה הממוצע של הערכים. מה שידוע הוא רק שהיא מקבלת כל ערך ביניים, במקום כלשהו.
-        misconception: MC-mvt-c-midpoint
+          "לפחות שניים" אינו "בדיוק שניים". $f(x)=\frac{(x^2-1)(x^2-4)(x^2-9)}{36}$ מקיימת את כל הנתונים
+          ($f(0)=-1$, ושואפת לאינסוף בשני הכיוונים), ויש לה שישה שורשים: $\pm1,\pm2,\pm3$.
+        misconception: MC-ivt-unique-root
     hints:
-      - 'חזרו לשיעור 5.6 (משפט לגרנז'') ולשיעור 5.7 (משפט דרבו).'
+      - 'חזרו לשיעור 5.3 (קיום פתרון) ולשיעור 4.6 (גבול באינסוף): מצאו נקודה משמאל ונקודה מימין שבהן $f$ חיובית.'
+
+  - id: Q-5-review-14
+    type: twotier
+    objectives: [OBJ-5.6-1, OBJ-5.3-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      האם למשוואה $e^x=3-x$ יש פתרון ממשי **יחיד**?
+    choices:
+      - text: כן
+        correct: true
+        feedback: נכון. (הפתרון בערך $0.7921$.)
+      - text: לא, יש יותר מאחד
+        feedback: >-
+          $g(x)=e^x+x-3$ עולה ממש, ולכן לא יכולה להתאפס פעמיים.
+    reasons:
+      - text: '$g(x)=e^x+x-3$ רציפה, $g(0)=-2<0<e-2=g(1)$ (קיום), ו-$g$ עולה ממש כסכום של שתי פונקציות עולות ממש (יחידות)'
+        correct: true
+        feedback: >-
+          בדיוק: קיום מערך הביניים, יחידות ממונוטוניות ממש. שני חלקים נפרדים, ושניהם נחוצים.
+      - text: משפט ערך הביניים נותן פתרון יחיד ב-$(0,1)$
+        feedback: >-
+          המשפט נותן רק קיום. היחידות כאן באה מכך ש-$e^x$ עולה ממש (שיעור 5.6).
+        misconception: MC-ivt-unique-root
+      - text: '$g$ רציפה, ולכן יש לה לכל היותר שורש אחד'
+        feedback: >-
+          רציפות לא מגבילה את מספר השורשים: $\sin x$ רציפה ויש לה אינסוף שורשים. המונוטוניות היא שנותנת יחידות.
+        misconception: MC-ivt-unique-root
+    hints:
+      - 'חזרו לשיעור 5.6 (המעריכית עולה ממש) ולשיעור 5.3 (קיום פתרון).'

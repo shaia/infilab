@@ -1,8 +1,8 @@
 /**
- * EpsDeltaBox: the shared live figure of lessons 3.3, 3.5 and 3.6. The graph of f near a point a (or far out, at
+ * EpsDeltaBox: the shared live figure of lessons 4.3, 4.5 and 4.6. The graph of f near a point a (or far out, at
  * ±∞), and per mode what the definition asks of it: the ε-band around L and the punctured δ-strip around a, whose
- * rectangle the graph must stay inside (3.3.2); the same for a squeeze of three functions (3.5.5), for one side
- * (3.6.1), for a ray x > K (3.6.4), or a level M the graph must pass (3.6.7). Graph points the definition checks
+ * rectangle the graph must stay inside (4.3.2); the same for a squeeze of three functions (4.5.5), for one side
+ * (4.6.1), for a ray x > K (4.6.4), or a level M the graph must pass (4.6.7). Graph points the definition checks
  * that fail are hollow rings (shape, not only colour).
  *
  * Every number comes from src/math/epsdelta.ts (via ./epsdelta/model.ts). "δ fits" is checked on a fine **sample**
@@ -11,7 +11,7 @@
  *
  * Use:   <Spread figure={EpsDeltaBox} figureProps={{ mode: 'limit', fn: 'sq3', fns: ['lin', 'sq3', 'hole'], eps: 0.1,
  *                                                     delta: 0.5, tasks: ['fit-delta', 'largest-delta'] }}>
- *        <Step fig="fig-3-3a" set={{ fn: 'sq3', eps: 0.1, delta: 0.0166 }}>
+ *        <Step fig="fig-4-3a" set={{ fn: 'sq3', eps: 0.1, delta: 0.0166 }}>
  *
  * ---------------------------------------------------------------------------------------------------------------
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)

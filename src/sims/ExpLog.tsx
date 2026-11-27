@@ -1,20 +1,20 @@
 /**
- * ExpLog: lesson 4.6's figure, the exponential and the logarithm, in three modes.
- *   build   aˣ as a supremum (definition 1.7.11, lemma 4.6.1): the rational powers a^{p/q} with q ≤ Q drawn as points
+ * ExpLog: lesson 5.6's figure, the exponential and the logarithm, in three modes.
+ *   build   aˣ as a supremum (definition 1.7.11, lemma 5.6.1): the rational powers a^{p/q} with q ≤ Q drawn as points
  *           over p/q; those with p/q ≤ x filled (they belong to the set whose sup is aˣ), those with p/q > x hollow
  *           (each is an upper bound). The horizontal line at aˣ is the sup. The student picks one rational power
  *           below x (a square) and reads how far it is from aˣ.
- *   mirror  the graph of aˣ (--curve) and of log_a (--curve-2), its reflection in y = x (definition 4.6.4,
- *           4.5.5): a point P = (t, aᵗ) and its mirror image P′ = (aᵗ, t); the readout says log_a(aᵗ) = t. With
+ *   mirror  the graph of aˣ (--curve) and of log_a (--curve-2), its reflection in y = x (definition 5.6.4,
+ *           5.5.5): a point P = (t, aᵗ) and its mirror image P′ = (aᵗ, t); the readout says log_a(aᵗ) = t. With
  *           a = 1 the "mirror image" is the vertical line x = 1, which is not a graph: 1ˣ has no inverse.
- *   limit   the 1^∞ sequence (1 + a/n)^{bn} for n = 1…N against the line e^{ab} (4.6.8 (א), 4.6.9): the base tends
+ *   limit   the 1^∞ sequence (1 + a/n)^{bn} for n = 1…N against the line e^{ab} (5.6.8 (א), 5.6.9): the base tends
  *           to 1, the exponent to ±∞, and the limit depends on a·b only.
  * Mathematics: src/math/explog.ts (rational powers from roots, no exp; the curves and e^{ab} use Math.pow/exp only to
  * draw). Every point is a finite window: evidence, never the sup or the limit itself. The caption says so.
  *
  * Use:   <Spread figure={ExpLog} figureProps={{ mode: 'build', modes: ['build', 'mirror'], base: '2', x: 'sqrt2',
  *                                               Q: 5, tasks: ['sup-approach', 'mirror-log'] }}>
- *        <Step fig="fig-4-6a" set={{ mode: 'mirror', base: '2', t: 1 }}>
+ *        <Step fig="fig-5-6a" set={{ mode: 'mirror', base: '2', t: 1 }}>
  *
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)
  *   mode    'build' (default) | 'mirror' | 'limit'.     modes: the modes offered as chips (none or one: no chips).

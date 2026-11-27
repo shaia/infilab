@@ -1,20 +1,9 @@
-# Terms first defined in lesson 7.4 (the condensation test and the p-series).
-- id: condensation-test
-  term: מבחן העיבוי
-  en: Cauchy condensation test
-  symbol: '\sum_{k=0}^{\infty}2^k a_{2^k}'
+# Terms first defined in lesson 7.4.
+- id: lagrange-remainder
+  term: שארית לגרנז'
+  en: Lagrange form of the remainder
+  symbol: 'R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}'
   definition: >-
-    מבחן העיבוי של קושי: אם $a_n\ge0$ ו-$(a_n)$ יורדת, אז $\sum_{n=1}^{\infty}a_n$ מתכנס אם ורק אם הטור המעובה
-    $\sum_{k=0}^{\infty}2^k a_{2^k}$ מתכנס. כל איבר $a_{2^k}$ מייצג בלוק של $2^k$ איברים.
-  reject: []
-  lesson: '7.4'
-
-- id: p-series
-  term: הטור של p
-  en: p-series
-  symbol: '\sum_{n=1}^{\infty}\frac{1}{n^p}'
-  definition: >-
-    הטור $\sum_{n=1}^{\infty}\frac{1}{n^p}$ עם $p$ ממשי קבוע. הוא מתכנס אם ורק אם $p>1$: לפי מבחן העיבוי הוא מתכנס
-    יחד עם הטור ההנדסי $\sum\left(2^{1-p}\right)^k$. משמש כטור השוואה.
-  reject: []
+    אם $f$ גזירה $n+1$ פעמים בקטע פתוח שמכיל את הקטע הסגור שבין $a$ ל-$x$, אז $f(x) = T_n(x) + R_n(x)$, כאשר
+    $R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$ עבור נקודה $c$ ממש בין $a$ ל-$x$, שתלויה ב-$x$ (משפט 7.4.1).
   lesson: '7.4'

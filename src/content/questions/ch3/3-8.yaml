@@ -1,0 +1,350 @@
+# Lesson 3.8 — absolute and conditional convergence; the Dirichlet and Abel tests.
+# Objectives (src/course.ts):
+#   OBJ-3.8-1  absolutely convergent implies convergent; classify: absolutely, conditionally, divergent
+#   OBJ-3.8-2  Abel's summation by parts; deduce the Dirichlet and Abel tests
+#   OBJ-3.8-3  apply Dirichlet to series such as sin n / n
+# sin and cos are used as school functions: |sin x| <= 1 and the product-to-sum identities
+# 2 sin(1/2) sin k = cos(k-1/2) - cos(k+1/2), 2 sin(1/2) cos k = sin(k+1/2) - sin(k-1/2).
+# Keys recomputed in screens/tools/recompute-ch3.py.
+chapter: 3
+questions:
+  - id: Q-3.8-abs-implies
+    type: twotier
+    objectives: [OBJ-3.8-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: אם $\sum|a_n|$ מתכנס, אז $\sum a_n$ מתכנס.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון: התכנסות בהחלט גוררת התכנסות.
+      - text: לא נכון
+        feedback: >-
+          זה משפט: הסכומים של קטעים של $\sum a_n$ קטנים בערכם המוחלט מהסכומים של אותם קטעים ב-$\sum|a_n|$, וקריטריון
+          קושי עובר מהשני לראשון.
+        misconception: MC-c3-convergent-implies-absolute
+    reasons:
+      - text: '$\left|a_{n+1}+\dots+a_m\right|\le|a_{n+1}|+\dots+|a_m|$ (אי-שוויון המשולש), ולכן תנאי קושי של $\sum|a_n|$ גורר את זה של $\sum a_n$'
+        correct: true
+        feedback: >-
+          בדיוק. הוכחה אחרת: $0\le a_n+|a_n|\le2|a_n|$, ולכן $\sum(a_n+|a_n|)$ מתכנס לפי מבחן ההשוואה, ו-$a_n=(a_n+|a_n|)-|a_n|$.
+      - text: '$a_n\le|a_n|$, ולפי מבחן ההשוואה $\sum a_n$ מתכנס'
+        feedback: >-
+          מבחן ההשוואה דורש $0\le a_n$. עם $a_n=-\frac1n$ מתקיים $a_n\le\frac1{n^2}$ והטור מתבדר: חסם מלעיל לבדו לא
+          מספיק. צריך לשלוט גם מלמטה, וזה מה שעושה אי-שוויון המשולש.
+        misconception: MC-c3-comparison-needs-positive
+
+  - id: Q-3.8-converse
+    type: twotier
+    objectives: [OBJ-3.8-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: אם $\sum|a_n|$ מתבדר, אז $\sum a_n$ מתבדר.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. זה אותו דבר כמו "מתכנס גורר מתכנס בהחלט", וזה לא נכון.
+      - text: נכון
+        feedback: >-
+          $\sum\frac{(-1)^{n+1}}{n}$ מתכנס לפי לייבניץ, ו-$\sum\frac1n$ מתבדר.
+        misconception: MC-c3-convergent-implies-absolute
+    reasons:
+      - text: '$a_n=\frac{(-1)^{n+1}}{n}$: הטור מתכנס (לייבניץ) והטור של הערכים המוחלטים הוא הטור ההרמוני'
+        correct: true
+        feedback: >-
+          בדיוק. טור כזה מתכנס **בתנאי**.
+      - text: 'הסכום של $|a_n|$ גדול מהסכום של $a_n$, ולכן אם הראשון אינסופי גם השני'
+        feedback: >-
+          $\sum a_n$ יכול להיות קטן בהרבה בגלל הצמצומים בין חיוביים לשליליים: $\sum\frac{(-1)^{n+1}}{n}$ מתכנס.
+        misconception: MC-c3-convergent-implies-absolute
+
+  - id: Q-3.8-classify-p
+    type: mc
+    objectives: [OBJ-3.8-1]
+    level: basic
+    prompt: >-
+      לאילו $p>0$ הטור $\sum_{n=1}^{\infty}\frac{(-1)^n}{n^p}$ מתכנס בהחלט, ולאילו בתנאי?
+    choices:
+      - text: 'בהחלט כש-$p>1$; בתנאי כש-$0<p\le1$'
+        correct: true
+        feedback: >-
+          נכון. $\sum\frac1{n^p}$ מתכנס בדיוק כש-$p>1$ (שיעור 3.5), ולכל $p>0$ הסדרה $\frac1{n^p}$ יורדת לאפס ולכן הטור
+          מתכנס לפי לייבניץ.
+      - text: 'בהחלט לכל $p>0$'
+        feedback: >-
+          $\sum\left|\frac{(-1)^n}{n^p}\right|=\sum\frac1{n^p}$, ול-$p\le1$ הוא מתבדר.
+        misconception: MC-c3-convergent-implies-absolute
+      - text: 'בהחלט כש-$p>1$; מתבדר כש-$0<p\le1$'
+        feedback: >-
+          כשהטור של הערכים המוחלטים מתבדר, הטור עצמו עדיין יכול להתכנס: לייבניץ.
+        misconception: MC-c3-convergent-implies-absolute
+
+  - id: Q-3.8-dirichlet-statement
+    type: mc
+    objectives: [OBJ-3.8-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מהן ההנחות של מבחן דיריכלה, שמבטיח ש-$\sum a_nb_n$ מתכנס?
+    choices:
+      - text: 'הסכומים החלקיים של $\sum a_n$ חסומים, ו-$(b_n)$ מונוטונית ושואפת ל-$0$'
+        correct: true
+        feedback: >-
+          נכון. לייבניץ הוא המקרה $a_n=(-1)^{n+1}$, שהסכומים החלקיים שלו $1,0,1,0,\dots$.
+      - text: '$\sum a_n$ מתכנס, ו-$b_n\to0$'
+        feedback: >-
+          בלי מונוטוניות זה נכשל: $a_n=b_n=\frac{(-1)^n}{\sqrt n}$ נותן $\sum a_nb_n=\sum\frac1n$.
+        misconception: MC-c3-dirichlet-hypotheses
+      - text: '$(a_n)$ חסומה, ו-$(b_n)$ מונוטונית ושואפת ל-$0$'
+        feedback: >-
+          צריך שהסכומים **החלקיים** יהיו חסומים, לא האיברים: $a_n=1$, $b_n=\frac1n$ נותן את הטור ההרמוני.
+        misconception: MC-c3-dirichlet-hypotheses
+
+  - id: Q-3.8-classify-log
+    type: mc
+    objectives: [OBJ-3.8-1]
+    level: mid
+    prompt: >-
+      סווגו את $\sum_{n=2}^{\infty}\frac{(-1)^n}{n\ln n}$.
+    choices:
+      - text: מתכנס בתנאי
+        correct: true
+        feedback: >-
+          נכון. $\frac{1}{n\ln n}$ יורדת לאפס, ולכן הטור מתכנס לפי לייבניץ; $\sum\frac1{n\ln n}$ מתבדר לפי מבחן העיבוי
+          (שיעור 3.5).
+      - text: מתכנס בהחלט
+        feedback: >-
+          הטור המעובה של $\sum\frac1{n\ln n}$ הוא $\sum\frac1{k\ln2}$: הערכים המוחלטים לא סכימים.
+        misconception: MC-c3-faster-than-harmonic
+      - text: מתבדר
+        feedback: >-
+          זה שהטור לא מתכנס בהחלט לא אומר שהוא מתבדר: לייבניץ חל.
+        misconception: MC-c3-convergent-implies-absolute
+
+  - id: Q-3.8-parts
+    type: mc
+    objectives: [OBJ-3.8-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $\sum a_n$ מתכנס בתנאי. נסמן $a_n^+=\max(a_n,0)$ ו-$a_n^-=\max(-a_n,0)$. מה נכון?
+    choices:
+      - text: 'שני הטורים $\sum a_n^+$ ו-$\sum a_n^-$ מתבדרים'
+        correct: true
+        feedback: >-
+          נכון. $a_n^+=\frac{|a_n|+a_n}{2}$ ו-$a_n^-=\frac{|a_n|-a_n}{2}$. אילו $\sum a_n^+$ התכנס, גם
+          $\sum a_n^-=\sum a_n^+-\sum a_n$ היה מתכנס, ואז $\sum|a_n|=\sum a_n^++\sum a_n^-$ היה מתכנס.
+      - text: 'שניהם מתכנסים, כי $a_n^+,a_n^-\le|a_n|$ ו-$\sum a_n$ מתכנס'
+        feedback: >-
+          החסם הוא ב-$|a_n|$, ו-$\sum|a_n|$ דווקא **מתבדר**. ההשוואה לטור מתכנס היא ל-$\sum a_n$, שאינו טור חיובי.
+        misconception: MC-c3-comparison-needs-positive
+      - text: 'אחד מהם מתכנס והשני מתבדר'
+        feedback: >-
+          אם אחד מתכנס, הלינאריות נותנת שגם השני מתכנס ($a_n^+-a_n^-=a_n$), ואז $\sum|a_n|$ מתכנס.
+        misconception: MC-c3-sum-converges-parts-converge
+
+  - id: Q-3.8-classify-multi
+    type: multi
+    objectives: [OBJ-3.8-1]
+    level: mid
+    prompt: >-
+      אילו מהטורים הבאים מתכנסים **בתנאי**? סמנו את כולם.
+    choices:
+      - text: '$\sum_{n=1}^{\infty}\frac{(-1)^n}{\sqrt n}$'
+        correct: true
+        feedback: >-
+          נכון: לייבניץ, ו-$\sum\frac1{\sqrt n}$ מתבדר.
+      - text: '$\sum_{n=3}^{\infty}\frac{(-1)^n\ln n}{n}$'
+        correct: true
+        feedback: >-
+          נכון. $\frac{\ln n}{n}$ יורדת ל-$n\ge3$: $\frac{\ln(n+1)}{n+1}\le\frac{\ln n}{n}$ שקול ל-$\left(1+\frac1n\right)^n\le n$,
+          ו-$\left(1+\frac1n\right)^n<e<3$. היא שואפת ל-$0$ (שיעור 2.8). והערכים המוחלטים גדולים מ-$\frac1n$.
+      - text: '$\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}$'
+        feedback: >-
+          $\sum\frac1{n^2}$ מתכנס: זה מתכנס **בהחלט**, לא בתנאי.
+        misconception: MC-c3-convergent-implies-absolute
+      - text: '$\sum_{n=1}^{\infty}\frac{(-1)^nn}{n+1}$'
+        feedback: >-
+          $\frac{n}{n+1}\to1$: האיברים לא שואפים ל-$0$, והטור מתבדר.
+        misconception: MC-c3-alternating-converges
+      - text: '$\sum_{n=1}^{\infty}\frac{\sin n}{n^2}$'
+        feedback: >-
+          $\left|\frac{\sin n}{n^2}\right|\le\frac1{n^2}$: מתכנס **בהחלט**.
+        misconception: MC-c3-convergent-implies-absolute
+
+  - id: Q-3.8-dirichlet-proof
+    type: rank
+    objectives: [OBJ-3.8-2]
+    level: mid
+    prompt: >-
+      הוכחת מבחן דיריכלה: $|A_k|\le M$ לכל $k$, כאשר $A_k=a_1+\dots+a_k$, ו-$(b_n)$ יורדת ושואפת ל-$0$ (ולכן $b_n\ge0$).
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: abel
+        label: 'לפי נוסחת הסכימה בחלקים, לכל $m>n$: $\sum_{k=n+1}^{m}a_kb_k=A_mb_m-A_nb_{n+1}+\sum_{k=n+1}^{m-1}A_k(b_k-b_{k+1})$.'
+      - id: bound
+        label: 'כל $b_k-b_{k+1}\ge0$ ו-$|A_k|\le M$, ולכן הערך המוחלט לכל היותר $Mb_m+Mb_{n+1}+M\sum_{k=n+1}^{m-1}(b_k-b_{k+1})$.'
+      - id: tele
+        label: 'הסכום האחרון טלסקופי ושווה ל-$b_{n+1}-b_m$, ולכן הכול לכל היותר $2Mb_{n+1}$.'
+      - id: eps
+        label: 'יהי $\varepsilon>0$. כי $b_n\to0$, יש $N$ כך ש-$2Mb_{n+1}<\varepsilon$ לכל $n>N$.'
+      - id: cauchy
+        label: 'לכן $\left|\sum_{k=n+1}^{m}a_kb_k\right|<\varepsilon$ לכל $m>n>N$, ולפי קריטריון קושי לטורים הטור מתכנס.'
+    order: [abel, bound, tele, eps, cauchy]
+    correctFeedback: >-
+      נכון. המונוטוניות נכנסת בדיוק בצעד השני: בזכותה כל $b_k-b_{k+1}$ חיובי, והסכום שלהם מצטמצם.
+    wrongFeedback: >-
+      מתחילים מנוסחת אבל, חוסמים איבר-איבר, מצמצמים את הסכום הטלסקופי, ורק אז בוחרים $N$ לקושי.
+
+  - id: Q-3.8-abel-test
+    type: twotier
+    objectives: [OBJ-3.8-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $\sum a_n$ מתכנס ו-$(b_n)$ חסומה, אז $\sum a_nb_n$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. מבחן אבל דורש ש-$(b_n)$ תהיה **מונוטונית** וחסומה.
+      - text: נכון
+        feedback: >-
+          $a_n=\frac{(-1)^n}{n}$ ו-$b_n=(-1)^n$: $\sum a_n$ מתכנס, $b_n$ חסומה, ו-$\sum a_nb_n=\sum\frac1n$ מתבדר.
+        misconception: MC-c3-dirichlet-hypotheses
+    reasons:
+      - text: 'עם $a_n=\frac{(-1)^n}{n}$ ו-$b_n=(-1)^n$ מתקבל $\sum\frac1n$; הגורם החסום "מיישר" את הסימנים שמהם באה ההתכנסות'
+        correct: true
+        feedback: >-
+          בדיוק. מונוטוניות של $b_n$ מונעת את זה: היא לא יכולה להתחלף בסימן יחד עם $a_n$.
+      - text: 'אם $|b_n|\le M$ אז $|a_nb_n|\le M|a_n|$, ומבחן ההשוואה'
+        feedback: >-
+          זה עובד רק אם $\sum|a_n|$ מתכנס. כאן $\sum a_n$ מתכנס אולי רק בתנאי, ו-$\sum|a_n|$ יכול להתבדר.
+        misconception: MC-c3-convergent-implies-absolute
+
+  - id: Q-3.8-sin-bound
+    type: numeric
+    objectives: [OBJ-3.8-3]
+    level: mid
+    prompt: >-
+      מהזהות $2\sin\frac12\sin k=\cos\left(k-\frac12\right)-\cos\left(k+\frac12\right)$ מקבלים חסם $M$ כך
+      ש-$\left|\sum_{k=1}^{n}\sin k\right|\le M$ לכל $n$. מהו החסם $M$ שהזהות נותנת? תשובה מדויקת (אפשר לכתוב sin).
+    answer: 2.085829642933
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $M=\frac{1}{\sin\frac12}$. הסכום טלסקופי: $2\sin\frac12\sum_{k=1}^{n}\sin k=\cos\frac12-\cos\left(n+\frac12\right)$, וערכו
+      המוחלט לכל היותר $2$. מחלקים ב-$2\sin\frac12>0$.
+    wrongFeedback: >-
+      סכמו את הזהות על $k=1,\dots,n$: מה נשאר בטור הטלסקופי, ומה החסם על ההפרש של שני קוסינוסים?
+    commonWrong:
+      - value: 1.042914821467
+        feedback: >-
+          $\frac{1}{2\sin\frac12}$: חסמתם את ההפרש $\cos\frac12-\cos\left(n+\frac12\right)$ ב-$1$, אבל הפרש של שני ערכים
+          ב-$[-1,1]$ יכול להגיע ל-$2$.
+
+  - id: Q-3.8-sin-n-over-n
+    type: twotier
+    objectives: [OBJ-3.8-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: הטור $\sum_{n=1}^{\infty}\frac{\sin n}{n}$ מתכנס.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון, לפי מבחן דיריכלה.
+      - text: לא נכון
+        feedback: >-
+          $\left|\frac{\sin n}{n}\right|\le\frac1n$ הוא חסם בטור מתבדר, והוא לא אומר דבר. הסימנים של $\sin n$ מתחלפים
+          "בממוצע", ודיריכלה תופס את זה.
+        misconception: MC-c3-convergent-implies-absolute
+    reasons:
+      - text: 'הסכומים החלקיים של $\sum\sin n$ חסומים ב-$\frac{1}{\sin(1/2)}$, ו-$\frac1n$ יורדת לאפס: מבחן דיריכלה'
+        correct: true
+        feedback: >-
+          בדיוק. החסם בא מהזהות הטלסקופית $2\sin\frac12\sin k=\cos\left(k-\frac12\right)-\cos\left(k+\frac12\right)$.
+      - text: '$\left|\frac{\sin n}{n}\right|\le\frac1{n^2}$ ומבחן ההשוואה'
+        feedback: >-
+          $|\sin n|$ אינו קטן מ-$\frac1n$: $|\sin n|\ge\sin^2n$, וזה לרוב לא קטן. הטור לא מתכנס בהחלט.
+        misconception: MC-c3-comparison-wrong-direction
+      - text: 'לייבניץ: $\sin n$ מחליף סימן'
+        feedback: >-
+          $\sin n$ לא מחליף סימן בכל צעד: $\sin1,\sin2,\sin3>0$ ו-$\sin4<0$. לייבניץ לא חל; דיריכלה כן.
+        misconception: MC-c3-alternating-converges
+
+  - id: Q-3.8-dirichlet-apply
+    type: multi
+    objectives: [OBJ-3.8-3]
+    level: mid
+    prompt: >-
+      לאילו מהטורים הבאים מבחן דיריכלה מוכיח התכנסות? סמנו את כולם.
+    choices:
+      - text: '$\sum_{n=1}^{\infty}\frac{\cos n}{\sqrt n}$'
+        correct: true
+        feedback: >-
+          נכון. $2\sin\frac12\cos k=\sin\left(k+\frac12\right)-\sin\left(k-\frac12\right)$, ולכן הסכומים החלקיים של $\sum\cos n$
+          חסומים ב-$\frac1{\sin(1/2)}$; $\frac1{\sqrt n}$ יורדת לאפס.
+      - text: '$\sum_{n=1}^{\infty}\frac{1}{n}\sin\frac{n\pi}{2}$'
+        correct: true
+        feedback: >-
+          נכון. $\sin\frac{n\pi}2$ היא $1,0,-1,0,\dots$, והסכומים החלקיים $1,1,0,0,\dots$ חסומים.
+      - text: '$\sum_{n=2}^{\infty}\frac{\sin n}{\ln n}$'
+        correct: true
+        feedback: >-
+          נכון: אותם סכומים חלקיים חסומים של $\sum\sin n$, ו-$\frac1{\ln n}$ יורדת לאפס.
+      - text: '$\sum_{n=1}^{\infty}\frac{\sin^2n}{n}$'
+        feedback: >-
+          הסכומים החלקיים של $\sum\sin^2n$ אינם חסומים: $\sin^2n=\frac{1-\cos2n}{2}$, ו-$\sum\frac12$ גדל בלי חסם. הטור אכן
+          מתבדר: $\sum\frac{\cos2n}{2n}$ מתכנס (דיריכלה) ו-$\sum\frac1{2n}$ מתבדר.
+        misconception: MC-c3-dirichlet-hypotheses
+
+  - id: Q-3.8-abel-from-dirichlet
+    type: mc
+    objectives: [OBJ-3.8-2]
+    level: exam
+    prompt: >-
+      איך מסיקים את מבחן אבל ($\sum a_n$ מתכנס, $(b_n)$ מונוטונית וחסומה) ממבחן דיריכלה?
+    choices:
+      - text: '$b_n\to b$ (מונוטונית וחסומה), ו-$a_nb_n=a_n(b_n-b)+ba_n$: את המחובר הראשון מכריע דיריכלה, את השני הלינאריות'
+        correct: true
+        feedback: >-
+          נכון. $b_n-b$ מונוטונית ושואפת ל-$0$; הסכומים החלקיים של $\sum a_n$ חסומים כי הטור מתכנס; ו-$\sum ba_n$ מתכנס.
+      - text: 'מפעילים את דיריכלה ישירות עם $b_n$: הסכומים החלקיים של $\sum a_n$ חסומים'
+        feedback: >-
+          דיריכלה דורש $b_n\to0$, ופה $b_n$ שואפת לגבול $b$ שאולי אינו $0$. לכן מחסירים את $b$.
+        misconception: MC-c3-dirichlet-hypotheses
+      - text: 'מפעילים את דיריכלה עם התפקידים מוחלפים: $b_n$ חסומה ו-$a_n\to0$'
+        feedback: >-
+          דיריכלה דורש סכומים חלקיים חסומים לגורם אחד ומונוטוניות לשני. $(a_n)$ אינה בהכרח מונוטונית.
+        misconception: MC-c3-dirichlet-hypotheses
+
+  - id: Q-3.8-abs-sin
+    type: twotier
+    objectives: [OBJ-3.8-3, OBJ-3.8-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: $\sum_{n=1}^{\infty}\frac{|\sin n|}{n}$ מתכנס (כלומר $\sum\frac{\sin n}{n}$ מתכנס בהחלט).
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\sum\frac{\sin n}{n}$ מתכנס בתנאי בלבד.
+      - text: נכון
+        feedback: >-
+          $\frac{|\sin n|}{n}\ge\frac{\sin^2n}{n}=\frac1{2n}-\frac{\cos2n}{2n}$, וסכום הימין מתבדר.
+        misconception: MC-c3-convergent-implies-absolute
+    reasons:
+      - text: '$|\sin n|\ge\sin^2n=\frac{1-\cos2n}{2}$; $\sum\frac{\cos2n}{2n}$ מתכנס לפי דיריכלה ו-$\sum\frac1{2n}$ מתבדר, ולכן $\sum\frac{\sin^2n}{n}$ מתבדר, ואיתו $\sum\frac{|\sin n|}{n}$'
+        correct: true
+        feedback: >-
+          בדיוק: מתבדר פחות מתכנס מתבדר (שיעור 3.2), ומבחן ההשוואה לטור חיובי.
+      - text: 'דיריכלה עם $a_n=|\sin n|$ ו-$b_n=\frac1n$'
+        feedback: >-
+          הסכומים החלקיים של $\sum|\sin n|$ אינם חסומים: כל האיברים אי-שליליים ואינם שואפים ל-$0$. דיריכלה לא חל.
+        misconception: MC-c3-dirichlet-hypotheses

@@ -1,5 +1,5 @@
 /**
- * The bookkeeping behind SecantToTangent (lesson 5.1), filed by accuracy category: the closed forms of the difference
+ * The bookkeeping behind SecantToTangent (lesson 6.1), filed by accuracy category: the closed forms of the difference
  * quotient against the definition's formula, the limits the lesson proves against windows of quotients, the h ladder,
  * the task bookkeeping, and the numbers the lesson and its bank quote. Every number is computed here, never copied.
  */
@@ -112,7 +112,7 @@ describe('analytic limits: windows of quotients against the limits the lesson pr
     expect(quotientAt(p, 1e-6)).toBeGreaterThan(9999);
   });
 
-  it('sin at 0: sin h / h is within h²/6 of 1 on the table (the window looks like 1; 3.5.9 proves it)', () => {
+  it('sin at 0: sin h / h is within h²/6 of 1 on the table (the window looks like 1; 4.5.9 proves it)', () => {
     const p = PRESETS.sin0;
     let worst = 0;
     for (const row of quotientTable(p)) worst = Math.max(worst, Math.abs(row.right - 1) / (row.h * row.h));
@@ -162,19 +162,19 @@ describe('task bookkeeping', () => {
 });
 
 describe('the numbers the lesson and the bank quote', () => {
-  it('Q-5.1-quot: x³ at 1 with h = 0.1 gives 3.31; f(1.1) − f(1) = 0.331', () => {
+  it('Q-6.1-quot: x³ at 1 with h = 0.1 gives 3.31; f(1.1) − f(1) = 0.331', () => {
     expect(relativeError(quotientAt(PRESETS.x3, 0.1), 3.31)).toBeLessThan(1e-12);
     expect(relativeError(PRESETS.x3.f(1.1) - 1, 0.331)).toBeLessThan(1e-12);
   });
 
-  it('Q-5.1-tangent: the tangent to x² at 3 is y = 6x − 9; Q-5.1-sqrt: (√x)′(4) = 1/4, tangent y = x/4 + 1', () => {
+  it('Q-6.1-tangent: the tangent to x² at 3 is y = 6x − 9; Q-6.1-sqrt: (√x)′(4) = 1/4, tangent y = x/4 + 1', () => {
     expect(tangentAt(PRESETS.sq, 0)).toBe(-9);
     expect(tangentAt(PRESETS.sq, 1) - tangentAt(PRESETS.sq, 0)).toBe(6);
     expect(tangentAt(PRESETS.sqrt4, 0)).toBe(1);
     expect(tangentAt(PRESETS.sqrt4, -4)).toBe(0);
   });
 
-  it('Q-5.1-approx: 2 + 3·0.01 = 2.03', () => {
+  it('Q-6.1-approx: 2 + 3·0.01 = 2.03', () => {
     expect(relativeError(2 + 3 * (1.01 - 1), 2.03)).toBeLessThan(1e-12);
   });
 

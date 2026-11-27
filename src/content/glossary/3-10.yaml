@@ -1,0 +1,19 @@
+# Terms first defined in lesson 3.10 (the Cauchy product).
+- id: cauchy-product
+  term: מכפלת קושי
+  en: Cauchy product
+  symbol: 'c_n=\sum_{k=0}^{n}a_kb_{n-k}'
+  definition: >-
+    מכפלת קושי של $\sum_{n=0}^{\infty}a_n$ ו-$\sum_{n=0}^{\infty}b_n$ היא הטור $\sum_{n=0}^{\infty}c_n$ עם
+    $c_n=\sum_{k=0}^{n}a_kb_{n-k}$: כל המכפלות $a_kb_j$ עם $k+j=n$.
+  reject: []
+  lesson: '3.10'
+
+- id: mertens-theorem
+  term: משפט מרטנס
+  en: Mertens' theorem
+  definition: >-
+    אם $\sum a_n=A$ מתכנס בהחלט ו-$\sum b_n=B$ מתכנס, אז מכפלת קושי שלהם מתכנסת ל-$AB$. בלי התכנסות בהחלט של אחד
+    הטורים המכפלה יכולה להתבדר.
+  reject: []
+  lesson: '3.10'

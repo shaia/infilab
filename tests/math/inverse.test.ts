@@ -1,4 +1,4 @@
-/** The inverse of a strictly monotone function behind lesson 4.5's figure (InverseMirror), filed by accuracy category. */
+/** The inverse of a strictly monotone function behind lesson 5.5's figure (InverseMirror), filed by accuracy category. */
 
 import { describe, expect, it } from 'vitest';
 import { relativeError } from '~/math/analysis';
@@ -41,7 +41,7 @@ describe('exact identities (the values the lesson computes by hand)', () => {
     expect(inverseJumps(PRESETS.jump)).toEqual([]);
     expect(inverseJumps(PRESETS.cubic)).toEqual([]);
   });
-  it('the images of the one-piece presets are the intervals the lesson proves (4.3.4א, 4.5.6)', () => {
+  it('the images of the one-piece presets are the intervals the lesson proves (5.3.4א, 5.5.6)', () => {
     expect(image(PRESETS.sin)).toEqual([{ lo: -1, hi: 1, loClosed: true, hiClosed: true }]);
     expect(image(PRESETS.square)).toEqual([{ lo: 0, hi: 4, loClosed: true, hiClosed: true }]);
     expect(image(PRESETS.tan)).toEqual([{ lo: -Infinity, hi: Infinity, loClosed: false, hiClosed: false }]);

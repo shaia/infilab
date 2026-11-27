@@ -1,7 +1,7 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        lesson 3.4's probe of Heine's definition. A function f near a point a (sin(1/x), x·sin(1/x),
+ * System:        lesson 4.4's probe of Heine's definition. A function f near a point a (sin(1/x), x·sin(1/x),
  *                sin(π/x), Heaviside's H, the spike "0 off 0 and 1 at 0", x·D(x) at 0 and at 1) and sequences
  *                xₙ given by formulas (1/n, 1/(nπ), 2/(4n + 1), …, and the family a + c/n, a − c/n, a + c/n²
  *                with c = k/10, k = 1, …, 30). For each pair (f, xₙ): the points xₙ, the values f(xₙ), whether
@@ -10,7 +10,7 @@
  * Dynamics:      none: n = 1, …, K is a finite window of each sequence.
  * Boundary:      a window of K terms is **evidence**, never a proof: neither of xₙ → a nor of the behaviour of
  *                f(xₙ). The figure's verdicts come from `imageLimit`, which is analytic (each value is proved in
- *                lesson 3.4 or follows from the 3.2 list of trig facts), never from the window. Where no
+ *                lesson 4.4 or follows from the 4.2 list of trig facts), never from the window. Where no
  *                argument at the course's level is recorded, the verdict is 'open' and the figure says so.
  * Ignored:       exact arithmetic. f(xₙ) is a double: sin(nπ) evaluates to about 1e-16·n, not 0. Rationality
  *                is not decidable on doubles, so D(xₙ) is taken from how the sequence is built (`kind`): a + c/n
@@ -116,7 +116,7 @@ export interface HeineFn {
   value: (x: number, kind: SeqKind) => number;
   /** f(a), or null when a is outside the domain */
   fa: number | null;
-  /** lim_{x→a} f(x), or null when it does not exist (proved in lesson 3.4) */
+  /** lim_{x→a} f(x), or null when it does not exist (proved in lesson 4.4) */
   limit: number | null;
   /** the drawn window */
   x: [number, number];
@@ -249,7 +249,7 @@ const divides10 = (k: number) => 10 % k === 0;
 /**
  * The limit of f(xₙ), from the argument the lesson gives (never from the window).
  *   sin(1/x):  1/(nπ), 1/(2nπ) → sin(nπ) = 0; 1/(π/2 + 2nπ) → 1; 1/(3π/2 + 2nπ) → −1; 2/(nπ) → sin(nπ/2) =
- *              1, 0, −1, 0, …: none; 1 + 1/n (not → 0): open (its limit sin 1 needs lesson 3.5, and the sequence is
+ *              1, 0, −1, 0, …: none; 1 + 1/n (not → 0): open (its limit sin 1 needs lesson 4.5, and the sequence is
  *              irrelevant to the limit at 0 anyway); c/n → sin(n/c): open (no argument at this level).
  *   x·sin(1/x): every admissible sequence → 0 (|f(xₙ)| ≤ |xₙ| → 0, 2.5.4).
  *   sin(π/x):  ±1/n → sin(±nπ) = 0; 2/(4n + 1) → 1; 2/(4n + 3) → −1; c/n, c/n² with c = k/10 → sin(10nπ/k),
@@ -305,12 +305,12 @@ export const differ = (p: ImageLimit, q: ImageLimit) => p.kind === 'limit' && q.
 
 export type Verdict =
   | { kind: 'inadmissible'; slot: 'A' | 'B'; why: 'not-to-a' | 'hits-a' }
-  | { kind: 'two-limits' } // 3.4.3 (א): no limit
-  | { kind: 'divergent'; slot: 'A' | 'B' } // 3.4.3 (ב): no limit
+  | { kind: 'two-limits' } // 4.4.3 (א): no limit
+  | { kind: 'divergent'; slot: 'A' | 'B' } // 4.4.3 (ב): no limit
   | { kind: 'agree' } // the same limit: no conclusion
   | { kind: 'open' };
 
-/** What the chosen sequences prove about lim_{x→a} f(x), by corollary 3.4.3. */
+/** What the chosen sequences prove about lim_{x→a} f(x), by corollary 4.4.3. */
 export function verdict(fn: FnId, seqA: SeqId, seqB: SeqId | null, k: number): Verdict {
   const slots: ['A' | 'B', SeqId][] = seqB ? [['A', seqA], ['B', seqB]] : [['A', seqA]];
   for (const [slot, s] of slots) {

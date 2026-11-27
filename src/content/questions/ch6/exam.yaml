@@ -1,440 +1,385 @@
 # Chapter 6 — exam questions in the style of an 80131 final (original questions, not from a real exam).
-# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# Each is worth 25 points: a mean-value-theorem inequality, a full function analysis, a Rolle/Darboux theory question.
 chapter: 6
 questions:
   - id: Q-6-exam-1
     type: exam
-    title: רציפות במידה שווה ומשפט קנטור
+    title: משפט הערך הממוצע ואי-שוויונות
     prompt: >-
-      לכל $\alpha\ge0$ נגדיר בקטע $(0,1]$ את הפונקציה $f_\alpha(x) = x^\alpha\sin\frac1x$.
+      בשאלה זו $a,b$ הם מספרים ממשיים עם $0<a<b$.
     parts:
       - label: א
         points: 10
         type: open
-        objectives: [OBJ-6.2-3, OBJ-6.2-2]
+        objectives: [OBJ-6.6-2, OBJ-6.6-1]
         prompt: >-
-          הוכיחו שלכל $\alpha>0$ הפונקציה $f_\alpha$ רציפה במידה שווה בקטע $(0,1]$.
+          הוכיחו:
+          $$\frac{b-a}{b}<\ln\frac{b}{a}<\frac{b-a}{a}.$$
         solution:
           - kind: given
-            text: '$\alpha>0$ ו-$f_\alpha(x) = x^\alpha\sin\frac1x$ לכל $x\in(0,1]$.'
+            text: '$0<a<b$.'
           - kind: goal
-            text: '$f_\alpha$ רציפה במידה שווה ב-$(0,1]$.'
+            text: 'להוכיח $\frac{b-a}{b}<\ln b-\ln a<\frac{b-a}{a}$.'
           - kind: idea
             text: >-
-              הקטע אינו סגור, ולכן קנטור לא חל ישירות. נאריך את $f_\alpha$ לפונקציה רציפה בקטע הסגור $[0,1]$,
-              נשתמש בקנטור, ונחזור לקטע המקורי.
-          - kind: definition
-            text: 'נגדיר $g(x) = f_\alpha(x)$ לכל $x\in(0,1]$, ו-$g(0) = 0$.'
-          - kind: step
-            text: >-
-              $g$ רציפה בכל נקודה של $(0,1]$: על $(0,1]$ היא מכפלה של $x^\alpha$ (רציפה ל-$x>0$, טענה 4.6.6 (ב))
-              ושל ההרכבה של $\sin$ עם $\frac1x$ (רציפות, שיעור 4.1); ולכל $x_0\in(0,1]$ הצמצום ל-$(0,1]$ מספיק
-              (טענה 4.1.1א (ב), עם $r = x_0$).
-          - kind: step
-            text: >-
-              $g$ רציפה מימין ב-$0$: $|g(x)-g(0)| = x^\alpha\left|\sin\frac1x\right| \le x^\alpha \to 0$ כש-$x\to0^+$,
-              כי $\alpha>0$ (טענה 4.6.6 (ד)). לפי כלל הסנדוויץ' $g(x)\to0 = g(0)$.
+              $\ln\frac ba=\ln b-\ln a$ הוא הפרש של ערכי $\ln$ בקצות הקטע $[a,b]$, ומשפט לגרנז' הופך הפרש כזה לנגזרת כפול אורך
+              הקטע.
           - kind: theorem
             text: >-
-              $g$ רציפה בקטע הסגור והחסום $[0,1]$, ולכן לפי משפט קנטור היא רציפה בו במידה שווה.
+              $\ln$ רציפה ב-$[a,b]$ וגזירה ב-$(a,b)$, עם $(\ln x)'=\frac1x$. לפי משפט לגרנז' קיימת $c\in(a,b)$ כך ש-
+              $\ln b-\ln a=\frac{1}{c}(b-a)$.
           - kind: step
             text: >-
-              יהי $\varepsilon>0$ ויהי $\delta$ המתאים ל-$g$ ב-$[0,1]$. לכל $x,y\in(0,1]$ עם $|x-y|<\delta$:
-              $|f_\alpha(x)-f_\alpha(y)| = |g(x)-g(y)|<\varepsilon$. אותו $\delta$ מתאים ל-$f_\alpha$.
-          - kind: result
-            text: 'לכל $\alpha>0$ הפונקציה $f_\alpha$ רציפה במידה שווה ב-$(0,1]$.'
-        rubric:
-          - text: מאריכים את הפונקציה לנקודה 0 ומסבירים שזה נעשה כדי לקבל קטע סגור
-            weight: 2
-          - text: מוכיחים רציפות ב-0 בעזרת החסם על ערכה המוחלט ו-α חיובי
-            weight: 3
-          - text: מצטטים את משפט קנטור עם שתי ההנחות שלו (קטע סגור וחסום, רציפות בכולו)
-            weight: 3
-          - text: מסבירים למה אותה דלתא עובדת גם בקטע (0,1]
-            weight: 2
-
-      - label: ב
-        points: 9
-        type: open
-        objectives: [OBJ-6.2-2, OBJ-6.2-1]
-        prompt: >-
-          הוכיחו ש-$f_0(x) = \sin\frac1x$ **אינה** רציפה במידה שווה בקטע $(0,1]$.
-        solution:
-          - kind: goal
-            text: >-
-              השלילה של ההגדרה: קיים $\varepsilon_0>0$ כך שלכל $\delta>0$ יש $x,y\in(0,1]$ עם $|x-y|<\delta$
-              ו-$|f_0(x)-f_0(y)|\ge\varepsilon_0$.
-          - kind: idea
-            text: >-
-              ליד $0$ הפונקציה מגיעה לערך $1$ ולערך $0$ בנקודות קרובות כרצוננו. נבנה שתי סדרות של נקודות כאלה.
-          - kind: definition
-            text: >-
-              לכל $n\in\mathbb{N}$: $x_n = \frac{1}{2\pi n+\frac\pi2}$ ו-$y_n = \frac{1}{2\pi n}$. שתיהן בקטע $(0,1]$,
-              כי $2\pi n > 1$.
-          - kind: computation
-            text: >-
-              $f_0(x_n) = \sin\left(2\pi n+\frac\pi2\right) = 1$ ו-$f_0(y_n) = \sin(2\pi n) = 0$, ולכן
-              $|f_0(x_n)-f_0(y_n)| = 1$ לכל $n$.
-          - kind: computation
-            text: '$0<x_n<y_n$, ולכן $|x_n-y_n| < y_n = \frac{1}{2\pi n}$.'
+              מ-$0<a<c<b$ נובע $\frac1b<\frac1c<\frac1a$ (ההופכי יורד ממש בחיוביים).
           - kind: step
             text: >-
-              ניקח $\varepsilon_0 = 1$. יהי $\delta>0$. לפי תכונת ארכימדס יש $n$ עם $\frac{1}{2\pi n}<\delta$, ואז
-              $|x_n-y_n|<\delta$ ו-$|f_0(x_n)-f_0(y_n)| = 1\ge\varepsilon_0$.
+              כופלים את שרשרת אי-השוויונות ב-$b-a>0$, והכיוונים נשמרים:
+              $\frac{b-a}{b}<\frac{b-a}{c}<\frac{b-a}{a}$.
           - kind: result
-            text: '$f_0$ אינה רציפה במידה שווה ב-$(0,1]$.'
+            text: >-
+              $\frac{b-a}{b}<\ln\frac{b}{a}<\frac{b-a}{a}$, עם אי-שוויונות ממש כי $c$ נמצאת **בתוך** הקטע.
         rubric:
-          - text: כותבים נכון את השלילה של רציפות במידה שווה (אפסילון אחד, לכל דלתא, זוג נקודות)
-            weight: 2
-          - text: בוחרים שתי סדרות בתחום שהמרחק ביניהן שואף לאפס, ומוכיחים זאת
+          - text: 'מפעילים את משפט לגרנז'' על $\ln$ בקטע $[a,b]$ ובודקים את ההנחות (רציפות בסגור, גזירות בפתוח).'
             weight: 3
-          - text: מחשבים את ערכי הפונקציה ומראים שההפרש אינו קטן מאפסילון אחד קבוע
+          - text: 'כותבים את המסקנה $\ln b-\ln a=\frac{b-a}{c}$ עם $c\in(a,b)$, בלי להניח איפה $c$.'
             weight: 3
-          - text: מסבירים שהזוג נמצא לכל דלתא, ולא רק לדלתא אחת
+          - text: 'מסיקים מ-$a<c<b$ את החסמים על $\frac1c$ בכיוון הנכון, וכופלים במספר חיובי.'
+            weight: 3
+          - text: 'מסבירים למה אי-השוויונות ממש.'
             weight: 1
 
-      - label: ג
-        points: 6
-        type: twotier
-        standalone: false
-        objectives: [OBJ-6.2-2, OBJ-5.6-3]
-        prompt: >-
-          האם $f_1(x) = x\sin\frac1x$ רציפה במידה שווה בקרן $(0,\infty)$?
-        choices:
-          - text: כן
-            correct: true
-            feedback: >-
-              נכון. הקרן אינה חסומה, אבל אפשר לפצל אותה לחלק חסום ליד $0$ ולחלק שבו הנגזרת חסומה.
-          - text: לא, כי הקרן אינה חסומה ולכן משפט קנטור לא חל
-            feedback: >-
-              קנטור הוא תנאי מספיק. כשהוא לא חל צריך טיעון אחר, וכאן יש כזה.
-            misconception: MC-cantor-converse
-        reasons:
-          - text: 'ב-$(0,2]$ הטיעון של סעיף א נותן $\delta_1$; ב-$[1,\infty)$ מתקיים $|f_1''(x)| = \left|\sin\frac1x-\frac1x\cos\frac1x\right|\le2$, ליפשיץ נותן $\delta_2$; ו-$\delta = \min(\delta_1,\delta_2,1)$ מתאים לכל הקרן'
-            correct: true
-            feedback: >-
-              בדיוק. שתי נקודות שהמרחק ביניהן קטן מ-$1$ נמצאות שתיהן ב-$(0,2]$ או שתיהן ב-$[1,\infty)$, ולכן אחד
-              משני ה-$\delta$-ים חל עליהן.
-          - text: 'לפי סעיף א היא רציפה במידה שווה בכל קטע $(0,n]$, ולכן בכל הקרן'
-            feedback: >-
-              זה לא מספיק: $x^2$ רציפה במידה שווה בכל $(0,n]$ ולא בקרן. ה-$\delta$ של $(0,n]$ יכול לקטון כש-$n$
-              גדל; צריך $\delta$ אחד לכל הקרן.
-            misconception: MC-uc-is-pointwise
-          - text: '$f_1$ רציפה וחסומה בקרן, ולכן רציפה בה במידה שווה'
-            feedback: >-
-              רציפה וחסומה אינה מספיקה: $\sin\left(x^2\right)$ רציפה וחסומה על הישר ואינה רציפה בו במידה שווה.
-            misconception: MC-continuous-implies-uc
-
-  - id: Q-6-exam-2
-    type: exam
-    title: הערכת שגיאה בפולינום טיילור
-    prompt: >-
-      תהי $f(x) = \ln(1+x)$, ויהי $T_n$ פולינום טיילור מסדר $n$ שלה סביב $0$. רוצים לקרב את $\ln 1.2 = f(0.2)$.
-    parts:
-      - label: א
+      - label: ב
         points: 5
         type: numeric
-        objectives: [OBJ-6.4-1]
+        standalone: false
+        objectives: [OBJ-6.6-2, OBJ-2.5-1]
         prompt: >-
-          חשבו את $T_3(0.2)$ (עד ארבע ספרות משמעותיות לפחות).
-        answer: 0.1826667
-        tolerance: 0.0005
-        correctFeedback: >-
-          נכון. $T_3(x) = x-\frac{x^2}{2}+\frac{x^3}{3}$, ולכן $T_3(0.2) = 0.2-0.02+\frac{0.008}{3}\approx0.182667$.
-        wrongFeedback: >-
-          המקדמים של $\ln(1+x)$ הם $\frac{(-1)^{k+1}}{k}$. כתבו את $T_3$ והציבו $x=0.2$.
-        commonWrong:
-          - value: 0.1813333
-            feedback: >-
-              חילקתם את $x^3$ ב-$3! = 6$. ב-$\ln(1+x)$ המקדם הוא $\frac{f'''(0)}{3!} = \frac{2}{6} = \frac13$.
-            misconception: MC-taylor-pattern-guess
-          - value: 0.176
-            feedback: >-
-              השתמשתם בנגזרות עצמן ($1$, $-1$, $2$) בתור מקדמים. צריך לחלק כל אחת ב-$k!$.
-            misconception: MC-taylor-forget-factorial
-          - value: 0.1823216
-            feedback: >-
-              זה $\ln 1.2$ עצמו, לא $T_3(0.2)$. השאלה מבקשת את הקירוב.
-
-      - label: ב
-        points: 12
-        type: open
-        objectives: [OBJ-6.5-1, OBJ-6.5-2]
-        prompt: >-
-          הוכיחו בעזרת צורת לגרנז' של השארית ש-$0 < T_3(0.2)-\ln 1.2 < 4\cdot10^{-4}$.
-        solution:
-          - kind: given
-            text: '$f(x) = \ln(1+x)$ גזירה אינסוף פעמים ב-$(-1,\infty)$, ובפרט ארבע פעמים ב-$[0,\,0.2]$.'
-          - kind: computation
-            text: >-
-              $f'(t) = \frac{1}{1+t}$, $f''(t) = -\frac{1}{(1+t)^2}$, $f'''(t) = \frac{2}{(1+t)^3}$,
-              $f^{(4)}(t) = -\frac{6}{(1+t)^4}$.
-          - kind: theorem
-            text: >-
-              לפי צורת לגרנז' יש $c\in(0,\,0.2)$ כך ש-$\ln 1.2 - T_3(0.2) = R_3(0.2) = \frac{f^{(4)}(c)}{4!}\cdot0.2^4$.
-          - kind: computation
-            text: >-
-              $R_3(0.2) = -\frac{6}{24(1+c)^4}\cdot0.0016 = -\frac{4\cdot10^{-4}}{(1+c)^4}$.
-          - kind: step
-            text: >-
-              $R_3(0.2)<0$, ולכן $T_3(0.2)-\ln1.2 = -R_3(0.2) > 0$.
-          - kind: step
-            text: >-
-              $c>0$, ולכן $(1+c)^4>1$ ו-$-R_3(0.2) = \frac{4\cdot10^{-4}}{(1+c)^4} < 4\cdot10^{-4}$.
-          - kind: check
-            text: >-
-              במספרים: $T_3(0.2)\approx0.182667$ ו-$\ln1.2\approx0.182322$, וההפרש כ-$3.45\cdot10^{-4}$, בין $0$
-              ל-$4\cdot10^{-4}$.
-          - kind: result
-            text: '$0 < T_3(0.2)-\ln 1.2 < 4\cdot10^{-4}$: הקירוב גדול מהערך האמיתי, בפחות מ-$4\cdot10^{-4}$.'
-        rubric:
-          - text: מחשבים נכון את הנגזרות עד הרביעית
-            weight: 2
-          - text: כותבים את השארית מהסדר הנכון (נגזרת רביעית, 4 עצרת, חזקה רביעית) עם נקודה c בין 0 ל-0.2
-            weight: 3
-          - text: חוסמים את הגורם שתלוי ב-c בעזרת c חיובי, בלי להציב ערך מסוים של c
-            weight: 3
-          - text: מסיקים את הסימן של ההפרש מהסימן של הנגזרת הרביעית
-            weight: 2
-
-      - label: ג
-        points: 8
-        type: numeric
-        objectives: [OBJ-6.5-2]
-        prompt: >-
-          ידוע ש-$f^{(n+1)}(t) = \frac{(-1)^n n!}{(1+t)^{n+1}}$. מהו ה-$n$ הקטן ביותר שעבורו החסם של לגרנז'
-          **מבטיח** $|\ln1.2 - T_n(0.2)| < 10^{-6}$?
-        answer: 7
+          הציבו בסעיף א $a=n$, $b=n+1$, והשתמשו בכלל הסנדוויץ' כדי לחשב את $\lim_{n\to\infty}n\ln\left(1+\frac1n\right)$.
+        answer: 1
         tolerance: 0.001
         correctFeedback: >-
-          נכון. $|R_n(0.2)| = \frac{n!}{(n+1)!(1+c)^{n+1}}\cdot0.2^{n+1} \le \frac{0.2^{n+1}}{n+1}$. עם $n=6$:
-          $\frac{0.2^7}{7}\approx1.83\cdot10^{-6}$, גדול מדי; עם $n=7$: $\frac{0.2^8}{8} = 3.2\cdot10^{-7}$.
+          נכון. $\frac{1}{n+1}<\ln\frac{n+1}{n}<\frac1n$, וכפל ב-$n$ נותן $\frac{n}{n+1}<n\ln\left(1+\frac1n\right)<1$. שני
+          החסמים שואפים ל-$1$.
         wrongFeedback: >-
-          הציבו את הנגזרת בצורת לגרנז', צמצמו את העצרות, חסמו את $\frac{1}{(1+c)^{n+1}}$ ב-$1$, ובדקו ערכים של
-          $n$ אחד אחרי השני.
+          $\ln\frac{n+1}{n}=\ln\left(1+\frac1n\right)$. כתבו את אי-השוויון של סעיף א, כפלו ב-$n$, וחשבו את הגבולות של שני החסמים.
         commonWrong:
-          - value: 8
-            feedback: >-
-              $8$ מתקבל מהחסם $\frac{0.2^n}{n}$, כלומר מסדר השארית הלא נכון. אחרי $T_n$ השארית היא עם $0.2^{n+1}$.
-            misconception: MC-remainder-wrong-order
-          - value: 5
-            feedback: >-
-              $5$ מתקבל מהחסם $\frac{0.2^{n+1}}{(n+1)!}$, כלומר אם שוכחים את $n!$ שבמונה של הנגזרת. כאן הנגזרות
-              גדלות כמו עצרת.
-
-  - id: Q-6-exam-3
-    type: exam
-    title: גבולות בכלל לופיטל ובטיילור
-    prompt: >-
-      בשאלה זו כל הגבולות הם כש-$x\to0$.
-    parts:
-      - label: א
-        points: 12
-        type: open
-        objectives: [OBJ-6.3-1]
-        prompt: >-
-          חשבו בעזרת כלל לופיטל את $L = \lim_{x\to0}\frac{e^x-1-\sin x}{1-\cos x}$. בכל הפעלה של הכלל ציינו במפורש
-          איך מתקיימת כל אחת מההנחות שלו.
-        solution:
-          - kind: given
-            text: '$f(x) = e^x-1-\sin x$ ו-$g(x) = 1-\cos x$, שתיהן גזירות אינסוף פעמים בכל הישר.'
-          - kind: idea
-            text: >-
-              נפעיל את הכלל פעמיים. ההצדקה רצה מהסוף להתחלה: קיום הגבול של $\frac{f''}{g''}$ מצדיק את הגבול של
-              $\frac{f'}{g'}$, וזה מצדיק את הגבול של $\frac{f}{g}$.
-          - kind: step
-            text: >-
-              $f$ ו-$g$ רציפות ו-$f(0) = g(0) = 0$, ולכן $f(x),g(x)\to0$: צורה של אפס חלקי אפס.
-              $g'(x) = \sin x \ne 0$ לכל $0<|x|<\pi$.
-          - kind: computation
-            text: >-
-              $\frac{f'(x)}{g'(x)} = \frac{e^x-\cos x}{\sin x}$. שוב $e^x-\cos x\to0$ ו-$\sin x\to0$: אפס חלקי אפס.
-          - kind: step
-            text: >-
-              $f''(x) = e^x+\sin x$ ו-$g''(x) = \cos x \ne 0$ לכל $|x|<\frac\pi2$. מרציפות
-              $\frac{f''(x)}{g''(x)}\to\frac{1+0}{1} = 1$.
-          - kind: theorem
-            text: >-
-              כלל לופיטל על $f',g'$ בסביבה המנוקבת $0<|x|<\frac\pi2$ (שם $g''\ne0$, ו-$f',g'\to0$): הגבול של
-              $\frac{f'}{g'}$ קיים ושווה ל-$1$.
-          - kind: theorem
-            text: >-
-              כלל לופיטל על $f,g$ (שם $g'\ne0$, ו-$f,g\to0$): מכיוון שהגבול של $\frac{f'}{g'}$ קיים ושווה ל-$1$, גם
-              $L = 1$.
-          - kind: check
-            text: >-
-              בטיילור: המונה $\frac{x^2}{2}+\frac{x^3}{3}+o(x^3)$ והמכנה $\frac{x^2}{2}+o(x^3)$, והמנה שואפת ל-$1$.
-          - kind: result
-            text: '$L = 1$.'
-        rubric:
-          - text: בודקים שהצורה אפס חלקי אפס לפני כל אחת משתי ההפעלות
-            weight: 3
-          - text: בודקים שהנגזרת של המכנה שונה מאפס בסביבה מנוקבת, בכל הפעלה
-            weight: 3
-          - text: מחשבים נכון את הנגזרות הראשונות והשניות ואת הגבול האחרון
-            weight: 3
-          - text: מסבירים שקיום הגבול האחרון הוא שמצדיק את שתי ההפעלות, בסדר הפוך
-            weight: 3
-
-      - label: ב
-        points: 7
-        type: numeric
-        objectives: [OBJ-6.4-3]
-        prompt: >-
-          חשבו בעזרת פיתוחי טיילור את $M = \lim_{x\to0}\frac{e^x-1-\sin x-\frac{x^2}{2}}{x^3}$.
-        answer: 0.3333333333
-        tolerance: 0.001
-        correctFeedback: >-
-          נכון, $\frac13$. $e^x = 1+x+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3)$ ו-$\sin x = x-\frac{x^3}{6}+o(x^3)$, ולכן
-          המונה $\left(\frac16+\frac16\right)x^3+o(x^3)$.
-        wrongFeedback: >-
-          פתחו את $e^x$ ואת $\sin x$ עד $x^3$, ושימו לב לסימן של האיבר של $\sin x$ אחרי ההחסרה.
-        commonWrong:
-          - value: 0.1666666667
-            feedback: >-
-              פיתחתם את $\sin x$ רק עד $x$. האיבר $-\frac{x^3}{6}$ שלו, אחרי ההחסרה, מוסיף עוד $\frac{x^3}{6}$.
-            misconception: MC-taylor-order-too-low
           - value: 0
             feedback: >-
-              פיתוח עד סדר $2$ בלבד נותן במונה רק $o(x^2)$, ואחרי חלוקה ב-$x^3$ לא נשאר מידע.
-            misconception: MC-taylor-order-too-low
+              $\ln\left(1+\frac1n\right)\to0$, אבל הוא מוכפל ב-$n\to\infty$: זו צורה לא מוגדרת $0\cdot\infty$, ואין לה ערך
+              מראש. החסמים מסעיף א מכריעים אותה.
+            misconception: MC-indeterminate-form-value
+          - value: 2.718281828
+            feedback: >-
+              $e$ הוא הגבול של $\left(1+\frac1n\right)^n$. כאן מחשבים את הלוגריתם שלו, $n\ln\left(1+\frac1n\right)$, ששואף ל-$\ln e=1$.
 
       - label: ג
-        points: 6
+        points: 4
         type: twotier
-        objectives: [OBJ-6.3-3, OBJ-3.5-2]
+        objectives: [OBJ-6.6-1]
+        qualitative: true
         prompt: >-
-          סטודנט כתב: "$\lim_{x\to0}\frac{x^2\sin\frac1x}{\sin x}$ היא צורה של אפס חלקי אפס; מנת הנגזרות
-          $\frac{2x\sin\frac1x-\cos\frac1x}{\cos x}$ אינה מתכנסת, ולכן הגבול אינו קיים". מה נכון?
-        choices:
-          - text: הגבול קיים ושווה ל-$0$
-            correct: true
-            feedback: >-
-              נכון. $\frac{x^2\sin\frac1x}{\sin x} = \frac{x}{\sin x}\cdot x\sin\frac1x \to 1\cdot0 = 0$.
-          - text: הגבול אינו קיים
-            feedback: >-
-              מכך שמנת הנגזרות אינה מתכנסת לא נובע דבר. הגבול קיים: $1\cdot 0 = 0$.
-            misconception: MC-lhopital-converse
-        reasons:
-          - text: 'כלל לופיטל אומר רק "אם גבול מנת הנגזרות קיים אז..."; כאן הוא לא קיים, והכלל שותק. מחשבים ישירות'
-            correct: true
-            feedback: >-
-              בדיוק. $\frac{x}{\sin x}\to1$ (שיעור 3.5), ו-$\left|x\sin\frac1x\right|\le|x|\to0$.
-          - text: 'יש להפעיל את הכלל פעם נוספת'
-            feedback: >-
-              מנת הנגזרות אינה צורה של אפס חלקי אפס (המונה מתנודד ואינו שואף לאפס), ולכן אין על מה להפעיל שוב.
-            misconception: MC-lhopital-always-helps
-          - text: 'הכלל לא חל כי $x^2\sin\frac1x$ אינה מוגדרת ב-$0$'
-            feedback: >-
-              הכלל עוסק רק בסביבה מנוקבת, והערך ב-$0$ לא משנה. ההנחה שנכשלת היא קיום הגבול של מנת הנגזרות.
-            misconception: MC-lhopital-needs-value-at-point
-
-  - id: Q-6-exam-4
-    type: exam
-    title: גבול עליון וגבול תחתון של ממוצעים
-    prompt: >-
-      בשאלה הזו $\limsup$ ו-$\liminf$ הם הגבול העליון והגבול התחתון של סדרה (שיעור 6.1).
-    parts:
-      - label: א
-        points: 6
-        type: numeric
-        objectives: [OBJ-6.1-1]
-        prompt: >-
-          תהי $a_n = (-1)^n\left(2+\frac1n\right)+\cos\frac{n\pi}{2}$. חשבו את $\limsup a_n$.
-        answer: 3
-        tolerance: 0.001
-        correctFeedback: >-
-          נכון. לפי השארית של $n$ בחלוקה ב-$4$: $a_{4m} = 3+\frac1{4m}\to3$, $a_{4m+2} = 1+\frac1{4m+2}\to1$, ובמקומות
-          האי-זוגיים $a_n = -2-\frac1n\to-2$. התת-סדרות האלה מכסות את כל המקומות, ולפי למה 6.1.7ב הגבולות החלקיים
-          הם בדיוק $3$, $1$, $-2$; הגבול העליון הוא הגדול שבהם (משפט 6.1.7), $3$.
-        wrongFeedback: >-
-          פצלו לפי השארית של $n$ בחלוקה ב-$4$: $\cos\frac{n\pi}{2}$ מקבל את הערכים $0, -1, 0, 1$. מצאו את הגבול
-          של כל אחת מארבע התת-סדרות, ובחרו את הגדול ביותר (למה 6.1.7ב ומשפט 6.1.7).
-        commonWrong:
-          - value: 3.25
-            feedback: >-
-              $3.25 = a_4$ הוא הסופרמום של כל האיברים. הגבול העליון הוא הגבול של הסופרמומים של הזנבות: כש-$n = 4m$,
-              $a_n = 3+\frac1{4m}$, והזנבות "שוכחים" את $a_4$. ארבע התת-סדרות לפי השארית של $n$ בחלוקה ב-$4$ שואפות
-              ל-$3$, $-2$, $1$, $-2$, והגדול שבהם הוא $3$.
-            misconception: MC-limsup-is-sup
-
-      - label: ב
-        points: 12
-        type: open
-        objectives: [OBJ-6.1-1, OBJ-6.1-2]
-        prompt: >-
-          תהי $(a_n)$ סדרה חסומה, ונגדיר $b_n = \frac{a_n+a_{n+1}}{2}$. הוכיחו:
-
-          $$\liminf a_n\ \le\ \liminf b_n\ \le\ \limsup b_n\ \le\ \limsup a_n .$$
-        solution:
-          - kind: given
-            text: '$(a_n)$ חסומה, ו-$b_n = \frac{a_n+a_{n+1}}{2}$ לכל $n$.'
-          - kind: goal
-            text: '$\liminf a_n\le\liminf b_n\le\limsup b_n\le\limsup a_n$.'
-          - kind: idea
-            text: >-
-              $b_n$ הוא חצי מסכום של שתי סדרות, $(a_n)$ והסדרה המוזזת $(a_{n+1})$, שיש להן אותו גבול עליון. הגבול
-              העליון של סכום קטן או שווה לסכום הגבולות העליונים; את הגבול התחתון מקבלים מהגבול העליון של $-a_n$.
-          - kind: step
-            text: >-
-              $(a_n)$ חסומה, ולכן גם $(a_{n+1})$ ו-$(b_n)$ חסומות, וכל הגבולות העליונים והתחתונים כאן ממשיים (טענה
-              6.1.4 (ב)).
-          - kind: theorem
-            text: >-
-              לפי טענה 6.1.4 (ד) (מחיקת האיבר הראשון), $\limsup a_{n+1} = \limsup a_n$ ו-$\liminf a_{n+1} = \liminf a_n$.
-          - kind: computation
-            text: >-
-              לפי טענה 6.1.9 (ג) עם $c = \frac12$ ולפי 6.1.9 (א):
-              $\limsup b_n = \frac12\limsup\left(a_n+a_{n+1}\right) \le \frac12\left(\limsup a_n+\limsup a_{n+1}\right) = \limsup a_n$.
-          - kind: computation
-            text: >-
-              אותו חישוב עם $-a_n$ במקום $a_n$ (גם היא חסומה): $\limsup(-b_n)\le\limsup(-a_n)$. לפי טענה 6.1.4 (ג),
-              $-\liminf b_n\le-\liminf a_n$, כלומר $\liminf a_n\le\liminf b_n$.
-          - kind: theorem
-            text: 'האי-שוויון האמצעי, $\liminf b_n\le\limsup b_n$, הוא טענה 6.1.4 (א).'
-          - kind: result
-            text: '$\liminf a_n\le\liminf b_n\le\limsup b_n\le\limsup a_n$.'
-        rubric:
-          - text: מראים שלסדרה המוזזת אותו גבול עליון ואותו גבול תחתון, עם נימוק
-            weight: 3
-          - text: מוציאים את הקבוע חצי ומשתמשים באי-שוויון של הגבול העליון של סכום
-            weight: 4
-          - text: מקבלים את אי-השוויון של הגבולות התחתונים דרך הסדרה הנגדית (או בהוכחה ישירה על הזנבות)
-            weight: 3
-          - text: מצטטים את האי-שוויון האמצעי ומציינים שכל הגבולות ממשיים כי הסדרות חסומות
-            weight: 2
-
-      - label: ג
-        points: 7
-        type: twotier
-        objectives: [OBJ-6.1-2]
-        prompt: >-
-          עם $(a_n)$ ו-$(b_n)$ כמו בסעיף ב: אם $(b_n)$ מתכנסת, האם בהכרח $(a_n)$ מתכנסת?
+          סטודנט כתב: "לפי לגרנז' $\ln b-\ln a=\frac{b-a}{c}$, וכאן $c=\frac{a+b}{2}$, ולכן $\ln\frac ba=\frac{2(b-a)}{a+b}$."
+          האם הטענה $\ln\frac ba=\frac{2(b-a)}{a+b}$ נכונה לכל $0<a<b$?
         choices:
           - text: לא
             correct: true
             feedback: >-
-              נכון. ממוצע של שני איברים סמוכים יכול להתכנס גם כשהסדרה עצמה קופצת בלי סוף.
+              נכון. עם $a=1$, $b=e$: צד שמאל $1$, וצד ימין $\frac{2(e-1)}{e+1}\approx0.924$.
           - text: כן
             feedback: >-
-              סעיף ב נותן אי-שוויונות רק בכיוון אחד: הגבולות של $(b_n)$ כלואים בין אלה של $(a_n)$, ולא להפך.
-            misconception: MC-limsup-additive
+              בדקו עם $a=1$, $b=e$: $\ln e=1$, אבל $\frac{2(e-1)}{e+1}\approx0.924$.
+            misconception: MC-mvt-c-midpoint
         reasons:
-          - text: '$a_n = (-1)^n$ חסומה ואינה מתכנסת, ו-$b_n = \frac{(-1)^n+(-1)^{n+1}}{2} = 0$ לכל $n$'
+          - text: 'משפט לגרנז'' אומר רק ש-$c$ בתוך $(a,b)$, לא איפה; ובדוגמה $a=1$, $b=e$ הנקודה היא $c=e-1\approx1.72$, לא האמצע $\approx1.86$'
             correct: true
             feedback: >-
-              בדיוק. כאן $\liminf b_n = \limsup b_n = 0$, ואילו $\liminf a_n = -1<1 = \limsup a_n$: האי-שוויונות של
-              סעיף ב חזקים ממש.
-          - text: >-
-              הגבול העליון של סכום הוא סכום הגבולות העליונים, ולכן $\limsup b_n = \limsup a_n$ ובאותו אופן
-              $\liminf b_n = \liminf a_n$; אם $(b_n)$ מתכנסת, שניהם שווים, ו-$(a_n)$ מתכנסת
+              בדיוק. מ-$\ln e-\ln1=\frac{e-1}{c}$ מקבלים $c=e-1$.
+          - text: 'האמצע נמצא בקטע $(a,b)$, ולכן הוא נקודה מתאימה'
             feedback: >-
-              הגבול העליון של סכום רק קטן או שווה לסכום הגבולות העליונים (טענה 6.1.9 (א)). ב-$a_n = (-1)^n$:
-              $\limsup\left(a_n+a_{n+1}\right) = 0<2 = \limsup a_n+\limsup a_{n+1}$.
-            misconception: MC-limsup-additive
-          - text: >-
-              ל-$(a_n)$ יש תת-סדרה מתכנסת (בולצאנו-ויירשטראס), ו-$(b_n)$ המתכנסת מושכת את כל הסדרה לאותו גבול
+              המשפט אומר שקיימת נקודה מתאימה בקטע, לא שכל נקודה בקטע מתאימה.
+            misconception: MC-mvt-for-all-c
+          - text: 'ההצבה $c=\frac{a+b}{2}$ נכונה כי $\ln$ קעורה'
             feedback: >-
-              תת-סדרה מתכנסת אינה גוררת התכנסות. ב-$a_n = (-1)^n$ יש תת-סדרה ששואפת ל-$1$ ותת-סדרה ששואפת ל-$-1$,
-              ובכל זאת $b_n = 0$.
-            misconception: MC-convergent-subsequence-implies-convergent
+              הקעירות של $\ln$ לא אומרת איפה נמצאת הנקודה של לגרנז'. בדוגמה $a=1$, $b=e$ היא $e-1$, לא האמצע.
+            misconception: MC-mvt-c-midpoint
+
+      - label: ד
+        points: 6
+        type: open
+        objectives: [OBJ-6.6-3]
+        prompt: >-
+          הוכיחו ש-$|\ln x-\ln y|\le|x-y|$ לכל $x,y\ge1$, ושבקטע $(0,1]$ הפונקציה $\ln$ אינה מקיימת תנאי ליפשיץ (אין
+          $M$ כך ש-$|\ln x-\ln y|\le M|x-y|$ לכל $x,y\in(0,1]$).
+        solution:
+          - kind: idea
+            text: 'נגזרת חסומה נותנת תנאי ליפשיץ; כש-$x\to0^+$ הנגזרת $\frac1x$ אינה חסומה, ונחפש זוגות שמראים זאת.'
+          - kind: theorem
+            text: >-
+              ל-$1\le y<x$: לפי לגרנז' $\ln x-\ln y=\frac{x-y}{c}$ עם $c\in(y,x)$, ולכן $c>1$ ו-$|\ln x-\ln y|<|x-y|$.
+              כש-$x=y$ יש שוויון, והמקרה $x<y$ סימטרי.
+          - kind: step
+            text: >-
+              נניח בשלילה שקיים $M$ כזה ב-$(0,1]$. ניקח $y=1$ ו-$x=e^{-n}$, $n\in\mathbb{N}$: אז $|\ln x-\ln y|=n$
+              ו-$|x-y|=1-e^{-n}<1$.
+          - kind: step
+            text: 'לכן $n\le M(1-e^{-n})<M$ לכל $n\in\mathbb{N}$, בסתירה לתכונת ארכימדס.'
+          - kind: result
+            text: >-
+              $\ln$ מקיימת ב-$[1,\infty)$ תנאי ליפשיץ עם הקבוע $1$, ואינה מקיימת תנאי ליפשיץ ב-$(0,1]$.
+        rubric:
+          - text: 'מפעילים את לגרנז'' ומשתמשים ב-$c\ge1$ כדי לחסום את $\frac1c$ ב-$1$.'
+            weight: 2
+          - text: 'מנסחים נכון את השלילה של תנאי ליפשיץ: לכל $M$ יש זוג $x,y$ שמפר אותו.'
+            weight: 2
+          - text: 'מראים זוג (או סדרת זוגות) שבו היחס $\frac{|\ln x-\ln y|}{|x-y|}$ אינו חסום, ומסיקים סתירה.'
+            weight: 2
+
+  - id: Q-6-exam-2
+    type: exam
+    title: חקירה מלאה של פונקציה רציונלית
+    prompt: >-
+      נתונה הפונקציה $f(x)=\frac{x^2-3}{x-2}$, שתחום ההגדרה שלה הוא $x\neq2$.
+    parts:
+      - label: א
+        points: 5
+        type: multi
+        objectives: [OBJ-6.10-1]
+        prompt: >-
+          אילו מהישרים הבאים הם אסימפטוטות של הגרף של $f$? סמנו את כולם.
+        choices:
+          - text: '$x=2$'
+            correct: true
+            feedback: >-
+              נכון. המונה ב-$2$ שווה ל-$1\neq0$, ולכן $f\to-\infty$ כש-$x\to2^-$ ו-$f\to+\infty$ כש-$x\to2^+$.
+          - text: '$y=x+2$'
+            correct: true
+            feedback: >-
+              נכון, בשני הכיוונים. בחילוק: $x^2-3=(x-2)(x+2)+1$, ולכן $f(x)=x+2+\frac{1}{x-2}$ ו-$f(x)-(x+2)\to0$.
+          - text: '$y=x$'
+            feedback: >-
+              $m=1$ נכון, אבל $b=\lim\bigl(f(x)-x\bigr)=\lim\frac{2x-3}{x-2}=2$. $b$ נקבע מגבול, לא מ"מה ש-$f$ בערך".
+            misconception: MC-slant-intercept-skipped
+
+      - label: ב
+        points: 8
+        type: open
+        objectives: [OBJ-6.7-1, OBJ-6.8-1, OBJ-6.10-2]
+        prompt: >-
+          מצאו את קטעי העלייה והירידה של $f$ ואת נקודות הקיצון המקומי שלה, עם הערכים בהן. נמקו.
+        solution:
+          - kind: computation
+            text: >-
+              $f(x)=x+2+\frac{1}{x-2}$, ולכן $f'(x)=1-\frac{1}{(x-2)^2}=\frac{(x-2)^2-1}{(x-2)^2}=\frac{(x-1)(x-3)}{(x-2)^2}$.
+          - kind: step
+            text: >-
+              המכנה חיובי בכל התחום, ולכן הסימן של $f'$ הוא הסימן של $(x-1)(x-3)$: חיובי ב-$(-\infty,1)$ וב-$(3,\infty)$,
+              שלילי ב-$(1,2)$ וב-$(2,3)$.
+          - kind: theorem
+            text: >-
+              בכל קטע שבו $f'>0$ הפונקציה עולה ממש, ובכל קטע שבו $f'<0$ היא יורדת ממש (לגרנז'). לכן $f$ עולה ממש
+              ב-$(-\infty,1]$ וב-$[3,\infty)$, ויורדת ממש ב-$[1,2)$ וב-$(2,3]$.
+          - kind: check
+            text: >-
+              אי אפשר לאחד את $[1,2)$ ו-$(2,3]$ לקטע ירידה אחד: $2$ אינו בתחום, ואכן $f(1)=2<6=f(3)$.
+          - kind: step
+            text: >-
+              מבחן הנגזרת הראשונה: ב-$x=1$ הסימן של $f'$ עובר מ-$+$ ל-$-$, וב-$x=3$ מ-$-$ ל-$+$.
+          - kind: result
+            text: >-
+              מקסימום מקומי ב-$x=1$ עם $f(1)=2$, ומינימום מקומי ב-$x=3$ עם $f(3)=6$. עלייה ב-$(-\infty,1]$ וב-$[3,\infty)$,
+              ירידה ב-$[1,2)$ וב-$(2,3]$.
+        rubric:
+          - text: 'מחשבים את $f''$ נכון ומפרקים את המונה לגורמים.'
+            weight: 2
+          - text: 'קובעים את הסימן של $f''$ בכל קטע, בלי לשכוח ש-$2$ אינו בתחום.'
+            weight: 2
+          - text: 'מציינים את קטעי המונוטוניות בנפרד משני צדי $x=2$, ולא כאיחוד.'
+            weight: 2
+          - text: 'מסווגים את $1$ ואת $3$ בנימוק (מבחן הנגזרת הראשונה או השנייה) ומחשבים $f(1)=2$, $f(3)=6$.'
+            weight: 2
+
+      - label: ג
+        points: 4
+        type: mc
+        objectives: [OBJ-6.9-2]
+        prompt: >-
+          $g$ **קמורה** בקטע $I$ אם $g\bigl(tx+(1-t)y\bigr)\le t\,g(x)+(1-t)\,g(y)$ לכל $x,y\in I$ ו-$t\in[0,1]$, ו**קעורה**
+          אם $-g$ קמורה. נתון $f''(x)=\frac{2}{(x-2)^3}$. מה נכון?
+        choices:
+          - text: '$f$ קעורה ב-$(-\infty,2)$, קמורה ב-$(2,\infty)$, ואין לה נקודת פיתול'
+            correct: true
+            feedback: >-
+              נכון. $f''<0$ משמאל ל-$2$ ו-$f''>0$ מימין. כיוון הקמירות משתנה ב-$2$, אבל $2$ אינו בתחום, ולכן אינו נקודת פיתול.
+          - text: '$f$ קעורה ב-$(-\infty,2)$, קמורה ב-$(2,\infty)$, ו-$x=2$ נקודת פיתול'
+            feedback: >-
+              נקודת פיתול היא נקודה **בתחום**, שבה $f$ רציפה. ב-$2$ יש אסימפטוטה אנכית, לא נקודה על הגרף.
+            misconception: MC-inflection-outside-domain
+          - text: '$f$ קמורה ב-$(-\infty,2)$ וקעורה ב-$(2,\infty)$'
+            feedback: >-
+              הפוך: $f''<0$ ל-$x<2$, כלומר שם $f$ קעורה. נגזרת שנייה חיובית נותנת קמירות.
+            misconception: MC-convex-concave-swapped
+          - text: '$f$ קמורה בכל התחום, כי יש לה מינימום מקומי'
+            feedback: >-
+              מינימום מקומי אינו קמירות: ב-$(-\infty,2)$ הנגזרת השנייה שלילית ו-$f$ קעורה, אף שב-$(2,\infty)$ יש מינימום.
+            misconception: MC-convex-means-increasing
+
+      - label: ד
+        points: 8
+        type: open
+        standalone: false
+        objectives: [OBJ-6.10-3, OBJ-6.10-2, OBJ-5.3-2]
+        prompt: >-
+          היעזרו בסעיפים הקודמים וקבעו, לכל מספר ממשי $k$, כמה פתרונות יש למשוואה $f(x)=k$. נמקו.
+        solution:
+          - kind: idea
+            text: >-
+              מחלקים את התחום לארבעה קטעי מונוטוניות ממש. בכל אחד מהם $f$ רציפה ומונוטונית ממש, ולכן כל ערך בתמונה של
+              הקטע מתקבל בו פעם אחת בדיוק (ערך הביניים לקיום, מונוטוניות ממש ליחידות).
+          - kind: computation
+            text: >-
+              גבולות בקצוות: $f(x)\to-\infty$ כש-$x\to-\infty$ (כי $f(x)=x+2+\frac{1}{x-2}$), $f\to-\infty$ כש-$x\to2^-$,
+              $f\to+\infty$ כש-$x\to2^+$, ו-$f\to+\infty$ כש-$x\to\infty$.
+          - kind: step
+            text: >-
+              ב-$(-\infty,1]$: $f$ עולה ממש מ-$-\infty$ עד $2$, והתמונה $(-\infty,2]$. ב-$[1,2)$: יורדת ממש מ-$2$ ל-$-\infty$,
+              והתמונה $(-\infty,2]$.
+          - kind: step
+            text: >-
+              ב-$(2,3]$: יורדת ממש מ-$+\infty$ עד $6$, והתמונה $[6,\infty)$. ב-$[3,\infty)$: עולה ממש מ-$6$ ל-$\infty$,
+              והתמונה $[6,\infty)$.
+          - kind: check
+            text: 'הנקודות $x=1$ ו-$x=3$ שייכות לשני קטעים סמוכים, ולכן $k=2$ ו-$k=6$ נספרים פעם אחת ולא פעמיים.'
+          - kind: result
+            text: >-
+              ל-$k<2$: שני פתרונות. ל-$k=2$: פתרון אחד ($x=1$). ל-$2<k<6$: אין פתרון. ל-$k=6$: פתרון אחד ($x=3$). ל-$k>6$:
+              שני פתרונות.
+        rubric:
+          - text: 'מחשבים את הגבולות של $f$ בארבעת קצות התחום.'
+            weight: 2
+          - text: 'מוצאים את התמונה של כל קטע מונוטוניות ומנמקים קיום (רציפות וערך הביניים) ויחידות (מונוטוניות ממש).'
+            weight: 3
+          - text: 'מטפלים נכון במקרי הקצה $k=2$ ו-$k=6$ ובתחום $2<k<6$ שבו אין פתרון.'
+            weight: 3
+
+  - id: Q-6-exam-3
+    type: exam
+    title: רול, דרבו ונקודות שבת
+    prompt: >-
+      $f$ גזירה ב-$\mathbb{R}$, ו-$f'(x)\neq1$ לכל $x\in\mathbb{R}$.
+    parts:
+      - label: א
+        points: 9
+        type: open
+        objectives: [OBJ-6.5-2]
+        prompt: >-
+          הוכיחו שלמשוואה $f(x)=x$ יש לכל היותר פתרון אחד.
+        solution:
+          - kind: given
+            text: '$f$ גזירה ב-$\mathbb{R}$ ו-$f''(x)\neq1$ לכל $x$.'
+          - kind: idea
+            text: 'פתרון של $f(x)=x$ הוא שורש של $g(x)=f(x)-x$. בין שני שורשים של $g$, רול נותן שורש של $g''$.'
+          - kind: step
+            text: >-
+              נניח בשלילה ש-$a<b$ שני פתרונות. אז $g(a)=g(b)=0$, ו-$g$ רציפה ב-$[a,b]$ וגזירה ב-$(a,b)$ (הפרש של פונקציות גזירות).
+          - kind: theorem
+            text: 'לפי משפט רול קיימת $c\in(a,b)$ עם $g''(c)=0$.'
+          - kind: computation
+            text: '$g''(c)=f''(c)-1=0$, כלומר $f''(c)=1$.'
+          - kind: result
+            text: 'סתירה להנחה $f''(x)\neq1$ לכל $x$. לכן יש לכל היותר פתרון אחד.'
+        rubric:
+          - text: 'מגדירים פונקציית עזר $g(x)=f(x)-x$ ומתרגמים את הפתרונות לשורשים שלה.'
+            weight: 2
+          - text: 'בודקים את שלוש ההנחות של רול על $g$ בקטע שבין שני הפתרונות.'
+            weight: 3
+          - text: 'מחשבים $g''(c)=f''(c)-1$ ומגיעים לסתירה.'
+            weight: 3
+          - text: 'מנסחים את ההוכחה בשלילה בצורה מלאה.'
+            weight: 1
+
+      - label: ב
+        points: 8
+        type: open
+        objectives: [OBJ-6.7-2, OBJ-6.7-1]
+        prompt: >-
+          נניח בנוסף ש-$f'(0)<1$. הוכיחו ש-$f'(x)<1$ לכל $x$, והסיקו ש-$g(x)=f(x)-x$ יורדת ממש ב-$\mathbb{R}$.
+        solution:
+          - kind: idea
+            text: 'אם $f''$ הייתה גדולה מ-$1$ במקום כלשהו, היא הייתה עוברת דרך $1$ בדרך, ודרבו מבטיח את זה גם בלי רציפות של $f''$.'
+          - kind: step
+            text: 'נניח בשלילה שקיים $x_1$ עם $f''(x_1)\ge1$. מההנחה $f''(x_1)\neq1$, ולכן $f''(x_1)>1$; ובפרט $x_1\neq0$.'
+          - kind: theorem
+            text: >-
+              $f$ גזירה בקטע הסגור שבין $0$ ל-$x_1$, ו-$1$ נמצא ממש בין $f'(0)$ ל-$f'(x_1)$. לפי משפט דרבו יש $c$ בין $0$
+              ל-$x_1$ עם $f'(c)=1$.
+          - kind: step
+            text: 'זו סתירה להנחה, ולכן $f''(x)<1$ לכל $x$.'
+          - kind: step
+            text: >-
+              $g'(x)=f'(x)-1<0$ לכל $x$, ולכן לפי לגרנז' לכל $x<y$: $g(y)-g(x)=g'(c)(y-x)<0$.
+          - kind: result
+            text: '$f''<1$ בכל $\mathbb{R}$, ו-$g(x)=f(x)-x$ יורדת ממש ב-$\mathbb{R}$.'
+        rubric:
+          - text: 'מנסחים את ההנחה בשלילה נכון ($f''(x_1)>1$ לאיזה $x_1$).'
+            weight: 2
+          - text: 'מפעילים את משפט דרבו (לא את ערך הביניים, שדורש רציפות של $f''$) ומקבלים $f''(c)=1$.'
+            weight: 3
+          - text: 'מסיקים מ-$g''<0$ ש-$g$ יורדת ממש, בנימוק (לגרנז'' או הקשר בין סימן הנגזרת למונוטוניות).'
+            weight: 3
+
+      - label: ג
+        points: 4
+        type: twotier
+        objectives: [OBJ-6.7-3]
+        qualitative: true
+        prompt: >-
+          האם קיימת $h$ גזירה ב-$\mathbb{R}$ עם $h'(x)=0$ לכל $x<0$ ו-$h'(x)=2$ לכל $x>0$? (פונקציה כזו הייתה מקיימת $h'\neq1$
+          בכל $x\neq0$.)
+        choices:
+          - text: לא
+            correct: true
+            feedback: נכון. לנגזרת אין קפיצות.
+          - text: 'כן, $h(x)=x+|x|$'
+            feedback: >-
+              $x+|x|$ אינה גזירה ב-$0$: הנגזרת השמאלית שם $0$ והימנית $2$. היא מקיימת את הדרישה רק ב-$x\neq0$.
+            misconception: MC-abs-derivative-sign
+        reasons:
+          - text: 'לפי דרבו $h''$ הייתה מקבלת בקטע $(-1,1)$ גם את $\frac12$ וגם את $\frac32$, אבל שני הערכים האלה יכולים להתקבל רק ב-$0$, ושם יש ל-$h''$ ערך אחד'
+            correct: true
+            feedback: >-
+              בדיוק. באופן כללי: ל-$h'$ היו גבולות חד-צדדיים שונים ב-$0$, כלומר קפיצה, ולנגזרת אין קפיצות.
+          - text: 'אפשר להגדיר $h''(0)=1$ ולגשר בין הערכים'
+            feedback: >-
+              את $h'(0)$ לא מגדירים; היא נקבעת מ-$h$. וגם עם $h'(0)=1$, הערכים שבין $0$ ל-$1$ ובין $1$ ל-$2$ לא מתקבלים, בסתירה לדרבו.
+            misconception: MC-derivative-jump-possible
+          - text: 'כן, כי לנגזרת מותר להיות לא רציפה'
+            feedback: >-
+              נכון שנגזרת יכולה להיות לא רציפה, אבל רק באי-רציפות שבה הגבולות החד-צדדיים לא קיימים. קפיצה אסורה.
+            misconception: MC-derivative-jump-possible
+
+      - label: ד
+        points: 4
+        type: mc
+        objectives: [OBJ-6.5-3]
+        prompt: >-
+          הראו שבסעיף א אי אפשר לוותר על הגזירות בנקודה אחת: איזו פונקציה $f$, רציפה ב-$\mathbb{R}$ וגזירה בכל $x\neq0$ עם
+          $f'(x)\neq1$ שם, מקיימת $f(x)=x$ בשתי נקודות לפחות?
+        choices:
+          - text: '$f(x)=x+|x|-1$'
+            correct: true
+            feedback: >-
+              נכון. $f'(x)=0$ ל-$x<0$ ו-$f'(x)=2$ ל-$x>0$, ו-$f(x)=x$ בדיוק כש-$|x|=1$: שני פתרונות, $x=\pm1$. הכשל ברול הוא
+              בנקודה $0$, שבה $f$ אינה גזירה.
+          - text: '$f(x)=|x|$'
+            feedback: >-
+              $f(x)=x$ לכל $x\ge0$, אבל גם $f'(x)=1$ לכל $x>0$: היא לא מקיימת את ההנחה $f'\neq1$, ולכן אינה דוגמה נגדית מתאימה.
+            misconception: MC-counterexample-wrong-shape
+          - text: '$f(x)=x^2$'
+            feedback: >-
+              אמנם $f(x)=x$ ב-$0$ וב-$1$, אבל $f'(\frac12)=1$: ההנחה $f'\neq1$ לא מתקיימת. דוגמה נגדית צריכה לקיים את כל ההנחות
+              (פרט לזו שמוותרים עליה).
+            misconception: MC-counterexample-wrong-shape
+          - text: '$f(x)=2x$'
+            feedback: >-
+              $f$ גזירה בכל מקום עם $f'=2$, והפתרון היחיד של $2x=x$ הוא $0$. היא מקיימת את הטענה, ולכן לא מפריכה דבר.
+            misconception: MC-counterexample-wrong-shape

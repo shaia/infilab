@@ -1,7 +1,7 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        the figure FunctionStudy of lessons 5.8 (נקודות קיצון) and 5.10 (חקירת פונקציה): fourteen real
+ * System:        the figure FunctionStudy of lessons 6.8 (נקודות קיצון) and 6.10 (חקירת פונקציה): fourteen real
  *                functions, each given by a formula with f′ and f″ in closed form, together with the exact data of
  *                its study: the domain (a union of intervals), the critical points with their kind (local max / local
  *                min / neither) and whether f is differentiable there, the inflection points, the vertical asymptotes
@@ -13,16 +13,16 @@
  *                an independent numerical probe (centralDiff, secondDiff, bisection on the numerical derivative, a
  *                dense grid of signs, values far out) and against the closed forms of the lesson. Two things are
  *                derived from the data at run time: the monotone pieces (the domain cut at the points where the sign
- *                of f′ changes, each piece strictly monotone by 5.7 and continuous up to its closed ends) and, in
+ *                of f′ changes, each piece strictly monotone by 6.7 and continuous up to its closed ends) and, in
  *                mode count, the solutions of f(x) = k: their **number** comes from the pieces (one per piece whose
- *                image contains k: 3.1.8, 4.3.6, 3.6.9/3.6.10), their **location** from bisection inside the piece.
+ *                image contains k: 4.1.8, 5.3.6, 4.6.9/4.6.10), their **location** from bisection inside the piece.
  * Ignored:       exact arithmetic (doubles). The drawn graph is sampled.
  * Valid when:    x is in the preset's domain; the interval [a, b] of mode interval lies inside the preset's slider
  *                range `iv`, which lies inside one interval of the domain.
  * Failure modes: a solution of f(x) = k is located to the bisection tolerance only (1e-12); a value k equal to an
  *                extremum value counts the touching point once, and only when k equals that value exactly (the figure
  *                snaps k to the extremum values for this reason). A window shows evidence; the count is proved by
- *                monotonicity on each piece and the intermediate value theorem (טענה 5.10.4), and the caption says so.
+ *                monotonicity on each piece and the intermediate value theorem (טענה 6.10.4), and the caption says so.
  */
 
 import { bisect } from './analysis';
@@ -664,7 +664,7 @@ export interface Candidate {
   c?: Critical;
 }
 
-/** the candidate list of משפט 5.8.4 on [a, b] (inside the preset's `iv`), sorted by x */
+/** the candidate list of משפט 6.8.4 on [a, b] (inside the preset's `iv`), sorted by x */
 export function candidates(id: StudyId, a: number, b: number): Candidate[] {
   const P = PRESETS[id];
   const out: Candidate[] = [{ x: a, y: valueAt(id, a), role: 'end' }];

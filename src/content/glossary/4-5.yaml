@@ -1,16 +1,9 @@
-# Terms first defined in lesson 4.5 (continuity of monotone and inverse functions).
-- id: set-gap
-  term: חור בקבוצה
-  en: gap of a set
+# Terms first defined in lesson 4.5.
+- id: composition-limit
+  term: גבול של הרכבה
+  en: limit of a composition
   definition: >-
-    מספר $y$ הוא חור בקבוצה $A\subseteq\mathbb{R}$ אם $y\notin A$, אבל יש ב-$A$ מספר קטן מ-$y$ ומספר גדול מ-$y$.
-    לפי טענה 4.3.5א, קבוצה עם לפחות שתי נקודות ובלי חורים היא קטע. למשל $\frac32$ הוא חור ב-$[0,1)\cup[2,3]$, וכל מספר
-    בקטע $[1,2)$ הוא חור בה.
-  lesson: '4.5'
-- id: inverse-continuity-theorem
-  term: משפט רציפות ההפוכה
-  en: continuity of the inverse
-  definition: >-
-    אם $f$ רציפה ומונוטונית ממש בקטע $I$, אז $f(I)$ קטע וההפוכה $f^{-1}:f(I)\to I$ רציפה ומונוטונית באותו כיוון
-    (משפט 4.5.4). ההנחה שהתחום קטע הכרחית: על איחוד של קטעים ההפוכה יכולה לקפוץ.
+    אם $\lim_{x\to a}g(x)=b$ ו-$\lim_{y\to b}f(y)=L$, ומתקיים אחד משני תנאים: $g(x)\neq b$ בסביבה מנוקבת של $a$, או
+    ש-$f$ מוגדרת ב-$b$ ו-$f(b)=L$, אז $\lim_{x\to a}f(g(x))=L$. בלי אחד התנאים הטענה נכשלת. זו ההצדקה של "הצבה"
+    בחישוב גבולות, למשל $\frac{\sin 3x}{3x}\to1$ עם $y=3x$.
   lesson: '4.5'

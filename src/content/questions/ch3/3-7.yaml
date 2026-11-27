@@ -1,0 +1,297 @@
+# Lesson 3.7 — alternating series and the Leibniz test.
+# Objectives (src/course.ts):
+#   OBJ-3.7-1  state and prove Leibniz's theorem for an alternating series with terms decreasing to 0
+#   OBJ-3.7-2  bound the error of a partial sum of a Leibniz series by the first omitted term
+#   OBJ-3.7-3  recognise a missing monotonicity hypothesis; an alternating series with terms to 0 that diverges
+# Monotonicity is checked by algebra (no derivatives). Keys recomputed in screens/tools/recompute-ch3.py.
+chapter: 3
+questions:
+  - id: Q-3.7-statement
+    type: mc
+    objectives: [OBJ-3.7-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מה מבטיח משפט לייבניץ?
+    choices:
+      - text: 'אם $(b_n)$ יורדת ו-$b_n\to0$, אז $\sum_{n=1}^{\infty}(-1)^{n+1}b_n$ מתכנס'
+        correct: true
+        feedback: >-
+          נכון. שתי ההנחות, ירידה ושאיפה לאפס, נחוצות. (מהן נובע ש-$b_n\ge0$.)
+      - text: 'אם $b_n>0$ ו-$b_n\to0$, אז $\sum_{n=1}^{\infty}(-1)^{n+1}b_n$ מתכנס'
+        feedback: >-
+          חסרה המונוטוניות. עם $b_{2k-1}=\frac1k$ ו-$b_{2k}=\frac1{k^2}$ האיברים חיוביים ושואפים ל-$0$, והטור המתחלף
+          מתבדר.
+        misconception: MC-c3-alternating-converges
+      - text: 'אם $(b_n)$ יורדת ו-$b_n\to0$, אז $\sum_{n=1}^{\infty}(-1)^{n+1}b_n$ מתכנס, וגם $\sum b_n$ מתכנס'
+        feedback: >-
+          $b_n=\frac1n$: הטור המתחלף מתכנס, ו-$\sum\frac1n$ מתבדר. משפט לייבניץ אומר דבר על הטור המתחלף בלבד.
+        misconception: MC-c3-convergent-implies-absolute
+
+  - id: Q-3.7-bounds
+    type: mc
+    objectives: [OBJ-3.7-1, OBJ-3.7-2]
+    level: basic
+    prompt: >-
+      יהי $S=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}=1-\frac12+\frac13-\dots$. מה ההערכה הטובה ביותר שנובעת מהסכומים
+      החלקיים $S_2$ ו-$S_3$?
+    choices:
+      - text: '$\frac12<S<\frac56$'
+        correct: true
+        feedback: >-
+          נכון. בטור לייבניץ הסכומים החלקיים הזוגיים עולים, האי-זוגיים יורדים, ו-$S$ ביניהם: $S_2=\frac12$ ו-$S_3=\frac56$.
+      - text: '$\frac56<S<1$'
+        feedback: >-
+          $S_3=\frac56$ הוא סכום חלקי אי-זוגי, ולכן הוא מעל $S$: אחריו בא איבר שלילי.
+        misconception: MC-c3-leibniz-error-wrong-term
+      - text: '$0<S<\frac12$'
+        feedback: >-
+          $S_2=\frac12$ הוא חסם **מלרע**: הסכומים החלקיים הזוגיים עולים אל $S$.
+        misconception: MC-c3-leibniz-error-wrong-term
+
+  - id: Q-3.7-error-n
+    type: numeric
+    objectives: [OBJ-3.7-2]
+    level: basic
+    prompt: >-
+      $S=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^2}$. מהו ה-$N$ הקטן ביותר שעבורו הערכת השגיאה של לייבניץ מבטיחה
+      $|S-S_N|<10^{-3}$?
+    answer: 31
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $|S-S_N|\le\frac{1}{(N+1)^2}$, וצריך $(N+1)^2>1000$: $31^2=961$ ו-$32^2=1024$, ולכן $N+1=32$, כלומר $N=31$.
+    wrongFeedback: >-
+      החסם הוא האיבר הראשון שהושמט, $b_{N+1}=\frac1{(N+1)^2}$. מצאו את ה-$N$ הקטן ביותר שעבורו הוא קטן מ-$10^{-3}$.
+    commonWrong:
+      - value: 32
+        feedback: >-
+          $32$ מתקבל מהחסם $b_N=\frac1{N^2}$. החסם הנכון הוא $b_{N+1}$, ולכן $N=31$ כבר מספיק.
+        misconception: MC-c3-leibniz-error-wrong-term
+      - value: 1000
+        feedback: >-
+          זה ה-$N$ לטור $\sum\frac{(-1)^{n+1}}{n}$. כאן האיברים $\frac1{n^2}$, והם קטנים מהר יותר.
+
+  - id: Q-3.7-monotone-needed
+    type: twotier
+    objectives: [OBJ-3.7-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: אם $b_n>0$ ו-$b_n\to0$, אז $\sum(-1)^{n+1}b_n$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. משפט לייבניץ צריך גם ש-$b_n$ תרד.
+      - text: נכון
+        feedback: >-
+          $b_{2k-1}=\frac1k$, $b_{2k}=\frac1{k^2}$: האיברים חיוביים ושואפים ל-$0$, ו-$S_{2K}=\sum_{k=1}^{K}\left(\frac1k-\frac1{k^2}\right)\to\infty$.
+        misconception: MC-c3-alternating-converges
+    reasons:
+      - text: 'עם $b_{2k-1}=\frac1k$ ו-$b_{2k}=\frac1{k^2}$ הסכום של כל זוג הוא $\frac1k-\frac1{k^2}$, וסכום הזוגות מתבדר'
+        correct: true
+        feedback: >-
+          בדיוק. $\sum\frac1{k^2}$ מתכנס ו-$\sum\frac1k$ מתבדר, ולכן $\sum\left(\frac1k-\frac1{k^2}\right)$ מתבדר (שיעור 3.2).
+      - text: 'הסימנים המתחלפים מצמצמים זה את זה, ולכן הסכומים החלקיים חסומים והטור מתכנס'
+        feedback: >-
+          הצמצום עובד רק כשכל איבר שלילי "מכסה" את החיובי שלפניו, וזה מה שהמונוטוניות מבטיחה. וגם חסימות לא הייתה
+          מספיקה (שיעור 3.3).
+        misconception: MC-c3-alternating-converges
+
+  - id: Q-3.7-proof
+    type: rank
+    objectives: [OBJ-3.7-1]
+    level: mid
+    prompt: >-
+      הוכחת משפט לייבניץ: $(b_n)$ יורדת ו-$b_n\to0$; צריך להראות ש-$\sum(-1)^{n+1}b_n$ מתכנס.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: even
+        label: '$S_{2k+2}-S_{2k}=b_{2k+1}-b_{2k+2}\ge0$, ולכן $(S_{2k})$ עולה.'
+      - id: bounded
+        label: '$S_{2k}=b_1-(b_2-b_3)-\dots-(b_{2k-2}-b_{2k-1})-b_{2k}\le b_1$, כי כל סוגריים אי-שליליים וגם $b_{2k}\ge0$.'
+      - id: limit
+        label: 'סדרה עולה וחסומה מתכנסת (שיעור 2.7): $S_{2k}\to S$.'
+      - id: odd
+        label: '$S_{2k+1}=S_{2k}+b_{2k+1}\to S+0=S$.'
+      - id: all
+        label: 'הזוגיים והאי-זוגיים שואפים לאותו גבול, ולכן $S_n\to S$.'
+    order: [even, bounded, limit, odd, all]
+    correctFeedback: >-
+      נכון. המונוטוניות נכנסת בשני הצעדים הראשונים, והשאיפה לאפס בצעד הרביעי.
+    wrongFeedback: >-
+      קודם מראים שהזוגיים עולים וחסומים, אחר כך מסיקים שהם מתכנסים, ורק אז מצרפים את האי-זוגיים.
+
+  - id: Q-3.7-apply
+    type: multi
+    objectives: [OBJ-3.7-1]
+    level: mid
+    prompt: >-
+      לאילו מהטורים הבאים משפט לייבניץ מוכיח התכנסות? סמנו את כולם.
+    choices:
+      - text: '$\sum_{n=2}^{\infty}\frac{(-1)^n}{\ln n}$'
+        correct: true
+        feedback: >-
+          נכון: $\ln n$ עולה לאינסוף, ולכן $\frac1{\ln n}$ יורדת לאפס.
+      - text: '$\sum_{n=1}^{\infty}\frac{(-1)^nn}{n^2+1}$'
+        correct: true
+        feedback: >-
+          נכון. $\frac{n+1}{(n+1)^2+1}\le\frac{n}{n^2+1}$ שקול ל-$0\le n^2+n-1$, נכון לכל $n\ge1$; והגבול $0$.
+      - text: '$\sum_{n=1}^{\infty}(-1)^n\sin\frac1n$'
+        correct: true
+        feedback: >-
+          נכון: $\sin$ עולה ב-$[0,1]$, ולכן $\sin\frac1n$ יורדת, ו-$0<\sin\frac1n\le\frac1n\to0$.
+      - text: '$\sum_{n=1}^{\infty}(-1)^n\sqrt[n]{n}$'
+        feedback: >-
+          $\sqrt[n]n\to1$ (שיעור 2.8), לא ל-$0$: הטור מתבדר לפי התנאי ההכרחי. סימנים מתחלפים לא מצילים טור שאיבריו
+          לא שואפים לאפס.
+        misconception: MC-c3-alternating-converges
+      - text: '$\sum_{n=1}^{\infty}(-1)^n\left(1+\frac1n\right)^n$'
+        feedback: >-
+          $\left(1+\frac1n\right)^n\to e$: האיברים אינם שואפים ל-$0$, והטור מתבדר.
+        misconception: MC-c3-alternating-converges
+
+  - id: Q-3.7-error-factorial
+    type: numeric
+    objectives: [OBJ-3.7-2]
+    level: mid
+    prompt: >-
+      $S=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n!}$, ו-$S_4=1-\frac12+\frac16-\frac1{24}=\frac58$. מהו החסם על $|S-S_4|$ שנותן
+      משפט לייבניץ? תשובה מדויקת (אפשר שבר).
+    answer: 0.008333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac1{5!}=\frac1{120}$. $\frac1{n!}$ יורדת לאפס, והשגיאה חסומה באיבר הראשון שהושמט; היא גם בסימן שלו, ולכן
+      $\frac58<S<\frac58+\frac1{120}$.
+    wrongFeedback: >-
+      האיבר הראשון שלא נכנס ל-$S_4$ הוא האיבר החמישי.
+    commonWrong:
+      - value: 0.041666666667
+        feedback: >-
+          $\frac1{24}=\frac1{4!}$ הוא האיבר האחרון שנכנס לסכום. החסם הוא האיבר הבא, $\frac1{5!}$.
+        misconception: MC-c3-leibniz-error-wrong-term
+
+  - id: Q-3.7-between
+    type: twotier
+    objectives: [OBJ-3.7-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $(b_n)$ יורדת ו-$b_n\to0$, ו-$S=\sum(-1)^{n+1}b_n$. נכון או לא נכון: לכל $n$ הסכום $S$ נמצא בין $S_n$ ל-$S_{n+1}$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון, ומזה נובעת הערכת השגיאה: $|S-S_n|\le|S_{n+1}-S_n|=b_{n+1}$.
+      - text: לא נכון
+        feedback: >-
+          בטור לייבניץ זה תמיד נכון: הזוגיים עולים אל $S$ מלמטה והאי-זוגיים יורדים אליו מלמעלה.
+        misconception: MC-c3-leibniz-error-wrong-term
+    reasons:
+      - text: '$(S_{2k})$ עולה ל-$S$ ו-$(S_{2k+1})$ יורדת ל-$S$, ולכן $S_{2k}\le S\le S_{2k+1}$ ו-$S_{2k+2}\le S\le S_{2k+1}$; כל שני סכומים עוקבים הם זוגי ואי-זוגי'
+        correct: true
+        feedback: >-
+          בדיוק. סדרה עולה קטנה מגבולה, וסדרה יורדת גדולה ממנו.
+      - text: 'השגיאה קטנה מהאיבר האחרון שנסכם, $b_n$'
+        feedback: >-
+          זו טענה חלשה יותר ולא מה שנשאל. המיקום של $S$ בין $S_n$ ל-$S_{n+1}$ נותן חסם חזק יותר, $b_{n+1}$.
+        misconception: MC-c3-leibniz-error-wrong-term
+
+  - id: Q-3.7-error-sign
+    type: mc
+    objectives: [OBJ-3.7-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $S=1-\frac12+\frac13-\frac14+\dots$ ו-$S_4=\frac7{12}$. מה נכון לגבי $S-S_4$?
+    choices:
+      - text: '$0<S-S_4<\frac15$'
+        correct: true
+        feedback: >-
+          נכון. האיבר הראשון שהושמט הוא $+\frac15$: השגיאה בסימן שלו וקטנה ממנו.
+      - text: '$-\frac15<S-S_4<0$'
+        feedback: >-
+          הסימן הפוך. $S_4$ הוא סכום חלקי זוגי, והזוגיים עולים אל $S$ מלמטה.
+        misconception: MC-c3-leibniz-error-wrong-term
+      - text: '$0<S-S_4<\frac14$, ואי אפשר לומר יותר'
+        feedback: >-
+          $\frac14$ הוא האיבר האחרון שנסכם. החסם של לייבניץ הוא האיבר הראשון שהושמט, $\frac15$.
+        misconception: MC-c3-leibniz-error-wrong-term
+
+  - id: Q-3.7-counter
+    type: mc
+    objectives: [OBJ-3.7-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      איזו מהסדרות הבאות מראה שבמשפט לייבניץ אי אפשר לוותר על המונוטוניות (כלומר $b_n>0$, $b_n\to0$, ו-$\sum(-1)^{n+1}b_n$
+      מתבדר)?
+    choices:
+      - text: '$b_{2k-1}=\frac1k$, $b_{2k}=\frac1{k^2}$'
+        correct: true
+        feedback: >-
+          נכון. האיברים החיוביים "שוקלים" כמו הטור ההרמוני והשליליים כמו טור מתכנס.
+      - text: '$b_n=\frac1n$'
+        feedback: >-
+          $\frac1n$ יורדת לאפס, וזה בדיוק המקרה שמשפט לייבניץ מכסה: הטור מתכנס.
+        misconception: MC-c3-terms-to-zero-enough
+      - text: '$b_n=1+\frac1n$'
+        feedback: >-
+          הטור מתבדר, אבל כי $b_n\to1$. זו לא דוגמה לחשיבות המונוטוניות; היא יורדת, והשאיפה לאפס היא שחסרה.
+        misconception: MC-c3-alternating-converges
+      - text: '$b_n=\frac{2+(-1)^n}{n^2}$'
+        feedback: >-
+          $b_n$ אינה יורדת, אבל $0<b_n\le\frac3{n^2}$, ולכן הטור מתכנס בהחלט. אי-מונוטוניות לבדה לא גורמת להתבדרות.
+        misconception: MC-c3-alternating-converges
+
+  - id: Q-3.7-counter-proof
+    type: rank
+    objectives: [OBJ-3.7-3]
+    level: exam
+    prompt: >-
+      הוכחה שעבור $b_{2k-1}=\frac1k$, $b_{2k}=\frac1{k^2}$ הטור $\sum(-1)^{n+1}b_n$ מתבדר.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: pair
+        label: '$S_{2K}=\sum_{k=1}^{K}\left(\frac1k-\frac1{k^2}\right)$.'
+      - id: contra
+        label: 'נניח בשלילה ש-$S_{2K}$ מתכנסת.'
+      - id: lin
+        label: 'גם $\sum\frac1{k^2}$ מתכנס (שיעור 3.4), ולכן לפי הלינאריות $\sum\frac1k=\sum\left(\frac1k-\frac1{k^2}\right)+\sum\frac1{k^2}$ מתכנס.'
+      - id: harm
+        label: 'זו סתירה, כי הטור ההרמוני מתבדר; לכן $(S_{2K})$ מתבדרת.'
+      - id: sub
+        label: 'אילו $S_n$ התכנסה, גם התת-סדרה $S_{2K}$ הייתה מתכנסת (שיעור 2.9). לכן הטור מתבדר.'
+    order: [pair, contra, lin, harm, sub]
+    correctFeedback: >-
+      נכון. שימו לב שהאיברים כן שואפים ל-$0$: מה שנכשל הוא האיזון בין האיברים החיוביים לשליליים.
+    wrongFeedback: >-
+      מקבצים לזוגות, מראים שהטור המקובץ מתבדר, ורק בסוף חוזרים לטור המקורי דרך תת-סדרה.
+
+  - id: Q-3.7-sqrt-counter
+    type: twotier
+    objectives: [OBJ-3.7-3, OBJ-3.7-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: $\sum_{n=2}^{\infty}\frac{(-1)^n}{\sqrt n+(-1)^n}$ מתכנס לפי משפט לייבניץ, כי האיברים מתחלפים בסימן
+      ושואפים ל-$0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $b_n=\frac{1}{\sqrt n+(-1)^n}$ אינה יורדת ($b_3=\frac1{\sqrt3-1}>b_2=\frac1{\sqrt2+1}$), והטור אכן מתבדר.
+      - text: נכון
+        feedback: >-
+          משפט לייבניץ דורש ירידה, ו-$b_n$ אינה יורדת. ופירוק האיבר מראה שהטור מתבדר.
+        misconception: MC-c3-alternating-converges
+    reasons:
+      - text: '$\frac{(-1)^n}{\sqrt n+(-1)^n}=\frac{(-1)^n\sqrt n}{n-1}-\frac{1}{n-1}$: החלק הראשון מתכנס לפי לייבניץ, השני מתבדר, ולכן הסכום מתבדר'
+        correct: true
+        feedback: >-
+          בדיוק (כפל בצמוד $\sqrt n-(-1)^n$). $\frac{\sqrt n}{n-1}$ יורדת: $\sqrt{n+1}(n-1)\le\sqrt n\,n$ שקול
+          ל-$(n+1)(n-1)^2\le n^3$, כלומר $-n^2-n+1\le0$. מתכנס ועוד מתבדר מתבדר (שיעור 3.2).
+      - text: 'האיברים בערך מוחלט שואפים ל-$0$, וזה מה שלייבניץ דורש'
+        feedback: >-
+          לייבניץ דורש גם ירידה. כאן הסטייה מהירידה, $\pm1$ במכנה, מצטברת למחובר $-\frac{1}{n-1}$ שמתבדר.
+        misconception: MC-c3-alternating-converges

@@ -1,8 +1,8 @@
 /**
- * ChordAbove: lesson 5.9's figure, קמירות ונקודות פיתול. The graph of f on an interval; two points x, y with the
+ * ChordAbove: lesson 6.9's figure, קמירות ונקודות פיתול. The graph of f on an interval; two points x, y with the
  * chord between (x, f(x)) and (y, f(y)); a weight t ∈ [0, 1] that picks the point z = tx + (1 − t)y, with the point
  * of the chord over z (filled) and the point of the graph over z (hollow), and the vertical gap between them,
- * chord − graph, in a readout (positive when the chord is above: the definition of convexity, הגדרה 5.9.1, asks for
+ * chord − graph, in a readout (positive when the chord is above: the definition of convexity, הגדרה 6.9.1, asks for
  * a gap ≥ 0 at every x, y, t). On demand: the tangent at a third point x₀ (exact derivative per preset), and the sign
  * strip of f″ with the points where f″ changes sign (exact per preset).
  * Mathematics: src/math/convexity.ts. Every formula is exact; the drawn graph is sampled. The caption says that
@@ -10,7 +10,7 @@
  *
  * Use:   <Spread figure={ChordAbove} figureProps={{ preset: 'sq', presets: ['sq', 'abs', 'cube', 'neglog'],
  *                                                  tasks: ['chord-gap', 'break-convex'] }}>
- *        <Step fig="fig-5-9a" set={{ preset: 'sq', x: 0, y: 4, t: 0.25, tangent: false }}>
+ *        <Step fig="fig-6-9a" set={{ preset: 'sq', x: 0, y: 4, t: 0.25, tangent: false }}>
  *
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)
  *   preset      'sq' x² on [−2, 4.5] | 'abs' |x| on [−2, 2] | 'cube' x³ on [−2, 2] | 'neglog' −ln x on [0.05, 4] |

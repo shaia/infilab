@@ -1,16 +1,16 @@
 /**
- * SeamDerivative: lesson 5.2's figure. A piecewise function f with a seam point c: the left piece and the right piece
+ * SeamDerivative: lesson 6.2's figure. A piecewise function f with a seam point c: the left piece and the right piece
  * drawn in --curve; at the seam the value f(c) (a filled dot) and, when the other piece arrives somewhere else, its
  * limit (a hollow ring); the one-sided tangent half-lines at (c, f(c)) with slopes f′₋(c) (--delta, long dashes, to
  * the left) and f′₊(c) (--eps, short dashes, to the right), drawn only where the one-sided derivative exists; readouts
  * of f(c), the one-sided limits, f′₋(c), f′₊(c), "רציפה ב-c?" and "גזירה ב-c?"; sliders for the parameters a, b on the
  * presets that have them; and a toggle with the table of difference quotients for h = ±10⁻ᵏ, k = 1…4.
- * Mathematics: src/math/seam.ts (טענה 5.2.5, מסקנה 5.2.6). The table is a window of quotients: evidence, never a
+ * Mathematics: src/math/seam.ts (טענה 6.2.5, מסקנה 6.2.6). The table is a window of quotients: evidence, never a
  * proof, and the caption says so.
  *
  * Use:   <Spread figure={SeamDerivative} figureProps={{ preset: 'params', presets: ['params', 'exam', 'trap'],
  *                                                       a: 2, b: 1, tasks: ['fit-params', 'fit-exam', 'trap'] }}>
- *        <Step fig="fig-5-2a" set={{ preset: 'trap', table: true }}>
+ *        <Step fig="fig-6-2a" set={{ preset: 'trap', table: true }}>
  * The canvas is math space (LTR, x grows to the right); Hebrew text stays outside it.
  *
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)
@@ -118,7 +118,7 @@ function contText(p: SeamPreset, s: SeamState): string {
 function diffText(p: SeamPreset, s: SeamState): string {
   const c = num(p.c);
   if (s.differentiable) return `גזירה ב-${iso(`c = ${c}`)}? כן: ${iso(`f′(${c}) = ${num(s.deriv!)}`)}.`;
-  if (!s.continuous) return `גזירה ב-${iso(`c = ${c}`)}? לא: f אינה רציפה שם (משפט 5.1.6).`;
+  if (!s.continuous) return `גזירה ב-${iso(`c = ${c}`)}? לא: f אינה רציפה שם (משפט 6.1.6).`;
   return `גזירה ב-${iso(`c = ${c}`)}? לא: f רציפה שם, אבל ${iso(`f′₋(${c}) = ${num(s.dMinus)}`)} שונה מ-${iso(`f′₊(${c}) = ${num(s.dPlus)}`)}.`;
 }
 

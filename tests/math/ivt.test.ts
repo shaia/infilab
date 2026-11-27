@@ -1,4 +1,4 @@
-/** The bisection proof of the intermediate value theorem behind lesson 4.3's figure, filed by accuracy category. */
+/** The bisection proof of the intermediate value theorem behind lesson 5.3's figure, filed by accuracy category. */
 
 import { describe, expect, it } from 'vitest';
 import { bisect, relativeError } from '~/math/analysis';
@@ -56,7 +56,7 @@ describe('exact identities', () => {
     }
   });
 
-  it('Q-4.3-bisect: on x² − 2 and [1, 2], three steps give [1.375, 1.5]', () => {
+  it('Q-5.3-bisect: on x² − 2 and [1, 2], three steps give [1.375, 1.5]', () => {
     const { f } = PRESETS.sqrt2;
     expect(intervalsOf(1, 2, rulePath(f, 1, 2, 0, 3)).at(-1)).toEqual({ lo: 1.375, hi: 1.5 });
   });

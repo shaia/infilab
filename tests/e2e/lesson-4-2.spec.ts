@@ -20,12 +20,7 @@ async function ready(page: Page, fig: string) {
   return f;
 }
 
-/** The preset chips, in the order of the Spread's `presets` prop. */
-const PRESETS = ['floor', 'removable', 'sign', 'sin-recip', 'recip', 'xsin', 'piecewise'];
-const KIND: Record<string, string> = { floor: 'jump', removable: 'removable', sign: 'jump', 'sin-recip': 'second', recip: 'second', xsin: 'continuous' };
-const chip = (fig: Locator, id: string) => fig.locator('[role=group][aria-label="הפונקציה"] button').nth(PRESETS.indexOf(id));
-
-test.describe('lesson 4.2: points of discontinuity', () => {
+test.describe('lesson 4.2: the elementary functions', () => {
   test('both figures draw, in LTR math space', async ({ page }) => {
     await page.goto(LESSON);
     const canvases = page.locator('.sim-stage canvas');
@@ -38,66 +33,76 @@ test.describe('lesson 4.2: points of discontinuity', () => {
     }
   });
 
-  test('a wrong classification is refused; classifying every preset correctly ticks the task', async ({ page }) => {
+  test('on the unit circle the three areas keep their order, and tan x − x > 0.5 ticks the angle task', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-4-2a');
-    // ⌊x⌋ at 1 is not removable
-    await fig.locator('button[data-kind="removable"]').click();
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('לא');
-    expect((await progress(page))?.tasks?.['fig-4-2a:classify-all']).toBeFalsy();
-    for (const id of Object.keys(KIND)) {
-      await chip(fig, id).click();
-      await fig.locator(`button[data-kind="${KIND[id]}"]`).click();
-      await expect(fig.locator('[data-readout="verdict"]')).toContainText('נכון');
-    }
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-2a:classify-all']).toBeTruthy();
+    const x = fig.locator('input[type=range]').first();
+    await slide(x, 0.6);
+    await expect(fig.locator('[data-readout="areas"]')).toContainText('0.282');
+    await expect(fig.locator('[data-readout="areas"]')).toContainText('0.342');
+    expect((await progress(page))?.tasks?.['fig-4-2a:angle']).toBeFalsy();
+    // tan x − x first exceeds 0.5 just above x ≈ 0.975 (src/math/zoo.ts); at 1.2 it is about 1.37
+    await slide(x, 1.2);
+    await expect(fig.locator('[data-readout="verdict"]')).toContainText('tan x − x');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-2a:angle']).toBeTruthy();
+    // outside (0, π/2) no areas are compared
+    await slide(x, 2.5);
+    await expect(fig.locator('[data-readout="areas"]')).toContainText('π/2');
   });
 
-  test('the piecewise preset is continuous at both seams only for a = 1, b = 3, and finding it ticks the task', async ({ page }) => {
+  test('sin(1/x) at δ = 0.01 has 32 zeros in (δ/2, δ), counted by formula, and zooming ticks the task', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-4-2a');
-    await chip(fig, 'piecewise').click();
-    const [a, b] = [fig.locator('input[type=range]').nth(0), fig.locator('input[type=range]').nth(1)];
-    await slide(a, 1);
-    await expect(fig.locator('[data-readout="seam0"]')).toContainText('רציפה');
-    await expect(fig.locator('[data-readout="seam1"]')).toContainText('קפיצה');
-    await slide(b, 3);
-    await expect(fig.locator('[data-readout="fit"]')).toContainText('רציפה בשתי נקודות התפר');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-2a:fit-params']).toBeTruthy();
+    await fig.getByRole('button', { name: /סינוס של/ }).click();
+    const delta = fig.locator('input[type=range]').first();
+    // DELTAS = [1, 0.5, 0.3, 0.2, 0.1, 0.05, 0.03, 0.02, 0.01, …]: position 4 is 0.1, position 8 is 0.01
+    await slide(delta, 4);
+    await expect(fig.locator('[data-readout="count"]')).toContainText('3 אפסים');
+    expect((await progress(page))?.tasks?.['fig-4-2a:zoom']).toBeFalsy();
+    await slide(delta, 8);
+    await expect(fig.locator('[data-readout="delta"]')).toContainText('0.01');
+    await expect(fig.locator('[data-readout="count"]')).toContainText('32 אפסים');
+    await expect(fig.locator('[data-readout="verdict"]')).toContainText('n ≥ 32');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-2a:zoom']).toBeTruthy();
   });
 
-  test('text steps never tick a task', async ({ page }) => {
+  test('Riemann: ε = 0.30 leaves exactly 5 points of [0, 1] on or above the line (the task), ε = 0.25 leaves 7', async ({ page }) => {
     await page.goto(LESSON);
-    for (const step of await page.locator('.step[data-fig="fig-4-2a"], .step[data-fig="fig-4-2b"]').all()) {
+    const fig = await ready(page, 'fig-4-2a');
+    await fig.getByRole('button', { name: 'פונקציית רימן' }).click();
+    const eps = fig.locator('input[type=range]').first();
+    await slide(eps, 25);
+    await expect(fig.locator('[data-readout="count"]')).toContainText('7 נקודות');
+    await slide(eps, 30);
+    await expect(fig.locator('[data-readout="count"]')).toContainText('5 נקודות');
+    await expect(fig.locator('[data-readout="points"]')).toContainText('2/3');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-2a:riemann-eps']).toBeTruthy();
+  });
+
+  test('Dirichlet: every window, down to width 10⁻⁶, shows a rational and an irrational witness', async ({ page }) => {
+    await page.goto(LESSON);
+    const fig = await ready(page, 'fig-4-2b');
+    const w = fig.locator('input[type=range]').first();
+    await slide(w, 6);
+    await expect(fig.locator('[data-readout="window"]')).toContainText('10⁻⁶');
+    await expect(fig.locator('[data-readout="rational"]')).toContainText('D = 1');
+    await expect(fig.locator('[data-readout="irrational"]')).toContainText('√2');
+  });
+
+  test('a text step never ticks a task, even one that sets the figure near an answer', async ({ page }) => {
+    await page.goto(LESSON);
+    for (const step of await page.locator('.step[data-fig="fig-4-2a"]').all()) {
       await step.scrollIntoViewIfNeeded();
       await page.waitForTimeout(120);
     }
     await page.waitForTimeout(400);
     const tasks = (await progress(page))?.tasks ?? {};
-    for (const t of ['fig-4-2a:classify-all', 'fig-4-2a:fit-params', 'fig-4-2b:riemann-count']) expect(tasks[t]).toBeFalsy();
+    for (const t of ['angle', 'zoom', 'riemann-eps']) expect(tasks[`fig-4-2a:${t}`]).toBeFalsy();
   });
 
-  test('Riemann mode: with ε = 0.1 there are 33 points on or above the line, and typing it ticks the task', async ({ page }) => {
+  test('the Check has the six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    const fig = await ready(page, 'fig-4-2b');
-    await fig.locator('[role=group][aria-label="מצב"] button').nth(1).click();
-    const eps = fig.locator('input[type=range]').nth(0);
-    await slide(eps, 10);
-    await expect(fig.locator('[data-readout="riemann"]')).toContainText('0.1');
-    const field = fig.locator('[data-input="count"]');
-    await field.fill('32');
-    await fig.locator('[data-action="check-count"]').click();
-    await expect(fig.locator('[data-readout="count"]')).toContainText('לא בדיוק');
-    expect((await progress(page))?.tasks?.['fig-4-2b:riemann-count']).toBeFalsy();
-    await field.fill('33');
-    await fig.locator('[data-action="check-count"]').click();
-    await expect(fig.locator('[data-readout="count"]')).toContainText('33');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-2b:riemann-count']).toBeTruthy();
-  });
-
-  test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
-    await page.goto(LESSON);
-    for (const id of ['Q-4.2-sinc', 'Q-4.2-sign', 'Q-4.2-recip', 'Q-4.2-removable', 'Q-4.2-dirichlet']) {
+    for (const id of ['Q-4.2-period', 'Q-4.2-poly-roots', 'Q-4.2-sin-le-x', 'Q-4.2-sin-diff', 'Q-4.2-riemann', 'Q-4.2-sin-recip']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-4-2-"]');

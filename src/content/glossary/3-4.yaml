@@ -1,16 +1,27 @@
-# Terms first defined in lesson 3.4.
-- id: heine-definition
-  term: הגדרת היינה
-  en: Heine's (sequential) definition of the limit
+# Terms first defined in lesson 3.4 (positive series, the comparison tests).
+- id: positive-series
+  term: טור חיובי
+  en: series of non-negative terms
   definition: >-
-    $\lim_{x\to a}f(x)=L$ אם לכל סדרה $x_n\to a$ עם $x_n\neq a$ (ואיבריה בתחום של $f$) מתקיים $f(x_n)\to L$. היא
-    שקולה להגדרת קושי, ונוחה במיוחד כדי להוכיח שגבול אינו קיים: שתי סדרות עם גבולות שונים של ערכי $f$.
-  reject: [הגדרת הייני]
+    טור $\sum a_n$ שכל איבריו אי-שליליים, $a_n\ge0$. הסכומים החלקיים שלו עולים, ולכן הוא מתכנס אם ורק אם הם
+    חסומים, ואחרת $S_n\to\infty$.
+  reject: []
   lesson: '3.4'
-- id: admissible-sequence
-  term: סדרה מותרת
-  en: admissible sequence (for Heine's definition at a point)
+
+- id: comparison-test
+  term: מבחן ההשוואה
+  en: comparison test
   definition: >-
-    סדרה $(x_n)$ שאיבריה בתחום ההגדרה של $f$, שונים מ-$a$ לכל $n$, ו-$x_n\to a$. הגדרת היינה דורשת
-    $f(x_n)\to L$ לכל סדרה מותרת; שתי סדרות מותרות עם גבולות שונים של $f(x_n)$ מוכיחות שאין גבול.
+    אם $0\le a_n\le b_n$ לכל $n$ (או מאיזשהו מקום), אז: $\sum b_n$ מתכנס גורר ש-$\sum a_n$ מתכנס, ו-$\sum a_n$
+    מתבדר גורר ש-$\sum b_n$ מתבדר. ההנחה $a_n\ge0$ הכרחית.
+  reject: []
+  lesson: '3.4'
+
+- id: limit-comparison-test
+  term: מבחן ההשוואה הגבולי
+  en: limit comparison test
+  definition: >-
+    אם $a_n,b_n>0$ ו-$\frac{a_n}{b_n}\to L$ עם $0<L<\infty$, אז $\sum a_n$ ו-$\sum b_n$ מתכנסים או מתבדרים יחד.
+    אם $L=0$ אז רק: $\sum b_n$ מתכנס גורר ש-$\sum a_n$ מתכנס.
+  reject: []
   lesson: '3.4'

@@ -1,320 +1,394 @@
-# Lesson 3.2 — the elementary functions, and the pathological ones the course returns to.
+# Lesson 3.2 — series and partial sums.
 # Objectives (src/course.ts):
-#   OBJ-3.2-1  polynomials, rational functions, the trigonometric functions and their inverses, and their properties
-#   OBJ-3.2-2  trigonometric identities and the inequality sin x < x for x > 0
-#   OBJ-3.2-3  the "pathological" functions: Dirichlet's, Riemann's, and sin(1/x)
-# Conventions used in every bank of chapter 3:
-#   D(x) = 1 for rational x, 0 for irrational x (Dirichlet's function)
-#   R(p/q) = 1/q for p/q in lowest terms with q > 0, R(0) = 1, R(x) = 0 for irrational x (Riemann's function)
+#   OBJ-3.2-1  convergence of a series = convergence of its partial sums; geometric and telescoping sums
+#   OBJ-3.2-2  a convergent series has terms tending to 0; the harmonic series shows the converse fails
+#   OBJ-3.2-3  linearity; dropping finitely many terms does not change convergence
+# Keys recomputed in screens/tools/recompute-ch3.py.
 chapter: 3
 questions:
-  - id: Q-3.2-period
+  - id: Q-3.2-def
     type: mc
     objectives: [OBJ-3.2-1]
+    qualitative: true
     level: basic
     prompt: >-
-      מהו המחזור החיובי הקטן ביותר של $f(x)=\sin(3x)$?
+      מה פירוש המשפט "הטור $\sum_{n=1}^{\infty}a_n$ מתכנס ל-$S$"?
     choices:
-      - text: '$\frac{2\pi}{3}$'
+      - text: 'סדרת הסכומים החלקיים $S_n=a_1+\dots+a_n$ מתכנסת ל-$S$'
         correct: true
         feedback: >-
-          נכון. $\sin(3(x+T))=\sin(3x+3T)$, וזה שווה ל-$\sin(3x)$ לכל $x$ בדיוק כש-$3T$ הוא כפולה של $2\pi$.
-          הקטן החיובי הוא $3T=2\pi$, כלומר $T=\frac{2\pi}{3}$.
-      - text: '$6\pi$'
+          נכון. טור הוא סדרת הסכומים החלקיים שלו, וכל שאלה על טור היא שאלה על הסדרה $(S_n)$: התכנסות, גבול, קושי.
+      - text: 'האיברים מקיימים $a_n\to S$'
         feedback: >-
-          $6\pi$ אכן מחזור (כפולה של $\frac{2\pi}{3}$), אבל לא הקטן ביותר. הכפל ב-3 בתוך הסינוס **מכווץ** את
-          הגרף, ולכן המחזור קטן פי 3, לא גדל.
-        misconception: MC-period-scaling-direction
-      - text: '$2\pi$'
+          אם הטור מתכנס האיברים שואפים ל-$0$, לא לסכום. ב-$\sum_{n=1}^{\infty}\frac{1}{2^n}=1$ האיברים שואפים ל-$0$
+          והסכום $1$.
+        misconception: MC-c3-sum-vs-terms
+      - text: 'האיברים שואפים ל-$0$, ו-$S$ הוא סכום כל האיברים עד שהם נעשים זניחים'
         feedback: >-
-          $2\pi$ הוא מחזור של $\sin(3x)$, אבל לא הקטן ביותר: כבר $T=\frac{2\pi}{3}$ נותן $\sin(3x+2\pi)=\sin(3x)$.
-          המקדם של $x$ משנה את המחזור.
-        misconception: MC-period-scaling-direction
+          איברים ששואפים ל-$0$ אינם מבטיחים התכנסות: ב-$\sum\frac1n$ הם שואפים ל-$0$ והסכומים החלקיים גדלים בלי חסם.
+          ואין מקום שבו האיברים "נעשים זניחים": הזנב כולו נכנס לסכום.
+        misconception: MC-c3-terms-to-zero-enough
+      - text: 'קיים $N$ כך ש-$S_N=S$'
+        feedback: >-
+          הסכום הוא **גבול** של הסכומים החלקיים, ובדרך כלל אף סכום חלקי אינו שווה לו: ב-$\sum\frac1{2^n}$ כל
+          $S_N=1-\frac1{2^N}$ קטן מ-$1$.
+        misconception: MC-c3-sum-vs-terms
 
-  - id: Q-3.2-arcsin
+  - id: Q-3.2-geometric
     type: numeric
     objectives: [OBJ-3.2-1]
-    level: mid
-    prompt: >-
-      כתבו את $\arcsin\left(\sin\frac{5\pi}{6}\right)$ בצורה $k\pi$. מהו $k$?
-    answer: 0.16666666666666666
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $k=\frac16$. $\sin\frac{5\pi}{6}=\frac12$, ו-$\arcsin\frac12$ הוא המספר היחיד בקטע
-      $[-\frac{\pi}{2},\frac{\pi}{2}]$ שהסינוס שלו $\frac12$, כלומר $\frac{\pi}{6}$.
-    wrongFeedback: >-
-      הערכים של $\arcsin$ תמיד בקטע $[-\frac{\pi}{2},\frac{\pi}{2}]$. חשבו קודם את $\sin\frac{5\pi}{6}$, ואז חפשו
-      בקטע הזה את הזווית עם אותו סינוס.
-    commonWrong:
-      - value: 0.8333333333333334
-        feedback: >-
-          $\frac{5\pi}{6}$ אינו בקטע $[-\frac{\pi}{2},\frac{\pi}{2}]$, ולכן הוא לא יכול להיות ערך של $\arcsin$.
-          $\arcsin(\sin x)=x$ רק כש-$x$ בקטע הזה.
-        misconception: MC-arcsin-sin-cancel
-      - value: 0.5
-        feedback: >-
-          $\frac12$ הוא $\sin\frac{5\pi}{6}$, כלומר הערך שמכניסים ל-$\arcsin$, לא התוצאה. השאלה מבקשת את $k$
-          כך שהתוצאה היא $k\pi$.
-
-  - id: Q-3.2-poly-roots
-    type: twotier
-    objectives: [OBJ-3.2-1]
-    qualitative: true
-    level: mid
-    prompt: >-
-      האם לכל פולינום ממעלה 3 (עם מקדמים ממשיים) יש בדיוק שלושה שורשים ממשיים?
-    choices:
-      - text: לא
-        correct: true
-        feedback: נכון. יש לכל היותר שלושה.
-      - text: כן
-        feedback: >-
-          לפולינום ממעלה $n$ יש **לכל היותר** $n$ שורשים ממשיים. $x^3+x=x(x^2+1)$ מתאפס רק ב-0, כי
-          $x^2+1\ge1$.
-        misconception: MC-poly-exactly-n-roots
-    reasons:
-      - text: 'ל-$x^3+x=x(x^2+1)$ יש שורש ממשי אחד בלבד, כי $x^2+1>0$ לכל $x$'
-        correct: true
-        feedback: >-
-          בדיוק. דוגמה נגדית אחת מספיקה. מה שנכון הוא החסם: כל שורש $a$ נותן פירוק $p(x)=(x-a)q(x)$ עם $q$ ממעלה
-          נמוכה ב-1, ולכן יש לכל היותר $n$ שורשים.
-      - text: 'לפולינום ממעלה אי-זוגית יש שורש, ולכן כל שורשיו ממשיים'
-        feedback: >-
-          החלק הראשון נכון (יוכח בשיעור 4.3 ממשפט ערך הביניים), אבל הוא מבטיח שורש **אחד**, לא את כולם.
-          ל-$x^3+x$ יש בדיוק שורש ממשי אחד.
-        misconception: MC-poly-exactly-n-roots
-      - text: 'כל פולינום ממעלה $n$ אפשר לפרק ל-$n$ גורמים לינאריים ממשיים'
-        feedback: >-
-          $x^2+1$ אינו מתפרק לגורמים לינאריים ממשיים: אילו $x^2+1=(x-a)(x-b)$, אז $a$ היה שורש, אבל
-          $a^2+1\ge1$.
-        misconception: MC-poly-exactly-n-roots
-
-  - id: Q-3.2-sin-le-x
-    type: twotier
-    objectives: [OBJ-3.2-2]
-    qualitative: true
-    level: mid
-    prompt: >-
-      האם $\sin x\le x$ לכל $x\in\mathbb{R}$?
-    choices:
-      - text: לא
-        correct: true
-        feedback: נכון. אי-השוויון נכון רק עבור $x\ge0$.
-      - text: כן
-        feedback: >-
-          ב-$x=-1$: $\sin(-1)\approx-0.841$, וזה **גדול** מ-$(-1)$. הסינוס אי-זוגי, ולכן עבור $x<0$ אי-השוויון
-          מתהפך.
-        misconception: MC-sinx-le-x-everywhere
-    reasons:
-      - text: 'עבור $x=-1$ מתקיים $\sin(-1)=-\sin1>-1$, כי $\sin1<1$'
-        correct: true
-        feedback: >-
-          בדיוק. הצורה הנכונה לכל $x$ היא $|\sin x|\le|x|$: עבור $x>0$ זה $\sin x<x$ יחד עם $-\sin x<x$, ועבור
-          $x<0$ מציבים $-x$ ומשתמשים באי-הזוגיות.
-      - text: 'הגרף של $\sin$ נמצא כולו מתחת לישר $y=x$'
-        feedback: >-
-          רק מימין לראשית. משמאל לראשית הגרף של הסינוס מעל הישר: לכל $x<0$, $|\sin x|<|x|=-x$, ולכן $\sin x>x$.
-        misconception: MC-sinx-le-x-everywhere
-      - text: 'כי $|\sin x|\le|x|$, ומזה אפשר להשמיט את הערך המוחלט'
-        feedback: >-
-          $|a|\le|b|$ אינו גורר $a\le b$: $|{-1}|\le|{-2}|$, אבל $(-1)>(-2)$. הערך המוחלט הוא בדיוק מה שמכסה את
-          המקרה $x<0$.
-        misconception: MC-sinx-le-x-everywhere
-
-  - id: Q-3.2-sin-proof
-    type: rank
-    objectives: [OBJ-3.2-2]
-    level: exam
-    prompt: >-
-      הוכיחו ש-$\sin x<x$ לכל $x>0$. (הזוויות ברדיאנים; שטח של גזרה במעגל היחידה עם זווית $x$ הוא $\frac{x}{2}$.)
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: setup
-        label: 'יהי $0<x<\frac{\pi}{2}$. במעגל היחידה סביב $O$ ניקח $A=(1,0)$ ו-$B=(\cos x,\sin x)$.'
-      - id: triangle
-        label: 'למשולש $OAB$ יש בסיס $OA=1$ וגובה $\sin x$, ולכן שטחו $\frac12\sin x$.'
-      - id: sector
-        label: 'המשולש הזה מוכל בגזרה $OAB$ של המעגל, ושטח הגזרה $\frac{x}{2}$.'
-      - id: compare
-        label: 'שטח המשולש קטן ממש משטח הגזרה שמכילה אותו, ולכן $\frac12\sin x<\frac{x}{2}$, כלומר $\sin x<x$.'
-      - id: large
-        label: 'עבור $x\ge\frac{\pi}{2}$: $\sin x\le1<\frac{\pi}{2}\le x$. לכן $\sin x<x$ לכל $x>0$.'
-    order: [setup, triangle, sector, compare, large]
-    correctFeedback: >-
-      נכון. ההוכחה הגאומטרית מכסה רק זוויות חדות; את השאר סוגר החסם $\sin x\le1$, כי $\frac{\pi}{2}>1$. מכאן ומאי-הזוגיות
-      של $\sin$ נובע $|\sin x|\le|x|$ לכל $x$.
-    wrongFeedback: >-
-      קודם בונים את הציור (נקודות), אחר כך מחשבים שני שטחים, משווים אותם, ובסוף מטפלים בזוויות שהציור לא כיסה.
-
-  - id: Q-3.2-sin2a
-    type: numeric
-    objectives: [OBJ-3.2-2]
     level: basic
     prompt: >-
-      ידוע ש-$\sin a=\frac35$ ו-$\frac{\pi}{2}<a<\pi$. חשבו את $\sin(2a)$.
-    answer: -0.96
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $\cos^2a=1-\frac{9}{25}=\frac{16}{25}$, ובקטע $(\frac{\pi}{2},\pi)$ הקוסינוס שלילי, ולכן
-      $\cos a=-\frac45$. מכאן $\sin 2a=2\sin a\cos a=2\cdot\frac35\cdot(-\frac45)=-\frac{24}{25}$.
-    wrongFeedback: >-
-      השתמשו ב-$\sin 2a=2\sin a\cos a$. את $\cos a$ מוצאים מ-$\sin^2a+\cos^2a=1$, ואת הסימן שלו קובע הקטע שבו $a$
-      נמצא.
-    commonWrong:
-      - value: 0.96
-        feedback: >-
-          לקחתם $\cos a=\frac45$. כש-$\frac{\pi}{2}<a<\pi$ הנקודה על מעגל היחידה ברביע השני, והקוסינוס שלילי.
-      - value: 1.2
-        feedback: >-
-          חישבתם $2\sin a$. הסינוס אינו לינארי: $\sin 2a=2\sin a\cos a$, ולא $2\sin a$.
-        misconception: MC-sin-additive
-
-  - id: Q-3.2-sin-diff
-    type: mc
-    objectives: [OBJ-3.2-2]
-    level: exam
-    prompt: >-
-      רוצים להוכיח ש-$|\sin x-\sin y|\le|x-y|$ לכל $x,y$. איזה צעד מוביל להוכחה נכונה?
-    choices:
-      - text: >-
-          לכתוב $\sin x-\sin y=2\cos\frac{x+y}{2}\sin\frac{x-y}{2}$, ואז להשתמש ב-$|\cos t|\le1$ וב-$|\sin t|\le|t|$
-        correct: true
-        feedback: >-
-          נכון. מקבלים
-          $|\sin x-\sin y|\le2\cdot1\cdot\left|\frac{x-y}{2}\right|=|x-y|$. האי-שוויון הזה יחזור בשיעור 3.5:
-          ממנו נובע ש-$\sin x\to\sin a$ כש-$x\to a$.
-      - text: 'לכתוב $\sin x-\sin y=\sin(x-y)$, ואז להשתמש ב-$|\sin t|\le|t|$'
-        feedback: >-
-          הזהות שגויה: עם $x=\frac{\pi}{2}$ ו-$y=-\frac{\pi}{2}$ האגף השמאלי הוא $1-(-1)=2$ והימני $\sin\pi=0$.
-          הסינוס אינו לינארי.
-        misconception: MC-sin-additive
-      - text: 'לחסר את אי-השוויונות $\sin x\le x$ ו-$\sin y\le y$ ולקבל $\sin x-\sin y\le x-y$'
-        feedback: >-
-          אי-שוויונות מותר לחבר, לא לחסר. עם $x=\frac{\pi}{2}$ ו-$y=\pi$ מקבלים $\sin x-\sin y=1$, וזה **לא**
-          קטן מ-$x-y=-\frac{\pi}{2}$.
-        misconception: MC-subtract-inequalities
-
-  - id: Q-3.2-dirichlet
-    type: numeric
-    objectives: [OBJ-3.2-3]
-    level: basic
-    prompt: >-
-      פונקציית דיריכלה מוגדרת על ידי $D(x)=1$ כש-$x$ רציונלי ו-$D(x)=0$ כש-$x$ אי-רציונלי. חשבו את
-      $D(\sqrt2)+D(0.25)+D(D(\pi))$.
+      חשבו את $\sum_{n=1}^{\infty}\left(\frac23\right)^n$. תשובה מדויקת (אפשר שבר).
     answer: 2
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $D(\sqrt2)=0$, $D(0.25)=1$ כי $0.25=\frac14$, ו-$D(\pi)=0$, כך ש-$D(D(\pi))=D(0)=1$ (אפס רציונלי).
-      הסכום $0+1+1=2$.
+      נכון. טור הנדסי עם מנה $q=\frac23$ שמתחיל באיבר $\frac23$: הסכום $\frac{2/3}{1-2/3}=2$.
     wrongFeedback: >-
-      חשבו כל מחובר לחוד: בכל פעם שאלו רק אם המספר שבתוך $D$ רציונלי. ב-$D(D(\pi))$ חשבו קודם את הפנימי.
+      סכום של טור הנדסי עם $|q|<1$ הוא האיבר הראשון חלקי $1-q$. מהו האיבר הראשון כאן?
+    commonWrong:
+      - value: 3
+        feedback: >-
+          $\frac{1}{1-q}=3$ הוא הסכום של $\sum_{n=0}^{\infty}q^n$, שמתחיל באיבר $1$. כאן הטור מתחיל ב-$n=1$, ולכן
+          הסכום קטן ב-$1$.
+        misconception: MC-c3-geometric-first-term
+
+  - id: Q-3.2-telescoping
+    type: numeric
+    objectives: [OBJ-3.2-1]
+    level: basic
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\frac{1}{n(n+2)}$. תשובה מדויקת (אפשר שבר).
+    answer: 0.75
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac34$. $\frac{1}{n(n+2)}=\frac12\left(\frac1n-\frac1{n+2}\right)$, ולכן
+      $S_n=\frac12\left(1+\frac12-\frac1{n+1}-\frac1{n+2}\right)\to\frac12\cdot\frac32=\frac34$.
+    wrongFeedback: >-
+      פרקו לשברים חלקיים וכתבו את הסכום החלקי $S_n$ במפורש: אילו איברים לא מצטמצמים בהתחלה ובסוף?
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          נשארים **שני** איברים מההתחלה, $1$ ו-$\frac12$, כי כל איבר מצטמצם עם האיבר שרחוק ממנו שני מקומות. השארתם
+          רק את $\frac12\cdot1$.
+        misconception: MC-c3-telescoping-cancel-all
+      - value: 1.5
+        feedback: >-
+          שכחתם את הגורם $\frac12$ בפירוק: $\frac1n-\frac1{n+2}=\frac{2}{n(n+2)}$.
+
+  - id: Q-3.2-necessary
+    type: twotier
+    objectives: [OBJ-3.2-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: אם $a_n\to0$ אז הטור $\sum_{n=1}^{\infty}a_n$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $a_n\to0$ הוא תנאי הכרחי להתכנסות, לא תנאי מספיק.
+      - text: נכון
+        feedback: >-
+          הטור ההרמוני $\sum\frac1n$ הוא דוגמה נגדית: $\frac1n\to0$, והטור מתבדר.
+        misconception: MC-c3-terms-to-zero-enough
+    reasons:
+      - text: 'בטור ההרמוני $\frac1n\to0$, ו-$S_{2n}-S_n=\frac1{n+1}+\dots+\frac1{2n}\ge n\cdot\frac1{2n}=\frac12$ לכל $n$'
+        correct: true
+        feedback: >-
+          בדיוק. אילו $S_n\to S$, גם התת-סדרה $S_{2n}\to S$ (שיעור 2.9), ואז $S_{2n}-S_n\to0$, בסתירה לחסם
+          $\frac12$.
+      - text: 'אם הטור מתכנס אז $a_n=S_n-S_{n-1}\to0$, ולכן גם ההפך נכון'
+        feedback: >-
+          הטיעון מוכיח רק את הכיוון "מתכנס גורר $a_n\to0$". גרירה לא מתהפכת מעצמה: בטור ההרמוני הכיוון ההפוך נכשל.
+        misconception: MC-c3-terms-to-zero-enough
+      - text: 'כשהאיברים קטנים מאוד, הזנב של הטור זניח'
+        feedback: >-
+          הזנב $\frac1{n+1}+\dots+\frac1{2n}$ מורכב מאיברים קטנים, אבל יש בו $n$ איברים, וסכומו לפחות $\frac12$.
+        misconception: MC-c3-terms-to-zero-enough
+
+  - id: Q-3.2-linearity
+    type: twotier
+    objectives: [OBJ-3.2-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: אם $\sum(a_n+b_n)$ מתכנס, אז $\sum a_n$ ו-$\sum b_n$ מתכנסים.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. הלינאריות עובדת רק מהטורים אל הסכום.
+      - text: נכון
+        feedback: >-
+          $a_n=1$, $b_n=-1$: $\sum(a_n+b_n)=\sum0=0$ מתכנס, ושני הטורים מתבדרים.
+        misconception: MC-c3-sum-converges-parts-converge
+    reasons:
+      - text: 'עם $a_n=1$ ו-$b_n=-1$ הטור $\sum(a_n+b_n)$ מתכנס ל-$0$, ושני הטורים מתבדרים'
+        correct: true
+        feedback: >-
+          בדיוק. מה שכן נכון: אם שניים מבין $\sum a_n$, $\sum b_n$, $\sum(a_n+b_n)$ מתכנסים, גם השלישי מתכנס.
+      - text: 'הסכום החלקי של $\sum(a_n+b_n)$ הוא סכום הסכומים החלקיים, וגבול של סכום הוא סכום הגבולות'
+        feedback: >-
+          "גבול של סכום הוא סכום הגבולות" מניח ששני הגבולות קיימים. כאן זה בדיוק מה שצריך להוכיח, והוא לא נכון.
+        misconception: MC-c3-sum-converges-parts-converge
+
+  - id: Q-3.2-linear-compute
+    type: numeric
+    objectives: [OBJ-3.2-3, OBJ-3.2-1]
+    level: basic
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\left(\frac{3}{2^n}-\frac{2}{3^n}\right)$. תשובה מדויקת.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. שני הטורים מתכנסים, ולכן מותר לפצל: $3\cdot1-2\cdot\frac12=2$.
+    wrongFeedback: >-
+      פצלו לשני טורים הנדסיים שמתחילים ב-$n=1$ (מותר, כי שניהם מתכנסים) וחשבו כל אחד.
+    commonWrong:
+      - value: 3
+        feedback: >-
+          חישבתם כל טור הנדסי מ-$n=0$: $3\cdot2-2\cdot\frac32=3$. כאן הטורים מתחילים ב-$n=1$.
+        misconception: MC-c3-geometric-first-term
+
+  - id: Q-3.2-geometric-shift
+    type: numeric
+    objectives: [OBJ-3.2-1]
+    level: mid
+    prompt: >-
+      חשבו את $\sum_{n=2}^{\infty}\left(-\frac25\right)^n$. תשובה מדויקת (אפשר שבר).
+    answer: 0.114285714286
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac4{35}$. האיבר הראשון $\left(-\frac25\right)^2=\frac{4}{25}$ והמנה $q=-\frac25$, ולכן הסכום
+      $\frac{4/25}{1+2/5}=\frac{4}{35}$.
+    wrongFeedback: >-
+      זהו את האיבר הראשון (ב-$n=2$) ואת המנה, כולל הסימן שלה, ואז: האיבר הראשון חלקי $1-q$.
+    commonWrong:
+      - value: 0.714285714286
+        feedback: >-
+          $\frac57=\frac{1}{1+2/5}$ הוא הסכום מ-$n=0$. הטור מתחיל ב-$n=2$, והאיבר הראשון שלו $\frac4{25}$, לא $1$.
+        misconception: MC-c3-geometric-first-term
+      - value: -0.285714285714
+        feedback: >-
+          $-\frac27$ הוא הסכום מ-$n=1$. גם האיבר $n=1$ אינו בטור.
+        misconception: MC-c3-geometric-first-term
+      - value: 0.266666666667
+        feedback: >-
+          $\frac{4}{15}=\frac{4/25}{1-2/5}$: השתמשתם במנה $\frac25$ במקום $-\frac25$. המנה היא היחס בין איברים
+          עוקבים, כולל הסימן, ו-$1-q=1+\frac25$.
+
+  - id: Q-3.2-partial-sum
+    type: expr
+    objectives: [OBJ-3.2-1]
+    level: mid
+    prompt: >-
+      כתבו את הסכום החלקי $S_n=\sum_{k=1}^{n}\frac{1}{k(k+1)}$ כביטוי סגור במשתנה n.
+    answer: 'n/(n+1)'
+    answerTex: '$S_n=1-\frac{1}{n+1}=\frac{n}{n+1}$'
+    variables: [n]
+    domain: [1, 40]
+    correctFeedback: >-
+      נכון. $\frac{1}{k(k+1)}=\frac1k-\frac1{k+1}$, וכל האיברים באמצע מצטמצמים: $S_n=1-\frac1{n+1}$. מכאן
+      $S_n\to1$, וזה סכום הטור.
+    wrongFeedback: >-
+      פרקו $\frac{1}{k(k+1)}=\frac1k-\frac1{k+1}$, כתבו את $S_n$ לכמה ערכים קטנים של $n$ וראו מה נשאר.
+    commonWrong:
+      - expr: '1'
+        feedback: >-
+          $1$ הוא סכום הטור, הגבול של $S_n$. השאלה מבקשת את הסכום החלקי עצמו, שתלוי ב-$n$.
+        misconception: MC-c3-sum-vs-terms
+      - expr: '1-1/n'
+        feedback: >-
+          האיבר האחרון שנשאר הוא $-\frac{1}{n+1}$ (מהמחובר ה-$n$-י $\frac1n-\frac1{n+1}$), לא $-\frac1n$. בדקו
+          ב-$n=1$: $S_1=\frac12$.
+        misconception: MC-c3-telescoping-cancel-all
+
+  - id: Q-3.2-root-telescoping
+    type: numeric
+    objectives: [OBJ-3.2-1]
+    level: mid
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\frac{\sqrt{n+1}-\sqrt n}{\sqrt{n}\,\sqrt{n+1}}$. תשובה מדויקת.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. מחלקים כל מחובר במונה במכנה: $\frac{\sqrt{n+1}-\sqrt n}{\sqrt n\,\sqrt{n+1}}=\frac1{\sqrt n}-\frac1{\sqrt{n+1}}$,
+      טור טלסקופי. הסכום החלקי $S_N=1-\frac1{\sqrt{N+1}}$ שואף ל-$1$, כי $\frac{1}{\sqrt{N+1}}\to0$.
+    wrongFeedback: >-
+      פצלו את השבר לשני שברים, אחד עם המונה $\sqrt{n+1}$ ואחד עם המונה $\sqrt n$, וצמצמו. מה נשאר בסכום החלקי?
+    commonWrong:
+      - value: 0
+        feedback: >-
+          לא הכול מצטמצם: נשאר האיבר הראשון $\frac1{\sqrt1}=1$, ומהסוף $\frac1{\sqrt{N+1}}$, ששואף ל-$0$.
+        misconception: MC-c3-telescoping-cancel-all
+
+  - id: Q-3.2-term-test
+    type: multi
+    objectives: [OBJ-3.2-2]
+    level: mid
+    prompt: >-
+      לאילו מהטורים הבאים התנאי ההכרחי לבדו ($a_n\not\to0$) מוכיח התבדרות? סמנו את כולם.
+    choices:
+      - text: '$\sum_{n=1}^{\infty}\frac{n}{n+1}$'
+        correct: true
+        feedback: >-
+          נכון: $\frac{n}{n+1}\to1\ne0$.
+      - text: '$\sum_{n=1}^{\infty}(-1)^n$'
+        correct: true
+        feedback: >-
+          נכון: לסדרה $(-1)^n$ אין גבול, ובפרט היא אינה שואפת ל-$0$.
+      - text: '$\sum_{n=1}^{\infty}\left(1+\frac1n\right)^n$'
+        correct: true
+        feedback: >-
+          נכון: $\left(1+\frac1n\right)^n\to e\ne0$ (שיעור 2.7).
+      - text: '$\sum_{n=1}^{\infty}\frac1n$'
+        feedback: >-
+          הטור מתבדר, אבל לא בגלל התנאי ההכרחי: $\frac1n\to0$, והתנאי מתקיים. ההתבדרות באה מ-$S_{2n}-S_n\ge\frac12$.
+          כשהתנאי מתקיים הוא לא מכריע.
+        misconception: MC-c3-terms-to-zero-enough
+      - text: '$\sum_{n=1}^{\infty}\frac{1}{\sqrt n}$'
+        feedback: >-
+          $\frac1{\sqrt n}\to0$, ולכן התנאי ההכרחי לא אומר כלום. (הטור אכן מתבדר, כי $\frac1{\sqrt n}\ge\frac1n$, אבל
+          זה מבחן ההשוואה של שיעור 3.4.)
+        misconception: MC-c3-terms-to-zero-enough
+
+  - id: Q-3.2-necessary-proof
+    type: rank
+    objectives: [OBJ-3.2-2]
+    level: mid
+    prompt: >-
+      הוכחה שאם $\sum_{n=1}^{\infty}a_n$ מתכנס אז $a_n\to0$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: given
+        label: 'נניח ש-$S_n=a_1+\dots+a_n\to S$, כאשר $S$ מספר ממשי.'
+      - id: shift
+        label: 'גם הסדרה המוזזת $(S_{n-1})_{n\ge2}$ שואפת ל-$S$: יש לה אותם איברים, עם אינדקס מוזז באחד.'
+      - id: diff
+        label: 'לכל $n\ge2$ מתקיים $a_n=S_n-S_{n-1}$.'
+      - id: arith
+        label: 'לפי חשבון הגבולות (שיעור 2.4), $a_n=S_n-S_{n-1}\to S-S=0$.'
+    order: [given, shift, diff, arith]
+    correctFeedback: >-
+      נכון. שימו לב איפה נכנס ש-$S$ סופי: $S-S=0$ הוא חשבון של מספרים ממשיים. ובטור ההרמוני הסכומים החלקיים
+      שואפים ל-$\infty$, והטיעון לא חל.
+    wrongFeedback: >-
+      מתחילים מההנחה על הסכומים החלקיים, מבטאים את $a_n$ כהפרש של שניים מהם, ורק בסוף עוברים לגבול.
+
+  - id: Q-3.2-drop-terms
+    type: numeric
+    objectives: [OBJ-3.2-3]
+    level: mid
+    prompt: >-
+      ידוע ש-$\sum_{n=1}^{\infty}\frac{1}{n(n+1)}=1$. חשבו את $\sum_{n=4}^{\infty}\frac{1}{n(n+1)}$. תשובה מדויקת.
+    answer: 0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac14$. השמטנו את שלושת האיברים הראשונים, $\frac12+\frac16+\frac1{12}=\frac34$, והסכום קטן בדיוק
+      בהם. (או ישירות: הסכום החלקי מ-$4$ עד $N$ הוא $\frac14-\frac1{N+1}$.)
+    wrongFeedback: >-
+      השמטה של מספר סופי של איברים לא משנה את ההתכנסות, אבל משנה את הסכום. בכמה?
     commonWrong:
       - value: 1
         feedback: >-
-          את $D(D(\pi))$ צריך לחשב מבפנים החוצה: $D(\pi)=0$, ואז $D(0)=1$, כי 0 רציונלי.
-      - value: 3
+          ההתכנסות לא משתנה, אבל הסכום משתנה בסכום האיברים שהושמטו.
+        misconception: MC-c3-drop-terms-keeps-sum
+      - value: 0.333333333333
         feedback: >-
-          $\sqrt2$ אינו רציונלי, ולכן $D(\sqrt2)=0$.
+          $\frac13$ הוא הסכום מ-$n=3$. הטור מתחיל ב-$n=4$, והאיבר הראשון שנשאר בטלסקופ הוא $\frac14$.
+        misconception: MC-c3-telescoping-cancel-all
 
-  - id: Q-3.2-dirichlet-period
+  - id: Q-3.2-converge-plus-diverge
+    type: mc
+    objectives: [OBJ-3.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $\sum a_n$ מתכנס ו-$\sum b_n$ מתבדר. מה אפשר לומר על $\sum(a_n+b_n)$?
+    choices:
+      - text: הוא מתבדר תמיד
+        correct: true
+        feedback: >-
+          נכון. אילו $\sum(a_n+b_n)$ התכנס, אז לפי הלינאריות גם $\sum\big((a_n+b_n)-a_n\big)=\sum b_n$ היה מתכנס.
+      - text: הוא יכול להתכנס או להתבדר, תלוי בטורים
+        feedback: >-
+          זה נכון כששני הטורים מתבדרים ($1$ ועוד $-1$), לא כשאחד מתכנס: אז $b_n=(a_n+b_n)-a_n$ היה טור מתכנס.
+        misconception: MC-c3-sum-converges-parts-converge
+      - text: הוא מתכנס, כי אחד המחוברים מתכנס
+        feedback: >-
+          $a_n=0$ ו-$b_n=1$: $\sum(a_n+b_n)=\sum1$ מתבדר.
+        misconception: MC-c3-sum-converges-parts-converge
+
+  - id: Q-3.2-drop-twotier
     type: twotier
     objectives: [OBJ-3.2-3]
     qualitative: true
     level: mid
     prompt: >-
-      $D$ היא פונקציית דיריכלה. האם $T=\sqrt2$ הוא מחזור של $D$, כלומר $D(x+\sqrt2)=D(x)$ לכל $x$?
+      משנים את $1000$ האיברים הראשונים של טור מתכנס. נכון או לא נכון: הטור החדש מתכנס לאותו סכום.
     choices:
-      - text: לא
+      - text: לא נכון
         correct: true
-        feedback: נכון. מחזורים של $D$ הם בדיוק הרציונליים החיוביים.
-      - text: כן
         feedback: >-
-          בדקו ב-$x=-\sqrt2$: $D(-\sqrt2+\sqrt2)=D(0)=1$, אבל $D(-\sqrt2)=0$. נקודה אחת שבה השוויון נכשל מספיקה.
-        misconception: MC-irrational-closure-confused
+          נכון. הטור החדש מתכנס, אבל הסכום שלו משתנה בהפרש בין הסכום של האיברים החדשים לסכום של הישנים.
+      - text: נכון
+        feedback: >-
+          ב-$\sum_{n=1}^{\infty}\frac1{2^n}=1$ נחליף את $a_1=\frac12$ ב-$0$: הטור החדש מתכנס ל-$\frac12$.
+        misconception: MC-c3-drop-terms-keeps-sum
     reasons:
-      - text: 'ב-$x=-\sqrt2$: $D(x+\sqrt2)=D(0)=1$ ואילו $D(x)=0$'
+      - text: 'לכל $n>1000$ הסכומים החלקיים החדשים שווים לישנים ועוד קבוע $c$ (ההפרש בבלוק הראשון), ולכן גבולם $S+c$'
         correct: true
         feedback: >-
-          בדיוק. לעומת זאת כל רציונלי $r>0$ **כן** מחזור: $x+r$ רציונלי אם ורק אם $x$ רציונלי. לכן ל-$D$ אין
-          מחזור חיובי קטן ביותר.
-      - text: 'אם $x$ אי-רציונלי גם $x+\sqrt2$ אי-רציונלי, ואם $x$ רציונלי גם $x+\sqrt2$ אי-רציונלי'
+          בדיוק. ההתכנסות תלויה רק בזנב, והסכום תלוי בכל האיברים.
+      - text: 'התכנסות וסכום תלויים רק בזנב של הטור'
         feedback: >-
-          החצי השני נכון (רציונלי ועוד אי-רציונלי הוא אי-רציונלי), ודווקא הוא מספיק כדי להפריך: ב-$x=0$ מקבלים
-          $D(\sqrt2)=0\neq1=D(0)$. החצי הראשון שגוי: $-\sqrt2+\sqrt2=0$.
-        misconception: MC-irrational-closure-confused
-      - text: 'לפונקציה שמקבלת רק שני ערכים כל מספר הוא מחזור'
-        feedback: >-
-          שני ערכים לא אומרים דבר על מחזוריות. גם $D(x+\sqrt2)$ מקבלת רק 0 ו-1, אבל לא באותם מקומות כמו $D(x)$.
-        misconception: MC-periodic-has-least-period
+          רק ההתכנסות תלויה בזנב בלבד. הסכום הוא גבול של $S_n$, וכל $S_n$ עם $n>1000$ כולל את כל האיברים הראשונים.
+        misconception: MC-c3-drop-terms-keeps-sum
 
-  - id: Q-3.2-riemann
-    type: numeric
-    objectives: [OBJ-3.2-3]
-    level: mid
+  - id: Q-3.2-n-an
+    type: twotier
+    objectives: [OBJ-3.2-2]
+    qualitative: true
+    level: exam
     prompt: >-
-      פונקציית רימן מוגדרת על ידי $R(x)=\frac1q$ כש-$x=\frac{p}{q}$ שבר מצומצם עם $q>0$, $R(0)=1$, ו-$R(x)=0$
-      כש-$x$ אי-רציונלי. חשבו את $R\left(\frac68\right)+R(0.5)$.
-    answer: 0.75
+      נכון או לא נכון: אם $a_n\ge0$ והטור $\sum_{n=1}^{\infty}a_n$ מתכנס, אז $na_n\to0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. התנאי ההכרחי נותן רק $a_n\to0$, ולא קצב. בלי מונוטוניות אפשר לשים איברים גדולים במקומות דלילים.
+      - text: נכון
+        feedback: >-
+          $a_n=\frac1n$ כש-$n$ חזקה של $2$ ו-$a_n=0$ אחרת: הטור מתכנס ל-$2$, ו-$na_n=1$ בכל חזקה של $2$.
+        misconception: MC-c3-terms-to-zero-enough
+    reasons:
+      - text: 'עם $a_n=\frac1n$ כש-$n=2^k$ ו-$a_n=0$ אחרת, הסכומים החלקיים הם סכומים חלקיים של $\sum_{k\ge0}2^{-k}=2$, ובכל זאת $2^ka_{2^k}=1$'
+        correct: true
+        feedback: >-
+          בדיוק. $S_N=\sum_{k=0}^{K}2^{-k}$ עבור $K$ הגדול ביותר עם $2^K\le N$, ו-$K\to\infty$, ולכן $S_N\to2$. אבל
+          לתת-סדרה $2^ka_{2^k}=1$ אין גבול $0$. (אם $a_n$ יורדת הטענה נכונה: שאלת חזרה בפרק.)
+      - text: 'הטור מתכנס, ולכן $a_n\to0$ מהר יותר מ-$\frac1n$'
+        feedback: >-
+          "מתכנס" לא אומר דבר על הקצב של **כל** האיברים. הדוגמה עם חזקות של $2$ מתכנסת, ובכל זאת $a_n=\frac1n$
+          באינסוף מקומות.
+        misconception: MC-c3-terms-to-zero-enough
+
+  - id: Q-3.2-exam-telescoping
+    type: numeric
+    objectives: [OBJ-3.2-1]
+    level: exam
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\frac{2n+1}{n^2(n+1)^2}$. תשובה מדויקת.
+    answer: 1
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $\frac68=\frac34$, ולכן $R(\frac68)=\frac14$; $0.5=\frac12$, ולכן $R(0.5)=\frac12$. הסכום $\frac34$.
+      נכון. $(n+1)^2-n^2=2n+1$, ולכן $\frac{2n+1}{n^2(n+1)^2}=\frac1{n^2}-\frac1{(n+1)^2}$. הסכום החלקי
+      $1-\frac1{(N+1)^2}\to1$.
     wrongFeedback: >-
-      לפני שקוראים את המכנה, צמצמו את השבר עד הסוף. אותו מספר צריך לקבל ערך אחד, איך שלא כותבים אותו.
+      שימו לב שהמונה הוא הפרש של שני ריבועים: $(n+1)^2-n^2$. חלקו ופרקו לשני מחוברים.
     commonWrong:
-      - value: 0.625
-        feedback: >-
-          לקחתם את המכנה 8 של $\frac68$ בלי לצמצם. ההגדרה משתמשת בשבר המצומצם $\frac34$: אחרת $\frac34$ ו-$\frac68$,
-          שהם אותו מספר, היו מקבלים ערכים שונים.
-        misconception: MC-thomae-unreduced-fraction
       - value: 0
         feedback: >-
-          $\frac68$ ו-$0.5$ רציונליים, ולכן הערך שלהם חיובי. $R$ מתאפסת רק באי-רציונליים.
-
-  - id: Q-3.2-sin-recip
-    type: multi
-    objectives: [OBJ-3.2-3]
-    qualitative: true
-    level: mid
-    prompt: >-
-      נתונה $f(x)=\sin\frac1x$ על $(0,1)$. אילו מהטענות הבאות נכונות? סמנו את כולן.
-    choices:
-      - text: 'לכל $\delta>0$ יש $x\in(0,\delta)$ עם $f(x)=1$'
-        correct: true
-        feedback: >-
-          נכון. $f(x)=1$ כש-$\frac1x=\frac{\pi}{2}+2k\pi$, כלומר $x=\frac{1}{\frac{\pi}{2}+2k\pi}$, ועבור $k$ גדול
-          מספיק הנקודה הזו קטנה מ-$\delta$.
-      - text: 'ל-$f$ יש אינסוף אפסים בקטע $(0,0.01)$'
-        correct: true
-        feedback: >-
-          נכון. $f\left(\frac{1}{k\pi}\right)=\sin(k\pi)=0$, ו-$\frac{1}{k\pi}<0.01$ לכל $k\ge32$ (כי $32\pi>100$).
-      - text: '$f$ חסומה'
-        correct: true
-        feedback: נכון. $|\sin t|\le1$ לכל $t$, ולכן $|f(x)|\le1$.
-      - text: 'יש $\delta>0$ כך של-$f$ אין אפסים בקטע $(0,\delta)$'
-        feedback: >-
-          לכל $\delta>0$ יש $k$ עם $\frac{1}{k\pi}<\delta$, והנקודה הזו היא אפס של $f$. כש-$x$ עובר בקטע
-          $(0,\delta)$, הביטוי $\frac1x$ עובר על אינסוף מחזורים של הסינוס.
-        misconception: MC-sin-recip-few-oscillations
-
-  - id: Q-3.2-xsin
-    type: multi
-    objectives: [OBJ-3.2-2, OBJ-3.2-3]
-    level: mid
-    prompt: >-
-      $g(x)=x\sin\frac1x$ עבור $x\neq0$. אילו מהטענות הבאות נכונות **לכל** $x\neq0$? סמנו את כולן.
-    choices:
-      - text: '$|g(x)|\le|x|$'
-        correct: true
-        feedback: >-
-          נכון. $|g(x)|=|x|\cdot\left|\sin\frac1x\right|\le|x|\cdot1$. זה מה שמבדיל את $g$ מ-$\sin\frac1x$: התנודות
-          שלה נלחצות בין הישרים $y=|x|$ ו-$y=-|x|$.
-      - text: '$|g(x)|\le1$'
-        correct: true
-        feedback: >-
-          נכון, וזה פחות מובן מאליו. לפי $|\sin t|\le|t|$ עם $t=\frac1x$: $\left|\sin\frac1x\right|\le\frac{1}{|x|}$,
-          ולכן $|g(x)|\le|x|\cdot\frac{1}{|x|}=1$.
-      - text: '$g(x)\le x$'
-        feedback: >-
-          ב-$x=-1$: $g(-1)=(-1)\sin(-1)=\sin1\approx0.84$, וזה גדול מ-$(-1)$. בלי ערך מוחלט החסם נכשל
-          עבור $x$ שלילי.
-        misconception: MC-sinx-le-x-everywhere
+          לא הכול מצטמצם: מהאיבר הראשון נשאר $\frac1{1^2}=1$, ומהסוף $-\frac1{(N+1)^2}\to0$.
+        misconception: MC-c3-telescoping-cancel-all

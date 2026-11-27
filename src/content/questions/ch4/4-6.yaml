@@ -1,348 +1,345 @@
-# Lesson 4.6 — the exponential and the logarithm.
+# Lesson 4.6 — one-sided limits, limits at ±∞, infinite limits, and monotone functions.
 # Objectives (src/course.ts):
-#   OBJ-4.6-1  define the exponential function and prove its properties: power laws, monotonicity, continuity
-#   OBJ-4.6-2  define the logarithm as the inverse function and deduce its properties
-#   OBJ-4.6-3  compute limits with powers and logarithms, including forms like one to the power infinity
-# The definition used here (as in lesson 1.7): for a > 1 and real x, a^x = sup{ a^r : r rational, r ≤ x };
-# for 0 < a < 1, a^x = (1/a)^(-x); exp(x) = e^x with e from lesson 2.7. No derivatives (chapter 5).
+#   OBJ-4.6-1  define one-sided limits; prove the limit exists iff both one-sided limits exist and are equal
+#   OBJ-4.6-2  define limits at infinity and infinite limits, and compute them
+#   OBJ-4.6-3  prove that a monotone function has one-sided limits at every point
 chapter: 4
 questions:
-  - id: Q-4.6-def-sup
-    type: mc
+  - id: Q-4.6-floor
+    type: numeric
     objectives: [OBJ-4.6-1]
-    qualitative: true
     level: basic
     prompt: >-
-      עבור $a>1$ ו-$x$ ממשי מגדירים $a^x=\sup\{a^r:\ r\in\mathbb{Q},\ r\le x\}$. למה הסופרמום הזה קיים?
-    choices:
-      - text: 'הקבוצה אינה ריקה, ולכל רציונלי $q>x$ המספר $a^q$ חסם מלעיל שלה, כי חזקות רציונליות של $a>1$ עולות'
-        correct: true
+      חשבו את $\displaystyle\lim_{x\to2^-}\lfloor x\rfloor+\lim_{x\to2^+}\lfloor x\rfloor$.
+    answer: 3
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. עבור $1\le x<2$ מתקיים $\lfloor x\rfloor=1$, ולכן הגבול משמאל 1; עבור $2\le x<3$ הערך 2, ולכן הגבול
+      מימין 2. הסכום 3. (ולכן ל-$\lfloor x\rfloor$ אין גבול ב-2.)
+    wrongFeedback: >-
+      חשבו כל צד לחוד: אילו ערכים מקבלת $\lfloor x\rfloor$ כש-$x$ קצת פחות מ-2, ואילו כש-$x$ קצת יותר מ-2?
+    commonWrong:
+      - value: 4
         feedback: >-
-          נכון. אקסיומת השלמות נותנת סופרמום לכל קבוצה לא ריקה וחסומה מלעיל. המונוטוניות של $a^r$ ברציונליים
-          (שיעור 1.7) היא שנותנת את החסם.
-      - text: 'כי $a^r\le a^x$ לכל $r\le x$'
+          הצבתם $\lfloor2\rfloor=2$ בשני הגבולות. הגבול משמאל לא מסתכל על 2 עצמו, אלא על $x<2$ קרובים, ושם הערך 1.
+        misconception: MC-function-limit-is-value
+      - value: 2
         feedback: >-
-          זה מעגלי: $a^x$ הוא בדיוק מה שמגדירים כאן, ואי אפשר להשתמש בו כחסם לפני שהוא קיים. צריך חסם שכבר
-          ידוע, כמו $a^q$ עם $q$ רציונלי גדול מ-$x$.
-      - text: לכל קבוצה של מספרים חיוביים יש סופרמום
-        feedback: >-
-          לא נכון: ל-$\mathbb{N}$ אין סופרמום (ממשי). צריך גם שהקבוצה תהיה חסומה מלעיל.
-      - text: הקבוצה סופית, ולכן יש לה מקסימום
-        feedback: >-
-          יש אינסוף רציונליים $r\le x$, ולכן הקבוצה אינסופית. אם $x$ אי-רציונלי, אין לה גם מקסימום.
+          הגבול משמאל הוא 1 והגבול מימין 2. ייתכן שחשבתם שמימין הערך עדיין 1: אבל לכל $2\le x<3$ מתקיים
+          $\lfloor x\rfloor=2$.
 
-  - id: Q-4.6-monotone
+  - id: Q-4.6-iff
     type: twotier
     objectives: [OBJ-4.6-1]
     qualitative: true
     level: basic
     prompt: >-
-      $0<a<1$. האם הפונקציה $x\mapsto a^x$ יורדת ממש ב-$\mathbb{R}$?
+      ידוע ש-$\lim_{x\to a^-}f(x)=3$, $\lim_{x\to a^+}f(x)=3$ ו-$f(a)=5$. האם $\lim_{x\to a}f(x)$ קיים?
     choices:
-      - text: כן
+      - text: 'כן, והוא 3'
         correct: true
-        feedback: נכון. למשל $(\frac12)^x$ יורדת מ-$\infty$ ל-0.
-      - text: לא, היא עולה
+        feedback: נכון. שני הגבולות החד-צדדיים קיימים ושווים.
+      - text: 'לא, כי $f(a)\neq3$'
         feedback: >-
-          פונקציה מעריכית עולה ממש רק כשהבסיס גדול מ-1. $(\frac12)^1=\frac12<1=(\frac12)^0$.
-        misconception: MC-exp-always-increasing
+          הערך $f(a)$ לא משתתף בשום גבול, לא חד-צדדי ולא דו-צדדי. הוא קובע רק אם $f$ רציפה ב-$a$ (שיעור 5.1).
+        misconception: MC-function-limit-is-value
     reasons:
-      - text: '$a^x=(\frac1a)^{-x}$ עם $\frac1a>1$: $x\mapsto -x$ יורדת, ו-$(\frac1a)^y$ עולה, וההרכבה יורדת'
+      - text: 'הגבול קיים אם ורק אם שני הגבולות החד-צדדיים קיימים ושווים, והערך בנקודה לא משנה'
         correct: true
         feedback: >-
-          בדיוק. מקרה $0<a<1$ מוחזר למקרה $a>1$, ואז כל התכונות עוברות (עם היפוך הכיוון).
-      - text: כל פונקציה מעריכית עולה
+          בדיוק. בהוכחה לוקחים $\delta=\min(\delta_1,\delta_2)$ מהשניים, וכל $x$ עם $0<|x-a|<\delta$ נמצא באחד הצדדים.
+      - text: 'הגבול חייב להיות שווה ל-$f(a)$'
         feedback: >-
-          רק כשהבסיס לפחות 1: בבסיס 1 היא קבועה (עולה, אבל לא ממש), ובבסיס בין 0 ל-1 היא יורדת ממש.
-        misconception: MC-exp-always-increasing
-      - text: '$a^x<1$ לכל $x$'
+          זו רציפות, לא גבול. ל-$f$ יש גבול 3 ב-$a$, והיא אינה רציפה שם.
+        misconception: MC-function-limit-is-value
+      - text: 'מספיק שאחד הגבולות החד-צדדיים יהיה 3'
         feedback: >-
-          לא נכון: $(\frac12)^{-1}=2$. וגם אילו זה היה נכון, פונקציה קטנה מ-1 אינה בהכרח יורדת.
+          כאן שניהם 3, ולכן התשובה כן, אבל צד אחד לא מספיק. אילו הגבול משמאל היה 4, לא היה גבול.
+        misconception: MC-one-side-enough
 
-  - id: Q-4.6-cont-proof
+  - id: Q-4.6-one-side
+    type: mc
+    objectives: [OBJ-4.6-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ידוע רק ש-$\lim_{x\to0^+}f(x)=2$ ($f$ מוגדרת משני צדי 0). מה אפשר לומר על $\lim_{x\to0}f(x)$?
+    choices:
+      - text: 'לא ניתן לדעת: צריך גם את הגבול משמאל'
+        correct: true
+        feedback: >-
+          נכון. אם הגבול משמאל קיים ושווה ל-2, הגבול קיים ושווה ל-2; אחרת הוא לא קיים. שתי האפשרויות מתיישבות עם
+          הנתון.
+      - text: 'הגבול קיים ושווה ל-2'
+        feedback: >-
+          $f(x)=2$ כש-$x>0$ ו-$f(x)=x^2$ כש-$x<0$: מימין הגבול 2, משמאל 0, ואין גבול ב-0. מצד אחד אי אפשר לקבוע.
+        misconception: MC-one-side-enough
+      - text: 'הגבול אינו קיים, כי ידוע רק צד אחד'
+        feedback: >-
+          חוסר מידע אינו הוכחה שהגבול לא קיים. הפונקציה הקבועה 2 מקיימת את הנתון, ולה יש גבול ב-0.
+        misconception: MC-one-side-enough
+
+  - id: Q-4.6-sides-proof
     type: rank
     objectives: [OBJ-4.6-1]
     level: exam
+    prompt: >-
+      הוכיחו: אם $\lim_{x\to a^-}f(x)=L$ ו-$\lim_{x\to a^+}f(x)=L$, אז $\lim_{x\to a}f(x)=L$.
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    prompt: >-
-      הטענה: עבור $a>1$ הפונקציה $a^x$ רציפה בכל $\mathbb{R}$. נתון שהיא עולה ממש ושמקיימת $a^{x+y}=a^xa^y$.
-      סדרו את שלבי ההוכחה.
     items:
-      - id: s1
-        label: 'רציפות ב-0: יהי $\varepsilon>0$. מכיוון ש-$a^{1/n}\to1$ ו-$a^{-1/n}\to1$ (שיעור 2.8), יש $n$ עם $1-\varepsilon<a^{-1/n}$ ו-$a^{1/n}<1+\varepsilon$.'
-      - id: s2
-        label: 'נבחר $\delta=\frac1n$. לכל $|x|<\delta$, מהמונוטוניות $a^{-1/n}<a^x<a^{1/n}$, ולכן $|a^x-1|<\varepsilon$.'
-      - id: s3
-        label: 'בנקודה כללית $x_0$ כותבים $a^x-a^{x_0}=a^{x_0}\left(a^{x-x_0}-1\right)$.'
-      - id: s4
-        label: 'כש-$x\to x_0$, $x-x_0\to 0$, ולכן מהרציפות ב-0 $a^{x-x_0}\to1$, כלומר $a^x\to a^{x_0}$.'
-    order: [s1, s2, s3, s4]
+      - id: eps
+        label: 'יהי $\varepsilon>0$.'
+      - id: right
+        label: 'מהגבול מימין: קיים $\delta_1>0$ כך ש-$a<x<a+\delta_1$ גורר $|f(x)-L|<\varepsilon$; ומהגבול משמאל: קיים $\delta_2>0$ כך ש-$a-\delta_2<x<a$ גורר $|f(x)-L|<\varepsilon$.'
+      - id: min
+        label: 'נבחר $\delta=\min(\delta_1,\delta_2)>0$, ויהי $x$ עם $0<|x-a|<\delta$.'
+      - id: cases
+        label: 'אם $x>a$ אז $a<x<a+\delta_1$, ואם $x<a$ אז $a-\delta_2<x<a$; בשני המקרים $|f(x)-L|<\varepsilon$.'
+      - id: done
+        label: 'זה מתקיים לכל $\varepsilon>0$, ולכן $\lim_{x\to a}f(x)=L$.'
+    order: [eps, right, min, cases, done]
     correctFeedback: >-
-      נכון. המונוטוניות "לוכדת" את $a^x$ בין שתי חזקות ידועות ליד 0, וחוק החזקות מעביר את הרציפות מ-0 לכל
-      נקודה.
+      נכון. המינימום של שתי הדלתות מתאים לשני הצדדים יחד, והתנאי $0<|x-a|$ מבטיח ש-$x$ נמצא בדיוק באחד מהם.
     wrongFeedback: >-
-      ההוכחה בנויה בשני שלבים: קודם רציפות ב-0 (אפסילון ואחריו דלתא), ורק אחר כך מעבר לנקודה כללית בעזרת חוק
-      החזקות.
+      $\varepsilon$ נתון ראשון; ממנו כל צד נותן דלתא משלו; את שתיהן מאחדים בדלתא אחת, ורק אז בוחרים $x$.
 
-  - id: Q-4.6-image
-    type: mc
-    objectives: [OBJ-4.6-1]
-    level: mid
-    prompt: >-
-      למה כל מספר $y>0$ הוא $e^x$ עבור $x$ ממשי כלשהו, כלומר למה התמונה של $e^x$ היא כל $(0,\infty)$?
-    choices:
-      - text: '$e^n\to\infty$ ו-$e^{-n}\to0$, ולכן יש $n$ עם $e^{-n}<y<e^n$; $e^x$ רציפה ב-$[-n,n]$, ולפי ערך הביניים מקבלת את $y$'
-        correct: true
-        feedback: >-
-          נכון. זה מה שמאפשר להגדיר את $\ln y$ לכל $y>0$: יש $x$ (יחיד, כי $e^x$ עולה ממש) עם $e^x=y$.
-      - text: '$e^x$ עולה ממש, ולכן היא על $(0,\infty)$'
-        feedback: >-
-          פונקציה עולה ממש אינה בהכרח על: $\arctan$ עולה ממש והתמונה שלה רק $(-\frac\pi2,\frac\pi2)$. צריך גם
-          רציפות וגם לדעת לאן הערכים מגיעים בקצוות.
-      - text: '$e^x>0$ לכל $x$'
-        feedback: >-
-          זה מראה רק שהתמונה **מוכלת** ב-$(0,\infty)$. השאלה היא על הכיוון השני: שכל $y>0$ מתקבל.
-      - text: '$\ln y$ מוגדר לכל $y>0$, ו-$e^{\ln y}=y$'
-        feedback: >-
-          זה מעגלי: את $\ln$ מגדירים כהפוכה של $e^x$, וזה אפשרי רק אחרי שיודעים שכל $y>0$ מתקבל.
-
-  - id: Q-4.6-ln-cont
-    type: mc
+  - id: Q-4.6-rational-infinity
+    type: numeric
     objectives: [OBJ-4.6-2]
-    qualitative: true
     level: basic
     prompt: >-
-      למה $\ln$ רציפה ב-$(0,\infty)$?
-    choices:
-      - text: 'היא ההפוכה של $e^x$, שרציפה ועולה ממש על הקטע $\mathbb{R}$'
-        correct: true
-        feedback: >-
-          נכון. זה משפט ההפוכה משיעור 4.5: על קטע, ההפוכה של פונקציה רציפה ועולה ממש רציפה.
-      - text: ההפוכה של כל פונקציה רציפה וחד-חד-ערכית רציפה
-        feedback: >-
-          לא על כל תחום (שיעור 4.5). מה שמציל כאן הוא שהתחום של $e^x$ הוא **קטע**, $\mathbb{R}$.
-        misconception: MC-inverse-always-continuous
-      - text: 'כי $\ln(xy)=\ln x+\ln y$'
-        feedback: >-
-          המשוואה לבדה לא נותנת רציפות. בעזרתה אפשר להעביר רציפות מהנקודה 1 לכל נקודה, אבל את הרציפות ב-1 עדיין
-          צריך להוכיח.
-      - text: '$\ln$ היא פונקציה אלמנטרית, וכל הפונקציות האלמנטריות רציפות'
-        feedback: >-
-          זו לא הוכחה: "אלמנטרית" היא רשימה של פונקציות, ואת הרציפות של כל אחת מהן צריך להוכיח. עבור $\ln$
-          ההוכחה היא משפט ההפוכה.
-
-  - id: Q-4.6-ln-prop
-    type: multi
-    objectives: [OBJ-4.6-2]
-    qualitative: true
-    level: mid
-    prompt: >-
-      אילו מהשוויונות הבאים נכונים לכל $x,y>0$ ולכל $r$ ממשי? סמנו את כולם.
-    choices:
-      - text: '$\ln(xy)=\ln x+\ln y$'
-        correct: true
-        feedback: נכון. זה חוק החזקות $e^{a+b}=e^ae^b$, דרך ההפוכה.
-      - text: '$\ln(x^r)=r\ln x$'
-        correct: true
-        feedback: 'נכון. $x^r=e^{r\ln x}$, וזו אפילו דרך טובה להגדיר $x^r$ לכל $r$ ממשי.'
-      - text: '$\ln 1=0$'
-        correct: true
-        feedback: נכון, כי $e^0=1$.
-      - text: '$\ln(x+y)=\ln x\cdot\ln y$'
-        feedback: >-
-          אין חוק כזה. עם $x=y=1$: $\ln 2\approx0.69$, ואילו $\ln1\cdot\ln1=0$.
-        misconception: MC-log-rules-invented
-      - text: '$\ln\frac xy=\frac{\ln x}{\ln y}$'
-        feedback: >-
-          הלוגריתם הופך מנה להפרש: $\ln\frac xy=\ln x-\ln y$. עם $x=y=e$: $\ln 1=0$, ואילו $\frac{1}{1}=1$.
-        misconception: MC-log-rules-invented
-
-  - id: Q-4.6-ln-increasing
-    type: twotier
-    objectives: [OBJ-4.6-2]
-    qualitative: true
-    level: mid
-    prompt: >-
-      האם $\ln$ עולה ממש ב-$(0,\infty)$?
-    choices:
-      - text: כן
-        correct: true
-        feedback: נכון.
-      - text: רק ב-$(1,\infty)$, שם היא חיובית
-        feedback: >-
-          סימן ומונוטוניות הם שני דברים שונים. $\ln\frac14<\ln\frac12<0$: היא עולה גם היכן שהיא שלילית.
-    reasons:
-      - text: 'אם $x<y$ ו-$\ln x\ge\ln y$, אז $x=e^{\ln x}\ge e^{\ln y}=y$, סתירה; זה נכון להפוכה של כל פונקציה עולה ממש'
-        correct: true
-        feedback: >-
-          בדיוק. המונוטוניות עוברת להפוכה ישירות מההגדרה, בלי שום חשבון.
-      - text: '$\ln x>0$ לכל $x$'
-        feedback: >-
-          לא נכון: $\ln\frac12<0$, כי $e^0=1>\frac12$. וחיוביות גם לא הייתה גוררת מונוטוניות.
-      - text: '$\ln$ רציפה, ולכן מונוטונית'
-        feedback: >-
-          רציפות לא גוררת מונוטוניות: $\sin$ רציפה ואינה מונוטונית. (רציפה **וחד-חד-ערכית** על קטע כן גוררת,
-          שיעור 4.5.)
-
-  - id: Q-4.6-ln-proof
-    type: rank
-    objectives: [OBJ-4.6-2]
-    level: mid
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    prompt: >-
-      הטענה: $\ln(xy)=\ln x+\ln y$ לכל $x,y>0$. סדרו את שלבי ההוכחה.
-    items:
-      - id: s1
-        label: 'נסמן $a=\ln x$ ו-$b=\ln y$; לפי הגדרת $\ln$, $e^a=x$ ו-$e^b=y$.'
-      - id: s2
-        label: 'לפי חוק החזקות, $e^{a+b}=e^a\,e^b=xy$.'
-      - id: s3
-        label: 'מפעילים את $\ln$, ההפוכה של $e^x$, על שני הצדדים: $a+b=\ln(xy)$.'
-      - id: s4
-        label: 'כלומר $\ln(xy)=\ln x+\ln y$.'
-    order: [s1, s2, s3, s4]
-    correctFeedback: >-
-      נכון. כל תכונה של $\ln$ מתקבלת כך: מתרגמים לשפה של $e^x$, משתמשים בתכונה המתאימה שם, וחוזרים עם $\ln$.
-    wrongFeedback: >-
-      קודם עוברים לשפה של $e^x$ (מה הם $x$ ו-$y$ במונחי $e$), שם משתמשים בחוק החזקות, ורק בסוף חוזרים עם $\ln$.
-
-  - id: Q-4.6-lim-e3
-    type: mc
-    objectives: [OBJ-4.6-3]
-    level: basic
-    prompt: >-
-      מהו $\lim_{n\to\infty}\left(1+\frac3n\right)^n$?
-    choices:
-      - text: '$e^3$'
-        correct: true
-        feedback: >-
-          נכון. $\left(1+\frac an\right)^n\to e^a$ לכל $a$ ממשי; כאן $a=3$, והגבול בערך $20.09$.
-      - text: '$1$'
-        feedback: >-
-          הבסיס שואף ל-1, אבל המעריך שואף לאינסוף: זו צורה לא מוגדרת. ואכן $\left(1+\frac3n\right)^n\ge 1+3=4$
-          לכל $n$ (ברנולי).
-        misconception: MC-one-power-infinity-is-one
-      - text: '$e$'
-        feedback: >-
-          $e$ הוא הגבול של $\left(1+\frac1n\right)^n$. הקבוע 3 במונה משנה את הגבול ל-$e^3$.
-        misconception: MC-e-limit-pattern-misapplied
-      - text: '$3e$'
-        feedback: >-
-          הקבוע נכנס למעריך, לא כמקדם: $\left(1+\frac3n\right)^n\to e^3\approx20.09$, ואילו $3e\approx8.15$.
-        misconception: MC-e-limit-pattern-misapplied
-
-  - id: Q-4.6-lim-1inf
-    type: twotier
-    objectives: [OBJ-4.6-3]
-    qualitative: true
-    level: mid
-    prompt: >-
-      מהו $\lim_{n\to\infty}\left(1+\frac1n\right)^{n^2}$?
-    choices:
-      - text: '$\infty$'
-        correct: true
-        feedback: נכון. המעריך גדל מהר מדי בשביל גבול סופי.
-      - text: '$1$'
-        feedback: >-
-          "בסיס ששואף ל-1 בחזקת מעריך ששואף לאינסוף" היא צורה לא מוגדרת. כאן החזקה גדלה בלי חסם.
-        misconception: MC-one-power-infinity-is-one
-      - text: '$e$'
-        feedback: >-
-          $e$ הוא הגבול כשהמעריך הוא $n$. כאן המעריך $n^2$, כלומר מעלים את $\left(1+\frac1n\right)^n$ עוד בחזקת
-          $n$.
-        misconception: MC-e-limit-pattern-misapplied
-    reasons:
-      - text: '$\left(1+\frac1n\right)^{n^2}=\left(\left(1+\frac1n\right)^n\right)^n\ge 2^n$, כי $\left(1+\frac1n\right)^n\ge2$ (ברנולי)'
-        correct: true
-        feedback: >-
-          בדיוק. $2^n\to\infty$, ולכן גם הסדרה הגדולה ממנה.
-      - text: הבסיס שואף ל-1, ו-1 בכל חזקה הוא 1
-        feedback: >-
-          הבסיס אינו 1, הוא רק שואף ל-1, והמעריך גדל בינתיים. אי אפשר לקחת גבול של הבסיס בנפרד כשהמעריך שואף
-          לאינסוף.
-        misconception: MC-one-power-infinity-is-one
-      - text: '$\left(1+\frac1n\right)^n\to e$, ולכן כל חזקה שלה שואפת ל-$e$'
-        feedback: >-
-          מעלים אותה בחזקת $n$, שמשתנה עם $n$. חזקה קבועה $k$ הייתה נותנת $e^k$; חזקה שגדלה נותנת אינסוף.
-        misconception: MC-e-limit-pattern-misapplied
-
-  - id: Q-4.6-lim-neg
-    type: numeric
-    objectives: [OBJ-4.6-3]
-    level: mid
-    prompt: >-
-      חשבו את $\lim_{n\to\infty}\left(1-\frac2n\right)^{3n}$ ותנו את התשובה בארבע ספרות משמעותיות.
-    answer: 0.0024788
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $\left(1-\frac2n\right)^{3n}=\left(\left(1-\frac2n\right)^n\right)^3\to\left(e^{-2}\right)^3=e^{-6}\approx0.002479$.
-      המעבר האחרון הוא רציפות של $t\mapsto t^3$.
-    wrongFeedback: >-
-      כתבו $\left(1-\frac2n\right)^{3n}=\left(\left(1-\frac2n\right)^n\right)^3$, והשתמשו ב-$\left(1+\frac an\right)^n\to e^a$
-      עם $a=-2$.
-    commonWrong:
-      - value: 1
-        feedback: >-
-          הבסיס שואף ל-1 והמעריך לאינסוף: זו צורה לא מוגדרת, לא 1.
-        misconception: MC-one-power-infinity-is-one
-      - value: 0.135335
-        feedback: >-
-          זה $e^{-2}$, הגבול של $\left(1-\frac2n\right)^n$. המעריך כאן הוא $3n$, ולכן צריך עוד להעלות בחזקת 3.
-        misconception: MC-e-limit-pattern-misapplied
-      - value: 403.4288
-        feedback: >-
-          זה $e^{6}$: הסימן אבד. כאן $a=-2$, כי הבסיס $1-\frac2n$ קטן מ-1.
-      - value: 0.513417
-        feedback: >-
-          זה $e^{-2/3}$: חילקו במקום להכפיל. $\left(\left(1-\frac2n\right)^n\right)^3$ נותן $e^{-2\cdot 3}$.
-        misconception: MC-e-limit-pattern-misapplied
-
-  - id: Q-4.6-lim-log
-    type: numeric
-    objectives: [OBJ-4.6-3]
-    level: mid
-    prompt: >-
-      חשבו את $\lim_{x\to0}\frac{\ln(1+3x)}{2x}$. (מותר להשתמש ב-$(1+t)^{1/t}\to e$ כש-$t\to0$.)
+      חשבו את $\displaystyle\lim_{x\to\infty}\frac{3x^2+1}{2x^2-x}$.
     answer: 1.5
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $\frac{\ln(1+t)}{t}=\ln\left((1+t)^{1/t}\right)\to\ln e=1$, מהרציפות של $\ln$. עם $t=3x$:
-      $\frac{\ln(1+3x)}{2x}=\frac32\cdot\frac{\ln(1+3x)}{3x}\to\frac32$.
+      נכון. מחלקים מונה ומכנה ב-$x^2$: $\frac{3+\frac{1}{x^2}}{2-\frac1x}\to\frac{3}{2}$, כי $\frac1x\to0$ כש-$x\to\infty$.
     wrongFeedback: >-
-      הראו קודם ש-$\frac{\ln(1+t)}{t}\to 1$ (כתבו אותו כ-$\ln$ של חזקה), ואז התאימו את המכנה לארגומנט:
-      $\frac{\ln(1+3x)}{2x}=\frac32\cdot\frac{\ln(1+3x)}{3x}$.
+      חלקו מונה ומכנה בחזקה הגבוהה ביותר של $x$, והשתמשו ב-$\frac1x\to0$ כש-$x\to\infty$.
     commonWrong:
       - value: 1
         feedback: >-
-          $\frac{\ln(1+t)}{t}\to1$ רק כשהמכנה שווה ל-$t$. כאן $t=3x$ והמכנה $2x$.
-        misconception: MC-e-limit-pattern-misapplied
-      - value: 0.6666667
-        feedback: 'זה $\frac23$: המקדמים התהפכו.'
+          "אינסוף חלקי אינסוף" אינו 1: הצורה לא קובעת את הגבול. היחס בין המקדמים המובילים, $\frac32$, הוא מה
+          שקובע כאן.
+        misconception: MC-indeterminate-form-value
       - value: 3
-        feedback: '$\frac{\ln(1+3x)}{x}\to3$, אבל המכנה הוא $2x$.'
+        feedback: >-
+          לקחתם רק את המונה המוביל. גם במכנה יש $x^2$, עם מקדם 2: הגבול הוא $\frac32$.
 
-  - id: Q-4.6-lim-root
+  - id: Q-4.6-sqrt
     type: numeric
+    objectives: [OBJ-4.6-2]
+    level: mid
+    prompt: >-
+      חשבו את $\displaystyle\lim_{x\to-\infty}\left(\sqrt{x^2+x}+x\right)$.
+    answer: -0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. כפל בצמוד: $\sqrt{x^2+x}+x=\frac{x}{\sqrt{x^2+x}-x}$. כש-$x<0$: $\sqrt{x^2+x}=|x|\sqrt{1+\frac1x}=-x\sqrt{1+\frac1x}$,
+      ולכן הביטוי $\frac{x}{-x\left(\sqrt{1+\frac1x}+1\right)}=\frac{-1}{\sqrt{1+\frac1x}+1}\to-\frac12$.
+    wrongFeedback: >-
+      כפלו וחלקו בצמוד $\sqrt{x^2+x}-x$. כשמוציאים את $x$ מהשורש, זכרו ש-$\sqrt{x^2}=|x|$, ו-$x$ כאן שלילי.
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          זה הגבול של $\sqrt{x^2+x}-x$ ב-$+\infty$. ב-$-\infty$: $\sqrt{x^2}=|x|=-x$, ולכן הסימן מתהפך.
+        misconception: MC-sqrt-square-is-x
+      - value: 0
+        feedback: >-
+          $\sqrt{x^2+x}\to\infty$ ו-$x\to-\infty$, אבל "אינסוף פחות אינסוף" אינו 0. צריך לפשט, למשל בכפל בצמוד.
+        misconception: MC-indeterminate-form-value
+
+  - id: Q-4.6-one-over-x
+    type: twotier
+    objectives: [OBJ-4.6-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      האם $\displaystyle\lim_{x\to0}\frac1x=\infty$?
+    choices:
+      - text: לא
+        correct: true
+        feedback: נכון. מימין הגבול $\infty$ ומשמאל $-\infty$.
+      - text: כן
+        feedback: >-
+          משמאל ל-0, $\frac1x$ שלילי: ב-$x=-0.001$ הערך $-1000$. לכן אין $\delta$ כך ש-$\frac1x>M$ לכל
+          $0<|x|<\delta$.
+        misconception: MC-reciprocal-of-null-is-infinity
+    reasons:
+      - text: '$\lim_{x\to0^+}\frac1x=\infty$ ו-$\lim_{x\to0^-}\frac1x=-\infty$'
+        correct: true
+        feedback: >-
+          בדיוק. מה שנכון בשני הצדדים הוא $\left|\frac1x\right|\to\infty$, ובהתאם $\frac{1}{x^2}\to\infty$ ב-0.
+      - text: 'אחד חלקי אפס הוא אינסוף'
+        feedback: >-
+          אפס אין לו הופכי, ו"אינסוף" אינו מספר. מכנה ששואף ל-0 נותן ערך מוחלט גדול, אבל הסימן תלוי בצד.
+        misconception: MC-reciprocal-of-null-is-infinity
+      - text: '$\frac1x$ לא חסומה ליד 0'
+        feedback: >-
+          זה נכון, אבל לא חסומה זה לא "שואפת לאינסוף": "שואפת לאינסוף" דורש ש**כל** הערכים ליד 0 יהיו גדולים, וכאן
+          משמאל הם שליליים.
+        misconception: MC-unbounded-implies-infinity
+
+  - id: Q-4.6-def-infinite
+    type: mc
+    objectives: [OBJ-4.6-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מהי ההגדרה של $\lim_{x\to a}f(x)=\infty$?
+    choices:
+      - text: '$\forall M\in\mathbb{R}\ \exists\delta>0\ \forall x:\ 0<|x-a|<\delta\Rightarrow f(x)>M$'
+        correct: true
+        feedback: >-
+          נכון. הסביבה של $L$ מוחלפת בחצי-ישר $(M,\infty)$: לכל גובה $M$, קרוב מספיק ל-$a$ כל הערכים מעליו.
+      - text: '$\forall M\in\mathbb{R}\ \forall\delta>0\ \exists x:\ 0<|x-a|<\delta\ \land\ f(x)>M$'
+        feedback: >-
+          זה אומר רק ש-$f$ לא חסומה מלעיל ליד $a$. הפונקציה $\frac1x\sin\frac1x$ מקיימת את זה ב-0, אבל מתאפסת בכל
+          $x=\frac{1}{k\pi}$, ולכן לא שואפת לאינסוף.
+        misconception: MC-unbounded-implies-infinity
+      - text: '$\forall\varepsilon>0\ \exists\delta>0\ \forall x:\ 0<|x-a|<\delta\Rightarrow|f(x)-\infty|<\varepsilon$'
+        feedback: >-
+          אינסוף אינו מספר ממשי, ולכן $f(x)-\infty$ חסר משמעות. ההגדרה של גבול אינסופי היא נפרדת, עם $M$ במקום
+          $\varepsilon$.
+        misconception: MC-infinite-limit-as-number
+
+  - id: Q-4.6-unbounded
+    type: twotier
+    objectives: [OBJ-4.6-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $f(x)=x\sin x$. לכל $M$ יש $x>M$ עם $f(x)>M$, כלומר $f$ אינה חסומה מלעיל על אף קרן $[M,\infty)$. האם
+      $\lim_{x\to\infty}f(x)=\infty$?
+    choices:
+      - text: לא
+        correct: true
+        feedback: נכון. הפונקציה חוזרת לאפס שוב ושוב.
+      - text: כן
+        feedback: >-
+          "שואפת לאינסוף" דורש שמ-$K$ מסוים והלאה **כל** הערכים יהיו גדולים מ-$M$. אבל $f(n\pi)=0$ לכל $n$.
+        misconception: MC-unbounded-implies-infinity
+    reasons:
+      - text: '$x_n=n\pi\to\infty$ נותנת $f(x_n)=0$, ולפי היינה (באינסוף) זה סותר גבול $\infty$'
+        correct: true
+        feedback: >-
+          בדיוק. ובסדרה $y_n=\frac{\pi}{2}+2n\pi$ מקבלים $f(y_n)=y_n\to\infty$: שתי סדרות עם התנהגות שונה, ולכן אין
+          ל-$f$ גבול באינסוף, לא סופי ולא אינסופי.
+      - text: 'הפונקציה לא חסומה, ולכן שואפת לאינסוף'
+        feedback: >-
+          לא חסומה פירושו שיש ערכים גדולים **לפעמים**. שאיפה לאינסוף דורשת שהם יהיו גדולים **תמיד** מנקודה מסוימת.
+        misconception: MC-unbounded-implies-infinity
+      - text: 'הסדרה $f\left(\frac{\pi}{2}+2n\pi\right)$ שואפת לאינסוף, ולכן גם $f$'
+        feedback: >-
+          סדרה אחת לא קובעת גבול של פונקציה. הסדרה $n\pi$ נותנת אפסים.
+        misconception: MC-heine-some-sequences
+
+  - id: Q-4.6-integers
+    type: twotier
+    objectives: [OBJ-4.6-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f:\mathbb{R}\to\mathbb{R}$ מקיימת $\lim_{n\to\infty}f(n)=0$ (על הטבעיים). האם בהכרח $\lim_{x\to\infty}f(x)=0$?
+    choices:
+      - text: לא בהכרח
+        correct: true
+        feedback: נכון. הסדרה $f(n)$ רואה רק את השלמים.
+      - text: כן
+        feedback: >-
+          $f(x)=\sin(\pi x)$ מתאפסת בכל שלם, אבל ב-$x=2n+\frac12$ היא שווה ל-1. אין לה גבול באינסוף.
+        misconception: MC-integer-points-limit-at-infinity
+    reasons:
+      - text: 'עבור $f(x)=\sin(\pi x)$: $f(n)=0$, אבל $f\left(2n+\frac12\right)=1$'
+        correct: true
+        feedback: >-
+          בדיוק. לפי היינה באינסוף, $\lim_{x\to\infty}f=L$ אם ורק אם $f(x_n)\to L$ לכל סדרה $x_n\to\infty$, ו-$n$ היא
+          רק אחת מהן.
+      - text: 'גבול באינסוף של פונקציה מוגדר בעזרת הסדרה $f(n)$'
+        feedback: >-
+          ההגדרה היא: לכל $\varepsilon>0$ קיים $K$ כך ש-$x>K$ גורר $|f(x)-L|<\varepsilon$, לכל $x$ ממשי, לא רק לשלמים.
+        misconception: MC-integer-points-limit-at-infinity
+      - text: 'אם יש אינסוף נקודות שבהן $f$ קרובה ל-0, הגבול 0'
+        feedback: >-
+          אינסוף נקודות אינן כל הנקודות מ-$K$ והלאה. זו אותה טעות כמו בסדרות: $(-1)^n$ שווה ל-1 אינסוף פעמים.
+        misconception: MC-limit-infinitely-often
+
+  - id: Q-4.6-monotone
+    type: twotier
+    objectives: [OBJ-4.6-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f:\mathbb{R}\to\mathbb{R}$ עולה (לא בהכרח ממש). האם בהכרח קיים $\lim_{x\to a}f(x)$ בכל נקודה $a$?
+    choices:
+      - text: לא
+        correct: true
+        feedback: נכון. מובטחים רק הגבולות החד-צדדיים.
+      - text: כן
+        feedback: >-
+          $\lfloor x\rfloor$ עולה, וב-1 הגבול משמאל 0 והגבול מימין 1: אין גבול. מונוטוניות מונעת תנודות, לא קפיצות.
+        misconception: MC-monotone-two-sided-limit
+    reasons:
+      - text: 'ל-$\lfloor x\rfloor$ יש ב-1 גבול משמאל 0 וגבול מימין 1; מובטח רק ששני הגבולות החד-צדדיים קיימים'
+        correct: true
+        feedback: >-
+          בדיוק. ומתקיים תמיד $\lim_{x\to a^-}f\le f(a)\le\lim_{x\to a^+}f$, כך שהגבול קיים בדיוק כשאין קפיצה.
+      - text: 'פונקציה מונוטונית לא יכולה לקפוץ'
+        feedback: >-
+          היא לא יכולה להתנודד (כמו $\sin\frac1x$), אבל לקפוץ היא יכולה, כמו $\lfloor x\rfloor$ בכל שלם.
+        misconception: MC-monotone-two-sided-limit
+      - text: 'הגבול בכל נקודה שווה ל-$f(a)$'
+        feedback: >-
+          הערך בנקודה לא קובע את הגבול. ב-$\lfloor x\rfloor$ ב-1: $f(1)=1$, אבל משמאל הערכים 0.
+        misconception: MC-function-limit-is-value
+
+  - id: Q-4.6-monotone-sup
+    type: multi
+    objectives: [OBJ-4.6-3]
+    level: mid
+    prompt: >-
+      $f:\mathbb{R}\to\mathbb{R}$ עולה, ונסמן $L^-=\lim_{x\to a^-}f(x)$ ו-$L^+=\lim_{x\to a^+}f(x)$. אילו מהטענות
+      הבאות נכונות תמיד? סמנו את כולן.
+    choices:
+      - text: '$L^-=\sup\{f(x):x<a\}$'
+        correct: true
+        feedback: >-
+          נכון. הקבוצה חסומה מלעיל ב-$f(a)$, ולכן יש לה סופרמום, וכש-$x$ עולה אל $a$ הערכים עולים אליו.
+      - text: '$L^-\le f(a)\le L^+$'
+        correct: true
+        feedback: >-
+          נכון. $f(a)$ חסם מלעיל של $\{f(x):x<a\}$ ולכן גדול מהסופרמום, וחסם מלרע של $\{f(x):x>a\}$ ולכן קטן
+          מהאינפימום.
+      - text: '$L^-=f(a)$'
+        feedback: >-
+          לא תמיד: עבור $\lfloor x\rfloor$ ב-$a=1$, $L^-=0$ ו-$f(1)=1$. הגבול משמאל לא תלוי בערך בנקודה.
+        misconception: MC-function-limit-is-value
+      - text: '$L^+=\sup\{f(x):x>a\}$'
+        feedback: >-
+          מימין הגבול הוא ה**אינפימום**: כש-$x$ יורד אל $a$, ערכי פונקציה עולה יורדים. עבור $f(x)=x$ ו-$a=0$
+          הקבוצה $\{x:x>0\}$ אינה חסומה מלעיל, ואילו $L^+=0=\inf\{x:x>0\}$.
+        misconception: MC-monotone-sided-sup-inf-swap
+
+  - id: Q-4.6-monotone-proof
+    type: rank
     objectives: [OBJ-4.6-3]
     level: exam
     prompt: >-
-      חשבו את $\lim_{n\to\infty} n\left(2^{1/n}-1\right)$ ותנו את התשובה בארבע ספרות משמעותיות.
-    answer: 0.693147
-    tolerance: 0.001
+      $f:\mathbb{R}\to\mathbb{R}$ עולה. הוכיחו ש-$\lim_{x\to a^-}f(x)=s$, כאשר $s=\sup\{f(x):x<a\}$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: exists
+        label: 'הקבוצה $\{f(x):x<a\}$ אינה ריקה וחסומה מלעיל ב-$f(a)$, ולכן לפי אקסיומת השלמות יש לה סופרמום $s$.'
+      - id: eps
+        label: 'יהי $\varepsilon>0$. לפי האפיון של הסופרמום יש $x_0<a$ עם $f(x_0)>s-\varepsilon$.'
+      - id: delta
+        label: 'נבחר $\delta=a-x_0>0$.'
+      - id: bounds
+        label: 'לכל $x$ עם $a-\delta<x<a$: $x>x_0$, ולכן $f(x)\ge f(x_0)>s-\varepsilon$; וגם $f(x)\le s$, כי $s$ חסם מלעיל.'
+      - id: done
+        label: 'לכן $|f(x)-s|<\varepsilon$ לכל $a-\delta<x<a$, כלומר $\lim_{x\to a^-}f(x)=s$.'
+    order: [exists, eps, delta, bounds, done]
     correctFeedback: >-
-      נכון, הגבול הוא $\ln 2\approx0.6931$. נסמן $t_n=2^{1/n}-1\to0$. אז $\frac1n\ln 2=\ln(1+t_n)$, ולכן
-      $n\,t_n=\ln2\cdot\frac{t_n}{\ln(1+t_n)}$. מכיוון ש-$\frac{\ln(1+t)}{t}\to1$ כש-$t\to0$ (והיינה), $n\,t_n\to\ln 2$.
+      נכון. זו אותה הוכחה כמו "סדרה עולה וחסומה מתכנסת לסופרמום" (שיעור 2.7): הסופרמום נותן נקודה אחת קרובה,
+      והמונוטוניות מעבירה את הקרבה לכל הנקודות שאחריה.
     wrongFeedback: >-
-      זו צורה מסוג "אינסוף כפול אפס". סמנו $t_n=2^{1/n}-1$, בטאו את $\frac1n$ בעזרת $\ln(1+t_n)$, והשתמשו
-      ב-$\frac{\ln(1+t)}{t}\to1$.
-    commonWrong:
-      - value: 0
-        feedback: >-
-          $2^{1/n}-1\to0$, אבל הוא מוכפל ב-$n\to\infty$: "אפס כפול אינסוף" היא צורה לא מוגדרת, לא אפס.
-        misconception: MC-indeterminate-form-value
-      - value: 1
-        feedback: >-
-          זה היה נכון אילו $2^{1/n}-1$ היה בערך $\frac1n$. אבל $2^{1/n}=e^{\frac{\ln2}{n}}$, ולכן ההפרש בערך
-          $\frac{\ln2}{n}$.
-    hints:
-      - '$\frac1n\ln2=\ln\left(2^{1/n}\right)=\ln(1+t_n)$.'
+      קודם צריך לדעת ש-$s$ קיים. אחר כך: $\varepsilon$, נקודה אחת שהסופרמום נותן, דלתא ממנה, והמונוטוניות.

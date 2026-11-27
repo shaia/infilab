@@ -1,4 +1,4 @@
-/** The real functions behind lesson 3.1's figure (FunctionGraph), filed by accuracy category. */
+/** The real functions behind lesson 4.1's figure (FunctionGraph), filed by accuracy category. */
 
 import { describe, expect, it } from 'vitest';
 import { relativeError } from '~/math/analysis';
@@ -52,7 +52,7 @@ describe('exact identities: values, seams and domains', () => {
     expect(valueAt(p, -1)).toBe(0);
     for (const x of quarters(-3, 3).filter((x) => x !== 1)) expect(relativeError(valueAt(p, x), (x * x - 1) / (x - 1))).toBeLessThan(1e-15);
   });
-  it('√(9 − x²)/(x − 1) has exactly six integers in its domain: −3, −2, −1, 0, 2, 3 (bank Q-3.1-domain-count)', () => {
+  it('√(9 − x²)/(x − 1) has exactly six integers in its domain: −3, −2, −1, 0, 2, 3 (bank Q-4.1-domain-count)', () => {
     expect(integersInDomain(PRESETS['sqrt-frac'], -10, 10)).toEqual([-3, -2, -1, 0, 2, 3]);
   });
   it('every value of the floor-type presets: x − ⌊x⌋ has period 1, and 2⌊x⌋ − x equals n at every integer n', () => {
@@ -64,7 +64,7 @@ describe('exact identities: values, seams and domains', () => {
   it('no T in (0, 1) is a period of x − ⌊x⌋: f(0 + T) = T ≠ 0 = f(0)', () => {
     for (const T of grid(0.01, 0.99, 98)) expect(valueAt(PRESETS.frac, 0 + T)).not.toBe(valueAt(PRESETS.frac, 0));
   });
-  it('the even part and odd part of x + x² are x² and x (3.1.11 (ג)), and they add back to f', () => {
+  it('the even part and odd part of x + x² are x² and x (4.1.11 (ג)), and they add back to f', () => {
     const f = (x: number) => valueAt(PRESETS.xpx2, x);
     for (const x of quarters(-3, 3)) {
       expect((f(x) + f(-x)) / 2).toBe(x * x);
@@ -120,7 +120,7 @@ describe('convergence of the samples to the exact sets (evidence for the claimed
   });
 });
 
-describe('exact identities: compositions (3.1.15)', () => {
+describe('exact identities: compositions (4.1.15)', () => {
   it('the domain data of each composition agrees with "x ∈ dom g and g(x) ∈ dom f" on a fine grid', () => {
     for (const id of COMPOSE_IDS) {
       const c = COMPOSE[id];
@@ -149,7 +149,7 @@ describe('exact identities: compositions (3.1.15)', () => {
   });
 });
 
-describe('exact identities: restrictions and inverses (3.1.16–3.1.18)', () => {
+describe('exact identities: restrictions and inverses (4.1.16–4.1.18)', () => {
   const slider = (id: (typeof INVERSE_IDS)[number]) => quarters(INVERSE[id].range[0], INVERSE[id].range[1]);
   it('a witness is two different points with one value, and exists exactly when the vertex is strictly inside [lo, hi]', () => {
     for (const id of INVERSE_IDS) {

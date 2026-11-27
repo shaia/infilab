@@ -1,34 +1,18 @@
-# Terms first defined in lesson 5.4.
-- id: higher-derivative
-  term: נגזרת מסדר גבוה
-  en: higher-order derivative
-  symbol: 'f^{(n)}'
+# Terms first defined in lesson 5.4 (Weierstrass's theorems).
+- id: weierstrass-theorems
+  term: משפטי ויירשטראס
+  en: Weierstrass extreme value theorems
   definition: >-
-    $f''=(f')'$, ובאופן כללי $f^{(n+1)}=\left(f^{(n)}\right)'$. $f$ גזירה $n$ פעמים בנקודה אם $f^{(n-1)}$ מוגדרת
-    בסביבה של הנקודה וגזירה בה.
+    פונקציה רציפה בקטע סגור $[a,b]$ חסומה בו (המשפט הראשון), ומקבלת בו מקסימום ומינימום (המשפט השני). יחד עם
+    משפט ערך הביניים: $f([a,b])=[m,M]$, כש-$m$ ו-$M$ המינימום והמקסימום.
+  reject: [וירשטראס]
   lesson: '5.4'
-- id: continuously-differentiable
-  term: גזירה ברציפות
-  en: continuously differentiable
-  symbol: 'C^1'
+- id: extremum-point
+  term: נקודת מקסימום, נקודת מינימום
+  en: maximum point, minimum point
   definition: >-
-    $f$ גזירה ברציפות בקטע פתוח אם היא גזירה בכל נקודה שלו ופונקציית הנגזרת $f'$ רציפה בו. כל פונקציה גזירה
-    ברציפות גזירה, אבל לא להפך: $x^2\sin\frac1x$ (עם 0 ב-0).
-  lesson: '5.4'
-- id: leibniz-rule
-  term: נוסחת לייבניץ
-  en: Leibniz rule
-  symbol: '(fg)^{(n)}=\sum_{k=0}^{n}\binom nk f^{(k)}g^{(n-k)}'
-  definition: >-
-    הנגזרת ה-$n$-ית של מכפלה של שתי פונקציות גזירות $n$ פעמים: $(fg)^{(n)}=\sum_{k=0}^{n}\binom nk f^{(k)}g^{(n-k)}$.
-    מוכיחים אותה באינדוקציה, בעזרת כלל המכפלה וזהות פסקל.
-  lesson: '5.4'
-- id: cn-class
-  term: גזירה n פעמים ברציפות
-  en: n times continuously differentiable
-  symbol: 'C^n(I)'
-  definition: >-
-    $f$ גזירה $n$ פעמים ברציפות בקטע פתוח $I$, ונכתוב $f\in C^n(I)$, אם $f$ גזירה $n$ פעמים בכל נקודה של $I$
-    והנגזרת $f^{(n)}$ רציפה ב-$I$. $C^1(I)$ היא קבוצת הפונקציות הגזירות ברציפות, ו-$C^\infty(I)$ היא קבוצת
-    הפונקציות שגזירות בכל סדר ב-$I$.
+    תהי $f:A\to\mathbb{R}$ ו-$B\subseteq A$. נקודה $x_0\in B$ היא נקודת מקסימום של $f$ ב-$B$ אם $f(x)\le f(x_0)$
+    לכל $x\in B$; אז אומרים ש-$f$ **מקבלת מקסימום** ב-$B$, והמקסימום הוא הערך $f(x_0)$, כלומר המקסימום של הקבוצה
+    $f(B)$ (הגדרה 4.1.5). נקודת מינימום מוגדרת עם $f(x)\ge f(x_0)$. $f$ מקבלת מקסימום ב-$B$ בדיוק כשהסופרמום של
+    $f(B)$ קיים ומתקבל.
   lesson: '5.4'

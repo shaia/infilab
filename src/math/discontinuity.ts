@@ -1,13 +1,13 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        the points of discontinuity of lesson 4.2. A preset is a function f on ℝ (or on ℝ with one extra
+ * System:        the points of discontinuity of lesson 5.2. A preset is a function f on ℝ (or on ℝ with one extra
  *                value f(a) added) and a point a of its domain; its one-sided limits at a are known by proof (the
- *                lesson and chapter 3 prove each one) and stored here as data, never computed from samples. The
- *                classification of definition 4.2.1 (removable / jump / second kind / continuous) is a function of
- *                those data and of f(a) (proposition 4.2.1א: the three kinds exhaust the discontinuities). Also: the
+ *                lesson and chapter 4 prove each one) and stored here as data, never computed from samples. The
+ *                classification of definition 5.2.1 (removable / jump / second kind / continuous) is a function of
+ *                those data and of f(a) (proposition 5.2.1א: the three kinds exhaust the discontinuities). Also: the
  *                two-seam piecewise function with parameters (a, b) of the figure, whose seam limits are exact
- *                linear expressions in a and b (proposition 4.2.3), and Riemann's function R (definition 3.2.14) in
+ *                linear expressions in a and b (proposition 5.2.3), and Riemann's function R (definition 4.2.14) in
  *                exact integer arithmetic.
  * Dynamics:      none: every quantity is a function of the figure's state (a preset, a zoom, two parameters, a
  *                threshold ε = k/100, a largest drawn denominator Q).
@@ -30,7 +30,7 @@
 /** A one-sided limit at a, as proved: a finite number, ±∞, or none at all (neither finite nor infinite). */
 export type Side = { kind: 'finite'; value: number } | { kind: 'inf'; sign: 1 | -1 } | { kind: 'none' };
 
-/** Definition 4.2.1, with "continuous" for a point where nothing is wrong (proposition 4.1.5). */
+/** Definition 5.2.1, with "continuous" for a point where nothing is wrong (proposition 5.1.5). */
 export type Kind = 'continuous' | 'removable' | 'jump' | 'second';
 
 export const KIND_LABEL: Record<Kind, string> = {
@@ -44,8 +44,8 @@ const finite = (value: number): Side => ({ kind: 'finite', value });
 
 /**
  * The kind of a ∈ D for f defined on a neighbourhood of a, from its one-sided limits and its value (definition
- * 4.2.1 and proposition 4.2.1א): second kind when a one-sided limit is not a finite number; jump when both are finite
- * and differ; otherwise the two-sided limit exists (3.6.3) and the point is continuous exactly when it equals f(a).
+ * 5.2.1 and proposition 5.2.1א): second kind when a one-sided limit is not a finite number; jump when both are finite
+ * and differ; otherwise the two-sided limit exists (4.6.3) and the point is continuous exactly when it equals f(a).
  */
 export function classify(left: Side, right: Side, value: number): Kind {
   if (left.kind !== 'finite' || right.kind !== 'finite') return 'second';
@@ -101,7 +101,7 @@ export const PRESETS: Record<PresetId, Preset> = {
     right: finite(1),
     y: [-1.5, 3.5],
     breaks: integersIn,
-    why: 'משמאל ל-1 הערכים 0, ומימין 1 (שיעור 3.6).',
+    why: 'משמאל ל-1 הערכים 0, ומימין 1 (שיעור 4.6).',
   },
   removable: {
     id: 'removable',
@@ -178,7 +178,7 @@ export const PRESETS: Record<PresetId, Preset> = {
 
 export const PRESET_IDS = Object.keys(PRESETS) as PresetId[];
 
-/** The kind of the preset's point, by definition 4.2.1 from the proved limits. */
+/** The kind of the preset's point, by definition 5.2.1 from the proved limits. */
 export const kindOf = (id: PresetId): Kind => {
   const p = PRESETS[id];
   return classify(p.left, p.right, p.value);
@@ -239,7 +239,7 @@ export function columnRange(p: Preset, x0: number, x1: number): [number, number]
 /* ------------------------------------------------------------------ the piecewise preset with two parameters */
 
 /**
- * The figure's piecewise function (proposition 4.2.3, objective 2):
+ * The figure's piecewise function (proposition 5.2.3, objective 2):
  *   f(x) = x + a      for x < 0
  *   f(x) = x² + 1     for 0 ≤ x ≤ 1
  *   f(x) = b − x      for x > 1
@@ -284,7 +284,7 @@ export function gcd(a: number, b: number): number {
   return a;
 }
 
-/** R(p/q) for integers p, q with q ≥ 1: one over the least denominator q / gcd(p, q) (lemma 3.2.14א). */
+/** R(p/q) for integers p, q with q ≥ 1: one over the least denominator q / gcd(p, q) (lemma 4.2.14א). */
 export function riemann(p: number, q: number): { num: 1; den: number } {
   return { num: 1, den: q / (gcd(p, q) || q) };
 }
@@ -299,7 +299,7 @@ export function reducedPoints(Q: number): [number, number][] {
 /** The largest denominator q with 1/q ≥ k/100, i.e. k·q ≤ 100 (k = 1 … 100). */
 export const maxDenominator = (k: number) => Math.floor(100 / k);
 
-/** How many points x of [0, 1] have R(x) ≥ k/100 (finitely many: proposition 3.2.15 (ב)). Exact. */
+/** How many points x of [0, 1] have R(x) ≥ k/100 (finitely many: proposition 4.2.15 (ב)). Exact. */
 export const countAtLeast = (k: number) => reducedPoints(maxDenominator(k)).length;
 
 /** Euler's count of 1 ≤ p ≤ q with gcd(p, q) = 1, used only by the tests to recompute countAtLeast by a formula. */

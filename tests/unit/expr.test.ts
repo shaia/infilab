@@ -101,9 +101,9 @@ describe('exact constants in numeric answers', () => {
 
 describe('grade: expr questions', () => {
   const q = {
-    id: 'Q-7.3-test',
+    id: 'Q-3.4-test',
     type: 'expr',
-    objectives: ['OBJ-7.3-1'],
+    objectives: ['OBJ-3.4-1'],
     prompt: '',
     qualitative: false,
     level: 'basic',

@@ -1,345 +1,320 @@
-# Lesson 3.6 — one-sided limits, limits at ±∞, infinite limits, and monotone functions.
+# Lesson 3.6 — the ratio and root tests.
 # Objectives (src/course.ts):
-#   OBJ-3.6-1  define one-sided limits; prove the limit exists iff both one-sided limits exist and are equal
-#   OBJ-3.6-2  define limits at infinity and infinite limits, and compute them
-#   OBJ-3.6-3  prove that a monotone function has one-sided limits at every point
+#   OBJ-3.6-1  state and prove d'Alembert's ratio test and Cauchy's root test, limit and lim sup versions
+#   OBJ-3.6-2  recognise the inconclusive case; both p-series give the same limit there
+#   OBJ-3.6-3  compare the tests; a series the root test decides and the ratio test does not
+# lim sup / lim inf come from the lesson on upper and lower limits; (1+1/n)^n -> e from 2.7; nth root of n from 2.8.
+# Keys recomputed in screens/tools/recompute-ch3.py.
 chapter: 3
 questions:
-  - id: Q-3.6-floor
+  - id: Q-3.6-nfact
     type: numeric
     objectives: [OBJ-3.6-1]
     level: basic
     prompt: >-
-      חשבו את $\displaystyle\lim_{x\to2^-}\lfloor x\rfloor+\lim_{x\to2^+}\lfloor x\rfloor$.
-    answer: 3
+      עבור $a_n=\frac{n!}{n^n}$ חשבו את $\lim_{n\to\infty}\frac{a_{n+1}}{a_n}$. תשובה מדויקת (אפשר לכתוב e).
+    answer: 0.367879441171
     tolerance: 0.001
     correctFeedback: >-
-      נכון. עבור $1\le x<2$ מתקיים $\lfloor x\rfloor=1$, ולכן הגבול משמאל 1; עבור $2\le x<3$ הערך 2, ולכן הגבול
-      מימין 2. הסכום 3. (ולכן ל-$\lfloor x\rfloor$ אין גבול ב-2.)
+      נכון, $\frac1e$. $\frac{a_{n+1}}{a_n}=\frac{(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^n}{n!}=\left(\frac{n}{n+1}\right)^n=\frac{1}{\left(1+\frac1n\right)^n}\to\frac1e$
+      (שיעור 2.7). $\frac1e<1$, ולכן $\sum\frac{n!}{n^n}$ מתכנס.
     wrongFeedback: >-
-      חשבו כל צד לחוד: אילו ערכים מקבלת $\lfloor x\rfloor$ כש-$x$ קצת פחות מ-2, ואילו כש-$x$ קצת יותר מ-2?
-    commonWrong:
-      - value: 4
-        feedback: >-
-          הצבתם $\lfloor2\rfloor=2$ בשני הגבולות. הגבול משמאל לא מסתכל על 2 עצמו, אלא על $x<2$ קרובים, ושם הערך 1.
-        misconception: MC-function-limit-is-value
-      - value: 2
-        feedback: >-
-          הגבול משמאל הוא 1 והגבול מימין 2. ייתכן שחשבתם שמימין הערך עדיין 1: אבל לכל $2\le x<3$ מתקיים
-          $\lfloor x\rfloor=2$.
-
-  - id: Q-3.6-iff
-    type: twotier
-    objectives: [OBJ-3.6-1]
-    qualitative: true
-    level: basic
-    prompt: >-
-      ידוע ש-$\lim_{x\to a^-}f(x)=3$, $\lim_{x\to a^+}f(x)=3$ ו-$f(a)=5$. האם $\lim_{x\to a}f(x)$ קיים?
-    choices:
-      - text: 'כן, והוא 3'
-        correct: true
-        feedback: נכון. שני הגבולות החד-צדדיים קיימים ושווים.
-      - text: 'לא, כי $f(a)\neq3$'
-        feedback: >-
-          הערך $f(a)$ לא משתתף בשום גבול, לא חד-צדדי ולא דו-צדדי. הוא קובע רק אם $f$ רציפה ב-$a$ (שיעור 4.1).
-        misconception: MC-function-limit-is-value
-    reasons:
-      - text: 'הגבול קיים אם ורק אם שני הגבולות החד-צדדיים קיימים ושווים, והערך בנקודה לא משנה'
-        correct: true
-        feedback: >-
-          בדיוק. בהוכחה לוקחים $\delta=\min(\delta_1,\delta_2)$ מהשניים, וכל $x$ עם $0<|x-a|<\delta$ נמצא באחד הצדדים.
-      - text: 'הגבול חייב להיות שווה ל-$f(a)$'
-        feedback: >-
-          זו רציפות, לא גבול. ל-$f$ יש גבול 3 ב-$a$, והיא אינה רציפה שם.
-        misconception: MC-function-limit-is-value
-      - text: 'מספיק שאחד הגבולות החד-צדדיים יהיה 3'
-        feedback: >-
-          כאן שניהם 3, ולכן התשובה כן, אבל צד אחד לא מספיק. אילו הגבול משמאל היה 4, לא היה גבול.
-        misconception: MC-one-side-enough
-
-  - id: Q-3.6-one-side
-    type: mc
-    objectives: [OBJ-3.6-1]
-    qualitative: true
-    level: mid
-    prompt: >-
-      ידוע רק ש-$\lim_{x\to0^+}f(x)=2$ ($f$ מוגדרת משני צדי 0). מה אפשר לומר על $\lim_{x\to0}f(x)$?
-    choices:
-      - text: 'לא ניתן לדעת: צריך גם את הגבול משמאל'
-        correct: true
-        feedback: >-
-          נכון. אם הגבול משמאל קיים ושווה ל-2, הגבול קיים ושווה ל-2; אחרת הוא לא קיים. שתי האפשרויות מתיישבות עם
-          הנתון.
-      - text: 'הגבול קיים ושווה ל-2'
-        feedback: >-
-          $f(x)=2$ כש-$x>0$ ו-$f(x)=x^2$ כש-$x<0$: מימין הגבול 2, משמאל 0, ואין גבול ב-0. מצד אחד אי אפשר לקבוע.
-        misconception: MC-one-side-enough
-      - text: 'הגבול אינו קיים, כי ידוע רק צד אחד'
-        feedback: >-
-          חוסר מידע אינו הוכחה שהגבול לא קיים. הפונקציה הקבועה 2 מקיימת את הנתון, ולה יש גבול ב-0.
-        misconception: MC-one-side-enough
-
-  - id: Q-3.6-sides-proof
-    type: rank
-    objectives: [OBJ-3.6-1]
-    level: exam
-    prompt: >-
-      הוכיחו: אם $\lim_{x\to a^-}f(x)=L$ ו-$\lim_{x\to a^+}f(x)=L$, אז $\lim_{x\to a}f(x)=L$.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: eps
-        label: 'יהי $\varepsilon>0$.'
-      - id: right
-        label: 'מהגבול מימין: קיים $\delta_1>0$ כך ש-$a<x<a+\delta_1$ גורר $|f(x)-L|<\varepsilon$; ומהגבול משמאל: קיים $\delta_2>0$ כך ש-$a-\delta_2<x<a$ גורר $|f(x)-L|<\varepsilon$.'
-      - id: min
-        label: 'נבחר $\delta=\min(\delta_1,\delta_2)>0$, ויהי $x$ עם $0<|x-a|<\delta$.'
-      - id: cases
-        label: 'אם $x>a$ אז $a<x<a+\delta_1$, ואם $x<a$ אז $a-\delta_2<x<a$; בשני המקרים $|f(x)-L|<\varepsilon$.'
-      - id: done
-        label: 'זה מתקיים לכל $\varepsilon>0$, ולכן $\lim_{x\to a}f(x)=L$.'
-    order: [eps, right, min, cases, done]
-    correctFeedback: >-
-      נכון. המינימום של שתי הדלתות מתאים לשני הצדדים יחד, והתנאי $0<|x-a|$ מבטיח ש-$x$ נמצא בדיוק באחד מהם.
-    wrongFeedback: >-
-      $\varepsilon$ נתון ראשון; ממנו כל צד נותן דלתא משלו; את שתיהן מאחדים בדלתא אחת, ורק אז בוחרים $x$.
-
-  - id: Q-3.6-rational-infinity
-    type: numeric
-    objectives: [OBJ-3.6-2]
-    level: basic
-    prompt: >-
-      חשבו את $\displaystyle\lim_{x\to\infty}\frac{3x^2+1}{2x^2-x}$.
-    answer: 1.5
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. מחלקים מונה ומכנה ב-$x^2$: $\frac{3+\frac{1}{x^2}}{2-\frac1x}\to\frac{3}{2}$, כי $\frac1x\to0$ כש-$x\to\infty$.
-    wrongFeedback: >-
-      חלקו מונה ומכנה בחזקה הגבוהה ביותר של $x$, והשתמשו ב-$\frac1x\to0$ כש-$x\to\infty$.
+      צמצמו את $\frac{(n+1)!}{n!}=n+1$ ואת החזקות, ותגיעו ל-$\left(\frac{n}{n+1}\right)^n$. מה הגבול שלה?
     commonWrong:
       - value: 1
         feedback: >-
-          "אינסוף חלקי אינסוף" אינו 1: הצורה לא קובעת את הגבול. היחס בין המקדמים המובילים, $\frac32$, הוא מה
-          שקובע כאן.
-        misconception: MC-indeterminate-form-value
-      - value: 3
+          $\left(\frac{n}{n+1}\right)^n$ היא צורה מהסוג אחת בחזקת אינסוף: הבסיס שואף ל-$1$ והמעריך לאינסוף, ואי אפשר
+          לקבוע את הגבול לפי הבסיס. הגבול הוא $\frac1e$, ולכן המבחן כן מכריע.
+        misconception: MC-one-power-infinity-is-one
+      - value: 2.718281828459
         feedback: >-
-          לקחתם רק את המונה המוביל. גם במכנה יש $x^2$, עם מקדם 2: הגבול הוא $\frac32$.
+          $e$ הוא הגבול של $\frac{a_n}{a_{n+1}}$, המנה ההפוכה. במבחן המנה מחלקים את האיבר הבא בנוכחי.
 
-  - id: Q-3.6-sqrt
+  - id: Q-3.6-root-basic
     type: numeric
-    objectives: [OBJ-3.6-2]
-    level: mid
+    objectives: [OBJ-3.6-1]
+    level: basic
     prompt: >-
-      חשבו את $\displaystyle\lim_{x\to-\infty}\left(\sqrt{x^2+x}+x\right)$.
-    answer: -0.5
+      עבור $a_n=\left(\frac{n}{2n+1}\right)^n$ חשבו את $\lim_{n\to\infty}\sqrt[n]{a_n}$. תשובה מדויקת.
+    answer: 0.5
     tolerance: 0.001
     correctFeedback: >-
-      נכון. כפל בצמוד: $\sqrt{x^2+x}+x=\frac{x}{\sqrt{x^2+x}-x}$. כש-$x<0$: $\sqrt{x^2+x}=|x|\sqrt{1+\frac1x}=-x\sqrt{1+\frac1x}$,
-      ולכן הביטוי $\frac{x}{-x\left(\sqrt{1+\frac1x}+1\right)}=\frac{-1}{\sqrt{1+\frac1x}+1}\to-\frac12$.
+      נכון. $\sqrt[n]{a_n}=\frac{n}{2n+1}\to\frac12<1$, ולכן לפי מבחן השורש הטור $\sum a_n$ מתכנס.
     wrongFeedback: >-
-      כפלו וחלקו בצמוד $\sqrt{x^2+x}-x$. כשמוציאים את $x$ מהשורש, זכרו ש-$\sqrt{x^2}=|x|$, ו-$x$ כאן שלילי.
+      כשהאיבר הוא חזקה $n$-ית, השורש ה-$n$-י פשוט מוריד את החזקה.
     commonWrong:
-      - value: 0.5
-        feedback: >-
-          זה הגבול של $\sqrt{x^2+x}-x$ ב-$+\infty$. ב-$-\infty$: $\sqrt{x^2}=|x|=-x$, ולכן הסימן מתהפך.
-        misconception: MC-sqrt-square-is-x
       - value: 0
         feedback: >-
-          $\sqrt{x^2+x}\to\infty$ ו-$x\to-\infty$, אבל "אינסוף פחות אינסוף" אינו 0. צריך לפשט, למשל בכפל בצמוד.
-        misconception: MC-indeterminate-form-value
+          $0$ הוא הגבול של $a_n$ עצמו. מבחן השורש מסתכל על $\sqrt[n]{a_n}=\frac{n}{2n+1}$.
 
-  - id: Q-3.6-one-over-x
+  - id: Q-3.6-limit-one
     type: twotier
     objectives: [OBJ-3.6-2]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
-      האם $\displaystyle\lim_{x\to0}\frac1x=\infty$?
+      נכון או לא נכון: אם $a_n>0$ ו-$\frac{a_{n+1}}{a_n}\to1$, אז $\sum a_n$ מתכנס.
     choices:
-      - text: לא
+      - text: לא נכון
         correct: true
-        feedback: נכון. מימין הגבול $\infty$ ומשמאל $-\infty$.
-      - text: כן
         feedback: >-
-          משמאל ל-0, $\frac1x$ שלילי: ב-$x=-0.001$ הערך $-1000$. לכן אין $\delta$ כך ש-$\frac1x>M$ לכל
-          $0<|x|<\delta$.
-        misconception: MC-reciprocal-of-null-is-infinity
+          נכון. כשהגבול $1$ המבחן לא מכריע לשום כיוון.
+      - text: נכון
+        feedback: >-
+          $\sum\frac1n$: המנה $\frac{n}{n+1}\to1$ והטור מתבדר.
+        misconception: MC-c3-ratio-one-decides
     reasons:
-      - text: '$\lim_{x\to0^+}\frac1x=\infty$ ו-$\lim_{x\to0^-}\frac1x=-\infty$'
+      - text: 'ב-$\frac1n$ וב-$\frac1{n^2}$ המנה שואפת ל-$1$; הראשון מתבדר והשני מתכנס'
         correct: true
         feedback: >-
-          בדיוק. מה שנכון בשני הצדדים הוא $\left|\frac1x\right|\to\infty$, ובהתאם $\frac{1}{x^2}\to\infty$ ב-0.
-      - text: 'אחד חלקי אפס הוא אינסוף'
+          בדיוק: אותו גבול, התנהגות הפוכה. לכן גבול $1$ לא יכול להכריע.
+      - text: 'גבול $1$ אינו גדול מ-$1$, ולכן החלק "מתבדר" של המבחן לא חל, והטור מתכנס'
         feedback: >-
-          אפס אין לו הופכי, ו"אינסוף" אינו מספר. מכנה ששואף ל-0 נותן ערך מוחלט גדול, אבל הסימן תלוי בצד.
-        misconception: MC-reciprocal-of-null-is-infinity
-      - text: '$\frac1x$ לא חסומה ליד 0'
-        feedback: >-
-          זה נכון, אבל לא חסומה זה לא "שואפת לאינסוף": "שואפת לאינסוף" דורש ש**כל** הערכים ליד 0 יהיו גדולים, וכאן
-          משמאל הם שליליים.
-        misconception: MC-unbounded-implies-infinity
+          למבחן שלושה מקרים, לא שניים: $L<1$ מתכנס, $L>1$ מתבדר, $L=1$ לא ידוע.
+        misconception: MC-c3-ratio-one-decides
 
-  - id: Q-3.6-def-infinite
+  - id: Q-3.6-pseries-both
     type: mc
     objectives: [OBJ-3.6-2]
     qualitative: true
     level: basic
     prompt: >-
-      מהי ההגדרה של $\lim_{x\to a}f(x)=\infty$?
+      מה נותנים מבחני המנה והשורש לטורים $\sum\frac1n$ ו-$\sum\frac1{n^2}$?
     choices:
-      - text: '$\forall M\in\mathbb{R}\ \exists\delta>0\ \forall x:\ 0<|x-a|<\delta\Rightarrow f(x)>M$'
+      - text: 'בשניהם גבול המנה וגבול השורש שווים ל-$1$, והמבחנים לא מכריעים; מבחן ההשוואה או העיבוי מכריעים'
         correct: true
         feedback: >-
-          נכון. הסביבה של $L$ מוחלפת בחצי-ישר $(M,\infty)$: לכל גובה $M$, קרוב מספיק ל-$a$ כל הערכים מעליו.
-      - text: '$\forall M\in\mathbb{R}\ \forall\delta>0\ \exists x:\ 0<|x-a|<\delta\ \land\ f(x)>M$'
+          נכון. $\frac{n}{n+1}\to1$ ו-$\left(\frac{n}{n+1}\right)^2\to1$; $\frac1{\sqrt[n]n}\to1$ ו-$\frac{1}{\left(\sqrt[n]n\right)^2}\to1$
+          (שיעור 2.8). שני טורים עם אותם גבולות ותשובות הפוכות.
+      - text: 'מבחן השורש נותן $1$ לראשון ו-$\frac12$ לשני, ולכן השני מתכנס'
         feedback: >-
-          זה אומר רק ש-$f$ לא חסומה מלעיל ליד $a$. הפונקציה $\frac1x\sin\frac1x$ מקיימת את זה ב-0, אבל מתאפסת בכל
-          $x=\frac{1}{k\pi}$, ולכן לא שואפת לאינסוף.
-        misconception: MC-unbounded-implies-infinity
-      - text: '$\forall\varepsilon>0\ \exists\delta>0\ \forall x:\ 0<|x-a|<\delta\Rightarrow|f(x)-\infty|<\varepsilon$'
+          $\sqrt[n]{1/n^2}=\frac{1}{\left(\sqrt[n]n\right)^2}\to1$, לא $\frac12$. החזקה $2$ נבלעת בשורש ה-$n$-י.
+        misconception: MC-c3-ratio-one-decides
+      - text: 'המבחנים מכריעים שהראשון מתבדר, כי הגבול $1$ אינו קטן מ-$1$'
         feedback: >-
-          אינסוף אינו מספר ממשי, ולכן $f(x)-\infty$ חסר משמעות. ההגדרה של גבול אינסופי היא נפרדת, עם $M$ במקום
-          $\varepsilon$.
-        misconception: MC-infinite-limit-as-number
+          גבול $1$ לא אומר "מתבדר": בשני הטורים הגבול $1$, והשני מתכנס.
+        misconception: MC-c3-ratio-one-decides
 
-  - id: Q-3.6-unbounded
-    type: twotier
-    objectives: [OBJ-3.6-2]
-    qualitative: true
-    level: exam
+  - id: Q-3.6-limsup-root
+    type: numeric
+    objectives: [OBJ-3.6-1]
+    level: mid
     prompt: >-
-      $f(x)=x\sin x$. לכל $M$ יש $x>M$ עם $f(x)>M$, כלומר $f$ אינה חסומה מלעיל על אף קרן $[M,\infty)$. האם
-      $\lim_{x\to\infty}f(x)=\infty$?
-    choices:
-      - text: לא
-        correct: true
-        feedback: נכון. הפונקציה חוזרת לאפס שוב ושוב.
-      - text: כן
+      עבור $a_n=\left(\frac{2+(-1)^n}{4}\right)^n$ חשבו את $\limsup_{n\to\infty}\sqrt[n]{a_n}$. תשובה מדויקת.
+    answer: 0.75
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac34$. $\sqrt[n]{a_n}$ שווה $\frac34$ ל-$n$ זוגי ו-$\frac14$ ל-$n$ אי-זוגי: הגבולות החלקיים $\frac14$
+      ו-$\frac34$, והגבול העליון $\frac34<1$. הגבול $\lim\sqrt[n]{a_n}$ לא קיים, ובכל זאת גרסת הגבול העליון של מבחן
+      השורש מוכיחה שהטור מתכנס.
+    wrongFeedback: >-
+      חשבו את $\sqrt[n]{a_n}$ בנפרד ל-$n$ זוגי ול-$n$ אי-זוגי, וקחו את הגבול החלקי הגדול.
+    commonWrong:
+      - value: 0.25
         feedback: >-
-          "שואפת לאינסוף" דורש שמ-$K$ מסוים והלאה **כל** הערכים יהיו גדולים מ-$M$. אבל $f(n\pi)=0$ לכל $n$.
-        misconception: MC-unbounded-implies-infinity
-    reasons:
-      - text: '$x_n=n\pi\to\infty$ נותנת $f(x_n)=0$, ולפי היינה (באינסוף) זה סותר גבול $\infty$'
-        correct: true
+          $\frac14$ הוא הגבול **התחתון**. מבחן השורש בודק את הגבול העליון: אם רק תת-סדרה של השורשים קטנה, הטור עלול
+          להתבדר.
+        misconception: MC-c3-root-liminf-enough
+      - value: 0.5
         feedback: >-
-          בדיוק. ובסדרה $y_n=\frac{\pi}{2}+2n\pi$ מקבלים $f(y_n)=y_n\to\infty$: שתי סדרות עם התנהגות שונה, ולכן אין
-          ל-$f$ גבול באינסוף, לא סופי ולא אינסופי.
-      - text: 'הפונקציה לא חסומה, ולכן שואפת לאינסוף'
-        feedback: >-
-          לא חסומה פירושו שיש ערכים גדולים **לפעמים**. שאיפה לאינסוף דורשת שהם יהיו גדולים **תמיד** מנקודה מסוימת.
-        misconception: MC-unbounded-implies-infinity
-      - text: 'הסדרה $f\left(\frac{\pi}{2}+2n\pi\right)$ שואפת לאינסוף, ולכן גם $f$'
-        feedback: >-
-          סדרה אחת לא קובעת גבול של פונקציה. הסדרה $n\pi$ נותנת אפסים.
-        misconception: MC-heine-some-sequences
+          $\frac12$ הוא ממוצע שני הגבולות החלקיים, לא אחד מהם. הגבול העליון הוא הגבול החלקי הגדול ביותר.
 
-  - id: Q-3.6-integers
+  - id: Q-3.6-pointwise
     type: twotier
-    objectives: [OBJ-3.6-2]
+    objectives: [OBJ-3.6-1]
     qualitative: true
     level: mid
     prompt: >-
-      $f:\mathbb{R}\to\mathbb{R}$ מקיימת $\lim_{n\to\infty}f(n)=0$ (על הטבעיים). האם בהכרח $\lim_{x\to\infty}f(x)=0$?
+      נכון או לא נכון: אם $a_n>0$ ו-$\frac{a_{n+1}}{a_n}<1$ לכל $n$, אז $\sum a_n$ מתכנס.
     choices:
-      - text: לא בהכרח
+      - text: לא נכון
         correct: true
-        feedback: נכון. הסדרה $f(n)$ רואה רק את השלמים.
-      - text: כן
         feedback: >-
-          $f(x)=\sin(\pi x)$ מתאפסת בכל שלם, אבל ב-$x=2n+\frac12$ היא שווה ל-1. אין לה גבול באינסוף.
-        misconception: MC-integer-points-limit-at-infinity
+          נכון. צריך חסם אחיד $q<1$, לא רק "קטן מ-$1$ בכל מקום".
+      - text: נכון
+        feedback: >-
+          $a_n=\frac1n$: $\frac{a_{n+1}}{a_n}=\frac{n}{n+1}<1$ לכל $n$, והטור ההרמוני מתבדר.
+        misconception: MC-c3-ratio-less-than-one-pointwise
     reasons:
-      - text: 'עבור $f(x)=\sin(\pi x)$: $f(n)=0$, אבל $f\left(2n+\frac12\right)=1$'
+      - text: 'ב-$\frac1n$ המנות $\frac{n}{n+1}$ קטנות מ-$1$ אבל שואפות ל-$1$; אין $q<1$ שחוסם את כולן מאיזשהו מקום'
         correct: true
         feedback: >-
-          בדיוק. לפי היינה באינסוף, $\lim_{x\to\infty}f=L$ אם ורק אם $f(x_n)\to L$ לכל סדרה $x_n\to\infty$, ו-$n$ היא
-          רק אחת מהן.
-      - text: 'גבול באינסוף של פונקציה מוגדר בעזרת הסדרה $f(n)$'
+          בדיוק. ההוכחה של מבחן המנה משווה לטור הנדסי $\sum q^n$, וזה דורש $q<1$ אחד לכל המנות.
+      - text: 'האיברים יורדים, וטור עם איברים יורדים מתכנס'
         feedback: >-
-          ההגדרה היא: לכל $\varepsilon>0$ קיים $K$ כך ש-$x>K$ גורר $|f(x)-L|<\varepsilon$, לכל $x$ ממשי, לא רק לשלמים.
-        misconception: MC-integer-points-limit-at-infinity
-      - text: 'אם יש אינסוף נקודות שבהן $f$ קרובה ל-0, הגבול 0'
-        feedback: >-
-          אינסוף נקודות אינן כל הנקודות מ-$K$ והלאה. זו אותה טעות כמו בסדרות: $(-1)^n$ שווה ל-1 אינסוף פעמים.
-        misconception: MC-limit-infinitely-often
+          ירידה לא מספיקה, וגם לא ירידה לאפס: $\frac1n$ יורדת לאפס והטור מתבדר.
+        misconception: MC-c3-terms-to-zero-enough
 
-  - id: Q-3.6-monotone
-    type: twotier
-    objectives: [OBJ-3.6-3]
-    qualitative: true
-    level: mid
-    prompt: >-
-      $f:\mathbb{R}\to\mathbb{R}$ עולה (לא בהכרח ממש). האם בהכרח קיים $\lim_{x\to a}f(x)$ בכל נקודה $a$?
-    choices:
-      - text: לא
-        correct: true
-        feedback: נכון. מובטחים רק הגבולות החד-צדדיים.
-      - text: כן
-        feedback: >-
-          $\lfloor x\rfloor$ עולה, וב-1 הגבול משמאל 0 והגבול מימין 1: אין גבול. מונוטוניות מונעת תנודות, לא קפיצות.
-        misconception: MC-monotone-two-sided-limit
-    reasons:
-      - text: 'ל-$\lfloor x\rfloor$ יש ב-1 גבול משמאל 0 וגבול מימין 1; מובטח רק ששני הגבולות החד-צדדיים קיימים'
-        correct: true
-        feedback: >-
-          בדיוק. ומתקיים תמיד $\lim_{x\to a^-}f\le f(a)\le\lim_{x\to a^+}f$, כך שהגבול קיים בדיוק כשאין קפיצה.
-      - text: 'פונקציה מונוטונית לא יכולה לקפוץ'
-        feedback: >-
-          היא לא יכולה להתנודד (כמו $\sin\frac1x$), אבל לקפוץ היא יכולה, כמו $\lfloor x\rfloor$ בכל שלם.
-        misconception: MC-monotone-two-sided-limit
-      - text: 'הגבול בכל נקודה שווה ל-$f(a)$'
-        feedback: >-
-          הערך בנקודה לא קובע את הגבול. ב-$\lfloor x\rfloor$ ב-1: $f(1)=1$, אבל משמאל הערכים 0.
-        misconception: MC-function-limit-is-value
-
-  - id: Q-3.6-monotone-sup
-    type: multi
-    objectives: [OBJ-3.6-3]
-    level: mid
-    prompt: >-
-      $f:\mathbb{R}\to\mathbb{R}$ עולה, ונסמן $L^-=\lim_{x\to a^-}f(x)$ ו-$L^+=\lim_{x\to a^+}f(x)$. אילו מהטענות
-      הבאות נכונות תמיד? סמנו את כולן.
-    choices:
-      - text: '$L^-=\sup\{f(x):x<a\}$'
-        correct: true
-        feedback: >-
-          נכון. הקבוצה חסומה מלעיל ב-$f(a)$, ולכן יש לה סופרמום, וכש-$x$ עולה אל $a$ הערכים עולים אליו.
-      - text: '$L^-\le f(a)\le L^+$'
-        correct: true
-        feedback: >-
-          נכון. $f(a)$ חסם מלעיל של $\{f(x):x<a\}$ ולכן גדול מהסופרמום, וחסם מלרע של $\{f(x):x>a\}$ ולכן קטן
-          מהאינפימום.
-      - text: '$L^-=f(a)$'
-        feedback: >-
-          לא תמיד: עבור $\lfloor x\rfloor$ ב-$a=1$, $L^-=0$ ו-$f(1)=1$. הגבול משמאל לא תלוי בערך בנקודה.
-        misconception: MC-function-limit-is-value
-      - text: '$L^+=\sup\{f(x):x>a\}$'
-        feedback: >-
-          מימין הגבול הוא ה**אינפימום**: כש-$x$ יורד אל $a$, ערכי פונקציה עולה יורדים. עבור $f(x)=x$ ו-$a=0$
-          הקבוצה $\{x:x>0\}$ אינה חסומה מלעיל, ואילו $L^+=0=\inf\{x:x>0\}$.
-        misconception: MC-monotone-sided-sup-inf-swap
-
-  - id: Q-3.6-monotone-proof
+  - id: Q-3.6-ratio-proof
     type: rank
-    objectives: [OBJ-3.6-3]
-    level: exam
+    objectives: [OBJ-3.6-1]
+    level: mid
     prompt: >-
-      $f:\mathbb{R}\to\mathbb{R}$ עולה. הוכיחו ש-$\lim_{x\to a^-}f(x)=s$, כאשר $s=\sup\{f(x):x<a\}$.
+      הוכחת מבחן המנה: אם $a_n>0$ ו-$\limsup\frac{a_{n+1}}{a_n}=L<1$, אז $\sum a_n$ מתכנס.
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
-      - id: exists
-        label: 'הקבוצה $\{f(x):x<a\}$ אינה ריקה וחסומה מלעיל ב-$f(a)$, ולכן לפי אקסיומת השלמות יש לה סופרמום $s$.'
-      - id: eps
-        label: 'יהי $\varepsilon>0$. לפי האפיון של הסופרמום יש $x_0<a$ עם $f(x_0)>s-\varepsilon$.'
-      - id: delta
-        label: 'נבחר $\delta=a-x_0>0$.'
-      - id: bounds
-        label: 'לכל $x$ עם $a-\delta<x<a$: $x>x_0$, ולכן $f(x)\ge f(x_0)>s-\varepsilon$; וגם $f(x)\le s$, כי $s$ חסם מלעיל.'
-      - id: done
-        label: 'לכן $|f(x)-s|<\varepsilon$ לכל $a-\delta<x<a$, כלומר $\lim_{x\to a^-}f(x)=s$.'
-    order: [exists, eps, delta, bounds, done]
+      - id: q
+        label: 'נבחר $q$ עם $L<q<1$.'
+      - id: n0
+        label: 'לפי אפיון הגבול העליון, רק מספר סופי של מנות גדולות מ-$q$: קיים $N$ כך ש-$\frac{a_{n+1}}{a_n}\le q$ לכל $n\ge N$.'
+      - id: ind
+        label: 'באינדוקציה, $a_n\le a_Nq^{n-N}$ לכל $n\ge N$.'
+      - id: geo
+        label: '$\sum_{n\ge N}a_Nq^{n-N}$ הוא טור הנדסי עם $0<q<1$, ולכן מתכנס.'
+      - id: cmp
+        label: 'לפי מבחן ההשוואה $\sum_{n\ge N}a_n$ מתכנס, ולכן גם $\sum a_n$ (שיעור 3.2).'
+    order: [q, n0, ind, geo, cmp]
     correctFeedback: >-
-      נכון. זו אותה הוכחה כמו "סדרה עולה וחסומה מתכנסת לסופרמום" (שיעור 2.7): הסופרמום נותן נקודה אחת קרובה,
-      והמונוטוניות מעבירה את הקרבה לכל הנקודות שאחריה.
+      נכון. ה-$q$ שבין $L$ ל-$1$ הוא כל הסוד: הוא החסם האחיד שחסר כשהמנות רק קטנות מ-$1$.
     wrongFeedback: >-
-      קודם צריך לדעת ש-$s$ קיים. אחר כך: $\varepsilon$, נקודה אחת שהסופרמום נותן, דלתא ממנה, והמונוטוניות.
+      בוחרים קודם $q$, ממנו מקבלים $N$, ממנו חסם הנדסי, ורק בסוף משווים.
+
+  - id: Q-3.6-root-one-minus
+    type: mc
+    objectives: [OBJ-3.6-1]
+    level: mid
+    prompt: >-
+      מה נכון לגבי $\sum_{n=1}^{\infty}\left(1-\frac1n\right)^{n^2}$?
+    choices:
+      - text: 'מתכנס: $\sqrt[n]{a_n}=\left(1-\frac1n\right)^n\to\frac1e<1$'
+        correct: true
+        feedback: >-
+          נכון. ל-$n\ge2$: $\left(1-\frac1n\right)^n=\frac{1}{\left(1+\frac1{n-1}\right)^{n-1}\left(1+\frac1{n-1}\right)}\to\frac1e$
+          (שיעור 2.7 וחשבון גבולות).
+      - text: 'מבחן השורש לא מכריע: $\sqrt[n]{a_n}=\left(1-\frac1n\right)^n\to1$, כי הבסיס שואף ל-$1$'
+        feedback: >-
+          זו צורה מהסוג אחת בחזקת אינסוף. הגבול $\frac1e$, לא $1$.
+        misconception: MC-one-power-infinity-is-one
+      - text: 'מתבדר: $1-\frac1n\to1$, ולכן האיברים שואפים ל-$1$'
+        feedback: >-
+          המעריך $n^2$ גדל, ו-$a_n=\left(\left(1-\frac1n\right)^n\right)^n\le\left(\frac12\right)^n$ מאיזשהו מקום: האיברים
+          שואפים ל-$0$, ומהר.
+        misconception: MC-one-power-infinity-is-one
+
+  - id: Q-3.6-inconclusive
+    type: multi
+    objectives: [OBJ-3.6-2]
+    level: mid
+    prompt: >-
+      לאילו מהטורים הבאים גבול המנה $\lim\frac{a_{n+1}}{a_n}$ קיים ושווה ל-$1$ (ולכן מבחן המנה לא מכריע)? סמנו את כולם.
+    choices:
+      - text: '$\sum\frac{1}{n^2+1}$'
+        correct: true
+        feedback: >-
+          נכון: $\frac{n^2+1}{(n+1)^2+1}\to1$. הטור מתכנס, אבל לא בגלל מבחן המנה.
+      - text: '$\sum_{n\ge2}\frac{1}{n\ln n}$'
+        correct: true
+        feedback: >-
+          נכון: $\frac{n}{n+1}\cdot\frac{\ln n}{\ln(n+1)}$, ו-$1\le\frac{\ln(n+1)}{\ln n}\le1+\frac{1}{n\ln n}\to1$ (כי
+          $\ln(n+1)-\ln n=\ln\left(1+\frac1n\right)\le\frac1n$). הטור מתבדר (שיעור 3.5).
+      - text: '$\sum\frac{n}{2^n}$'
+        feedback: >-
+          $\frac{n+1}{2n}\to\frac12<1$: המבחן מכריע שהטור מתכנס.
+        misconception: MC-c3-ratio-one-decides
+      - text: '$\sum\frac{n!}{n^n}$'
+        feedback: >-
+          המנה שואפת ל-$\frac1e$: המבחן מכריע.
+        misconception: MC-one-power-infinity-is-one
+
+  - id: Q-3.6-root-not-ratio
+    type: twotier
+    objectives: [OBJ-3.6-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: מבחן המנה מכריע את הטור $\sum_{n=1}^{\infty}2^{-n+(-1)^n}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. המנות מתחלפות בין $2$ ל-$\frac18$, ולכן $\limsup\frac{a_{n+1}}{a_n}=2>1$ ו-$\liminf\frac{a_{n+1}}{a_n}=\frac18<1$:
+          אף אחד מתנאי מבחן המנה לא מתקיים. מבחן השורש מכריע שהטור מתכנס.
+      - text: נכון
+        feedback: >-
+          $\frac{a_{n+1}}{a_n}$ שווה $2$ ל-$n$ אי-זוגי ו-$\frac18$ ל-$n$ זוגי: אין גבול, הגבול העליון גדול מ-$1$ והתחתון
+          קטן מ-$1$.
+        misconception: MC-c3-ratio-root-equivalent
+    reasons:
+      - text: 'המנות מתחלפות בין $2$ ל-$\frac18$, ואילו $\sqrt[n]{a_n}=\frac12\sqrt[n]{2^{(-1)^n}}\to\frac12$'
+        correct: true
+        feedback: >-
+          בדיוק. $\sqrt[n]{2}\to1$ ו-$\sqrt[n]{1/2}\to1$ (שיעור 2.8), ולכן השורש שואף ל-$\frac12<1$: הטור מתכנס. השורש
+          "ממצע" את הקפיצות שהמנה רואה.
+      - text: 'המנה גדולה מ-$1$ באינסוף מקומות, ולכן הטור מתבדר'
+        feedback: >-
+          מנה גדולה מ-$1$ באינסוף מקומות לא מספיקה להתבדרות: צריך שהגבול **התחתון** של המנות יהיה גדול מ-$1$. והטור
+          מתכנס: $a_n\le2^{-n+1}$.
+        misconception: MC-c3-root-liminf-enough
+
+  - id: Q-3.6-limsup-ratio
+    type: numeric
+    objectives: [OBJ-3.6-3]
+    level: mid
+    prompt: >-
+      עבור $a_n=2^{-n+(-1)^n}$ חשבו את $\limsup_{n\to\infty}\frac{a_{n+1}}{a_n}$. תשובה מדויקת.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac{a_{n+1}}{a_n}=2^{-1+(-1)^{n+1}-(-1)^n}$: ל-$n$ אי-זוגי $2^{-1+2}=2$, ול-$n$ זוגי $2^{-1-2}=\frac18$.
+    wrongFeedback: >-
+      הציבו $n$ זוגי ו-$n$ אי-זוגי בנפרד במעריך $-(n+1)+(-1)^{n+1}+n-(-1)^n$.
+    commonWrong:
+      - value: 0.125
+        feedback: >-
+          $\frac18$ הוא הגבול **התחתון** של המנות.
+        misconception: MC-c3-root-liminf-enough
+      - value: 0.5
+        feedback: >-
+          $\frac12$ הוא הגבול של $\sqrt[n]{a_n}$, לא של המנות. כאן בדיוק שני המבחנים נבדלים.
+        misconception: MC-c3-ratio-root-equivalent
+
+  - id: Q-3.6-ratio-implies-root
+    type: twotier
+    objectives: [OBJ-3.6-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: כל טור חיובי שמבחן המנה (בגרסת הגבול העליון) מוכיח שהוא מתכנס, גם מבחן השורש מוכיח שהוא מתכנס.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. מבחן השורש חזק יותר: הוא מכריע כל טור שמבחן המנה מכריע, ועוד.
+      - text: לא נכון
+        feedback: >-
+          הדוגמה $2^{-n+(-1)^n}$ מראה את הכיוון ההפוך (השורש מכריע, המנה לא). בכיוון הזה אין דוגמה נגדית, בגלל
+          אי-השוויון $\limsup\sqrt[n]{a_n}\le\limsup\frac{a_{n+1}}{a_n}$.
+        misconception: MC-c3-ratio-root-equivalent
+    reasons:
+      - text: 'אם $\frac{a_{n+1}}{a_n}\le q$ ל-$n\ge N$ אז $a_n\le Cq^n$ עם $C=a_Nq^{-N}$, ולכן $\sqrt[n]{a_n}\le\sqrt[n]{C}\,q\to q$; מכאן $\limsup\sqrt[n]{a_n}\le q$ לכל $q$ מעל הגבול העליון של המנות'
+        correct: true
+        feedback: >-
+          בדיוק. זה נותן $\limsup\sqrt[n]{a_n}\le\limsup\frac{a_{n+1}}{a_n}$, ולכן אם הצד הימני קטן מ-$1$ גם השמאלי.
+          ($\sqrt[n]{C}\to1$, שיעור 2.8.)
+      - text: 'שני המבחנים שקולים: הם מכריעים בדיוק את אותם טורים'
+        feedback: >-
+          לא שקולים: ב-$2^{-n+(-1)^n}$ השורש מכריע והמנה לא.
+        misconception: MC-c3-ratio-root-equivalent
+
+  - id: Q-3.6-threshold
+    type: numeric
+    objectives: [OBJ-3.6-1]
+    level: exam
+    prompt: >-
+      לכל $a>0$ נתבונן בטור $\sum_{n=1}^{\infty}\frac{a^n\,n!}{n^n}$. מבחן המנה מראה שהטור מתכנס כש-$a<A$ ומתבדר
+      כש-$a>A$. מהו $A$? תשובה מדויקת (אפשר לכתוב e).
+    answer: 2.718281828459
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $A=e$. המנה היא $a\left(\frac{n}{n+1}\right)^n\to\frac ae$, שקטן מ-$1$ בדיוק כש-$a<e$. (ב-$a=e$ המבחן לא
+      מכריע; אפשר להראות שהטור מתבדר שם, כי $e\left(\frac{n}{n+1}\right)^n=\frac{e}{(1+1/n)^n}>1$, כלומר האיברים עולים.)
+    wrongFeedback: >-
+      חשבו את $\frac{a_{n+1}}{a_n}$ כמו ב-$\frac{n!}{n^n}$, עם הגורם הנוסף $a$, ומצאו מתי הגבול קטן מ-$1$.
+    commonWrong:
+      - value: 0.367879441171
+        feedback: >-
+          $\frac1e$ הוא גבול המנה כש-$a=1$. התנאי הוא $\frac ae<1$, כלומר $a<e$.
+      - value: 1
+        feedback: >-
+          $\left(\frac{n}{n+1}\right)^n$ אינו שואף ל-$1$ אלא ל-$\frac1e$, ולכן הסף אינו $a=1$.
+        misconception: MC-one-power-infinity-is-one

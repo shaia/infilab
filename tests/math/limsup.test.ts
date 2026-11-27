@@ -1,4 +1,4 @@
-/** The tails of lesson 6.1's figure (TailSup), filed by accuracy category. */
+/** The tails of lesson 3.1's figure (TailSup), filed by accuracy category. */
 
 import { describe, expect, it } from 'vitest';
 import { EPS_LADDER, IDS, PRESETS, aboveIn, epsValue, lastAbove, windowExtremes } from '~/math/limsup';
@@ -47,7 +47,7 @@ describe('exact identities', () => {
     expect(worst).toBeLessThan(1e-15);
   });
 
-  it('6.1.2: iₙ ≤ aₙ ≤ sₙ, (sₙ) decreases and (iₙ) increases', () => {
+  it('3.1.2: iₙ ≤ aₙ ≤ sₙ, (sₙ) decreases and (iₙ) increases', () => {
     let bad = 0;
     for (const id of IDS) {
       const p = PRESETS[id];

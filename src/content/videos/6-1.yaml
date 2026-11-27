@@ -1,24 +1,30 @@
+# Videos for lesson 6.1 (the definition of the derivative).
+# Both ids verified by oEmbed on 2026-11-27 (HTTP 200, title and channel as below); length, captions and the chapter
+# list read from the watch pages the same day (557 s, Hebrew captions; 1010 s, the description credits a Hebrew
+# translation of the subtitles).
 - id: v-6-1-definition
-  youtubeId: EvTpC5FlirE
-  title: What is Limsup ?
-  channel: Dr Peyam
-  lang: en
-  captions: []
+  youtubeId: nukvxlHm2kQ
+  title: ארז שיינר מציג - הגדרת הנגזרת
+  channel: Erez Sheiner
+  lang: he
+  captions: [he]
   start: 0
-  minutes: 18
+  minutes: 9
   why: >-
-    לפי תיאור הסרטון (באנגלית): הגדרת הגבול העליון של סדרה, "כמו גבול, אלא שהוא קיים תמיד". השוו את ההגדרה
-    שלו להגדרה 6.1.3, הגבול של הסופרמומים של הזנבות, ולמדרגות היורדות של $s_n$ באיור 6.1א.
+    לפי רשימת הפרקים: הגדרת הנגזרת (0:00), הגדרת המשיק (2:54), הנגזרת בעזרת נקודה וצעד $h$ (3:22), ערך מוחלט אינה
+    גזירה באפס (4:05), רציפה ואינה גזירה (5:42) וגזירות גוררת רציפות (6:57). זה בדיוק המסלול של השיעור: השוו את
+    הצעד $h$ להגדרה 6.1.1, את הערך המוחלט לטענה 6.1.7 (א), ואת ההוכחה האחרונה למשפט 6.1.6.
   verified: 2026-11-27
-- id: v-6-1-squeeze
-  youtubeId: rf6vCi28DvY
-  title: Limsup Squeeze Theorem
-  channel: Dr Peyam
+- id: v-6-1-paradox
+  youtubeId: 9vKqVkMQHKk
+  title: The paradox of the derivative | Chapter 2, Essence of calculus
+  channel: 3Blue1Brown
   lang: en
-  captions: []
+  captions: [en, he]
   start: 0
-  minutes: 10
+  minutes: 17
   why: >-
-    לפי תיאור הסרטון (באנגלית): הוכחה שאם הגבול העליון של סדרה שווה לגבול התחתון שלה, הסדרה מתכנסת. השוו
-    לכיוון ($\Leftarrow$) של משפט 6.1.8 (א): כלל הסנדוויץ' בין $i_n$ ל-$s_n$.
+    לפי תיאור הסרטון, השאלה שלו היא מה פירוש "קצב שינוי רגעי" כשכל שינוי קורה לאורך זמן. הוא בונה את הנגזרת
+    ממהירות של מכונית ומשיפוע של מיתר קצר, כמו הדוגמה של נפילה חופשית אחרי הגדרה 6.1.2 בשיעור. כתוביות בעברית
+    זמינות (התרגום מוזכר בתיאור).
   verified: 2026-11-27

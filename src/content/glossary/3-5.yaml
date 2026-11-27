@@ -1,9 +1,20 @@
-# Terms first defined in lesson 3.5.
-- id: composition-limit
-  term: גבול של הרכבה
-  en: limit of a composition
+# Terms first defined in lesson 3.5 (the condensation test and the p-series).
+- id: condensation-test
+  term: מבחן העיבוי
+  en: Cauchy condensation test
+  symbol: '\sum_{k=0}^{\infty}2^k a_{2^k}'
   definition: >-
-    אם $\lim_{x\to a}g(x)=b$ ו-$\lim_{y\to b}f(y)=L$, ומתקיים אחד משני תנאים: $g(x)\neq b$ בסביבה מנוקבת של $a$, או
-    ש-$f$ מוגדרת ב-$b$ ו-$f(b)=L$, אז $\lim_{x\to a}f(g(x))=L$. בלי אחד התנאים הטענה נכשלת. זו ההצדקה של "הצבה"
-    בחישוב גבולות, למשל $\frac{\sin 3x}{3x}\to1$ עם $y=3x$.
+    מבחן העיבוי של קושי: אם $a_n\ge0$ ו-$(a_n)$ יורדת, אז $\sum_{n=1}^{\infty}a_n$ מתכנס אם ורק אם הטור המעובה
+    $\sum_{k=0}^{\infty}2^k a_{2^k}$ מתכנס. כל איבר $a_{2^k}$ מייצג בלוק של $2^k$ איברים.
+  reject: []
+  lesson: '3.5'
+
+- id: p-series
+  term: הטור של p
+  en: p-series
+  symbol: '\sum_{n=1}^{\infty}\frac{1}{n^p}'
+  definition: >-
+    הטור $\sum_{n=1}^{\infty}\frac{1}{n^p}$ עם $p$ ממשי קבוע. הוא מתכנס אם ורק אם $p>1$: לפי מבחן העיבוי הוא מתכנס
+    יחד עם הטור ההנדסי $\sum\left(2^{1-p}\right)^k$. משמש כטור השוואה.
+  reject: []
   lesson: '3.5'

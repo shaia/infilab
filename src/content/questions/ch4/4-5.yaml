@@ -1,319 +1,347 @@
-# Lesson 4.5 — continuity of monotone and inverse functions.
+# Lesson 4.5 — limit arithmetic for functions, the squeeze rule, sin x / x, and the limit of a composition.
 # Objectives (src/course.ts):
-#   OBJ-4.5-1  prove that a monotone function whose image is an interval is continuous
-#   OBJ-4.5-2  prove that a continuous injective function on an interval is strictly monotone, and that its inverse is continuous
-#   OBJ-4.5-3  deduce the continuity of roots and of the inverse trigonometric functions
+#   OBJ-4.5-1  use limit arithmetic and the squeeze rule for functions, and prove them with Heine
+#   OBJ-4.5-2  prove that sin x / x → 1 at 0 and compute trigonometric limits with it
+#   OBJ-4.5-3  compute the limit of a composition and know the condition it needs
+# Continuity is defined only in lesson 5.1: the composition rule is stated here in limit terms
+# (g(x) ≠ b in a punctured neighbourhood of a, or f(b) = L).
 chapter: 4
 questions:
-  - id: Q-4.5-monotone-image
-    type: twotier
+  - id: Q-4.5-rational
+    type: numeric
     objectives: [OBJ-4.5-1]
-    qualitative: true
-    level: mid
+    level: basic
     prompt: >-
-      $f$ עולה (במובן החלש) בקטע $[0,2]$, והתמונה שלה היא $f([0,2])=[1,5]$. האם $f$ בהכרח רציפה?
-    choices:
-      - text: כן
-        correct: true
-        feedback: נכון. מונוטוניות יחד עם תמונה שהיא קטע גוררות רציפות.
-      - text: לא בהכרח
+      חשבו את $\displaystyle\lim_{x\to2}\frac{x^2-4}{x^2-3x+2}$.
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac{x^2-4}{x^2-3x+2}=\frac{(x-2)(x+2)}{(x-2)(x-1)}=\frac{x+2}{x-1}$ לכל $x\neq1,2$. הגבול לא תלוי
+      בערך ב-2, ולפי כלל המנה (המכנה שואף ל-$1\neq0$) הוא $\frac{4}{1}=4$.
+    wrongFeedback: >-
+      הצבה ישירה נותנת "אפס חלקי אפס", שאינו מספר. פרקו את המונה ואת המכנה לגורמים וצמצמו את הגורם המשותף.
+    commonWrong:
+      - value: 1
         feedback: >-
-          אילו $f$ הייתה קופצת בנקודה כלשהי, היה "חור" בתמונה: ערכים בין הגבול משמאל לגבול מימין שאינם
-          מתקבלים. אבל התמונה היא קטע, בלי חורים.
-    reasons:
-      - text: לפונקציה מונוטונית יש רק אי-רציפויות מסוג קפיצה, וקפיצה משאירה בתמונה חור, בסתירה לכך שהתמונה קטע
-        correct: true
+          "אפס חלקי אפס" אינו 1. הצורה הזו לא קובעת את הגבול; צריך לצמצם את הגורם $(x-2)$ ואז להשתמש בכלל המנה.
+        misconception: MC-indeterminate-form-value
+      - value: 0
         feedback: >-
-          בדיוק. זה כל המשפט: מונוטוניות שוללת את שאר סוגי אי-הרציפות, והתמונה שוללת קפיצות.
-      - text: כל פונקציה מונוטונית רציפה
-        feedback: >-
-          לא נכון: $\lfloor x\rfloor$ עולה וקופצת בכל מספר שלם. כאן הרציפות נובעת מכך שהתמונה קטע.
-        misconception: MC-monotone-is-continuous
-      - text: כל פונקציה שהתמונה שלה קטע רציפה
-        feedback: >-
-          לא נכון בלי מונוטוניות: $f(x)=2x$ ב-$[0,\frac12]$ ו-$f(x)=2x-1$ ב-$(\frac12,1]$ מעבירה את $[0,1]$ על
-          $[0,1]$ וקופצת ב-$\frac12$.
-        misconception: MC-interval-image-implies-continuous
+          המונה שואף ל-0, אבל גם המכנה. מנה של שני ביטויים ששואפים ל-0 יכולה לשאוף לכל דבר; כאן, אחרי צמצום, ל-4.
+        misconception: MC-indeterminate-form-value
 
-  - id: Q-4.5-monotone-jump
+  - id: Q-4.5-squeeze
     type: mc
     objectives: [OBJ-4.5-1]
     qualitative: true
     level: basic
     prompt: >-
-      $f$ עולה ב-$\mathbb{R}$ ואינה רציפה בנקודה $x_0$. איזה סוג אי-רציפות יש לה שם?
+      $D$ היא פונקציית דיריכלה. איזה נימוק מוכיח נכון ש-$\lim_{x\to0}x^2D(x)=0$?
     choices:
-      - text: קפיצה
+      - text: '$0\le x^2D(x)\le x^2$ לכל $x$, ו-$x^2\to0$; לפי כלל הסנדוויץ'' הגבול 0'
         correct: true
         feedback: >-
-          נכון. לפונקציה מונוטונית יש גבולות חד-צדדיים בכל נקודה (שיעור 3.6), ו-$f(x_0^-)\le f(x_0)\le f(x_0^+)$.
-          אם שני הגבולות היו שווים, הערך היה "נלחץ" ביניהם ו-$f$ הייתה רציפה; לכן הם שונים.
-      - text: סליקה
+          נכון. שני החסמים, $0$ ו-$x^2$, שואפים לאותו גבול 0, וזה מה שהסנדוויץ' דורש.
+      - text: '$\lim_{x\to0}x^2D(x)=\lim_{x\to0}x^2\cdot\lim_{x\to0}D(x)=0$'
         feedback: >-
-          בסליקה שני הגבולות החד-צדדיים שווים, ואצל פונקציה עולה הערך תקוע ביניהם: $f(x_0^-)\le f(x_0)\le f(x_0^+)$.
-          אז הוא שווה להם, ו-$f$ רציפה.
-        misconception: MC-monotone-any-discontinuity
-      - text: מסוג שני
+          ל-$D$ אין גבול ב-0 (שיעור 4.4), ולכן כלל המכפלה לא חל. התוצאה נכונה, אבל הנימוק פסול.
+        misconception: MC-limit-rules-on-divergent
+      - text: '$0\le x^2D(x)\le1$ ליד 0, ולכן לפי כלל הסנדוויץ'' הגבול 0'
         feedback: >-
-          לפונקציה מונוטונית יש גבולות חד-צדדיים סופיים בכל נקודה (הסופרמום של הערכים משמאל, האינפימום של
-          הערכים מימין). לכן אין לה אי-רציפות מסוג שני.
-        misconception: MC-monotone-any-discontinuity
-      - text: זה לא ייתכן, פונקציה מונוטונית רציפה
-        feedback: >-
-          $\lfloor x\rfloor$ עולה ואינה רציפה בכל מספר שלם.
-        misconception: MC-monotone-is-continuous
+          החסמים $0$ ו-$1$ שואפים לגבולות שונים, ולכן הסנדוויץ' לא אומר דבר. גם $D$ עצמה מקיימת $0\le D\le1$, ואין
+          לה גבול.
+        misconception: MC-squeeze-unequal-limits
 
-  - id: Q-4.5-interval-image-needed
+  - id: Q-4.5-product-bounded
     type: twotier
     objectives: [OBJ-4.5-1]
     qualitative: true
     level: mid
     prompt: >-
-      $f:[0,1]\to\mathbb{R}$ **אינה** מונוטונית, והתמונה שלה היא הקטע $[0,1]$. האם $f$ בהכרח רציפה?
+      סטודנט כתב: $\lim_{x\to0}x\sin\frac1x=\lim_{x\to0}x\cdot\lim_{x\to0}\sin\frac1x=0\cdot\lim_{x\to0}\sin\frac1x=0$. מה
+      דעתכם?
+    choices:
+      - text: 'התוצאה נכונה, אבל הנימוק פסול'
+        correct: true
+        feedback: >-
+          נכון. הגבול באמת 0, אבל כלל המכפלה דורש ששני הגבולות יהיו קיימים, ול-$\sin\frac1x$ אין גבול ב-0.
+      - text: 'התוצאה והנימוק נכונים'
+        feedback: >-
+          הביטוי $\lim_{x\to0}\sin\frac1x$ לא קיים (שיעור 4.4), ולכן אי אפשר לכפול אותו ב-0. אילו הכלל היה עובד גם
+          כך, הוא "היה מוכיח" גם ש-$x\cdot\frac{1}{x}\to0$, כי $x\to0$.
+        misconception: MC-limit-rules-on-divergent
+      - text: 'התוצאה שגויה: אין גבול, כי ל-$\sin\frac1x$ אין גבול ב-0'
+        feedback: >-
+          הגבול כן קיים: $\left|x\sin\frac1x\right|\le|x|$. גורם חסום כפול גורם ששואף ל-0 שואף ל-0, גם כשלגורם החסום
+          אין גבול.
+        misconception: MC-bounded-factor-blocks-limit
+    reasons:
+      - text: 'כלל המכפלה מניח ששני הגבולות קיימים; ההוכחה הנכונה היא $0\le\left|x\sin\frac1x\right|\le|x|$ וסנדוויץ'''
+        correct: true
+        feedback: >-
+          בדיוק. כשאחד הגורמים חסום ולא מתכנס, מחליפים את כלל המכפלה ב"שואף לאפס כפול חסום שואף לאפס".
+      - text: 'אפס כפול כל דבר הוא אפס'
+        feedback: >-
+          זה נכון למספרים, אבל $\lim\sin\frac1x$ אינו מספר: הוא לא קיים. וגם "אפס כפול חסום" נכון רק כשהגורם השני
+          חסום; $x\cdot\frac1x=1$ לא שואף ל-0.
+        misconception: MC-limit-rules-on-divergent
+      - text: 'כשאחד הגורמים מתנודד בלי גבול, גם למכפלה אין גבול'
+        feedback: >-
+          לא כשהגורם השני שואף ל-0. התנודות של $\sin\frac1x$ נלחצות בין $-|x|$ ל-$|x|$, ושני החסמים שואפים ל-0.
+        misconception: MC-bounded-factor-blocks-limit
+
+  - id: Q-4.5-sum-converse
+    type: twotier
+    objectives: [OBJ-4.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      האם הטענה נכונה: "אם $\lim_{x\to a}\left(f(x)+g(x)\right)$ קיים, אז גם $\lim_{x\to a}f(x)$ וגם $\lim_{x\to a}g(x)$
+      קיימים"?
     choices:
       - text: לא
         correct: true
-        feedback: נכון. בלי מונוטוניות, תמונה שהיא קטע לא מספיקה.
+        feedback: נכון. כלל הסכום עובד רק בכיוון אחד.
       - text: כן
         feedback: >-
-          דוגמה נגדית: $f(x)=2x$ ב-$[0,\frac12]$ ו-$f(x)=2x-1$ ב-$(\frac12,1]$. התמונה
-          $[0,1]\cup(0,1]=[0,1]$, ו-$f$ קופצת מ-1 ל-0 ב-$\frac12$.
-        misconception: MC-interval-image-implies-continuous
+          עם $f(x)=\sin\frac1x$ ו-$g(x)=-\sin\frac1x$ הסכום הוא 0 לכל $x\neq0$, ולכן יש לו גבול ב-0, ולאף אחת מהן אין.
+        misconception: MC-sum-converges-parts-converge
     reasons:
-      - text: '$f(x)=2x$ ב-$[0,\frac12]$ ו-$f(x)=2x-1$ ב-$(\frac12,1]$: התמונה $[0,1]$, ו-$f$ אינה רציפה ב-$\frac12$'
+      - text: '$f=\sin\frac1x$ ו-$g=-\sin\frac1x$: $f+g\equiv0$, ולאף אחת מהן אין גבול ב-0'
         correct: true
         feedback: >-
-          בדיוק. הקפיצה לא משאירה חור, כי הערכים ש"דילגנו" עליהם מתקבלים בחלק אחר של הקטע. מונוטוניות
-          מונעת בדיוק את זה.
-      - text: תמונה שהיא קטע פירושה שאין בגרף קפיצות
+          בדיוק. מה שכן נכון: אם ל-$f+g$ **ול-$g$** יש גבול, אז גם ל-$f=(f+g)-g$ יש.
+      - text: 'כלל הסכום אומר ש-$\lim(f+g)=\lim f+\lim g$, ולכן שני הגבולות מופיעים באגף ימין'
         feedback: >-
-          ערך שדילגו עליו בקפיצה יכול להתקבל במקום אחר, אם הפונקציה אינה מונוטונית.
-        misconception: MC-interval-image-implies-continuous
-      - text: לפי משפט ערך הביניים, תמונה שהיא קטע שקולה לרציפות
+          הכלל אומר: **אם** $\lim f$ ו-$\lim g$ קיימים, אז $\lim(f+g)$ קיים ושווה לסכומם. הוא לא אומר דבר במקרה
+          ש-$\lim(f+g)$ קיים ואחד האחרים לא.
+        misconception: MC-sum-converges-parts-converge
+      - text: 'אם ל-$f$ אין גבול, הוספת $g$ לא יכולה לתקן את זה'
         feedback: >-
-          משפט ערך הביניים הוא רק "רציפה גוררת תמונה שהיא קטע". הכיוון ההפוך שגוי.
-        misconception: MC-ivt-property-implies-continuous
+          זה נכון רק כשל-$g$ **יש** גבול. כש-$g$ עצמה מתבדרת, היא יכולה לבטל בדיוק את התנודות של $f$.
+        misconception: MC-sum-converges-parts-converge
 
-  - id: Q-4.5-proof-gap
+  - id: Q-4.5-heine-proof
     type: rank
     objectives: [OBJ-4.5-1]
     level: exam
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     prompt: >-
-      הטענה: אם $f$ עולה בקטע $I$ ו-$f(I)$ הוא קטע, אז $f$ רציפה בכל נקודה פנימית של $I$. סדרו את שלבי
-      ההוכחה.
+      הוכיחו בעזרת הגדרת היינה: אם $\lim_{x\to a}f(x)=L$ ו-$\lim_{x\to a}g(x)=M$, אז $\lim_{x\to a}f(x)g(x)=LM$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
-      - id: s1
-        label: 'נניח בשלילה ש-$f$ אינה רציפה בנקודה פנימית $x_0$ של $I$.'
-      - id: s2
-        label: 'לפונקציה עולה יש גבולות חד-צדדיים, ו-$f(x_0^-)\le f(x_0)\le f(x_0^+)$; מאי-הרציפות לפחות אחד מהם חזק, נניח $f(x_0^-)<f(x_0)$.'
-      - id: s3
-        label: 'בוחרים $y$ עם $f(x_0^-)<y<f(x_0)$.'
-      - id: s4
-        label: 'לכל $x<x_0$ מתקיים $f(x)\le f(x_0^-)<y$, ולכל $x\ge x_0$ מתקיים $f(x)\ge f(x_0)>y$; לכן $y\notin f(I)$.'
-      - id: s5
-        label: 'אבל עבור $a<x_0$ ב-$I$: $f(a)<y<f(x_0)$, ושני הערכים בקטע $f(I)$; לכן $y\in f(I)$. סתירה.'
-    order: [s1, s2, s3, s4, s5]
+      - id: seq
+        label: 'תהי $x_n\to a$ סדרה כלשהי עם $x_n\neq a$ לכל $n$.'
+      - id: heine1
+        label: 'לפי היינה (הכיוון מגבול של פונקציה לגבול של סדרות): $f(x_n)\to L$ ו-$g(x_n)\to M$.'
+      - id: seqrule
+        label: 'לפי כלל המכפלה לסדרות (שיעור 2.4): $f(x_n)g(x_n)\to LM$.'
+      - id: heine2
+        label: 'הסדרה הייתה כלשהי, ולכן לפי היינה (הכיוון ההפוך): $\lim_{x\to a}f(x)g(x)=LM$.'
+    order: [seq, heine1, seqrule, heine2]
     correctFeedback: >-
-      נכון. הקפיצה יוצרת ערך $y$ שאין לו מקור, ותכונת הקטע של התמונה מחייבת שיהיה לו מקור. (בנקודת קצה של $I$
-      אין צד שני. שם ההוכחה של משפט 4.5.1 בוחרת ערך $y=f(a)+\frac{\varepsilon}{2}$ שהתמונה חייבת להכיל, ומקבלת
-      ממנו ישירות את ה-$\delta$: שלבים 7 ו-8.)
+      נכון. שקילות ההגדרות משמשת פעמיים: פעם כדי לעבור מפונקציות לסדרות, ופעם כדי לחזור. כך כל משפט על גבולות של
+      סדרות עובר לפונקציות, כולל הסנדוויץ'.
     wrongFeedback: >-
-      קודם צריך לדעת איך נראית אי-רציפות של פונקציה עולה (קפיצה), רק אז לבחור ערך בתוך הקפיצה, ורק אז להראות
-      שהוא חסר ושהוא חייב להתקבל.
+      ההוכחה מתחילה מסדרה כלשהי, עוברת לעולם הסדרות, משתמשת שם במשפט שכבר הוכח, וחוזרת.
 
-  - id: Q-4.5-injective-mono
-    type: twotier
+  - id: Q-4.5-sin3x
+    type: numeric
     objectives: [OBJ-4.5-2]
-    qualitative: true
     level: basic
     prompt: >-
-      $f$ רציפה וחד-חד-ערכית בקטע $[0,1]$. האם $f$ בהכרח מונוטונית ממש?
-    choices:
-      - text: כן
-        correct: true
-        feedback: נכון. על קטע, רציפות וחד-חד-ערכיות יחד גוררות מונוטוניות ממש.
-      - text: לא בהכרח
+      חשבו את $\displaystyle\lim_{x\to0}\frac{\sin 3x}{x}$.
+    answer: 3
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac{\sin3x}{x}=3\cdot\frac{\sin 3x}{3x}$, ו-$\frac{\sin u}{u}\to1$ כש-$u=3x\to0$ (ו-$u\neq0$ כש-$x\neq0$).
+    wrongFeedback: >-
+      כדי להשתמש ב-$\frac{\sin u}{u}\to1$ צריך במכנה בדיוק את מה שבתוך הסינוס. כפלו וחלקו ב-3.
+    commonWrong:
+      - value: 1
         feedback: >-
-          נסו לצייר פונקציה רציפה שעולה ואחר כך יורדת: ערך קצת מתחת לשיא מתקבל פעמיים, פעם בעלייה ופעם
-          בירידה. זה סותר חד-חד-ערכיות.
-    reasons:
-      - text: 'אחרת יש $a<b<c$ עם $f(b)$ גדול משני הערכים $f(a),f(c)$ (או קטן משניהם); ערך שבין $\max(f(a),f(c))$ ל-$f(b)$ מתקבל גם ב-$(a,b)$ וגם ב-$(b,c)$'
-        correct: true
+          $\frac{\sin u}{u}\to1$ דורש במכנה את אותו $u$ שבתוך הסינוס. כאן בתוך הסינוס $3x$ ובמכנה $x$, וחסר גורם 3.
+        misconception: MC-sin-kx-over-x-is-one
+      - value: 0.3333333333333333
         feedback: >-
-          בדיוק: משפט ערך הביניים פעמיים, וסתירה לחד-חד-ערכיות. (שלב הכנה: פונקציה שאינה מונוטונית ממש בקטע
-          ואינה מקבלת ערך פעמיים, חייבת "לשנות כיוון" בשלוש נקודות כאלה.)
-      - text: כל פונקציה חד-חד-ערכית מונוטונית ממש
-        feedback: >-
-          בלי רציפות זה שגוי: $f(x)=x$ ב-$[0,\frac12]$ ו-$f(x)=2-x$ ב-$(\frac12,1]$ חד-חד-ערכית (התמונות
-          $[0,\frac12]$ ו-$[1,\frac32)$ זרות), עולה ואחר כך יורדת.
-        misconception: MC-injective-is-monotone
-      - text: 'חד-חד-ערכית פירושו ש-$x<y$ גורר $f(x)<f(y)$'
-        feedback: >-
-          חד-חד-ערכית פירושו רק $x\ne y \Rightarrow f(x)\ne f(y)$. "$x<y$ גורר $f(x)<f(y)$" הוא הגדרת עולה ממש,
-          תכונה חזקה יותר.
-        misconception: MC-injective-is-monotone
+          הפכתם את המנה: $\frac{\sin3x}{x}=3\cdot\frac{\sin3x}{3x}$, לא $\frac13\cdot\frac{\sin3x}{3x}$. בדקו
+          במספר קטן: עבור $x=0.01$ הערך בערך $2.9996$.
 
-  - id: Q-4.5-injective-nonint
-    type: mc
+  - id: Q-4.5-sin-ratio
+    type: numeric
     objectives: [OBJ-4.5-2]
-    qualitative: true
     level: mid
     prompt: >-
-      איזו מהפונקציות הבאות רציפה וחד-חד-ערכית בתחום ההגדרה שלה, ובכל זאת **אינה** מונוטונית בו?
-    choices:
-      - text: '$\frac1x$ על $\mathbb{R}\setminus\{0\}$'
-        correct: true
+      חשבו את $\displaystyle\lim_{x\to0}\frac{\sin 3x}{\sin 5x}$.
+    answer: 0.6
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac35$. כותבים $\frac{\sin3x}{\sin5x}=\frac35\cdot\frac{\sin3x}{3x}\cdot\frac{5x}{\sin5x}$: הגורם
+      האמצעי שואף ל-1, והאחרון ל-$\frac{1}{1}=1$ לפי כלל המנה.
+    wrongFeedback: >-
+      חלקו מונה ומכנה ב-$x$, או הכניסו את $3x$ ואת $5x$ כך שכל סינוס יקבל "מכנה משלו".
+    commonWrong:
+      - value: 1
         feedback: >-
-          נכון. $-1<1$ ו-$f(-1)=-1<1=f(1)$, אבל $1<2$ ו-$f(1)=1>\frac12=f(2)$. המשפט נכשל כי התחום אינו קטע: על
-          כל אחד משני החצאים היא יורדת ממש.
-      - text: '$x^3$ על $\mathbb{R}$'
-        feedback: היא עולה ממש, כלומר מונוטונית.
-      - text: '$x^2$ על $\mathbb{R}$'
-        feedback: 'היא אינה חד-חד-ערכית: $(-1)^2=1^2$.'
-      - text: אין כזו, רציפה וחד-חד-ערכית תמיד גוררת מונוטונית
+          מונה ומכנה שואפים שניהם ל-0, אבל בקצבים שונים: $\sin3x\approx3x$ ו-$\sin5x\approx5x$. היחס שואף ל-$\frac35$,
+          לא ל-1.
+        misconception: MC-sin-kx-over-x-is-one
+      - value: 1.6666666666666667
         feedback: >-
-          המשפט דורש שהתחום יהיה **קטע**. על איחוד של שני קטעים, כמו התחום של $\frac1x$, הוא נכשל.
-        misconception: MC-injective-is-monotone
+          הפכתם את היחס. במונה $\sin3x\approx3x$ ובמכנה $\sin5x\approx5x$, ולכן הגבול $\frac35$.
 
-  - id: Q-4.5-inverse-cont
+  - id: Q-4.5-one-minus-cos
+    type: numeric
+    objectives: [OBJ-4.5-2]
+    level: mid
+    prompt: >-
+      חשבו את $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}$.
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $1-\cos x=2\sin^2\frac{x}{2}$, ולכן $\frac{1-\cos x}{x^2}=\frac12\left(\frac{\sin(x/2)}{x/2}\right)^2\to\frac12\cdot1^2$.
+    wrongFeedback: >-
+      השתמשו בזהות $1-\cos x=2\sin^2\frac x2$, וכתבו את התוצאה בעזרת $\frac{\sin(x/2)}{x/2}$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          גם המונה וגם המכנה שואפים ל-0, והצורה "אפס חלקי אפס" לא קובעת את הגבול. צריך לחשב: $1-\cos x$ קטן בערך
+          כמו $\frac{x^2}{2}$, באותו סדר גודל כמו המכנה.
+        misconception: MC-indeterminate-form-value
+      - value: 0.25
+        feedback: >-
+          איבדתם את הגורם 2 שבזהות: $1-\cos x=2\sin^2\frac x2$, ו-$\frac{2\sin^2(x/2)}{x^2}=\frac{2}{4}\left(\frac{\sin(x/2)}{x/2}\right)^2$.
+      - value: 2
+        feedback: >-
+          הפכתם את היחס. $\frac{\sin^2(x/2)}{x^2}=\frac14\left(\frac{\sin(x/2)}{x/2}\right)^2$, ובסך הכל מקבלים $\frac24=\frac12$.
+
+  - id: Q-4.5-at-pi
     type: twotier
     objectives: [OBJ-4.5-2]
     qualitative: true
     level: mid
     prompt: >-
-      $f$ רציפה ועולה ממש בקטע $[a,b]$. האם הפונקציה ההפוכה $f^{-1}:[f(a),f(b)]\to[a,b]$ רציפה?
+      מהו $\displaystyle\lim_{x\to\pi}\frac{\sin x}{x}$?
     choices:
-      - text: כן
+      - text: '$0$'
         correct: true
-        feedback: נכון.
-      - text: לא בהכרח
+        feedback: נכון. המונה שואף ל-$\sin\pi=0$ והמכנה ל-$\pi$.
+      - text: '$1$'
         feedback: >-
-          על **קטע** זה תמיד נכון: ההפוכה מונוטונית והתמונה שלה היא הקטע $[a,b]$. (על תחום שאינו קטע זה יכול
-          להיכשל.)
+          $\frac{\sin x}{x}\to1$ הוא גבול **ב-0**. ב-$\pi$ אין שום צורה לא מוגדרת: המכנה שואף ל-$\pi\neq0$.
+        misconception: MC-sinx-over-x-everywhere
     reasons:
-      - text: '$f^{-1}$ עולה ממש, והתמונה שלה היא הקטע $[a,b]$; לפי המשפט על פונקציות מונוטוניות היא רציפה'
+      - text: '$\sin x\to\sin\pi=0$ (כי $|\sin x-\sin\pi|\le|x-\pi|$) ו-$x\to\pi\neq0$, ולכן לפי כלל המנה הגבול $\frac0\pi=0$'
         correct: true
         feedback: >-
-          בדיוק. (ולפי ערך הביניים התחום של $f^{-1}$, כלומר $f([a,b])$, הוא באמת כל הקטע $[f(a),f(b)]$.)
-      - text: ההפוכה של כל פונקציה רציפה וחד-חד-ערכית רציפה
+          בדיוק. האי-שוויון $|\sin x-\sin y|\le|x-y|$ משיעור 4.2 נותן $\lim_{x\to a}\sin x=\sin a$ בכל נקודה, עם
+          $\delta=\varepsilon$.
+      - text: '$\frac{\sin x}{x}\to1$ הוא כלל כללי'
         feedback: >-
-          לא בכל תחום. כאן זה נכון כי התחום הוא קטע, וזה מה שהנימוק חייב להשתמש בו.
-        misconception: MC-inverse-always-continuous
-      - text: הגרף של $f^{-1}$ הוא שיקוף של הגרף של $f$, ולכן גם הוא "בלי קפיצות"
+          הכלל הוא $\frac{\sin u}{u}\to1$ כש-$u\to0$. כאן $x\to\pi$, ואז $\frac{\sin x}{x}$ קרוב ל-$\frac{0}{\pi}$.
+        misconception: MC-sinx-over-x-everywhere
+      - text: 'ליד הנקודה $\sin x\approx x$, ולכן המנה קרובה ל-1'
         feedback: >-
-          זו אינטואיציה טובה, אבל לא הוכחה: "בלי קפיצות" אינו מוגדר, והשיקוף לא מראה את אפסילון-דלתא. ההוכחה
-          עוברת דרך המונוטוניות של $f^{-1}$ והתמונה שלה.
+          הקירוב $\sin x\approx x$ נכון רק ליד 0. ליד $\pi$ דווקא $\sin x\approx0$, בעוד $x\approx3.14$.
+        misconception: MC-sinx-over-x-everywhere
 
-  - id: Q-4.5-inverse-noninterval
-    type: twotier
+  - id: Q-4.5-sinx-proof
+    type: rank
     objectives: [OBJ-4.5-2]
+    level: exam
+    prompt: >-
+      הוכיחו ש-$\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: areas
+        label: 'עבור $0<x<\frac{\pi}{2}$, השוואת שטחים במעגל היחידה (משולש, גזרה, משולש חוסם) נותנת $\sin x<x<\tan x$.'
+      - id: divide
+        label: 'מחלקים ב-$\sin x>0$: $1<\frac{x}{\sin x}<\frac{1}{\cos x}$, ולכן $\cos x<\frac{\sin x}{x}<1$.'
+      - id: even
+        label: '$\cos x$ ו-$\frac{\sin x}{x}$ זוגיות, ולכן אותו אי-שוויון נכון גם עבור $-\frac{\pi}{2}<x<0$.'
+      - id: cos
+        label: 'עכשיו, כשהחסמים נכונים לכל $0<|x|<\frac{\pi}{2}$, בודקים שהחסם התחתון שואף ל-1: $0\le1-\cos x=2\sin^2\frac{x}{2}\le\frac{x^2}{2}$, ולכן $\cos x\to1$.'
+      - id: squeeze
+        label: 'לפי כלל הסנדוויץ'', $\frac{\sin x}{x}\to1$.'
+    order: [areas, divide, even, cos, squeeze]
+    correctFeedback: >-
+      נכון. שימו לב: אי-השוויון $\sin t<t$ משיעור 4.2 משמש פעמיים, פעם בצעד הראשון ופעם, בצורה $|\sin t|\le|t|$
+      (מסקנה 4.2.8), כדי להראות ש-$\cos x\to1$. (בשיעור 4.5 אפשר גם לצטט את טענה 4.5.8: $\cos x\to\cos0=1$.)
+    wrongFeedback: >-
+      קודם אי-שוויון גאומטרי בין שלושה ביטויים, אחר כך מסדרים אותו כך ש-$\frac{\sin x}{x}$ באמצע, מרחיבים לשני
+      הצדדים של 0, ובסוף סנדוויץ'. מה צריך לדעת על החסם התחתון לפני הסנדוויץ'?
+
+  - id: Q-4.5-composition-condition
+    type: twotier
+    objectives: [OBJ-4.5-3]
     qualitative: true
     level: exam
     prompt: >-
-      $D=[0,1)\cup[2,3]$, ו-$f(x)=x$ לכל $x\in[0,1)$, $f(x)=x-1$ לכל $x\in[2,3]$. $f$ רציפה בכל נקודה של $D$,
-      עולה ממש, והתמונה שלה היא $[0,2]$. האם ההפוכה $f^{-1}:[0,2]\to D$ רציפה?
+      ידוע ש-$\lim_{x\to a}g(x)=b$ ו-$\lim_{y\to b}f(y)=L$. האם תמיד $\lim_{x\to a}f(g(x))=L$?
     choices:
       - text: לא
         correct: true
-        feedback: נכון. היא קופצת בנקודה 1.
+        feedback: נכון. צריך תנאי נוסף.
       - text: כן
         feedback: >-
-          $f^{-1}(y)=y$ ל-$y\in[0,1)$ ו-$f^{-1}(y)=y+1$ ל-$y\in[1,2]$. בנקודה 1: $f^{-1}(1)=2$, אבל
-          $f^{-1}(y)\to1$ כש-$y\to1^-$.
-        misconception: MC-inverse-always-continuous
+          ההצבה $y=g(x)$ נכשלת כש-$g(x)=b$ בנקודות קרובות ל-$a$, כי אז $f(g(x))=f(b)$, והגבול של $f$ ב-$b$ לא אומר
+          דבר על הערך $f(b)$.
+        misconception: MC-composition-limit-no-condition
     reasons:
-      - text: '$f^{-1}(1)=2$ ואילו $\lim_{y\to1^-}f^{-1}(y)=1$: קפיצה'
+      - text: >-
+          $g\equiv0$ ו-$f(y)=1$ כש-$y\neq0$, $f(0)=0$: אז $\lim_{y\to0}f(y)=1$, אבל $f(g(x))=f(0)=0$ לכל $x$
         correct: true
         feedback: >-
-          בדיוק. ההפוכה מונוטונית, אבל התמונה שלה, $D$, אינה קטע, ולכן המשפט על פונקציות מונוטוניות לא חל.
-      - text: ההפוכה של פונקציה רציפה ועולה ממש תמיד רציפה
+          בדיוק. התנאי שמציל את הטענה: $g(x)\neq b$ לכל $x$ בסביבה מנוקבת של $a$, **או** ש-$f$ מוגדרת ב-$b$
+          ו-$f(b)=L$. כאן שני התנאים נכשלים.
+      - text: 'מציבים $y=g(x)$; כש-$x\to a$ גם $y\to b$, ולכן $f(y)\to L$'
         feedback: >-
-          רק כשהתחום הוא קטע. ה"חור" $[1,2)$ בתחום של $f$ הופך לקפיצה של ההפוכה.
-        misconception: MC-inverse-always-continuous
-      - text: '$f$ אינה רציפה ב-2, ולכן השאלה על ההפוכה לא רלוונטית'
+          ההגדרה של $\lim_{y\to b}f(y)$ מדברת רק על $y$ עם $0<|y-b|$. כשהערך $y=g(x)$ שווה ל-$b$, היא לא אומרת על
+          $f(y)$ דבר.
+        misconception: MC-composition-limit-no-condition
+      - text: 'הגבול של הרכבה הוא תמיד $f(b)$'
         feedback: >-
-          $f$ רציפה ב-2: הנקודות של $D$ שקרובות ל-2 הן רק נקודות של $[2,3]$, ושם $f(x)=x-1$. רציפות נבדקת בתוך
-          התחום.
-        misconception: MC-cont-means-whole-line
+          $f$ אולי בכלל לא מוגדרת ב-$b$. ואם $g(x)\neq b$ ליד $a$, הגבול הוא $L$, ולא קשור לערך $f(b)$.
+        misconception: MC-function-limit-is-value
 
-  - id: Q-4.5-sqrt
-    type: mc
-    objectives: [OBJ-4.5-3]
-    level: basic
-    prompt: >-
-      מה הנימוק הקצר ביותר לכך ש-$\sqrt x$ רציפה ב-$[0,\infty)$?
-    choices:
-      - text: 'היא ההפוכה של $x^2$ על $[0,\infty)$, שרציפה ועולה ממש בקטע; ההפוכה עולה והתמונה שלה $[0,\infty)$, קטע'
-        correct: true
-        feedback: >-
-          נכון. באותה דרך $\sqrt[n]{x}$ רציפה, כהפוכה של $x^n$ על $[0,\infty)$ (ולכל $x$ ממשי כש-$n$ אי-זוגי).
-      - text: היא פולינום
-        feedback: >-
-          $\sqrt x$ אינה פולינום: אילו $\sqrt x=p(x)$ לפולינום $p$, אז $p(x)^2=x$, ומעלת הצד השמאלי זוגית ואילו
-          מעלת $x$ היא 1.
-      - text: 'מההגדרה, עם $\delta=\varepsilon$'
-        feedback: >-
-          ב-0 זה לא עובד: עם $\varepsilon=\delta=0.01$ הנקודה $x=0.009$ קרובה ל-0 פחות מ-$\delta$, אבל
-          $\sqrt{0.009}\approx0.095>\varepsilon$. ב-0 מתאים $\delta=\varepsilon^2$, ובכל זאת הנימוק דרך ההפוכה קצר
-          יותר ועובד בכל נקודה.
-      - text: '$\sqrt x=x^{1/2}$, וחזקות רציפות'
-        feedback: >-
-          הנימוק מעגלי: רציפות של $x^r$ עם $r$ רציונלי לא שלם מוכיחים דרך השורשים (מסקנה 4.5.6) והרכבה, כלומר
-          בעזרת מה שרצינו להוכיח. פונקציות הפוכות נותנות רק מעריכים רציונליים; $x^r$ עם $r$ אי-רציונלי רציפה לפי
-          שיעור 4.6 (טענה 4.6.6), דרך המעריכית.
-
-  - id: Q-4.5-arcsin
-    type: mc
-    objectives: [OBJ-4.5-3]
-    qualitative: true
+  - id: Q-4.5-composition-compute
+    type: numeric
+    objectives: [OBJ-4.5-3, OBJ-4.5-2]
     level: mid
     prompt: >-
-      כדי להגדיר פונקציה הפוכה רציפה $\arcsin:[-1,1]\to\mathbb{R}$, על איזה קטע מצמצמים את $\sin$?
-    choices:
-      - text: '$[-\frac\pi2,\ \frac\pi2]$'
-        correct: true
+      חשבו את $\displaystyle\lim_{x\to0}\frac{\sin(x^2)}{x}$.
+    answer: 0
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac{\sin(x^2)}{x}=x\cdot\frac{\sin(x^2)}{x^2}$. הגורם השני שואף ל-1 לפי גבול של הרכבה: $u=x^2\to0$,
+      ו-$x^2\neq0$ כש-$x\neq0$, כך שהתנאי מתקיים. לכן הגבול $0\cdot1=0$.
+    wrongFeedback: >-
+      כתבו את הביטוי כמכפלה של $x$ בביטוי מהצורה $\frac{\sin u}{u}$, ובדקו את התנאי של גבול ההרכבה.
+    commonWrong:
+      - value: 1
         feedback: >-
-          נכון. שם $\sin$ רציפה ועולה ממש מ-$-1$ ל-1; לכן היא הפיכה, וההפוכה רציפה (משפט ההפוכה על קטע).
-      - text: '$[0,\ \pi]$'
-        feedback: >-
-          שם $\sin$ אינה חד-חד-ערכית: $\sin\frac\pi4=\sin\frac{3\pi}4$. היא עולה ואחר כך יורדת, והתמונה רק
-          $[0,1]$.
-        misconception: MC-arcsin-any-restriction
-      - text: '$[0,\ 2\pi]$'
-        feedback: >-
-          זה מחזור שלם: כל ערך ב-$(-1,1)$ מתקבל פעמיים. צריך קטע שעליו $\sin$ מונוטונית ממש.
-        misconception: MC-arcsin-any-restriction
-      - text: לא צריך לצמצם, $\sin$ רציפה ב-$\mathbb{R}$ ולכן הפיכה
-        feedback: >-
-          רציפות לא גוררת חד-חד-ערכיות: $\sin 0=\sin\pi$. פונקציה הפוכה דורשת חד-חד-ערכיות.
-        misconception: MC-inverse-without-injective
+          $\frac{\sin u}{u}\to1$ דורש במכנה בדיוק את $u=x^2$. כאן במכנה רק $x$: $\frac{\sin(x^2)}{x}=x\cdot\frac{\sin(x^2)}{x^2}$,
+          ונשאר גורם $x\to0$.
+        misconception: MC-sin-kx-over-x-is-one
 
-  - id: Q-4.5-arctan
-    type: multi
+  - id: Q-4.5-composition-which
+    type: mc
     objectives: [OBJ-4.5-3]
-    qualitative: true
     level: mid
     prompt: >-
-      $\arctan$ היא ההפוכה של $\tan$ על $(-\frac\pi2,\frac\pi2)$. אילו מהטענות נכונות? סמנו את כולן.
+      $\lim_{x\to a}g(x)=b$ ו-$\lim_{y\to b}f(y)=L$. איזה מהתנאים הבאים מבטיח ש-$\lim_{x\to a}f(g(x))=L$?
     choices:
-      - text: $\arctan$ רציפה בכל $\mathbb{R}$
+      - text: 'קיים $\delta>0$ כך ש-$g(x)\neq b$ לכל $x$ עם $0<|x-a|<\delta$'
         correct: true
         feedback: >-
-          נכון. $\tan$ רציפה ועולה ממש על הקטע $(-\frac\pi2,\frac\pi2)$, ולכן ההפוכה רציפה.
-      - text: $\arctan$ עולה ממש
-        correct: true
-        feedback: נכון. ההפוכה של פונקציה עולה ממש עולה ממש.
-      - text: '$\lim_{x\to\infty}\arctan x=\frac\pi2$'
-        correct: true
+          נכון. אז לכל $x$ קרוב מספיק ל-$a$ הערך $y=g(x)$ קרוב ל-$b$ **ושונה** ממנו, ובדיוק עליו מדברת ההנחה על $f$.
+          (גם $f(b)=L$ מספיק, אבל הוא לא בין האפשרויות.)
+      - text: 'יש לפחות נקודה אחת $x$ קרובה ל-$a$ שבה $g(x)\neq b$'
         feedback: >-
-          נכון. $\arctan$ עולה, והסופרמום של התמונה $(-\frac\pi2,\frac\pi2)$ הוא $\frac\pi2$; לפונקציה עולה
-          הגבול באינסוף הוא הסופרמום של ערכיה.
-      - text: $\arctan$ מקבלת מקסימום ב-$\mathbb{R}$
+          נקודה אחת לא מספיקה. עם $g(x)=x\cdot D(x)$ ו-$b=0$, הערך $g(x)\neq0$ ברציונליים, אבל $g(x)=0$ בכל
+          האי-רציונליים, ושם $f(g(x))=f(0)$.
+        misconception: MC-composition-limit-no-condition
+      - text: '$f$ מוגדרת ב-$b$'
         feedback: >-
-          הסופרמום $\frac\pi2$ אינו מתקבל: $\tan$ אינה מוגדרת ב-$\frac\pi2$. $\arctan$ חסומה, בלי מקסימום.
-        misconception: MC-bounded-attains-bounds
-      - text: 'התמונה של $\arctan$ היא $[-\frac\pi2,\ \frac\pi2]$'
-        feedback: >-
-          התמונה של ההפוכה היא התחום של $\tan$ המצומצמת, $(-\frac\pi2,\frac\pi2)$: הקצוות אינם בה.
-        misconception: MC-bounded-attains-bounds
+          לא מספיק ש-$f(b)$ קיים; צריך ש-$f(b)=L$. בדוגמה $g\equiv0$, $f(y)=1$ כש-$y\neq0$ ו-$f(0)=0$, הפונקציה
+          מוגדרת ב-0 וההרכבה שואפת ל-0, לא ל-1.
+        misconception: MC-composition-limit-no-condition

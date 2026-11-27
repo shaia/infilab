@@ -1,4 +1,4 @@
-/** The suprema, infima and the proof's sequence behind lesson 4.4's figure, filed by accuracy category. */
+/** The suprema, infima and the proof's sequence behind lesson 5.4's figure, filed by accuracy category. */
 
 import { describe, expect, it } from 'vitest';
 import { gridExtrema, relativeError } from '~/math/analysis';
@@ -32,7 +32,7 @@ describe('exact identities (the lesson’s algebra)', () => {
     for (const x of [0, 0.5, 1, 2, 2.5, 3]) expect(PRESETS.quad.f(x)).toBe((x - 1) ** 2 - 1);
   });
 
-  it('opening the right end of [0, 3] keeps sup 3 and loses the maximum (טענה 4.4.3 (א))', () => {
+  it('opening the right end of [0, 3] keeps sup 3 and loses the maximum (טענה 5.4.3 (א))', () => {
     expect(extremes('quad', { left: 'closed', right: 'open' }).sup).toEqual({ value: 3, at: 3, attained: false });
     expect(breakKind('quad', { left: 'closed', right: 'open' })).toBe('not-in-domain');
   });
@@ -46,7 +46,7 @@ describe('exact identities (the lesson’s algebra)', () => {
     expect(r.inf).toEqual({ value: 1, at: 1, attained: true });
   });
 
-  it('x/(1 + |x|) on [0, ∞): sup 1 not attained; on [0, 10]: max 10/11 at 10 (טענה 4.4.3 (ב))', () => {
+  it('x/(1 + |x|) on [0, ∞): sup 1 not attained; on [0, 10]: max 10/11 at 10 (טענה 5.4.3 (ב))', () => {
     expect(extremes('ratio', { left: 'closed', right: 'inf' }).sup).toEqual({ value: 1, at: Infinity, attained: false });
     expect(breakKind('ratio', { left: 'closed', right: 'inf' })).toBe('unbounded-domain');
     expect(extremes('ratio', { left: 'closed', right: 'closed' }).sup).toEqual({ value: 10 / 11, at: 10, attained: true });
@@ -54,7 +54,7 @@ describe('exact identities (the lesson’s algebra)', () => {
     for (const e of [0.5, 0.1, 0.01]) expect(PRESETS.ratio.f(1 / e)).toBeGreaterThan(1 - e);
   });
 
-  it('the jump on [0, 1]: sup 1 not attained although the interval is closed; f(1) = 0 (טענה 4.4.3 (ג))', () => {
+  it('the jump on [0, 1]: sup 1 not attained although the interval is closed; f(1) = 0 (טענה 5.4.3 (ג))', () => {
     const e: Ends = { left: 'closed', right: 'closed' };
     expect(extremes('jump', e).sup).toEqual({ value: 1, at: 1, attained: false });
     expect(PRESETS.jump.f(1)).toBe(0);
@@ -108,7 +108,7 @@ describe('numerical agreement (candidates against a dense grid)', () => {
   });
 });
 
-describe('the proof’s sequence (משפט 4.4.2)', () => {
+describe('the proof’s sequence (משפט 5.4.2)', () => {
   it('every xₙ lies in the domain and has f(xₙ) > M − 1/n, or f(xₙ) > n when M = ∞', () => {
     for (const id of IDS) {
       for (const e of configs(id)) {

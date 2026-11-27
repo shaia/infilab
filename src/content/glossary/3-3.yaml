@@ -1,33 +1,10 @@
-# Terms first defined in lesson 3.3.
-- id: punctured-neighbourhood
-  term: סביבה מנוקבת
-  en: punctured neighbourhood
-  symbol: '(a-\delta,\ a)\cup(a,\ a+\delta)'
+# Terms first defined in lesson 3.3 (the Cauchy criterion for series, grouping).
+- id: cauchy-criterion-series
+  term: קריטריון קושי לטורים
+  en: Cauchy criterion for series
   definition: >-
-    סביבה של $a$ בלי $a$ עצמה: כל ה-$x$ עם $0<|x-a|<\delta$. הגבול בנקודה $a$ דורש ש-$f$ תהיה מוגדרת בסביבה
-    מנוקבת של $a$, ולא מסתכל על $f(a)$.
-  lesson: '3.3'
-- id: limit-of-function
-  term: גבול של פונקציה
-  en: limit of a function
-  symbol: '\lim_{x\to a} f(x) = L'
-  definition: >-
-    $L$ הוא הגבול של $f$ בנקודה $a$ אם לכל $\varepsilon>0$ קיים $\delta>0$ כך שלכל $x$ עם $0<|x-a|<\delta$ מתקיים
-    $|f(x)-L|<\varepsilon$. זו הגדרת קושי; כותבים גם $f(x)\to L$ כש-$x\to a$.
-  lesson: '3.3'
-- id: neighbourhood
-  term: סביבה של נקודה
-  en: neighbourhood of a point
-  symbol: '(a-\delta,\ a+\delta)'
-  definition: >-
-    לכל $\delta>0$, הקטע הפתוח $(a-\delta,\ a+\delta)$, כלומר כל ה-$x$ עם $|x-a|<\delta$: הסביבה של $a$
-    ברדיוס $\delta$ (הגדרה 3.3.1). סביבה מנוקבת היא אותה קבוצה בלי $a$ עצמו.
-  lesson: '3.3'
-- id: fitting-delta
-  term: דלתא שמתאים לאפסילון
-  en: a delta that works for epsilon
-  definition: >-
-    בהינתן $f$, נקודה $a$, מספר $L$ ו-$\varepsilon>0$: מספר $\delta>0$ מתאים ל-$\varepsilon$ אם
-    $|f(x)-L|<\varepsilon$ לכל $x$ בתחום של $f$ עם $0<|x-a|<\delta$. $\lim_{x\to a}f(x)=L$ פירושו שלכל
-    $\varepsilon>0$ יש $\delta$ שמתאים לו (הגדרה 3.3.2).
+    הטור $\sum a_n$ מתכנס אם ורק אם לכל $\varepsilon>0$ קיים $N$ כך שלכל $m>n>N$ מתקיים
+    $\left|a_{n+1}+a_{n+2}+\dots+a_m\right|<\varepsilon$. זה קריטריון קושי (שיעור 2.10) לסדרת הסכומים החלקיים,
+    כי $S_m-S_n=a_{n+1}+\dots+a_m$.
+  reject: []
   lesson: '3.3'

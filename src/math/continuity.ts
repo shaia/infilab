@@ -1,12 +1,12 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        the functions the figure `ContinuityLens` shows (lesson 4.1), each f : D → ℝ with a point a ∈ D, its
+ * System:        the functions the figure `ContinuityLens` shows (lesson 5.1), each f : D → ℝ with a point a ∈ D, its
  *                value f(a), the limit of f at a over the points of D other than a (a number, or none), and whether f
- *                is continuous at a (הגדרה 4.1.1). The bookkeeping of the definition it draws:
- *                - continuity (4.1.1):  x ∈ D, |x − a| < δ  ⇒  |f(x) − f(a)| < ε   (x = a is not excluded; the
+ *                is continuous at a (הגדרה 5.1.1). The bookkeeping of the definition it draws:
+ *                - continuity (5.1.1):  x ∈ D, |x − a| < δ  ⇒  |f(x) − f(a)| < ε   (x = a is not excluded; the
  *                  centre of the ε-band is f(a), not a limit);
- *                - Heine's form (4.1.2): a sequence xₙ → a in D, and the values f(xₙ), against f(a).
+ *                - Heine's form (5.1.2): a sequence xₙ → a in D, and the values f(xₙ), against f(a).
  *                Presets: sq x² at 1 · xsin x sin(1/x), f(0) = 0, at 0 · sign sgn at 0 · removable x² for x ≠ 1,
  *                f(1) = 3, at 1 · sqrt0 √x on [0, ∞) at 0 · sin-recip sin(1/x), f(0) = 0, at 0.
  * Dynamics:      none. A sequence xₙ = a + tₙ is listed term by term (n = 1, 2, …).
@@ -47,7 +47,7 @@ export interface LensPreset {
   fa: number;
   /** the limit of f(x) as x → a through D ∖ {a}; null where it does not exist */
   limit: number | null;
-  /** continuous at a (הגדרה 4.1.1): proved in the lesson, not computed */
+  /** continuous at a (הגדרה 5.1.1): proved in the lesson, not computed */
   continuous: boolean;
   /** f on D; NaN outside D */
   f: Fn;

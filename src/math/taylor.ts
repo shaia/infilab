@@ -1,10 +1,10 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        the figure TaylorFit of lessons 6.4 and 6.5: a function f, a centre a, its Taylor polynomial
- *                Tₙ(x) = Σ_{k=0}^{n} c_k (x − a)^k with c_k = f^{(k)}(a)/k! (הגדרה 6.4.3), the remainder
- *                Rₙ(x) = f(x) − Tₙ(x), the Peano ratio Rₙ(x)/(x − a)ⁿ (משפט 6.4.4) and the Lagrange bound
- *                M·|x − a|^{n+1}/(n + 1)! (מסקנה 6.5.2) with a stated M ≥ |f^{(n+1)}| between a and x.
+ * System:        the figure TaylorFit of lessons 7.3 and 7.4: a function f, a centre a, its Taylor polynomial
+ *                Tₙ(x) = Σ_{k=0}^{n} c_k (x − a)^k with c_k = f^{(k)}(a)/k! (הגדרה 7.3.3), the remainder
+ *                Rₙ(x) = f(x) − Tₙ(x), the Peano ratio Rₙ(x)/(x − a)ⁿ (משפט 7.3.4) and the Lagrange bound
+ *                M·|x − a|^{n+1}/(n + 1)! (מסקנה 7.4.2) with a stated M ≥ |f^{(n+1)}| between a and x.
  * Dynamics:      none.
  * Boundary:      every coefficient is a closed form (never a numerical derivative):
  *                  exp          f = eˣ on ℝ,              c_k = eᵃ/k!
@@ -14,7 +14,7 @@
  *                  binom-half   (1 + x)^{−1/2} on (−1, ∞), c_k = C(−1/2, k)(1 + a)^{−1/2−k}
  *                  sqrt-at-4    √x on (0, ∞),             c_k = C(1/2, k)·a^{1/2−k}  (a = 4: c₂ = −1/64)
  *                  cos-plus-x4  x⁴ + cos x on ℝ,          cos's c_k + C(4, k)·a^{4−k} for k ≤ 4
- *                  flat         e^{−1/x²}, f(0) = 0, a = 0 only: every derivative at 0 is 0 (טענה 6.5.6א), c_k = 0
+ *                  flat         e^{−1/x²}, f(0) = 0, a = 0 only: every derivative at 0 is 0 (טענה 7.4.6א), c_k = 0
  *                C(α, k) = α(α − 1)…(α − k + 1)/k! is the generalised binomial coefficient.
  *                The bound M on |f^{(n+1)}(t)| for t between a and x (lo = min(a, x), hi = max(a, x)):
  *                  exp          f^{(n+1)} = eᵗ ≤ e^{hi}. If hi ≤ 0, M = 1; else M = 3^{⌈hi⌉} (e < 3, 2.7).
@@ -342,7 +342,7 @@ export function remainder(id: TaylorId, a: number, n: number, x: number): number
 export const trueError = (id: TaylorId, a: number, n: number, x: number): number => Math.abs(remainder(id, a, n, x));
 
 /**
- * The Peano ratio Rₙ(x)/(x − a)ⁿ (משפט 6.4.4 says it tends to 0 as x → a). Inside the radius it is the tail divided
+ * The Peano ratio Rₙ(x)/(x − a)ⁿ (משפט 7.3.4 says it tends to 0 as x → a). Inside the radius it is the tail divided
  * term by term, Σ_{k>n} c_k (x − a)^{k−n}, which neither underflows nor cancels near a.
  */
 export function peanoRatio(id: TaylorId, a: number, n: number, x: number): number {
@@ -357,7 +357,7 @@ export const boundM = (id: TaylorId, a: number, n: number, x: number): number | 
   return M ? M(n, a, x) : null;
 };
 
-/** The Lagrange bound M·|x − a|^{n+1}/(n + 1)! (מסקנה 6.5.2), or null */
+/** The Lagrange bound M·|x − a|^{n+1}/(n + 1)! (מסקנה 7.4.2), or null */
 export function lagrangeBound(id: TaylorId, a: number, n: number, x: number): number | null {
   const M = boundM(id, a, n, x);
   if (M === null) return null;

@@ -1,10 +1,10 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        lesson 5.9's figure (ChordAbove): a real function f on an interval, two points x, y of the interval,
+ * System:        lesson 6.9's figure (ChordAbove): a real function f on an interval, two points x, y of the interval,
  *                a weight t ∈ [0, 1], the point z = tx + (1 − t)y, the height of the chord over z,
  *                t·f(x) + (1 − t)·f(y), and the signed gap  chord − graph = t·f(x) + (1 − t)·f(y) − f(z)
- *                (positive when the chord is above the graph: the definition of convexity, הגדרה 5.9.1, says the gap
+ *                (positive when the chord is above the graph: the definition of convexity, הגדרה 6.9.1, says the gap
  *                is ≥ 0 for every x, y, t). Also the tangent at a third point x₀ and the points where f″ changes sign.
  * Dynamics:      none.
  * Boundary:      every preset carries f, f′ and f″ as exact formulas (f′ and f″ are NaN where they do not exist: |x|
@@ -34,9 +34,9 @@ export interface ConvexPreset {
   /** the slider range [a, b] (for −ln x the domain is (0, 4] and a is kept away from 0) */
   a: number;
   b: number;
-  /** points inside (a, b) where f″ changes sign: the inflection points (הגדרה 5.9.6, טענה 5.9.7 (ב)) */
+  /** points inside (a, b) where f″ changes sign: the inflection points (הגדרה 6.9.6, טענה 6.9.7 (ב)) */
   inflections: number[];
-  /** points inside (a, b) where f″ = 0 and does not change sign (x⁴ at 0: טענה 5.9.7 (ג)) */
+  /** points inside (a, b) where f″ = 0 and does not change sign (x⁴ at 0: טענה 6.9.7 (ג)) */
   flat: number[];
   /** what the lesson proves about f on [a, b], in Hebrew, for the readout */
   verdict: string;
@@ -157,11 +157,11 @@ export const chordPoint = (x: number, y: number, t: number): number => t * x + (
 /** the height of the chord over z = tx + (1 − t)y */
 export const chordHeight = (f: (x: number) => number, x: number, y: number, t: number): number => t * f(x) + (1 - t) * f(y);
 
-/** chord minus graph at z = tx + (1 − t)y: ≥ 0 for every x, y, t exactly when f is convex (הגדרה 5.9.1) */
+/** chord minus graph at z = tx + (1 − t)y: ≥ 0 for every x, y, t exactly when f is convex (הגדרה 6.9.1) */
 export const gap = (f: (x: number) => number, x: number, y: number, t: number): number =>
   chordHeight(f, x, y, t) - f(chordPoint(x, y, t));
 
-/** the closed form of the gap for f(x) = x² (טענה 5.9.1ב (ב)) */
+/** the closed form of the gap for f(x) = x² (טענה 6.9.1ב (ב)) */
 export const sqGap = (x: number, y: number, t: number): number => t * (1 - t) * (x - y) ** 2;
 
 /** the slope of the chord between x and y (x ≠ y) */

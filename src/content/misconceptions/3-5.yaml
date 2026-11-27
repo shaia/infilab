@@ -1,48 +1,46 @@
-# Misconceptions first detected in lesson 3.5 (limit arithmetic for functions, sin x / x, composition).
-- id: MC-sinx-over-x-everywhere
-  title: משתמשים בגבול של סינוס x חלקי x בנקודה שאינה אפס
+# Misconceptions first detected in lesson 3.5 (the condensation test and the p-series).
+- id: MC-c3-condensation-no-monotone
+  title: מפעילים את מבחן העיבוי על טור שאיבריו אינם יורדים
   belief: >-
-    $\frac{\sin x}{x}\to1$ תמיד, גם כש-$x\to\pi$ או כש-$x\to\infty$.
+    לכל טור חיובי, $\sum a_n$ ו-$\sum 2^k a_{2^k}$ מתכנסים או מתבדרים יחד.
   truth: >-
-    הגבול $\frac{\sin x}{x}\to1$ הוא גבול **ב-0**. ב-$\pi$ הגבול הוא $\frac{\sin\pi}{\pi}=0$ לפי כלל המנה, ובאינסוף
-    הוא 0 לפי סנדוויץ' עם $\frac{1}{|x|}$ (גבולות באינסוף: שיעור 3.6). מה שחוזר על עצמו הוא הצורה: $\frac{\sin u}{u}\to1$ כש-$u\to0$.
-  remedy: { lesson: '3.5', anchor: 'sinc-theorem', label: 'הגבול של סינוס x חלקי x באפס' }
+    מבחן העיבוי דורש $a_n$ אי-שליליים **ויורדים**: ההוכחה מחליפה כל איבר בבלוק $2^k\le n<2^{k+1}$ ב-$a_{2^k}$ או
+    ב-$a_{2^{k+1}}$. בלי מונוטוניות: $a_n=\frac1n$ כש-$n$ חזקה של $2$ ו-$a_n=\frac1{n^2}$ אחרת. הטור $\sum a_n$
+    מתכנס, והטור המעובה $\sum 2^k\cdot\frac{1}{2^k}=\sum1$ מתבדר.
+  remedy: { lesson: '3.5', label: 'מבחן העיבוי: למה צריך איברים יורדים' }
 
-# MC-sin-kx-over-x-is-one (sin 3x / x taken to tend to 1) is defined at the end of this file: it is first met here,
-# in 3.5, and the banks of chapters 3 and 4 tag it from here.
-
-- id: MC-composition-limit-no-condition
-  title: מחשבים גבול של הרכבה בלי לבדוק את התנאי
+- id: MC-c3-condensation-no-weight
+  title: שוכחים את המשקל שתיים בחזקת k בטור המעובה
   belief: >-
-    אם $g(x)\to b$ כש-$x\to a$ ו-$f(y)\to L$ כש-$y\to b$, אז תמיד $f(g(x))\to L$.
+    הטור המעובה של $\sum a_n$ הוא $\sum a_{2^k}$.
   truth: >-
-    צריך תנאי נוסף: $g(x)\neq b$ לכל $x$ בסביבה מנוקבת של $a$, או ש-$f$ מוגדרת ב-$b$ ו-$f(b)=L$. בלעדיו
-    הטענה נכשלת: עם $g\equiv0$ ו-$f(y)=1$ כש-$y\neq0$, $f(0)=0$, מקבלים $f(g(x))=0$, אף ש-$\lim_{y\to0}f(y)=1$.
-  remedy: { lesson: '3.5', anchor: 'composition-theorem', label: 'גבול של הרכבה והתנאי שהוא דורש' }
+    הטור המעובה הוא $\sum_{k=0}^{\infty}2^k a_{2^k}$: כל איבר $a_{2^k}$ מייצג בלוק של $2^k$ איברים. בלי המשקל
+    הטור $\sum\frac{1}{2^k}$ מתכנס, ו"היה מוכיח" שהטור ההרמוני מתכנס.
+  remedy: { lesson: '3.5', label: 'הטור המעובה ומשקל הבלוק' }
 
-- id: MC-abs-limit-gives-limit
-  title: מסיקים מגבול של הערך המוחלט את הגבול של הפונקציה
+- id: MC-c3-pseries-boundary
+  title: טועים בגבול של הטור של p, למשל מצרפים את p שווה אחת למתכנסים
   belief: >-
-    אם $|f(x)|\to1$, אז $f(x)\to1$ או $f(x)\to-1$.
+    $\sum\frac{1}{n^p}$ מתכנס לכל $p\ge1$, או לכל $p>0$ כי האיברים שואפים ל-$0$.
   truth: >-
-    זה נכון רק כשהגבול של $|f|$ הוא 0: $|f|\to0$ גורר $f\to0$. עבור $f(x)=1$ כש-$x>0$ ו-$f(x)=-1$ כש-$x<0$,
-    $|f|$ קבועה ושווה ל-1, ול-$f$ אין גבול ב-0.
-  remedy: { lesson: '3.5', anchor: 'rules-fail', label: 'חשבון הגבולות וערך מוחלט' }
+    $\sum\frac1{n^p}$ מתכנס אם ורק אם $p>1$. הטור המעובה הוא $\sum\left(2^{1-p}\right)^k$, טור הנדסי שמתכנס בדיוק
+    כש-$2^{1-p}<1$. ב-$p=1$ זה הטור ההרמוני, שמתבדר.
+  remedy: { lesson: '3.5', label: 'הטור של p דרך מבחן העיבוי' }
 
-- id: MC-adding-limit-fixes-divergence
-  title: חושבים שהוספת פונקציה מתכנסת יכולה ליצור גבול
+- id: MC-c3-pseries-variable-exponent
+  title: חושבים שמעריך גדול מאחת בכל מקום מספיק גם כשהוא שואף לאחת
   belief: >-
-    לפונקציה בלי גבול ועוד פונקציה עם גבול יכול להיות גבול.
+    $\sum\frac{1}{n^{1+1/n}}$ מתכנס, כי לכל $n$ המעריך $1+\frac1n$ גדול מ-$1$.
   truth: >-
-    אם ל-$g$ יש גבול ול-$f+g$ יש גבול, אז ל-$f=(f+g)-g$ יש גבול לפי כלל ההפרש. לכן אם ל-$f$ אין גבול, גם ל-$f+g$
-    אין. (סכום של **שתי** פונקציות בלי גבול כן יכול להתכנס.)
-  remedy: { lesson: '3.5', anchor: 'rules-fail', label: 'חשבון הגבולות: הוכחת אי-קיום' }
+    התוצאה על הטור של $p$ מדברת על מעריך **קבוע**. $n^{1/n}\to1$, ולכן $\frac{1/n^{1+1/n}}{1/n}=\frac{1}{n^{1/n}}\to1$,
+    ולפי מבחן ההשוואה הגבולי הטור מתבדר יחד עם הטור ההרמוני.
+  remedy: { lesson: '3.5', label: 'הטור של p: המעריך קבוע' }
 
-- id: MC-sin-kx-over-x-is-one
-  title: חושבים שסינוס של kx חלקי x שואף ל-1
+- id: MC-c3-faster-than-harmonic
+  title: חושבים שכל טור שאיבריו קטנים בסדר גודל מאחד חלקי n מתכנס
   belief: >-
-    כל מנה של סינוס של ביטוי ששואף ל-0 בביטוי אחר ששואף ל-0 שואפת ל-1, למשל $\frac{\sin 3x}{2x}\to 1$.
+    אם $a_n>0$ ו-$na_n\to0$ (האיברים קטנים "בהרבה" מ-$\frac1n$) אז $\sum a_n$ מתכנס.
   truth: >-
-    $\frac{\sin t}{t}\to1$ רק כשהמכנה הוא בדיוק הארגומנט של הסינוס. כותבים
-    $\frac{\sin 3x}{2x}=\frac32\cdot\frac{\sin 3x}{3x}\to\frac32$.
-  remedy: { lesson: '3.5', anchor: 'composition-corollary', label: 'הגבול של סינוס x חלקי x, וגבולות שנגזרים ממנו' }
+    אין טור מתבדר "גבולי": $\frac{1}{n\ln n}$ קטן בהרבה מ-$\frac1n$, ובכל זאת הטור המעובה שלו
+    $\sum\frac{1}{k\ln2}$ מתבדר. כדי להתכנס צריך יותר, למשל $\frac{1}{n(\ln n)^p}$ עם $p>1$.
+  remedy: { lesson: '3.5', label: 'טורים עם לוגריתמים: אחד חלקי n כפול לוגריתם' }

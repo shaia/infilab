@@ -1,11 +1,11 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        the shared figure of lessons 5.5 and 5.6 (MeanValue): a function f on a closed interval [a, b]
+ * System:        the shared figure of lessons 6.5 and 6.6 (MeanValue): a function f on a closed interval [a, b]
  *                (modes `rolle`, `lagrange`) or a pair f, g on [a, b] read as the parametric curve t ↦ (g(t), f(t))
  *                (mode `cauchy`), a probe point c in (a, b) with the tangent there, and the points c that the theorem
- *                promises: f′(c) = 0 (רול, משפט 5.5.3), f′(c) = (f(b) − f(a))/(b − a) (לגרנז', משפט 5.6.1),
- *                (f(b) − f(a))g′(c) = (g(b) − g(a))f′(c) (קושי, משפט 5.6.2).
+ *                promises: f′(c) = 0 (רול, משפט 6.5.3), f′(c) = (f(b) − f(a))/(b − a) (לגרנז', משפט 6.6.1),
+ *                (f(b) − f(a))g′(c) = (g(b) − g(a))f′(c) (קושי, משפט 6.6.2).
  * Dynamics:      none.
  * Boundary:      every preset carries f and its derivative f′ as exact formulas (null where f is not differentiable)
  *                and the theorem's points c in closed form (`cs`), solved by hand:

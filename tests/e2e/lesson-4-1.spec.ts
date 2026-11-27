@@ -20,15 +20,7 @@ async function ready(page: Page, fig: string) {
   return f;
 }
 
-/** a preset chip: its label is an LTR isolate around the formula */
-const chip = (fig: Locator, formula: string) => fig.getByRole('button', { name: `⁦${formula}⁩`, exact: true });
-
-// slider values (src/math/continuity.ts): ε by ladder index 0.5 → 0, 0.3 → 1, 0.2 → 2, 0.1 → 3, …;
-// δ by deltaIndex: 900·(e + 4) + 100·(m − 1) for δ = m·10^e, so 0.0488 → 2188, 0.0489 → 2189, 0.01 → 1800
-const EPS_01 = 3;
-const EPS_05 = 0;
-
-test.describe('lesson 4.1: continuity at a point', () => {
+test.describe('lesson 4.1: real functions', () => {
   test('both figures draw, in LTR math space', async ({ page }) => {
     await page.goto(LESSON);
     const canvases = page.locator('.sim-stage canvas');
@@ -41,77 +33,84 @@ test.describe('lesson 4.1: continuity at a point', () => {
     }
   });
 
-  test('x² at 1 with ε = 0.1: δ = 0.0489 fails, δ = 0.0488 fits, and finding it ticks the task', async ({ page }) => {
+  test('(x² − 1)/(x − 1): the vertical line at 1 misses the graph, at −1 it meets it at 0', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page, 'fig-4-1a');
-    const [eps, delta] = [fig.locator('input[type=range]').nth(0), fig.locator('input[type=range]').nth(1)];
-    await slide(eps, EPS_01);
-    await expect(fig.locator('[data-readout="eps"]')).toContainText('0.1');
-    await slide(delta, 2189);
-    await expect(fig.locator('[data-readout="delta"]')).toContainText('0.0489');
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('מחוץ לרצועה');
-    await expect(fig.locator('[data-readout="verdict"]')).not.toContainText('מתאים');
-    await slide(delta, 2188);
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('מתאים');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-1a:find-delta']).toBeTruthy();
+    await fig.getByRole('button', { name: '(x² − 1)/(x − 1)' }).click();
+    const x0 = fig.locator('input[type=range]').nth(0);
+    await slide(x0, 1);
+    await expect(fig.locator('[data-readout="value"]')).toContainText('אינו בתחום');
+    await expect(fig.locator('[data-readout="domain"]')).toContainText('ℝ ∖ {1}');
+    await slide(x0, -1);
+    await expect(fig.locator('[data-readout="value"]')).toContainText('f(x₀) = 0');
   });
 
-  test('a text step never ticks a task, even one that sets the figure to the answer', async ({ page }) => {
+  test('visiting both seams of the piecewise function ticks the task, one seam does not', async ({ page }) => {
     await page.goto(LESSON);
-    // the second step of 4.1א sets x² at 1 with ε = 0.1 and δ = 0.0488: exactly a find-delta answer
-    for (const step of await page.locator('.step[data-fig="fig-4-1a"]').all()) {
+    const fig = await ready(page, 'fig-4-1a');
+    await fig.getByRole('button', { name: 'למקוטעין' }).click();
+    const x0 = fig.locator('input[type=range]').nth(0);
+    await slide(x0, 0);
+    await expect(fig.locator('[data-readout="value"]')).toContainText('f(x₀) = 3');
+    expect((await progress(page))?.tasks?.['fig-4-1a:seams']).toBeFalsy();
+    await slide(x0, 2);
+    await expect(fig.locator('[data-readout="value"]')).toContainText('f(x₀) = 7');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-1a:seams']).toBeTruthy();
+  });
+
+  test('x + x²: at x₀ = 0 both identities hold, at x₀ = 1 both fail, and that ticks "neither"', async ({ page }) => {
+    await page.goto(LESSON);
+    const fig = await ready(page, 'fig-4-1a');
+    await fig.getByRole('button', { name: 'שיקופים' }).click();
+    await fig.getByRole('button', { name: 'x + x²' }).click();
+    const x0 = fig.locator('input[type=range]').nth(0);
+    await slide(x0, 0);
+    await expect(fig.locator('[data-readout="verdict"]')).toContainText('f(−x₀) = f(x₀)');
+    await slide(x0, 1);
+    await expect(fig.locator('[data-readout="verdict"]')).toContainText('f(−x₀) ≠ f(x₀)');
+    await expect(fig.locator('[data-readout="verdict"]')).toContainText('f(−x₀) ≠ −f(x₀)');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-1a:neither']).toBeTruthy();
+  });
+
+  test('marking [−1, 1] for √(1 − x²) ticks compose-domain; x² on [0, 2] has an inverse and on [−2, 2] does not', async ({ page }) => {
+    await page.goto(LESSON);
+    const fig = await ready(page, 'fig-4-1b');
+    await fig.getByRole('button', { name: '√(1 − x²)' }).click();
+    const [a, b] = [fig.locator('input[type=range]').nth(0), fig.locator('input[type=range]').nth(1)];
+    await slide(a, -1);
+    await slide(b, 1);
+    await expect(fig.locator('[data-readout="interval"]')).toContainText('זה בדיוק התחום');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-1b:compose-domain']).toBeTruthy();
+
+    await fig.getByRole('button', { name: 'צמצום והפוכה' }).click();
+    await fig.getByRole('button', { name: /^⁦?x²⁩?$/ }).click();
+    const [lo, hi] = [fig.locator('input[type=range]').nth(0), fig.locator('input[type=range]').nth(1)];
+    await expect(fig.locator('[data-readout="verdict"]')).toContainText('אינו חד-חד-ערכי');
+    await slide(lo, 0);
+    await slide(hi, 2);
+    await expect(fig.locator('[data-readout="verdict"]')).toContainText('חד-חד-ערכי: השיקוף הוא גרף');
+    await expect(fig.locator('[data-readout="inverse"]')).toContainText('√y');
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-1b:restrict']).toBeTruthy();
+  });
+
+  test('a text step never ticks a task', async ({ page }) => {
+    await page.goto(LESSON);
+    for (const step of await page.locator('.step[data-fig="fig-4-1a"], .step[data-fig="fig-4-1b"]').all()) {
       await step.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(120);
+      await page.waitForTimeout(80);
     }
     await page.waitForTimeout(400);
-    const tasks = (await progress(page))?.tasks ?? {};
-    expect(tasks['fig-4-1a:find-delta']).toBeFalsy();
-    expect(tasks['fig-4-1a:heine-break']).toBeFalsy();
-  });
-
-  test('sgn at 0: no δ fits ε = 0.5, down to δ = 0.01, and trying ticks the task', async ({ page }) => {
-    await page.goto(LESSON);
-    const fig = await ready(page, 'fig-4-1a');
-    await chip(fig, 'sgn x').click();
-    const [eps, delta] = [fig.locator('input[type=range]').nth(0), fig.locator('input[type=range]').nth(1)];
-    await slide(eps, EPS_05);
-    for (const v of [2700, 2200, 1800]) {
-      await slide(delta, v);
-      await expect(fig.locator('[data-readout="verdict"]')).toContainText('מחוץ לרצועה');
-    }
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-1a:no-delta']).toBeTruthy();
-  });
-
-  test('the removable preset shows the value 3 apart from the limit 1, and no δ fits', async ({ page }) => {
-    await page.goto(LESSON);
-    const fig = await ready(page, 'fig-4-1a');
-    await chip(fig, 'x²⁩, ⁦f(1) = 3').click();
-    await expect(fig.locator('[data-readout="value"]')).toContainText('f(a) = 3');
-    await expect(fig.locator('[data-readout="value"]')).toContainText('1');
-    await slide(fig.locator('input[type=range]').nth(1), 900);
-    await expect(fig.locator('[data-readout="verdict"]')).toContainText('מחוץ לרצועה');
-  });
-
-  test('sin(1/x): the zeros sequence agrees with f(0), the peaks sequence breaks Heine and ticks the task', async ({ page }) => {
-    await page.goto(LESSON);
-    const fig = await ready(page, 'fig-4-1a');
-    await chip(fig, 'sin(1/x)').click();
-    await fig.getByRole('button', { name: 'היינה: סדרה ששואפת ל-a' }).click();
-    await expect(fig.locator('[data-readout="seq"]')).toContainText('אינה מכריעה');
-    expect((await progress(page))?.tasks?.['fig-4-1a:heine-break']).toBeFalsy();
-    await fig.getByRole('button', { name: 'דרך הפסגות' }).click();
-    await expect(fig.locator('[data-readout="seq"]')).toContainText('אינה רציפה');
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-4-1a:heine-break']).toBeTruthy();
+    const t = (await progress(page))?.tasks ?? {};
+    for (const k of ['fig-4-1a:seams', 'fig-4-1a:neither', 'fig-4-1b:compose-domain', 'fig-4-1b:restrict']) expect(t[k]).toBeFalsy();
   });
 
   test('the Check has the six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-4.1-def', 'Q-4.1-heine', 'Q-4.1-delta', 'Q-4.1-sum', 'Q-4.1-comp', 'Q-4.1-recip']) {
+    for (const id of ['Q-4.1-domain', 'Q-4.1-piecewise', 'Q-4.1-bounded', 'Q-4.1-even-or-odd', 'Q-4.1-compose-domain', 'Q-4.1-inverse']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-4-1-"]');
     await expect(examples).toHaveCount(6);
-    const sol = examples.first().locator('details').first();
-    await expect(sol).not.toHaveAttribute('open', '');
+    await expect(examples.first().locator('details').first()).not.toHaveAttribute('open', '');
   });
 });

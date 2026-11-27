@@ -1,4 +1,4 @@
-/** Cauchy's point and the readouts behind lesson 6.3's figure (CauchyCurve), filed by accuracy category. */
+/** Cauchy's point and the readouts behind lesson 7.2's figure (CauchyCurve), filed by accuracy category. */
 
 import { describe, expect, it } from 'vitest';
 import { relativeError } from '~/math/analysis';
@@ -50,7 +50,7 @@ describe('exact identities (closed forms of the Cauchy point)', () => {
   });
 });
 
-describe('the theorem’s identity: f(x)/g(x) = f′(cₓ)/g′(cₓ) with a < cₓ < x (משפט 6.3.1, step 3)', () => {
+describe('the theorem’s identity: f(x)/g(x) = f′(cₓ)/g′(cₓ) with a < cₓ < x (משפט 7.2.1, step 3)', () => {
   it('for every 0/0 preset and every x of the slider, cₓ lies strictly between a and x and satisfies Cauchy', () => {
     let worstResidual = 0;
     let worstRatio = 0;

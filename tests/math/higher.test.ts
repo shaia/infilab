@@ -1,4 +1,4 @@
-/** The higher derivatives behind lesson 5.4 and its figure (DerivativeLadder), filed by accuracy category. */
+/** The higher derivatives behind lesson 6.4 and its figure (DerivativeLadder), filed by accuracy category. */
 
 import { describe, expect, it } from 'vitest';
 import { binomial, centralDiff, diffQuotient, factorial, relativeError } from '~/math/analysis';
@@ -36,26 +36,26 @@ const exp0 = () => 1;
 const mono0 = (m: number) => (k: number) => monomialNth(m, k, 0);
 
 describe('exact identities (the bank’s and the lesson’s numbers)', () => {
-  it('Q-5.4-poly: f‴(1) = 48 for x⁶ − 3x⁴ + x, by the monomial formula of טענה 5.4.3 (א)', () => {
+  it('Q-6.4-poly: f‴(1) = 48 for x⁶ − 3x⁴ + x, by the monomial formula of טענה 6.4.3 (א)', () => {
     const f3 = (x: number) => monomialNth(6, 3, x) - 3 * monomialNth(4, 3, x) + monomialNth(1, 3, x);
     expect(f3(1)).toBe(48);
     // f″(1) = 30 − 36 = −6 is the commonWrong "one derivative short"
     expect(monomialNth(6, 2, 1) - 3 * monomialNth(4, 2, 1)).toBe(-6);
   });
 
-  it('Q-5.4-sin: sin⁽²⁰²⁷⁾(0) = −1, since 2027 = 4·506 + 3; the cycle has period 4, not 2', () => {
+  it('Q-6.4-sin: sin⁽²⁰²⁷⁾(0) = −1, since 2027 = 4·506 + 3; the cycle has period 4, not 2', () => {
     expect(2027 % 4).toBe(3);
     expect(sinNth(2027, 0)).toBe(-1);
     for (let n = 0; n < 12; n++) for (const x of [-2, 0.3, 1.7]) expect(sinNth(n + 4, x)).toBe(sinNth(n, x));
     expect(sinNth(2, 1)).toBe(-Math.sin(1)); // not +sin: period 2 is the misconception
   });
 
-  it('Q-5.4-leibniz-num: (x²eˣ)⁽¹⁰⁾(0) = C(10, 2)·2 = 90', () => {
+  it('Q-6.4-leibniz-num: (x²eˣ)⁽¹⁰⁾(0) = C(10, 2)·2 = 90', () => {
     expect(leibniz(mono0(2), exp0, 10)).toBe(90);
     expect(binomial(10, 2)).toBe(45);
   });
 
-  it('Q-5.4-leibniz-exam: (x³ sin x)⁽²⁰⁾(0) = C(20, 3)·3!·sin⁽¹⁷⁾(0) = 1140·6·1 = 6840', () => {
+  it('Q-6.4-leibniz-exam: (x³ sin x)⁽²⁰⁾(0) = C(20, 3)·3!·sin⁽¹⁷⁾(0) = 1140·6·1 = 6840', () => {
     expect(leibniz(mono0(3), sin0, 20)).toBe(6840);
     expect(binomial(20, 3)).toBe(1140);
     expect(sinNth(17, 0)).toBe(1);
@@ -82,7 +82,7 @@ describe('exact identities (the bank’s and the lesson’s numbers)', () => {
     for (let n = 0; n <= 10; n++) expect(partialNth(n, 0) + 0).toBe(n % 2 === 0 ? -factorial(n) : 0);
   });
 
-  it('arctan: (1 + x²)f⁽ⁿ⁺²⁾(0) = −n(n + 1)f⁽ⁿ⁾(0) gives f⁽²ᵐ⁺¹⁾(0) = (−1)ᵐ(2m)! (workbook W-5.4-09)', () => {
+  it('arctan: (1 + x²)f⁽ⁿ⁺²⁾(0) = −n(n + 1)f⁽ⁿ⁾(0) gives f⁽²ᵐ⁺¹⁾(0) = (−1)ᵐ(2m)! (workbook W-6.4-09)', () => {
     const d: number[] = [0, 1]; // arctan(0), arctan′(0)
     for (let n = 0; n + 2 <= 11; n++) d[n + 2] = -n * (n + 1) * d[n];
     for (let m = 0; 2 * m + 1 <= 11; m++) {
@@ -103,7 +103,7 @@ describe('exact identities (the bank’s and the lesson’s numbers)', () => {
     expect(leibniz(mono0(2), (k) => (k === 0 ? 0 : lnNth(k, 1)), 5)).toBe(40);
   });
 
-  it('(eˣ sin x)⁽⁶⁾(0) = −8 by the closed form 2^(n/2) eˣ sin(x + nπ/4) and by Leibniz (workbook W-5.4-07)', () => {
+  it('(eˣ sin x)⁽⁶⁾(0) = −8 by the closed form 2^(n/2) eˣ sin(x + nπ/4) and by Leibniz (workbook W-6.4-07)', () => {
     for (let n = 0; n <= 10; n++) {
       const viaLeibniz = leibniz(exp0, sin0, n);
       const closed = expSinNth(n, 0);
@@ -123,7 +123,7 @@ describe('exact identities (the bank’s and the lesson’s numbers)', () => {
     expect(cos0(4)).toBe(1);
   });
 
-  it('x² sin(1/x): f′(1/(2πn)) = −1 and f′(1/(π/2 + 2πn)) = 2yₙ → 0 (משפט 5.4.4 (ב))', () => {
+  it('x² sin(1/x): f′(1/(2πn)) = −1 and f′(1/(π/2 + 2πn)) = 2yₙ → 0 (משפט 6.4.4 (ב))', () => {
     for (let n = 1; n <= 50; n++) {
       const xn = 1 / (2 * Math.PI * n);
       const yn = 1 / (Math.PI / 2 + 2 * Math.PI * n);
@@ -134,7 +134,7 @@ describe('exact identities (the bank’s and the lesson’s numbers)', () => {
 });
 
 describe('analytic limits (difference quotients at 0 against the lesson’s bounds)', () => {
-  it('x² sin(1/x): |(f(h) − f(0))/h| ≤ |h|, so f′(0) = 0 (משפט 5.4.4 (א))', () => {
+  it('x² sin(1/x): |(f(h) − f(0))/h| ≤ |h|, so f′(0) = 0 (משפט 6.4.4 (א))', () => {
     let worst = 0;
     for (let k = 1; k <= 400; k++) {
       const h = (k % 2 ? 1 : -1) * 0.5 ** (k / 20);
@@ -143,7 +143,7 @@ describe('analytic limits (difference quotients at 0 against the lesson’s boun
     expect(worst).toBeLessThanOrEqual(1 + 1e-12);
   });
 
-  it('x³ sin(1/x): |f′(x)| ≤ 3x² + |x| → 0, so f′ is continuous at 0 (משפט 5.4.4 (ג))', () => {
+  it('x³ sin(1/x): |f′(x)| ≤ 3x² + |x| → 0, so f′ is continuous at 0 (משפט 6.4.4 (ג))', () => {
     let worst = 0;
     for (let k = 1; k <= 400; k++) {
       const x = (k % 2 ? 1 : -1) * 0.5 ** (k / 20);
@@ -152,7 +152,7 @@ describe('analytic limits (difference quotients at 0 against the lesson’s boun
     expect(worst).toBeLessThanOrEqual(1 + 1e-12);
   });
 
-  it('x|x|: the quotient of f′ = 2|x| at 0 is +2 on the right and −2 on the left (טענה 5.4.5)', () => {
+  it('x|x|: the quotient of f′ = 2|x| at 0 is +2 on the right and −2 on the left (טענה 6.4.5)', () => {
     for (const h of [1e-1, 1e-3, 1e-6]) {
       expect(diffQuotient(xabs.d[1], 0, h)).toBe(2);
       expect(diffQuotient(xabs.d[1], 0, -h)).toBe(-2);

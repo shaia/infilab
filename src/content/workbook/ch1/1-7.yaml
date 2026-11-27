@@ -5,7 +5,7 @@
 #   OBJ-1.7-3  explain how a power with an irrational exponent is defined through the supremum
 # Every number below was recomputed with npx tsx (powers, roots, the bounds of W-07, the nested radicals of c2 for
 # n ≤ 12). Solutions cite the numbered results of lesson 1.7 (1.7.1–1.7.13, with 1.7.5א–ב and 1.7.10א) and of
-# lessons 0.5–0.9, 1.1–1.6 by number. Laws of exponents for real exponents belong to lesson 4.6 and are not used,
+# lessons 0.5–0.9, 1.1–1.6 by number. Laws of exponents for real exponents belong to lesson 5.6 and are not used,
 # except the special case of W-09(ב), which is proved there from the definition.
 lesson: '1.7'
 practice:
@@ -342,7 +342,7 @@ practice:
       - kind: check
         text: >-
           עם $q=1$: $2^{\sqrt2+1}=2\cdot2^{\sqrt2}\approx5.33$. החלק הזה הוא מקרה פרטי של $a^xa^y=a^{x+y}$, כש-$y$ רציונלי;
-          המקרה הכללי, עם $y$ ממשי, דורש עוד עבודה ומוכח בשיעור 4.6. ב-(א) צריך $a>1$: עבור $a=\frac12$ ו-$x=1$,
+          המקרה הכללי, עם $y$ ממשי, דורש עוד עבודה ומוכח בשיעור 5.6. ב-(א) צריך $a>1$: עבור $a=\frac12$ ו-$x=1$,
           $a^x=\frac12<1$ אף ש-$x>0$.
       - kind: result
         text: '(א) $a^x>1\iff x>0$. (ב) $a^{x+q}=a^xa^q$ לכל $x$ ממשי ו-$q$ רציונלי.'

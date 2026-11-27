@@ -1,27 +1,27 @@
-- id: v-4-2-kinds
-  youtubeId: DQt6as2VLdA
-  title: נקודות אי-רציפות - הגדרה
+# Both ids verified by oEmbed on 2026-11-27 (HTTP 200, title and channel as below); length, captions and description
+# read from the watch page the same day.
+- id: v-4-2-radians
+  youtubeId: ABaE685pCHE
+  title: רדיאנים - הגדרה
   channel: הטכניון מלמדים - TECHNION TEACHES
   lang: he
   captions: []
   start: 0
-  minutes: 3
+  minutes: 4
   why: >-
-    סרטון קצר מפרק "גבולות ורציפות" של קורס ההכנה במתמטיקה של הטכניון (המרצה ד"ר אביב צנזור), שהכותרת שלו היא
-    הגדרת נקודות אי-רציפות. באותה סדרה יש סרטונים קצרים נפרדים על סליקה, על קפיצה ועל אי-רציפות שנקראת שם
-    "עיקרית". ספרים שונים נותנים לסוגים שמות שונים: השוו כל שם להגדרה 4.2.1, ובדקו מה קורה בכל סוג לשני הגבולות
-    החד-צדדיים.
+    לפי תיאור הסרטון: מפרק הטריגונומטריה של קורס ההכנה במתמטיקה של הטכניון (מרצה: ד״ר אביב צנזור), על ההגדרה של
+    רדיאן. השוו להגדרה 4.2.4: גם שם מודדים זווית באורך הקשת במעגל היחידה, וזו הסיבה שמשפט 4.2.7 נכון דווקא ברדיאנים.
   verified: 2026-11-27
-- id: v-4-2-riemann
-  youtubeId: YLZBhpvBeGQ
-  title: "Popcorn Function (Thomae's Function): Full Visual Proof with Epsilon-Delta"
-  channel: Maths with Ratan
+- id: v-4-2-sin-x-tan
+  youtubeId: Qqfretq-18w
+  title: Sin(x), x, tan(x) inequalities and Archimedes' axiom of convexity | Tricky Parts of Calculus, Ep. 2
+  channel: Daniel Rubin
   lang: en
-  captions: []
+  captions: [en]
   start: 0
-  minutes: 6
+  minutes: 14
   why: >-
-    לפי תיאור הסרטון: הגדרת פונקציית רימן (באנגלית היא נקראת על שם תומה, או "פונקציית הפופקורן"), בניית הגרף מכנה
-    אחר מכנה, אי-הרציפות ב-$\frac12$ בשתי דרכים (סדרה של אי-רציונליים, ומשחק אפסילון-דלתא עם $\varepsilon=\frac14$),
-    והוכחת הרציפות באי-רציונליים. השוו להוכחה של משפט 4.2.6 ולדוגמה 5.
+    לפי תיאור הסרטון: הוכחה של אי-השוויונות בין $\sin x$, $x$ ו-$\tan x$, ואיך ארכימדס טיפל בהם בהשוואה בין היקף
+    המעגל להיקפי מצולעים חסומים וחוסמים, עם דגש על עקומות קמורות והערות על האקסיומות שלו. זה בדיוק משפט 4.2.7, ושימו
+    לב להנחות הגאומטריות: בקורס הן מרוכזות בעובדה (ט8).
   verified: 2026-11-27

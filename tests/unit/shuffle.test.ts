@@ -42,11 +42,11 @@ describe('rank questions', () => {
   const startOrder = (q: Question) => (renderQuestion(q) as Extract<Question, { type: 'rank' }>).items.map((i) => i.id);
 
   it('never start on the key, whatever the seed or the shuffle flag', () => {
-    for (let i = 0; i < 200; i++) expect(startOrder(rank(`Q-3.1-r${i}`))).not.toEqual(['A', 'B', 'C']);
-    expect(startOrder(rank('Q-3.1-fixed', false))).not.toEqual(['A', 'B', 'C']);
+    for (let i = 0; i < 200; i++) expect(startOrder(rank(`Q-4.1-r${i}`))).not.toEqual(['A', 'B', 'C']);
+    expect(startOrder(rank('Q-4.1-fixed', false))).not.toEqual(['A', 'B', 'C']);
   });
   it('still grade the key as correct after the shuffle', () => {
-    const q = renderQuestion(rank('Q-3.1-r7'));
+    const q = renderQuestion(rank('Q-4.1-r7'));
     expect(grade(q, { type: 'rank', order: ['A', 'B', 'C'], tied: [false, false] }).correct).toBe(true);
   });
 });

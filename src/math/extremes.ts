@@ -1,9 +1,9 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        lesson 4.4's figure (ExtremeValue): a real function on an interval whose ends the student toggles
+ * System:        lesson 5.4's figure (ExtremeValue): a real function on an interval whose ends the student toggles
  *                closed, open or (on the right) "→ ∞", with the supremum and infimum of its values on that domain,
- *                whether each is attained, and the sequence xₙ of the proof of משפט 4.4.2 (f(xₙ) > M − 1/n, or
+ *                whether each is attained, and the sequence xₙ of the proof of משפט 5.4.2 (f(xₙ) > M − 1/n, or
  *                f(xₙ) > n when the values are not bounded above).
  * Dynamics:      none.
  * Boundary:      for every preset but `wiggle` the supremum and infimum are exact: each preset lists its candidates
@@ -220,7 +220,7 @@ export function extremes(id: ExtremeId, e: Ends): { sup: Extreme; inf: Extreme }
   return { sup: pick(c, (u, v) => u > v), inf: pick(c, (u, v) => u < v) };
 }
 
-/** Where the proof of משפט 4.4.2 breaks for the supremum, if it does. */
+/** Where the proof of משפט 5.4.2 breaks for the supremum, if it does. */
 export type BreakKind = 'none' | 'not-in-domain' | 'discontinuity' | 'unbounded-domain';
 export function breakKind(id: ExtremeId, e: Ends): BreakKind {
   const { sup } = extremes(id, e);

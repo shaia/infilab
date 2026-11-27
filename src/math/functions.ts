@@ -1,7 +1,7 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        the real functions of lesson 3.1 as data: a rule, an exact domain and an exact image (both as unions
+ * System:        the real functions of lesson 4.1 as data: a rule, an exact domain and an exact image (both as unions
  *                of intervals and points, written by hand from the lesson's proofs), the pieces of a piecewise rule
  *                with their seams, the parity the lesson proves, and three families the figure FunctionGraph needs:
  *                compositions f∘g with the exact domain g⁻¹(dom f), and restrictions of a function to [lo, hi] with
@@ -10,7 +10,7 @@
  * Boundary:      the picture is a finite window. Curves are drawn from samples of each piece; the exact facts
  *                (domain, image, parity, the domain of f∘g, the witness, the image of a restriction) are data or
  *                closed forms, never read off the samples. `sampledParity` and `sampledInSet` report what holds
- *                **on the sample points**: evidence for what the lesson proves (3.1.6, 3.1.11, 3.1.13, 3.1.17),
+ *                **on the sample points**: evidence for what the lesson proves (4.1.6, 4.1.11, 4.1.13, 4.1.17),
  *                never a proof, and the figure's caption says so.
  * Ignored:       exact arithmetic. Values are doubles. The figure's probe points sit on a grid of quarters, where the
  *                polynomial presets are exact in binary; comparisons of two values use the relative tolerance `TIE`,
@@ -19,7 +19,7 @@
  *                (x² − 1)/(x − 1) at 1 is "not in the domain", not 0/0). The floor-type presets (⌊x⌋, x − ⌊x⌋,
  *                2⌊x⌋ − x) list their pieces only inside the window asked for, one per integer.
  * Failure modes: what a picture cannot show: a single missing point is drawn as a hollow ring, but a domain with
- *                infinitely many gaps (ℚ, as Dirichlet's function in 3.2 needs) has no honest picture; a curve near a
+ *                infinitely many gaps (ℚ, as Dirichlet's function in 4.2 needs) has no honest picture; a curve near a
  *                vertical asymptote leaves the window and is clipped; an image is shown only inside the window.
  */
 
@@ -108,7 +108,7 @@ export interface FnPreset {
   formula: string;
   domain: RealSet;
   image: RealSet;
-  /** 'none': the domain is not symmetric (3.1.10 does not apply) */
+  /** 'none': the domain is not symmetric (4.1.10 does not apply) */
   parity: Parity;
   /** for 'neither': one x₀ with f(−x₀) ≠ f(x₀) and f(−x₀) ≠ −f(x₀); for 'none': an x₀ in the domain with −x₀ not */
   witness?: number;
@@ -359,7 +359,7 @@ export function integersInDomain(p: FnPreset, a: number, b: number): number[] {
   return out;
 }
 
-/** What the definitions of 3.1.10 say at one point x₀. */
+/** What the definitions of 4.1.10 say at one point x₀. */
 export interface ParityAt {
   /** x₀ in the domain */
   defined: boolean;
@@ -410,7 +410,7 @@ export function sampledInSet(p: FnPreset, xs: number[]): boolean {
   });
 }
 
-/* ------------------------------------------------------------------ composition (3.1.15) */
+/* ------------------------------------------------------------------ composition (4.1.15) */
 
 export type ComposeId = 'sqrt-1mx2' | 'sqrt-x2m1' | 'recip-x2m1' | 'sqrt-xm2';
 
@@ -491,7 +491,7 @@ export const COMPOSE: Record<ComposeId, ComposePreset> = {
 
 export const COMPOSE_IDS = Object.keys(COMPOSE) as ComposeId[];
 
-/** x is in the domain of f∘g: x ∈ dom g and g(x) ∈ dom f (3.1.15), decided from the rules, not from the data. */
+/** x is in the domain of f∘g: x ∈ dom g and g(x) ∈ dom f (4.1.15), decided from the rules, not from the data. */
 export function inComposeDomain(c: ComposePreset, x: number): boolean {
   if (!inSet(c.domG, x)) return false;
   const y = c.gFn(x);
@@ -508,7 +508,7 @@ export function closedIntervalOf(S: RealSet): [number, number] | null {
   return Number.isFinite(J.lo) && Number.isFinite(J.hi) && J.loClosed && J.hiClosed ? [J.lo, J.hi] : null;
 }
 
-/* ------------------------------------------------------------------ restriction and inverse (3.1.16–3.1.18) */
+/* ------------------------------------------------------------------ restriction and inverse (4.1.16–4.1.18) */
 
 export type InverseId = 'sq' | 'shift-sq' | 'lin' | 'cube';
 
@@ -578,7 +578,7 @@ export const INVERSE_IDS = Object.keys(INVERSE) as InverseId[];
 export function injectivityWitness(id: InverseId, lo: number, hi: number): [number, number] | null {
   if (id === 'sq') return parabolaWitness(0, lo, hi);
   if (id === 'shift-sq') return parabolaWitness(1, lo, hi);
-  return null; // 2x + 3 and x³ are strictly increasing on ℝ (3.1.8)
+  return null; // 2x + 3 and x³ are strictly increasing on ℝ (4.1.8)
 }
 
 /** The image f([lo, hi]) = [min, max], exact: the presets are monotone on each side of their vertex. */

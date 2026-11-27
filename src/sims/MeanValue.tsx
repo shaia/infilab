@@ -1,5 +1,5 @@
 /**
- * MeanValue: the shared live figure of lessons 5.5 (Rolle) and 5.6 (Lagrange, Cauchy). The graph of f on [a, b] with
+ * MeanValue: the shared live figure of lessons 6.5 (Rolle) and 6.6 (Lagrange, Cauchy). The graph of f on [a, b] with
  * the line the theorem compares against (Rolle: y = f(a); Lagrange: the chord), or the parametric curve
  * t ↦ (g(t), f(t)) with its chord (Cauchy); a probe point c that the student moves, the tangent there, and, on
  * demand, the points c that the theorem promises. The probe is a hollow ring while the tangent is not parallel to the
@@ -10,7 +10,7 @@
  *
  * Use:   <Spread figure={MeanValue} figureProps={{ mode: 'rolle', fn: 'cubic', fns: ['cubic', 'sin', 'abs', 'jump', 'tilt'],
  *                                                  tasks: ['rolle-find', 'rolle-break'] }}>
- *        <Step fig="fig-5-5a" set={{ fn: 'abs', c: -0.5, showC: false }}>
+ *        <Step fig="fig-6-5a" set={{ fn: 'abs', c: -0.5, showC: false }}>
  *
  * ---------------------------------------------------------------------------------------------------------------
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)

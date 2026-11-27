@@ -3,7 +3,7 @@
 #   OBJ-1.7-1  prove with the supremum that every positive number has a positive square root
 #   OBJ-1.7-2  define a rational power of a positive number and prove the laws of exponents for it
 #   OBJ-1.7-3  explain how a power with an irrational exponent is defined through the supremum
-# No continuity yet (chapter 4): the existence of a root comes from sup, never from the intermediate value theorem.
+# No continuity yet (chapter 5): the existence of a root comes from sup, never from the intermediate value theorem.
 chapter: 1
 questions:
   - id: Q-1.7-which-set

@@ -1,18 +1,16 @@
-# Terms first defined in lesson 4.4 (Weierstrass's theorems).
-- id: weierstrass-theorems
-  term: משפטי ויירשטראס
-  en: Weierstrass extreme value theorems
+# Terms first defined in lesson 4.4.
+- id: heine-definition
+  term: הגדרת היינה
+  en: Heine's (sequential) definition of the limit
   definition: >-
-    פונקציה רציפה בקטע סגור $[a,b]$ חסומה בו (המשפט הראשון), ומקבלת בו מקסימום ומינימום (המשפט השני). יחד עם
-    משפט ערך הביניים: $f([a,b])=[m,M]$, כש-$m$ ו-$M$ המינימום והמקסימום.
-  reject: [וירשטראס]
+    $\lim_{x\to a}f(x)=L$ אם לכל סדרה $x_n\to a$ עם $x_n\neq a$ (ואיבריה בתחום של $f$) מתקיים $f(x_n)\to L$. היא
+    שקולה להגדרת קושי, ונוחה במיוחד כדי להוכיח שגבול אינו קיים: שתי סדרות עם גבולות שונים של ערכי $f$.
+  reject: [הגדרת הייני]
   lesson: '4.4'
-- id: extremum-point
-  term: נקודת מקסימום, נקודת מינימום
-  en: maximum point, minimum point
+- id: admissible-sequence
+  term: סדרה מותרת
+  en: admissible sequence (for Heine's definition at a point)
   definition: >-
-    תהי $f:A\to\mathbb{R}$ ו-$B\subseteq A$. נקודה $x_0\in B$ היא נקודת מקסימום של $f$ ב-$B$ אם $f(x)\le f(x_0)$
-    לכל $x\in B$; אז אומרים ש-$f$ **מקבלת מקסימום** ב-$B$, והמקסימום הוא הערך $f(x_0)$, כלומר המקסימום של הקבוצה
-    $f(B)$ (הגדרה 3.1.5). נקודת מינימום מוגדרת עם $f(x)\ge f(x_0)$. $f$ מקבלת מקסימום ב-$B$ בדיוק כשהסופרמום של
-    $f(B)$ קיים ומתקבל.
+    סדרה $(x_n)$ שאיבריה בתחום ההגדרה של $f$, שונים מ-$a$ לכל $n$, ו-$x_n\to a$. הגדרת היינה דורשת
+    $f(x_n)\to L$ לכל סדרה מותרת; שתי סדרות מותרות עם גבולות שונים של $f(x_n)$ מוכיחות שאין גבול.
   lesson: '4.4'

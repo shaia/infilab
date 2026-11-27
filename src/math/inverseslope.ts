@@ -1,13 +1,13 @@
 /**
- * MODEL SPECIFICATION — the slope of an inverse function, for lesson 5.3 (figure InverseSlope).
+ * MODEL SPECIFICATION — the slope of an inverse function, for lesson 6.3 (figure InverseSlope).
  *
  * System      A function f that is continuous, strictly increasing and differentiable on an open interval I, given
- *             by its formula and the exact formula of f′ from lessons 5.1–5.3 (table 5.3.6); a point x₀ of a closed
+ *             by its formula and the exact formula of f′ from lessons 6.1–6.3 (table 6.3.6); a point x₀ of a closed
  *             window [lo, hi] ⊂ I on the 0.01 grid. The graph of f⁻¹ is the mirror image of the graph of f in the
- *             line y = x (טענה 4.5.5), drawn by swapping the coordinates of samples of f.
+ *             line y = x (טענה 5.5.5), drawn by swapping the coordinates of samples of f.
  * Dynamics    None: the module evaluates. y₀ = f(x₀); the slope m = f′(x₀) of the tangent to f at (x₀, y₀); the slope
- *             1/m of the mirrored line at (y₀, x₀), which משפט 5.3.2 proves is the tangent to f⁻¹ when m ≠ 0; when
- *             m = 0 the mirrored line is vertical and f⁻¹ is not differentiable at y₀ (5.3.2 (ב)). For a value y,
+ *             1/m of the mirrored line at (y₀, x₀), which משפט 6.3.2 proves is the tangent to f⁻¹ when m ≠ 0; when
+ *             m = 0 the mirrored line is vertical and f⁻¹ is not differentiable at y₀ (6.3.2 (ב)). For a value y,
  *             f⁻¹(y) is found by bisection on [lo, hi], so the formula 1/f′(f⁻¹(y)) is evaluated without any closed
  *             form of f⁻¹.
  * Boundary    Only x₀ in the window is offered; the ends of I (±π/2 for sin and tan) are never evaluated. A value y
@@ -17,7 +17,7 @@
  * Valid when  f′ is the exact derivative of f: the tests compare it with a central difference (an independent probe).
  * Failure     f⁻¹ is returned to the bisection tolerance, never exactly, and 1/f′(f⁻¹(y)) inherits that error (it
  *   modes     grows near a zero of f′: the vertical tangent). A grid and a bisection are evidence; the lesson proves
- *             every derivative (5.3.2–5.3.5).
+ *             every derivative (6.3.2–6.3.5).
  */
 
 import { bisect } from './analysis';
@@ -42,7 +42,7 @@ export interface SlopeFn {
   draw: [number, number];
   /** the square view [min, max] on both axes: the same scale, so the mirror in y = x is a true reflection */
   view: [number, number];
-  /** the closed form of (f⁻¹)′(y) that the lesson proves (5.3.3, 5.3.5), when f⁻¹ has a name */
+  /** the closed form of (f⁻¹)′(y) that the lesson proves (6.3.3, 6.3.5), when f⁻¹ has a name */
   closed?: { text: string; d: (y: number) => number };
 }
 
@@ -105,7 +105,7 @@ export const PRESETS: Record<SlopeId, SlopeFn> = {
     inverseName: 'arctan',
     interval: '(−π/2, π/2)',
     f: Math.tan,
-    // 5.2.4: tan′ = 1/cos² = 1 + tan²
+    // 6.2.4: tan′ = 1/cos² = 1 + tan²
     fp: (x) => 1 / Math.cos(x) ** 2,
     lo: -1.25,
     hi: 1.25,
@@ -158,7 +158,7 @@ export function inverseSlopeAt(fn: SlopeFn, y: number): number | null {
 
 /* ------------------------------------------------------------------ tasks */
 
-/** The three tasks of figure 5.3א, as predicates on the learner's state. */
+/** The three tasks of figure 6.3א, as predicates on the learner's state. */
 export const TASKS = {
   /** x³ + x at x₀ = 1: f(1) = 2 and f′(1) = 4, so (f⁻¹)′(2) = 1/4 */
   'mirror-slope': (id: SlopeId, x0: number) => id === 'cubicx' && Math.abs(x0 - 1) <= 0.01 + 1e-9,

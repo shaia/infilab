@@ -1,17 +1,17 @@
 /**
- * DiscontinuityZoo: lesson 4.2's figure. A function from a set of presets drawn around its point a, with the value
+ * DiscontinuityZoo: lesson 5.2's figure. A function from a set of presets drawn around its point a, with the value
  * f(a) as a filled dot and each finite one-sided limit as a hollow ring (an infinite one as an arrow at the edge);
  * a zoom slider narrows the window [a − w, a + w] while the vertical scale stays, so a jump keeps its height, a hole
  * stays a hole, x·sin(1/x) flattens and sin(1/x) never settles. The student classifies the point with four buttons
  * ("סליקה / קפיצה / מהסוג השני / רציפה") and the figure checks the answer against the limits the lesson proves.
- * A piecewise preset has two parameter sliders and shows both seams (proposition 4.2.3). A `riemann` mode draws
+ * A piecewise preset has two parameter sliders and shows both seams (proposition 5.2.3). A `riemann` mode draws
  * Riemann's function on [0, 1] for least denominators q ≤ Q with the line y = ε, the points on or above it hollow.
  * Mathematics: src/math/discontinuity.ts. Every limit and every count is exact data or integer arithmetic; the
  * curves are samples, and the caption says that a picture is evidence, not proof.
  *
  * Use:   <Spread figure={DiscontinuityZoo} figureProps={{ preset: 'floor', presets: ['floor', 'removable', 'sign',
  *                    'sin-recip', 'recip', 'piecewise'], tasks: ['classify-all', 'fit-params'] }}>
- *        <Step fig="fig-4-2a" set={{ preset: 'sin-recip', zoom: 0.05 }}>
+ *        <Step fig="fig-5-2a" set={{ preset: 'sin-recip', zoom: 0.05 }}>
  *
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)
  *   mode     'zoo' | 'riemann'. Default 'zoo'.   modes: the modes offered as chips (none or one: no chips).

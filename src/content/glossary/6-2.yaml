@@ -1,17 +1,23 @@
 # Terms first defined in lesson 6.2.
-- id: uniform-continuity
-  term: רציפות במידה שווה
-  en: uniform continuity
+- id: product-rule
+  term: כלל המכפלה
+  en: product rule
+  symbol: '(fg)''=f''g+fg'''
   definition: >-
-    $f$ רציפה במידה שווה בקבוצה $D$ אם לכל $\varepsilon>0$ קיים $\delta>0$ כך שלכל $x,y\in D$ עם
-    $|x-y|<\delta$ מתקיים $|f(x)-f(y)|<\varepsilon$. ההבדל מרציפות בכל נקודה: אותו $\delta$ מתאים לכל
-    הנקודות.
-  reject: [רציפה במידה אחידה, רציפות אחידה, רציפה בשווה]
+    אם $f$ ו-$g$ גזירות ב-$x$, אז גם $fg$ גזירה שם, ו-$(fg)'(x)=f'(x)g(x)+f(x)g'(x)$.
   lesson: '6.2'
-- id: cantor-uniform-continuity
-  term: משפט קנטור
-  en: Heine–Cantor theorem
+- id: quotient-rule
+  term: כלל המנה
+  en: quotient rule
+  symbol: '\left(\frac fg\right)''=\frac{f''g-fg''}{g^2}'
   definition: >-
-    פונקציה רציפה בקטע סגור וחסום $[a,b]$ רציפה בו במידה שווה. ההוכחה בדרך השלילה, בעזרת משפט
-    בולצאנו-ויירשטראס.
+    אם $f$ ו-$g$ גזירות ב-$x$ ו-$g(x)\neq0$, אז גם $\frac fg$ גזירה שם, ו-$\left(\frac fg\right)'(x)=\frac{f'(x)g(x)-f(x)g'(x)}{g(x)^2}$.
+  lesson: '6.2'
+- id: sum-rule
+  term: כלל הסכום
+  en: sum rule
+  symbol: '(f+g)''=f''+g'''
+  definition: >-
+    אם $f$ ו-$g$ גזירות ב-$x$, אז גם $f+g$ ו-$cf$ (לכל קבוע $c$) גזירות שם, ו-$(f+g)'(x)=f'(x)+g'(x)$,
+    $(cf)'(x)=cf'(x)$. הנגזרת היא פעולה ליניארית.
   lesson: '6.2'

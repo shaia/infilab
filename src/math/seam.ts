@@ -1,21 +1,21 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        the piecewise functions the figure `SeamDerivative` shows (lesson 5.2): f equals a left formula
+ * System:        the piecewise functions the figure `SeamDerivative` shows (lesson 6.2): f equals a left formula
  *                L(x) for x < c and a right formula R(x) for x > c, and at the seam point c it takes the value of
  *                the piece that contains c (`seamOn`). Both formulas are polynomials or rational functions defined
  *                on a whole neighbourhood of c, possibly with parameters a, b (presets `params`, `exam`).
- *                What the module reports is the bookkeeping of טענה 5.2.5 and מסקנה 5.2.6:
+ *                What the module reports is the bookkeeping of טענה 6.2.5 and מסקנה 6.2.6:
  *                - f(c), and the limit of the other piece at c, which is that formula's value at c (a polynomial
- *                  or a rational function is continuous where it is defined, משפט 4.1.10);
- *                - continuity at c: the limit of the other piece equals f(c) (טענה 4.2.3);
+ *                  or a rational function is continuous where it is defined, משפט 5.1.10);
+ *                - continuity at c: the limit of the other piece equals f(c) (טענה 5.2.3);
  *                - the one-sided derivatives: on the side of the piece that contains c, that formula's derivative
- *                  at c (5.2.5 (ב)); on the other side the same, but only when the limit equals f(c) (5.2.5 (ג));
- *                  otherwise the one-sided quotient is unbounded (5.2.5 (ד)) and the module returns ±Infinity with
+ *                  at c (6.2.5 (ב)); on the other side the same, but only when the limit equals f(c) (6.2.5 (ג));
+ *                  otherwise the one-sided quotient is unbounded (6.2.5 (ד)) and the module returns ±Infinity with
  *                  the sign the lesson proves: left side −sign(lim − f(c)), right side sign(lim − f(c));
- *                - differentiability at c: both one-sided derivatives finite and equal (טענה 5.1.5א);
+ *                - differentiability at c: both one-sided derivatives finite and equal (טענה 6.1.5א);
  *                - the difference quotients (f(c + h) − f(c))/h for h = ±10⁻ᵏ, k = 1…4 (`quotientTable`).
- *                The formula derivatives `dLeft`, `dRight` are written by hand (5.2.4) and the tests check them
+ *                The formula derivatives `dLeft`, `dRight` are written by hand (6.2.4) and the tests check them
  *                against `centralDiff`; the parameters that make f differentiable are solved by hand in the lesson
  *                and the tests find them independently on the slider grid.
  *                Presets: params x² (x ≤ 2) | ax + b (x > 2) · exam x³ + ax (x ≤ 1) | b/x (x > 1) ·
@@ -26,7 +26,7 @@
  * Ignored:       exact arithmetic; the table's quotients carry rounding error below 1e-10 relative for |h| ≥ 1e-4.
  * Valid when:    the preset's formulas are defined on the figure's window (b/x only for x > 1, never at 0).
  * Failure modes: a table of four quotients is evidence about a one-sided limit, never a proof; the lesson proves
- *                each limit (5.2.5–5.2.7), and the caption says so.
+ *                each limit (6.2.5–6.2.7), and the caption says so.
  */
 
 export type SeamId = 'params' | 'exam' | 'trap' | 'absq' | 'xabs';
@@ -44,7 +44,7 @@ export interface SeamPreset {
   seamOn: 'left' | 'right';
   left: Formula;
   right: Formula;
-  /** the derivative of each formula, by hand (5.2.4); the tests check it against centralDiff */
+  /** the derivative of each formula, by hand (6.2.4); the tests check it against centralDiff */
   dLeft: Formula;
   dRight: Formula;
   /** LTR plain text of each piece and of its condition, with a and b as letters */
@@ -209,7 +209,7 @@ export interface SeamState {
 
 const eq = (u: number, v: number) => Math.abs(u - v) <= TOL;
 
-/** The bookkeeping of 5.2.5–5.2.6 at the seam (see the specification). */
+/** The bookkeeping of 6.2.5–6.2.6 at the seam (see the specification). */
 export function analyse(p: SeamPreset, a: number, b: number): SeamState {
   const c = p.c;
   const limLeft = p.left(c, a, b);
@@ -220,8 +220,8 @@ export function analyse(p: SeamPreset, a: number, b: number): SeamState {
   // + 0 turns −0 (from −2·0) into 0, so that a readout never shows "−0"
   const slopeLeft = p.dLeft(c, a, b) + 0;
   const slopeRight = p.dRight(c, a, b) + 0;
-  // 5.2.5: the formula's slope is f's one-sided derivative exactly when that side is continuous;
-  // otherwise the quotient (lim − f(c))/h is unbounded, with the sign below (5.2.5 (ד))
+  // 6.2.5: the formula's slope is f's one-sided derivative exactly when that side is continuous;
+  // otherwise the quotient (lim − f(c))/h is unbounded, with the sign below (6.2.5 (ד))
   const dMinus = contLeft ? slopeLeft : -Math.sign(limLeft - fc) * Infinity;
   const dPlus = contRight ? slopeRight : Math.sign(limRight - fc) * Infinity;
   const continuous = contLeft && contRight;
