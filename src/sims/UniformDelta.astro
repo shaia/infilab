@@ -1,0 +1,7 @@
+---
+/** Lesson-6.2 figure: <Spread figure={UniformDelta} figureProps={{…}}>. The API is in the header of UniformDelta.tsx. */
+import UniformDelta, { type UniformDeltaProps } from './UniformDelta';
+type Props = UniformDeltaProps;
+---
+
+<UniformDelta client:visible {...Astro.props} />

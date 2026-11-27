@@ -432,7 +432,8 @@ for (const l of lessons) {
   }
   // A control character in the source is a TeX command that lost its backslash ("\f" written as a form feed by a
   // shell that collapses "\\"): rehype-katex renders it as a red katex-error instead of failing the build.
-  for (const m of l.raw.matchAll(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g)) {
+  // A lone CR is "\right" that lost its backslash; a CR before LF is only a Windows line ending.
+  for (const m of l.raw.matchAll(/[\x00-\x08\x0b\x0c\x0e-\x1f]|\r(?!\n)/g)) {
     const line = l.raw.slice(0, m.index).split('\n').length;
     fail(l.file, `line ${line}: control character U+${m[0].charCodeAt(0).toString(16).padStart(4, '0')} (a TeX backslash lost to an escape?)`);
   }

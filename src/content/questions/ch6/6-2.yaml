@@ -38,7 +38,7 @@ questions:
     type: twotier
     objectives: [OBJ-6.2-1]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
       $f$ רציפה בכל נקודה של הקטע $(0,1)$. האם $f$ בהכרח רציפה במידה שווה ב-$(0,1)$?
     choices:
@@ -76,12 +76,12 @@ questions:
     prompt: >-
       מה פירוש הטענה "$f$ **אינה** רציפה במידה שווה ב-$D$"?
     choices:
-      - text: '$\exists \varepsilon>0\ \forall \delta>0\ \exists x,y\in D:\ |x-y|<\delta \ \wedge\|f(x)-f(y)|\ge\varepsilon$'
+      - text: '$\exists \varepsilon>0\ \forall \delta>0\ \exists x,y\in D:\ |x-y|<\delta \ \wedge\ |f(x)-f(y)|\ge\varepsilon$'
         correct: true
         feedback: >-
           נכון. יש $\varepsilon$ אחד כך שלכל $\delta$, קטן ככל שיהיה, יש זוג נקודות קרובות מ-$\delta$ שהערכים
           שלהן רחוקים לפחות $\varepsilon$.
-      - text: '$\forall \varepsilon>0\ \forall \delta>0\ \exists x,y\in D:\ |x-y|<\delta \ \wedge\|f(x)-f(y)|\ge\varepsilon$'
+      - text: '$\forall \varepsilon>0\ \forall \delta>0\ \exists x,y\in D:\ |x-y|<\delta \ \wedge\ |f(x)-f(y)|\ge\varepsilon$'
         feedback: >-
           את הכמת הראשון שכחו להפוך. הטענה הזו דורשת ערכים רחוקים זה מזה כרצוננו, ו-$\frac1x$ על $(0,1)$
           כן מקיימת אותה, אבל $\sin\frac1x$, שערכיה בין $-1$ ל-$1$, לא, ובכל זאת אינה רציפה במידה שווה.
@@ -91,7 +91,7 @@ questions:
           זו שלילת רציפות בכל נקודה, טענה חזקה יותר. $x^2$ רציפה בכל נקודה של $\mathbb{R}$, ובכל זאת אינה
           רציפה במידה שווה.
         misconception: MC-uc-is-pointwise
-      - text: '$\exists \varepsilon>0\ \forall \delta>0\ \exists x,y\in D:\ |x-y|\ge\delta \ \wedge\|f(x)-f(y)|\ge\varepsilon$'
+      - text: '$\exists \varepsilon>0\ \forall \delta>0\ \exists x,y\in D:\ |x-y|\ge\delta \ \wedge\ |f(x)-f(y)|\ge\varepsilon$'
         feedback: >-
           כאן שללו גם את $|x-y|<\delta$, אבל בשלילה של גרירה התנאי נשאר והמסקנה נשללת. הטענה הזו מתקיימת
           כמעט לכל פונקציה לא קבועה, למשל ל-$f(x)=x$ על $\mathbb{R}$, שרציפה במידה שווה.
@@ -99,10 +99,54 @@ questions:
     explanation: >-
       בשלילה, $p \Rightarrow q$ הופך ל-"$p$ וגם לא $q$": הנקודות **קרובות**, והערכים **רחוקים**.
 
+  - id: Q-6.2-glue-at-1
+    type: twotier
+    objectives: [OBJ-6.2-1, OBJ-6.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f$ מוגדרת בקטע $(0,2)$, רציפה במידה שווה ב-$(0,1)$ וגם ב-$(1,2)$, ורציפה בנקודה $1$. האם $f$ בהכרח
+      רציפה במידה שווה ב-$(0,2)$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: >-
+          נכון. החלקים הבעייתיים הם הקצוות הפתוחים $0$ ו-$2$, ושם ההנחה נותנת רציפות במידה שווה. סביב $1$ עוזר
+          משפט קנטור, ושלושת החלקים מודבקים לפי טענה 6.2.7 (ב).
+      - text: 'לא בהכרח: $(0,2)$ אינו קטע סגור, ולכן משפט קנטור לא חל'
+        feedback: >-
+          כשקנטור לא חל הוא לא אומר כלום: הוא תנאי מספיק. כאן משתמשים בקנטור רק על קטע סגור באמצע,
+          $\left[\frac12,\frac32\right]$, וליד הקצוות הפתוחים $0$ ו-$2$ ההנחות עצמן נותנות רציפות במידה שווה.
+        misconception: MC-cantor-converse
+    reasons:
+      - text: 'קנטור נותן רציפות במידה שווה ב-$\left[\frac12,\frac32\right]$, והדבקה של שלושה קטעים חופפים נותנת את $(0,2)$'
+        correct: true
+        feedback: >-
+          בדיוק. **1.** $f$ רציפה ב-$\left[\frac12,\frac32\right]$: ב-$1$ לפי ההנחה; בנקודה $p\in(0,1)$ הצמצום ל-$(0,1)$
+          רציף לפי טענה 6.2.2, ולכן $f$ רציפה ב-$p$ (טענה 4.1.1א (ב), עם $r=\min(p,1-p)$); וכך גם ב-$(1,2)$. לפי
+          משפט קנטור $f$ רציפה במידה שווה ב-$\left[\frac12,\frac32\right]$.
+
+          **2.** $(0,1)\cap\left[\frac12,\frac32\right]=\left[\frac12,1\right)$ מכיל את $\left[\frac12,\frac34\right]$,
+          ולפי טענה 6.2.7 (ב) $f$ רציפה במידה שווה ב-$\left(0,\frac32\right)$.
+
+          **3.** $\left(0,\frac32\right)\cap(1,2)=\left(1,\frac32\right)$ מכיל את $\left[\frac54,\frac43\right]$, ושוב לפי
+          6.2.7 (ב) $f$ רציפה במידה שווה ב-$(0,2)$.
+      - text: '$f$ רציפה בכל נקודה של הקטע החסום $(0,2)$, וזה מספיק'
+        feedback: >-
+          זה לא מספיק: $\frac1x$ רציפה בכל נקודה של הקטע החסום $(0,2)$ ואינה רציפה בו במידה שווה (טענה 6.2.5 (ג)
+          וטענה 6.2.7 (א)). מה שעושה את העבודה ליד הקצוות הפתוחים $0$ ו-$2$ הוא ההנחה שעל $(0,1)$ ועל $(1,2)$.
+        misconception: MC-continuous-implies-uc
+      - text: 'רציפה במידה שווה בכל אחד משני הקטעים, ולכן באיחוד שלהם; הרציפות ב-$1$ לא נחוצה'
+        feedback: >-
+          הרציפות ב-$1$ נחוצה. $f=0$ ב-$(0,1]$ ו-$f=1$ ב-$(1,2)$ קבועה בכל אחד מהקטעים $(0,1)$ ו-$(1,2)$, ולכן רציפה
+          בהם במידה שווה. אבל היא אינה רציפה ב-$1$: $x_n=1+\frac1{n+1}\to1$ ו-$f(x_n)=1\ne0=f(1)$. לפי טענה 6.2.2
+          היא אינה רציפה במידה שווה ב-$(0,2)$. החיתוך $(0,1)\cap(1,2)$ ריק, וטענה 6.2.7 (ב) לא חלה עליו.
+        misconception: MC-uc-glue-any-union
+
   - id: Q-6.2-square-pair
     type: mc
     objectives: [OBJ-6.2-2]
-    level: mid
+    level: basic
     prompt: >-
       רוצים להוכיח ש-$f(x)=x^2$ אינה רציפה במידה שווה ב-$\mathbb{R}$ בעזרת זוג סדרות. איזה זוג מוכיח זאת?
     choices:
@@ -132,7 +176,7 @@ questions:
   - id: Q-6.2-sqrt-delta
     type: numeric
     objectives: [OBJ-6.2-2]
-    level: mid
+    level: basic
     prompt: >-
       ידוע ש-$|\sqrt x-\sqrt y| \le \sqrt{|x-y|}$ לכל $x,y\ge0$. עבור $f(x)=\sqrt x$ על $[0,\infty)$
       ו-$\varepsilon = 0.1$, מהו ה-$\delta$ **הגדול ביותר** כך שלכל $x,y\ge 0$ עם $|x-y|<\delta$ מתקיים
@@ -154,6 +198,69 @@ questions:
         feedback: >-
           זה $\sqrt{\varepsilon}$. מ-$\sqrt{|x-y|}<\varepsilon$ מקבלים $|x-y|<\varepsilon^2$, בריבוע ולא בשורש.
 
+  - id: Q-6.2-recip-delta
+    type: numeric
+    objectives: [OBJ-6.2-2]
+    level: mid
+    prompt: >-
+      $f(x)=\frac1x$ על הקרן $[1,\infty)$, ו-$\varepsilon=0.2$. מהו ה-$\delta$ **הגדול ביותר** כך שלכל $x,y\ge1$
+      עם $|x-y|<\delta$ מתקיים $\left|\frac1x-\frac1y\right|<\varepsilon$?
+    answer: 0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\delta=\frac{\varepsilon}{1-\varepsilon}=0.25$. יהיו $1\le x<y<x+\delta$. הפונקציה $\frac1t$ יורדת, ולכן
+      $\frac1x-\frac1y<\frac1x-\frac1{x+\delta}=\frac{\delta}{x(x+\delta)}$, ו-$x(x+\delta)\ge1+\delta$ כי $x\ge1$.
+      לכן הפער קטן מ-$\frac{0.25}{1.25}=0.2$. ואם $\delta>0.25$, הזוג $x=1$, $y=1+t$ עם $0.25<t<\delta$ נותן
+      $\frac{t}{1+t}>0.2$. הזוג הגרוע ביותר נמצא בקצה התלול, $x=1$.
+    wrongFeedback: >-
+      הגרף תלול ביותר בקצה $x=1$, ולכן הזוג הגרוע ביותר הוא $x=1$, $y=1+\delta$. פתרו $1-\frac1{1+\delta}=\varepsilon$,
+      והוכיחו שבכל מקום אחר בקרן הפער קטן יותר.
+    commonWrong:
+      - value: 0.2
+        feedback: >-
+          זה ה-$\delta$ של תנאי ליפשיץ עם $M=1$, $\delta=\frac{\varepsilon}{M}$. הוא מתאים, אבל אינו הגדול ביותר:
+          תנאי ליפשיץ נותן $\delta$ שעובד, לא בהכרח את הגדול ביותר. למשל $x=1$, $y=1.24$ קרובים מ-$0.25$, והפער
+          $1-\frac1{1.24}\approx0.1935$ קטן מ-$0.2$.
+      - value: 0.166667
+        feedback: >-
+          זה $\frac{\varepsilon}{1+\varepsilon}$, שמתקבל מהזוג $1-\delta$ ו-$1$, כלומר מנקודה **משמאל** ל-$1$. אבל
+          $1-\delta$ אינה בתחום $[1,\infty)$. בודקים רק זוגות בתחום, והזוג הגרוע ביותר הוא $1$ ו-$1+\delta$.
+
+  - id: Q-6.2-ln-uc
+    type: mc
+    objectives: [OBJ-6.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      באילו מהתחומים $(0,1]$ ו-$[1,\infty)$ הפונקציה $\ln x$ רציפה במידה שווה?
+    choices:
+      - text: 'רק ב-$[1,\infty)$'
+        correct: true
+        feedback: >-
+          נכון. ב-$[1,\infty)$: יהיו $1\le x\le y$. לפי חוקי הלוגריתם (משפט 4.6.5) ולפי $\ln u\le u-1$ (משפט 4.6.8
+          (ג)) עם $u=\frac yx$,
+
+          $$0\le\ln y-\ln x=\ln\frac yx\le\frac yx-1=\frac{y-x}x\le y-x .$$
+
+          זה תנאי ליפשיץ עם $M=1$, ו-$\delta=\varepsilon$ מתאים. ב-$(0,1]$: הנקודות $e^{-n}$ נמצאות בקטע ו-$\ln e^{-n}=-n$, ולכן $\ln x$ אינה חסומה שם, ולפי מסקנה
+          6.2.9ב אינה רציפה שם במידה שווה.
+      - text: 'רק ב-$(0,1]$'
+        feedback: >-
+          $(0,1]$ אמנם חסום, אבל רציפות בקטע חסום אינה מספיקה: $\ln e^{-n}=-n$, כלומר $\ln x$ אינה חסומה שם, ולפי
+          מסקנה 6.2.9ב פונקציה רציפה במידה שווה בקטע חסום הייתה חסומה. ודווקא ב-$[1,\infty)$, הלא חסום, יש תנאי
+          ליפשיץ עם $M=1$.
+        misconception: MC-continuous-implies-uc
+      - text: 'בשניהם'
+        feedback: >-
+          ב-$[1,\infty)$ כן, אבל ב-$(0,1]$ לא: שם $\ln x$ אינה חסומה ($\ln e^{-n}=-n$), ולפי מסקנה 6.2.9ב היא אינה
+          רציפה במידה שווה. רציפות בכל נקודה של קטע חסום אינה מספיקה.
+        misconception: MC-continuous-implies-uc
+      - text: 'באף אחד: $[1,\infty)$ אינו חסום ו-$(0,1]$ אינו סגור, ולכן משפט קנטור לא חל'
+        feedback: >-
+          כשקנטור לא חל הוא לא אומר כלום: זה תנאי מספיק. ב-$[1,\infty)$ יש תנאי ליפשיץ, $|\ln x-\ln y|\le|x-y|$, ולכן
+          $\ln x$ רציפה שם במידה שווה.
+        misconception: MC-cantor-converse
+
   - id: Q-6.2-which-uc
     type: multi
     objectives: [OBJ-6.2-2]
@@ -174,7 +281,8 @@ questions:
       - text: '$\sin x$ על $\mathbb{R}$'
         correct: true
         feedback: >-
-          נכון. לפי לגרנז', $|\sin x-\sin y| \le |x-y|$, ו-$\delta=\varepsilon$ מתאים, אף שהתחום אינו חסום.
+          נכון. לפי טענה 3.2.9, $|\sin x-\sin y| \le |x-y|$: זה תנאי ליפשיץ עם הקבוע $1$, ו-$\delta=\varepsilon$
+          מתאים, אף שהתחום אינו חסום.
       - text: '$x^2$ על $\mathbb{R}$'
         feedback: >-
           לא. $x_n = n+\frac1n$, $y_n = n$ קרובים כרצוננו, ו-$x_n^2-y_n^2 > 2$. הפונקציה תלולה יותר ויותר.
@@ -222,33 +330,36 @@ questions:
           לא: $x^2$. התכונה שעושה את העבודה כאן היא ליפשיץ, לא רציפות.
         misconception: MC-continuous-implies-uc
 
-  - id: Q-6.2-sin-inv
+  - id: Q-6.2-sin-exp-pair
     type: mc
     objectives: [OBJ-6.2-2]
     level: exam
     prompt: >-
-      רוצים להראות ש-$f(x) = \sin\frac1x$ אינה רציפה במידה שווה ב-$(0,1)$. איזה זוג סדרות מתאים, ועם איזה
-      $\varepsilon$?
+      רוצים להוכיח ש-$f(x)=\sin\left(e^x\right)$ אינה רציפה במידה שווה ב-$\mathbb{R}$, בעזרת משפט 6.2.4 (ב). איזה
+      זוג סדרות, ועם איזה $\varepsilon_0$, מוכיח זאת?
     choices:
-      - text: '$x_n = \frac{1}{2\pi n+\frac{\pi}{2}}$, $y_n = \frac{1}{2\pi n}$, עם $\varepsilon = 1$'
+      - text: '$x_n=\ln\left(2\pi n+\frac\pi2\right)$, $y_n=\ln(2\pi n)$, עם $\varepsilon_0=1$'
         correct: true
         feedback: >-
-          נכון. שתי הסדרות ב-$(0,1)$ ושואפות ל-$0$, ולכן $x_n - y_n \to 0$. ו-$f(x_n) = \sin\left(2\pi n+\frac\pi2\right) = 1$,
-          $f(y_n) = \sin(2\pi n) = 0$, כלומר $|f(x_n)-f(y_n)| = 1$ לכל $n$.
-      - text: '$x_n = \frac{1}{\pi n}$, $y_n = \frac{1}{\pi(n+1)}$, עם $\varepsilon = 1$'
+          נכון. $e^{x_n}=2\pi n+\frac\pi2$ ו-$e^{y_n}=2\pi n$, ולכן $f(x_n)=1$ ו-$f(y_n)=0$: פער $1$ לכל $n$. והמרחק:
+          לפי חוקי הלוגריתם, $x_n-y_n=\ln\left(1+\frac1{4n}\right)$, ולפי $\ln u\le u-1$ (משפט 4.6.8 (ג)) הוא בין
+          $0$ ל-$\frac1{4n}$, ולכן שואף ל-$0$ (טענה 2.2.13). ככל ש-$x$ גדל, $e^x$ עובר מחזור שלם של הסינוס בקטע
+          קצר יותר ויותר.
+      - text: '$x_n=\ln(\pi n)$, $y_n=\ln\big(\pi(n+1)\big)$, עם $\varepsilon_0=1$'
         feedback: >-
-          $f(x_n) = \sin(\pi n) = 0$ ו-$f(y_n) = 0$: ההפרש בערכים אפס. הזוג קרוב, אבל הערכים לא רחוקים.
+          המרחק $\ln\left(1+\frac1n\right)$ אכן שואף ל-$0$, אבל $f(x_n)=\sin(\pi n)=0$ וגם $f(y_n)=0$: הערכים לא
+          רחוקים. הזוג מקיים רק חצי מהתנאי.
         misconception: MC-uc-pairs-not-close
-      - text: '$x_n = \frac{1}{2\pi n+\frac{\pi}{2}}$, $y_n = \frac12$, עם $\varepsilon = \frac12$'
+      - text: '$x_n=2\pi n+\frac\pi2$, $y_n=2\pi n$, עם $\varepsilon_0=1$'
         feedback: >-
-          המרחק $|x_n - y_n|\to\frac12$, לא לאפס, ולכן הזוג לא אומר דבר על רציפות במידה שווה. (וגם הפרש הערכים
-          קטן: $1-\sin 2 \approx 0.09$.) הנקודות צריכות להתקרב זו לזו.
+          זה הזוג שמתאים לסינוס של $x$, אבל כאן הסינוס מופעל על $e^x$, ולכן $f(x_n)$ אינו $1$. וחשוב יותר: המרחק בין
+          הנקודות קבוע, $\frac\pi2$, ולא שואף ל-$0$, ולכן הזוג לא אומר דבר על רציפות במידה שווה.
         misconception: MC-uc-pairs-not-close
-      - text: 'אין צורך בסדרות: $f$ אינה מוגדרת ב-$0$, ולכן אינה רציפה במידה שווה'
+      - text: '$x_n=\ln\left(2\pi n+\frac\pi2\right)$, $y_n=\ln(2\pi n)$, עם $\varepsilon_0=2$'
         feedback: >-
-          $x\sin\frac1x$ גם אינה מוגדרת ב-$0$, ובכל זאת רציפה במידה שווה ב-$(0,1)$, כי היא מתארכת ברציפות
-          לקטע $[0,1]$. צריך הוכחה.
-        misconception: MC-cantor-converse
+          הזוג נכון, אבל פער הערכים הוא $|1-0|=1$, ולא לפחות $2$. משפט 6.2.4 (ב) דורש
+          $|f(x_n)-f(y_n)|\ge\varepsilon_0$ לכל $n$, ולכן צריך $\varepsilon_0\le1$.
+        misconception: MC-uc-pairs-not-close
 
   - id: Q-6.2-reciprocal
     type: twotier
@@ -256,13 +367,14 @@ questions:
     qualitative: true
     level: mid
     prompt: >-
-      סטודנט כתב: "$\frac1x$ אינה רציפה במידה שווה ב-$(0,1]$, כי הקטע אינו סגור ולכן משפט קנטור לא חל". האם
-      המסקנה נכונה, והאם הנימוק נכון?
+      בעבודת בית נכתב: "$\frac1x$ אינה רציפה במידה שווה ב-$(0,1]$, כי הקטע אינו סגור ולכן משפט קנטור לא חל".
+      האם המסקנה נכונה, והאם הנימוק נכון?
     choices:
       - text: המסקנה נכונה, הנימוק שגוי
         correct: true
         feedback: >-
-          נכון. $\frac1x$ באמת אינה רציפה במידה שווה שם, אבל "המשפט לא חל" אינו הוכחה של דבר.
+          נכון. $\frac1x$ באמת אינה רציפה במידה שווה שם, אבל "המשפט לא חל" אינו הוכחה של דבר: משפט קנטור הוא
+          תנאי מספיק, ו-$x\sin\frac1x$ רציפה במידה שווה ב-$(0,1]$ אף שגם שם הוא לא חל.
       - text: המסקנה והנימוק נכונים
         feedback: >-
           משפט קנטור הוא תנאי מספיק. $x\sin\frac1x$ רציפה במידה שווה ב-$(0,1]$, אף שגם שם הקטע אינו סגור.
@@ -291,16 +403,18 @@ questions:
     qualitative: true
     level: basic
     prompt: >-
-      $x^2$ רציפה ב-$[0,\infty)$ ואינה רציפה בו במידה שווה. איזו הנחה של משפט קנטור אינה מתקיימת?
+      $x^2$ רציפה ב-$[0,\infty)$ ואינה רציפה בו במידה שווה. משפט קנטור דורש קטע $[a,b]$: חסום, ומכיל את שתי
+      נקודות הקצה שלו. מה מהדרישות האלה חסר ב-$[0,\infty)$?
     choices:
-      - text: הקטע אינו חסום
+      - text: התחום אינו חסום
         correct: true
         feedback: >-
-          נכון. $[0,\infty)$ סגור (מכיל את נקודות הקצה שלו), אבל אינו חסום, וקנטור דורש קטע $[a,b]$ סגור וחסום.
-      - text: הקטע אינו סגור
+          נכון. ל-$[0,\infty)$ יש נקודת קצה אחת, $0$, והיא בתחום. מה שחסר הוא חסימות: אין $b$ ממשי כך ש-$[0,\infty)=[0,b]$.
+      - text: התחום אינו מכיל את נקודת הקצה שלו
         feedback: >-
-          $[0,\infty)$ מכיל את $0$, וכל סדרה בו שמתכנסת, מתכנסת לנקודה בו. החסר הוא חסימות: בלי חסימות אין
-          בולצאנו-ויירשטראס, והסדרות בהוכחה יכולות לברוח לאינסוף.
+          $[0,\infty)$ מכיל את נקודת הקצה $0$, וכל סדרה בו שמתכנסת, מתכנסת לנקודה בו (מסקנה 2.5.2 (א)). ($\infty$
+          אינו מספר ולכן אינו נקודת קצה.) החסר הוא חסימות: בלי חסימות אין בולצאנו-ויירשטראס, והסדרות בהוכחה יכולות
+          לברוח לאינסוף.
         misconception: MC-cantor-closed-enough
       - text: הנגזרת אינה חסומה
         feedback: >-
@@ -343,7 +457,7 @@ questions:
   - id: Q-6.2-cantor-proof
     type: rank
     objectives: [OBJ-6.2-3]
-    level: exam
+    level: mid
     prompt: >-
       הוכחת משפט קנטור: אם $f$ רציפה ב-$[a,b]$ אז היא רציפה בו במידה שווה.
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'

@@ -1,0 +1,7 @@
+---
+/** Lesson-6.3 figure: <Spread figure={CauchyCurve} figureProps={{…}}>. */
+import CauchyCurve, { type CauchyCurveProps } from './CauchyCurve';
+type Props = CauchyCurveProps;
+---
+
+<CauchyCurve client:visible {...Astro.props} />

@@ -1,17 +1,42 @@
 # Terms first defined in lesson 6.1.
+- id: extended-supremum
+  term: סופרמום במובן הרחב
+  en: supremum in the extended sense
+  symbol: '\sup A=\infty'
+  definition: >-
+    לקבוצה לא ריקה $A\subseteq\mathbb{R}$ שאינה חסומה מלעיל כותבים $\sup A=\infty$, ולקבוצה לא ריקה שאינה חסומה
+    מלרע $\inf A=-\infty$. זה כתיב, לא מספר: $\sup A=\infty$ פירושו בדיוק ש-$A$ אינה חסומה מלעיל. לקבוצה לא
+    ריקה וחסומה מלעיל $\sup A$ הוא הסופרמום הרגיל, מספר ממשי.
+  lesson: '6.1'
+- id: extended-limit
+  term: גבול במובן הרחב
+  en: limit in the extended sense
+  definition: >-
+    לסדרה יש גבול במובן הרחב אם היא מתכנסת לגבול ממשי, או שואפת ל-$\infty$, או שואפת ל-$-\infty$. הגבול הוא אז
+    איבר של $\mathbb{R}\cup\{\infty,-\infty\}$. לכל סדרה מונוטונית יש גבול במובן הרחב.
+  lesson: '6.1'
+- id: extended-partial-limit
+  term: גבול חלקי במובן הרחב
+  en: partial limit in the extended sense
+  definition: >-
+    $\infty$ הוא גבול חלקי במובן הרחב של $(a_n)$ אם יש תת-סדרה ששואפת ל-$\infty$, וכך גם $-\infty$; מספר ממשי
+    הוא גבול חלקי במובן הרחב אם הוא גבול חלקי (שיעור 2.9). לכל סדרה, חסומה או לא, יש גבול חלקי במובן הרחב.
+  lesson: '6.1'
 - id: lim-sup
   term: גבול עליון
   en: limit superior
   symbol: '\limsup_{n\to\infty} a_n'
   definition: >-
-    $\limsup a_n = \lim_{n\to\infty} \sup_{k\ge n} a_k$: הגבול של הסופרמומים של הזנבות. לסדרה חסומה זה
-    הגבול החלקי הגדול ביותר; לסדרה שאינה חסומה מלעיל מגדירים $\limsup a_n = \infty$.
+    $\limsup a_n = \lim_{n\to\infty} \sup_{k\ge n} a_k$: הגבול, במובן הרחב, של הסופרמומים של הזנבות. הוא קיים
+    לכל סדרה, ושווה לגבול החלקי הגדול ביותר במובן הרחב; לסדרה חסומה הוא מספר ממשי, ולסדרה שאינה חסומה
+    מלעיל $\limsup a_n = \infty$.
   lesson: '6.1'
 - id: lim-inf
   term: גבול תחתון
   en: limit inferior
   symbol: '\liminf_{n\to\infty} a_n'
   definition: >-
-    $\liminf a_n = \lim_{n\to\infty} \inf_{k\ge n} a_k$: הגבול של האינפימומים של הזנבות. לסדרה חסומה זה
-    הגבול החלקי הקטן ביותר; לסדרה שאינה חסומה מלרע מגדירים $\liminf a_n = -\infty$.
+    $\liminf a_n = \lim_{n\to\infty} \inf_{k\ge n} a_k$: הגבול, במובן הרחב, של האינפימומים של הזנבות. הוא קיים
+    לכל סדרה, ושווה לגבול החלקי הקטן ביותר במובן הרחב; לסדרה חסומה הוא מספר ממשי, ולסדרה שאינה חסומה
+    מלרע $\liminf a_n = -\infty$.
   lesson: '6.1'

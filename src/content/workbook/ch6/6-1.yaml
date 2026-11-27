@@ -1,0 +1,519 @@
+# Workbook of lesson 6.1 — lim sup and lim inf.
+# Objectives (src/course.ts):
+#   OBJ-6.1-1  define lim sup / lim inf of a sequence and compute them for given sequences
+#   OBJ-6.1-2  prove: a sequence converges iff lim sup = lim inf and both are finite
+#   OBJ-6.1-3  characterise lim sup as the largest partial limit
+# Every number below was recomputed by a command (npx tsx with src/math/limsup.ts and plain arithmetic).
+lesson: '6.1'
+practice:
+  - id: W-6.1-01
+    level: basic
+    objectives: [OBJ-6.1-1]
+    prompt: >-
+      נגדיר $a_n=(-1)^n+\frac1n$. חשבו את $s_n=\sup_{k\ge n}a_k$ ואת $i_n=\inf_{k\ge n}a_k$ לכל $n$, ומהם את
+      $\limsup a_n$ ואת $\liminf a_n$. השוו ל-$\sup_n a_n$ ול-$\inf_n a_n$.
+    answer: >-
+      $s_n=1+\frac1m$ ($m$ הזוגי הראשון שגדול או שווה ל-$n$), $i_n=-1$; $\limsup a_n=1$, $\liminf a_n=-1$;
+      $\sup a_n=\frac32$, $\inf a_n=-1$ (אינו איבר).
+    solution:
+      - kind: computation
+        text: >-
+          במקום זוגי $a_n=1+\frac1n$, חיובי ויורד: $a_2=\frac32$, $a_4=\frac54$. במקום אי-זוגי $a_n=-1+\frac1n$, קטן
+          או שווה ל-$0$ ויורד: $a_1=0$, $a_3=-\frac23$, $a_5=-\frac45$.
+      - kind: step
+        text: >-
+          $s_n$: יהי $m$ הזוגי הקטן ביותר עם $m\ge n$. $a_m\in T_n$. כל זוגי $k\ge n$ מקיים $k\ge m$, ולכן
+          $a_k=1+\frac1k\le1+\frac1m$; כל אי-זוגי נותן $a_k\le0<a_m$. לכן $a_m$ הוא המקסימום של הזנב, ו-$s_n=1+\frac1m$.
+      - kind: step
+        text: >-
+          $i_n$: כל איבר גדול מ-$(-1)$ (זוגי חיובי, אי-זוגי $-1+\frac1k>-1$), ולכן $-1$ חסם מלרע של $T_n$. יהי
+          $\varepsilon>0$; לפי תכונת ארכימדס יש $k$ אי-זוגי עם $k\ge n$ ו-$k>\frac1\varepsilon$, ואז
+          $a_k=-1+\frac1k<-1+\varepsilon$. לפי משפט 1.4.8 (ב), $i_n=-1$.
+      - kind: step
+        text: >-
+          $m\ge n$, ולכן $1<s_n\le1+\frac1n$, ולפי כלל הסנדוויץ' (משפט 2.5.3) $s_n\to1$. $i_n=-1$ קבועה. לפי הגדרה
+          6.1.3, $\limsup a_n=1$ ו-$\liminf a_n=-1$.
+      - kind: check
+        text: >-
+          $\sup_n a_n=s_1=a_2=\frac32$ ו-$\inf_n a_n=i_1=-1$, שאף איבר אינו שווה לו. השרשרת של טענה 6.1.4 (ב):
+          $-1\le-1\le1\le\frac32$. גם בפיצול לזוגיים ואי-זוגיים (למה 6.1.7ב): $a_{2k}\to1$ ו-$a_{2k-1}\to-1$.
+      - kind: result
+        text: >-
+          $\limsup a_n=1$, $\liminf a_n=-1$; הסופרמום $\frac32$ שונה מהגבול העליון, והאינפימום $-1$ שווה לגבול
+          התחתון ואינו איבר.
+
+  - id: W-6.1-02
+    level: basic
+    objectives: [OBJ-6.1-1]
+    prompt: >-
+      חשבו את הגבול העליון והתחתון, במובן הרחב, של כל סדרה, ונמקו לפי הגדרה 6.1.3.
+
+      (א) $a_n=(-1)^n n$.
+
+      (ב) $b_n=n\big(1+(-1)^n\big)$.
+
+      (ג) $c_n=-n+(-1)^n$.
+    answer: >-
+      (א) $\infty$ ומינוס אינסוף. (ב) $\limsup b_n=\infty$, $\liminf b_n=0$. (ג) שניהם מינוס אינסוף.
+    solution:
+      - kind: definition
+        text: >-
+          לפי הגדרה 6.1.3: סדרה שאינה חסומה מלעיל יש לה $\limsup=\infty$, ושאינה חסומה מלרע $\liminf=-\infty$; אחרת
+          מחשבים את $s_n$ ו-$i_n$.
+      - kind: step
+        text: >-
+          (א) $a_{2k}=2k$ ו-$a_{2k-1}=-(2k-1)$. לכל $M$, לפי תכונת ארכימדס יש $k>|M|$, ואז $a_{2k}=2k>M$ ו-$a_{2k+1}=-(2k+1)<M$.
+          הסדרה אינה חסומה מלעיל ואינה חסומה מלרע (טענה 2.1.6), ולכן $\limsup a_n=\infty$ ו-$\liminf a_n=-\infty$.
+      - kind: step
+        text: >-
+          (ב) $b_{2k}=4k$ ו-$b_{2k-1}=0$. $(b_n)$ אינה חסומה מלעיל, ולכן $\limsup b_n=\infty$. כל $b_n\ge0$, וכל זנב מכיל
+          מקום אי-זוגי שבו $b_n=0$; לכן $0$ הוא המינימום של כל זנב, $i_n=0$ לכל $n$, ו-$\liminf b_n=0$.
+      - kind: step
+        text: >-
+          (ג) $c_n\le-n+1$, ולכן $c_n<M$ לכל $n>1-M$ (ארכימדס): $c_n$ שואפת למינוס אינסוף. לפי משפט 6.1.6 (ג)
+          $\limsup c_n=-\infty$, ולפי טענה 6.1.4 (א) גם $\liminf c_n=-\infty$.
+      - kind: check
+        text: >-
+          לפי למה 6.1.7ב: ב-(ב) הגבולות החלקיים במובן הרחב הם $\infty$ (מ-$b_{2k}$) ו-$0$ (מ-$b_{2k-1}$), המקסימום
+          $\infty$ והמינימום $0$. ב-(ג) הסדרה חסומה מלעיל (על ידי $0$), ובכל זאת הגבול העליון שלה מינוס אינסוף.
+      - kind: result
+        text: >-
+          (א) $\limsup a_n=\infty$, $\liminf a_n=-\infty$. (ב) $\limsup b_n=\infty$, $\liminf b_n=0$. (ג)
+          $\limsup c_n=\liminf c_n=-\infty$.
+
+  - id: W-6.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.1-1, OBJ-6.1-2]
+    prompt: >-
+      ידוע ש-$\limsup a_n=5$. הוכיחו או הפריכו:
+
+      (א) יש אינסוף מקומות $n$ עם $a_n>4.9$.
+
+      (ב) יש לפחות מקום אחד $n$ עם $a_n\ge5$.
+
+      (ג) יש רק מספר סופי של מקומות $n$ עם $a_n>5$.
+
+      (ד) אם בנוסף $\liminf a_n=5$, אז $a_n\to5$.
+    answer: '(א) נכון; (ב) לא נכון; (ג) לא נכון; (ד) נכון.'
+    solution:
+      - kind: theorem
+        text: >-
+          משפט 6.1.6 (א): $L=\limsup a_n\in\mathbb{R}$ אם ורק אם לכל $\varepsilon>0$ רק מספר סופי של מקומות עם
+          $a_n>L+\varepsilon$ ואינסוף מקומות עם $a_n>L-\varepsilon$.
+      - kind: step
+        text: '(א) נכון: משפט 6.1.6 (א), תנאי (2), עם $L=5$ ו-$\varepsilon=0.1$.'
+      - kind: step
+        text: >-
+          (ב) הפרכה: $a_n=5-\frac1n$. הסדרה עולה ממש ושואפת ל-$5$, ולפי מסקנה 2.7.2 (א) $a_n<5$ לכל $n$. לכל $n$,
+          $s_n$ הוא הגבול של הזנב העולה, כלומר $5$ (מסקנה 2.7.2 (ג)), ולכן $\limsup a_n=5$, ואף איבר אינו $\ge5$.
+      - kind: step
+        text: >-
+          (ג) הפרכה: $a_n=5+\frac1n$. $s_n=5+\frac1n\to5$, ולכן $\limsup a_n=5$, אבל $a_n>5$ לכל $n$. מובטח רק
+          מספר סופי של מקומות מעל $5+\varepsilon$, לכל $\varepsilon>0$.
+      - kind: step
+        text: '(ד) נכון: משפט 6.1.8 (א) עם $L=5$, שני הגבולות שווים וסופיים.'
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון ($5-\frac1n$); (ג) לא נכון ($5+\frac1n$); (ד) נכון.'
+
+  - id: W-6.1-04
+    level: mid
+    objectives: [OBJ-6.1-1]
+    prompt: >-
+      נסמן $e_n=\left(1+\frac1n\right)^n$ ו-$a_n=(-1)^n e_n$. חשבו את $s_n$ ואת $i_n$ לכל $n$, את $\limsup a_n$ ואת
+      $\liminf a_n$, והראו שאף איבר אינו שווה לסופרמום של הסדרה.
+    answer: '$s_n=e$ ו-$i_n=-e$ לכל $n$; $\limsup a_n=e$, $\liminf a_n=-e$; $\sup a_n=e$ ואינו איבר.'
+    solution:
+      - kind: given
+        text: >-
+          לפי משפט 2.7.4 $(e_n)$ עולה ממש, ולפי הגדרה 2.7.5 $e_n\to e$; לפי מסקנה 2.7.2 (א) $e_n<e$ לכל $n$.
+      - kind: idea
+        text: >-
+          האיברים הזוגיים חיוביים ועולים, ולכן הסופרמום של כל זנב הוא הגבול שלהם, $e$, ולא איבר; האי-זוגיים הם
+          המראה שלהם.
+      - kind: step
+        text: >-
+          $s_n$: יהי $n$. האיברים הזוגיים בזנב, $e_k$ עם $k\ge n$ זוגי, הם תת-סדרה של $(e_k)$, ולכן עולים ממש ושואפים
+          ל-$e$ (משפט 2.9.3); לפי מסקנה 2.7.2 (ג) הסופרמום שלהם $e$. האיברים האי-זוגיים שליליים. לכן $s_n=e$.
+      - kind: step
+        text: >-
+          $i_n$: הזנב של $(-a_n)$ מ-$n$ הוא אותו דבר עם הסימנים מוחלפים: הסופרמום שלו הוא הסופרמום של $e_k$ עם $k$
+          אי-זוגי, כלומר $e$. לפי טענה 1.4.10, $i_n=-e$.
+      - kind: step
+        text: >-
+          $(s_n)$ ו-$(i_n)$ קבועות, ולכן $\limsup a_n=e$ ו-$\liminf a_n=-e$. $\sup_n a_n=s_1=e$, וכל איבר מקיים
+          $|a_n|=e_n<e$, ולכן אף איבר אינו שווה ל-$e$.
+      - kind: check
+        text: >-
+          $a_1=-2$, $a_2=2.25$, $a_3=-\frac{64}{27}\approx-2.370$, $a_4=\left(\frac54\right)^4\approx2.441$, ו-$e\approx2.718$.
+          כאן הסופרמום של הסדרה שווה לגבול העליון, אבל זה מקרה: ב-$(-1)^n\left(1+\frac1n\right)$ הם שונים.
+      - kind: result
+        text: '$\limsup a_n=e$, $\liminf a_n=-e$, ו-$\sup a_n=e$ אינו מתקבל.'
+
+  - id: W-6.1-05
+    level: mid
+    objectives: [OBJ-6.1-3]
+    prompt: >-
+      תהי $(a_{n_k})$ תת-סדרה של $(a_n)$.
+
+      (א) הוכיחו: $\liminf a_n\le\liminf a_{n_k}\le\limsup a_{n_k}\le\limsup a_n$ (במובן הרחב).
+
+      (ב) הפריכו: לכל תת-סדרה, $\limsup a_{n_k}=\limsup a_n$.
+    answer: '(א) כל גבול חלקי של תת-סדרה הוא גבול חלקי של הסדרה, ומשפט 6.1.7. (ב) $(-1)^n$ ו-$a_{2k-1}$.'
+    solution:
+      - kind: idea
+        text: >-
+          הגבול העליון של התת-סדרה הוא גבול חלקי שלה, ולכן גבול חלקי של הסדרה, ולכן קטן או שווה לגבול החלקי הגדול
+          ביותר של הסדרה.
+      - kind: step
+        text: >-
+          (א) **1.** אם $b$ גבול חלקי במובן הרחב של $(a_{n_k})$, יש $k_1<k_2<\cdots$ עם $a_{n_{k_j}}\to b$; לפי למה
+          2.9.2 (ב), $(a_{n_{k_j}})$ תת-סדרה של $(a_n)$, ולכן $b$ גבול חלקי במובן הרחב של $(a_n)$.
+      - kind: step
+        text: >-
+          **2.** לפי משפט 6.1.7 (א), $\limsup a_{n_k}$ גבול חלקי של $(a_{n_k})$; לפי שלב 1 הוא גבול חלקי של $(a_n)$; ולפי
+          משפט 6.1.7 (ב) הוא קטן או שווה ל-$\limsup a_n$.
+      - kind: step
+        text: >-
+          **3.** באותו אופן $\liminf a_{n_k}$ גבול חלקי של $(a_n)$, ולפי החלק של משפט 6.1.7 על הגבול התחתון הוא גדול
+          או שווה ל-$\liminf a_n$. האי-שוויון האמצעי הוא טענה 6.1.4 (א) לתת-סדרה.
+      - kind: step
+        text: >-
+          (ב) $a_n=(-1)^n$: $\limsup a_n=1$, והתת-סדרה $a_{2k-1}=-1$ קבועה, עם גבול עליון $-1\ne1$.
+      - kind: check
+        text: >-
+          עם התת-סדרה $n_k=k$ (הסדרה עצמה) יש שוויון בכל מקום. ב-$(-1)^n$ עם $a_{2k}$: $-1\le1\le1\le1$, ועם
+          $a_{2k-1}$: $-1\le-1\le-1\le1$.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון: תת-סדרה יכולה לפספס את הגבול החלקי הגדול ביותר.'
+
+  - id: W-6.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-3]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) אם $(a_n)$ חסומה וכל גבול חלקי שלה (ממשי) קטן או שווה ל-$3$, אז $\limsup a_n\le3$.
+
+      (ב) אם כל גבול חלקי **ממשי** של $(a_n)$ קטן או שווה ל-$3$, אז $\limsup a_n\le3$ (בלי הנחת חסימות).
+
+      (ג) אם $(a_n)$ חסומה, $\limsup a_n=3$ ו-$\liminf a_n=1$, אז $2$ גבול חלקי שלה.
+    answer: '(א) נכון; (ב) לא נכון; (ג) לא נכון.'
+    solution:
+      - kind: step
+        text: >-
+          (א) נכון. לפי טענה 6.1.4 (ב), $\limsup a_n\in\mathbb{R}$, ולפי משפט 6.1.7 (א) הוא גבול חלקי ממשי. לפי ההנחה
+          הוא קטן או שווה ל-$3$.
+      - kind: step
+        text: >-
+          (ב) הפרכה: $a_n=n^{(-1)^n}$. לפי למה 6.1.7ב (עם $a_{2k}=2k\to\infty$ ו-$a_{2k-1}=\frac1{2k-1}\to0$), הגבולות
+          החלקיים במובן הרחב הם $\infty$ ו-$0$, ולכן הגבול החלקי הממשי היחיד הוא $0\le3$. אבל $\limsup a_n=\infty$.
+      - kind: step
+        text: >-
+          (ג) הפרכה: $a_n=2+(-1)^n$, כלומר $1,3,1,3,\dots$ לפי למה 6.1.7ב הגבולות החלקיים הם בדיוק $1$ ו-$3$, ולכן
+          $\limsup a_n=3$ ו-$\liminf a_n=1$, ו-$2$ אינו גבול חלקי.
+      - kind: check
+        text: >-
+          ב-(ב) נכשל המעבר מ"גבול חלקי ממשי" ל"גבול חלקי במובן הרחב": $\infty$ הוא הגבול החלקי הגדול ביותר. ב-(ג), לפי
+          דוגמה 5 של השיעור, הטענה הייתה נכונה אילו גם $a_{n+1}-a_n\to0$; כאן $|a_{n+1}-a_n|=2$.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון ($n^{(-1)^n}$); (ג) לא נכון ($2+(-1)^n$).'
+
+  - id: W-6.1-07
+    level: mid
+    objectives: [OBJ-6.1-1]
+    prompt: >-
+      יהיו $(a_n)$ ו-$(b_n)$ סדרות חסומות.
+
+      (א) הוכיחו: $\limsup(a_n+b_n)\ge\limsup a_n+\liminf b_n$.
+
+      (ב) מצאו דוגמה שבה האי-שוויון של (א) חזק, וחשבו בה את שני האגפים.
+    answer: '(א) טענה 6.1.9 (א) על $(a_n+b_n)+(-b_n)$. (ב) $a_n=b_n=(-1)^n$: $2>0$.'
+    solution:
+      - kind: idea
+        text: >-
+          כמו בהוכחה של טענה 6.1.9 (ב): כותבים $a_n=(a_n+b_n)+(-b_n)$, מפעילים את אי-השוויון של הסכום, ומחליפים
+          $\limsup(-b_n)$ ב-$-\liminf b_n$.
+      - kind: step
+        text: >-
+          (א) $(a_n+b_n)$ ו-$(-b_n)$ חסומות (טענה 2.1.5 (ג)). לפי טענה 6.1.9 (א):
+
+          $$\limsup a_n=\limsup\big((a_n+b_n)+(-b_n)\big)\le\limsup(a_n+b_n)+\limsup(-b_n).$$
+      - kind: step
+        text: >-
+          לפי טענה 6.1.4 (ג), $\limsup(-b_n)=-\liminf b_n$. לכן $\limsup a_n\le\limsup(a_n+b_n)-\liminf b_n$, ומעבירים
+          אגף.
+      - kind: computation
+        text: >-
+          (ב) $a_n=b_n=(-1)^n$: $a_n+b_n=2(-1)^n$, ו-$\limsup(a_n+b_n)=2$ (טענה 6.1.9 (ג) עם $c=2$). האגף הימני:
+          $\limsup a_n+\liminf b_n=1+(-1)=0$. ואכן $2>0$.
+      - kind: check
+        text: >-
+          כש-$(b_n)$ מתכנסת ל-$b$, $\liminf b_n=\limsup b_n=b$, ו-(א) יחד עם טענה 6.1.9 (א) נותנים שוויון: זו
+          טענה 6.1.9 (ב).
+      - kind: result
+        text: '$\limsup a_n+\liminf b_n\le\limsup(a_n+b_n)$; עם $a_n=b_n=(-1)^n$ האגפים $0$ ו-$2$.'
+
+  - id: W-6.1-08
+    level: exam
+    objectives: [OBJ-6.1-2]
+    prompt: >-
+      תהי $(a_n)$ סדרה חסומה, ו-$\sigma_n=\frac{a_1+a_2+\dots+a_n}{n}$ ממוצעי צ'זארו שלה.
+
+      (א) הוכיחו: $\limsup\sigma_n\le\limsup a_n$.
+
+      (ב) הסיקו: $\liminf a_n\le\liminf\sigma_n$, ואם $a_n\to L$ אז $\sigma_n\to L$.
+
+      (ג) הפריכו: אם $(\sigma_n)$ מתכנסת, אז $(a_n)$ מתכנסת.
+    answer: >-
+      (א) מעבר לגבול עליון בחסם $\sigma_n\le\frac{S_N}{n}+\left(1-\frac Nn\right)(L+\varepsilon)$. (ב) (א) על
+      $(-a_n)$, ומשפט 6.1.8. (ג) $a_n=(-1)^n$.
+    solution:
+      - kind: given
+        text: >-
+          $|a_n|\le M$ לכל $n$, ולכן גם $|\sigma_n|\le M$. נסמן $L=\limsup a_n\in\mathbb{R}$ (טענה 6.1.4 (ב)) ו-$S_N=a_1+\dots+a_N$.
+      - kind: idea
+        text: >-
+          אחרי מקום $N$ כל האיברים לכל היותר $L+\varepsilon$; הממוצע הוא "התחלה קבועה חלקי $n$", שנעלמת, ועוד ממוצע
+          של איברים שכולם לכל היותר $L+\varepsilon$.
+      - kind: step
+        text: >-
+          (א) **1.** יהי $\varepsilon>0$. לפי משפט 6.1.6 (א) (תנאי (1)) ולמה 2.2.6 יש $N$ כך ש-$a_k\le L+\varepsilon$ לכל $k>N$.
+      - kind: step
+        text: >-
+          **2.** לכל $n>N$: $n\sigma_n=S_N+\sum_{k=N+1}^{n}a_k\le S_N+(n-N)(L+\varepsilon)$, ולכן
+          $\sigma_n\le c_n=\frac{S_N}{n}+\left(1-\frac Nn\right)(L+\varepsilon)$.
+      - kind: step
+        text: >-
+          **3.** לפי מסקנה 2.2.14 (א) ומשפט 2.4.1, $c_n\to0+(1-0)(L+\varepsilon)=L+\varepsilon$, ולפי משפט 6.1.8 (א)
+          $\limsup c_n=L+\varepsilon$.
+      - kind: step
+        text: >-
+          **4.** האי-שוויון $\sigma_n\le c_n$ ידוע רק עבור $n>N$, ולכן נתקן את ההתחלה: נגדיר $\sigma'_n=c_n$ עבור
+          $n\le N$ ו-$\sigma'_n=\sigma_n$ עבור $n>N$. אז $\sigma'_n\le c_n$ לכל $n$, ושתי הסדרות חסומות ($(c_n)$
+          מתכנסת). לפי דוגמה 3 (ב) של השיעור ($a_n\le b_n$ לכל $n$ גורר $\limsup a_n\le\limsup b_n$),
+          $\limsup\sigma'_n\le\limsup c_n=L+\varepsilon$. $(\sigma'_n)$ שונה מ-$(\sigma_n)$ רק ב-$N$ מקומות, ולפי
+          טענה 6.1.4 (ד) $\limsup\sigma_n=\limsup\sigma'_n\le L+\varepsilon$.
+      - kind: step
+        text: >-
+          **5.** זה נכון לכל $\varepsilon>0$. אילו $\limsup\sigma_n>L$, עם $\varepsilon=\frac{\limsup\sigma_n-L}{2}$ היינו
+          מקבלים $\limsup\sigma_n\le L+\varepsilon<\limsup\sigma_n$. לכן $\limsup\sigma_n\le L$.
+      - kind: step
+        text: >-
+          (ב) ממוצעי צ'זארו של $(-a_n)$ הם $-\sigma_n$. לפי (א) עבורה ולפי טענה 6.1.4 (ג):
+          $-\liminf\sigma_n=\limsup(-\sigma_n)\le\limsup(-a_n)=-\liminf a_n$, כלומר $\liminf a_n\le\liminf\sigma_n$.
+          אם $a_n\to L$, לפי משפט 6.1.8 (א) $\liminf a_n=\limsup a_n=L$, ויחד עם טענה 6.1.4 (א):
+          $L\le\liminf\sigma_n\le\limsup\sigma_n\le L$. לפי משפט 6.1.8 (א), $\sigma_n\to L$.
+      - kind: step
+        text: >-
+          (ג) $a_n=(-1)^n$: $S_n=0$ כש-$n$ זוגי ו-$S_n=-1$ כש-$n$ אי-זוגי, ולכן $|\sigma_n|\le\frac1n$ ו-$\sigma_n\to0$
+          (טענה 2.2.13). אבל $(-1)^n$ מתבדרת.
+      - kind: check
+        text: >-
+          ב-(ג): $\sigma_1=-1$, $\sigma_2=0$, $\sigma_3=-\frac13$, $\sigma_4=0$. השרשרת של (א)–(ב):
+          $-1\le0\le0\le1$, והממוצעים "מחליקים" את התנודה.
+      - kind: result
+        text: >-
+          $\liminf a_n\le\liminf\sigma_n\le\limsup\sigma_n\le\limsup a_n$; לכן $a_n\to L$ גורר $\sigma_n\to L$, וההפך
+          אינו נכון.
+
+  - id: W-6.1-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-6.1-3]
+    prompt: >-
+      תהי $(a_n)$ סדרה חסומה, ותהי $A\subseteq\mathbb{R}$ קבוצת הגבולות החלקיים (הממשיים) שלה.
+
+      (א) הוכיחו: אם $x_j\in A$ לכל $j$ ו-$x_j\to x$, אז $x\in A$.
+
+      (ב) הוכיחו, בלי משפט 6.1.7 ובעזרת (א), ש-$\sup A\in A$, כלומר שיש ל-$A$ מקסימום.
+    answer: '(א) משפט 2.9.5 ואי-שוויון המשולש. (ב) $A$ לא ריקה וחסומה; סדרה ב-$A$ ששואפת ל-$\sup A$, ו-(א).'
+    solution:
+      - kind: theorem
+        text: >-
+          משפט 2.9.5 (ג): $x$ גבול חלקי אם ורק אם לכל $\varepsilon>0$ ולכל $N$ יש $n>N$ עם $|a_n-x|<\varepsilon$.
+      - kind: idea
+        text: >-
+          ליד $x$ יש $x_j$, וליד $x_j$ יש אינסוף איברים; אי-שוויון המשולש מקרב אותם ל-$x$.
+      - kind: step
+        text: >-
+          (א) יהיו $\varepsilon>0$ ו-$N\in\mathbb{N}$. כיוון ש-$x_j\to x$, יש $j$ עם $|x_j-x|<\frac\varepsilon2$. $x_j\in A$,
+          ולפי משפט 2.9.5 (ג) יש $n>N$ עם $|a_n-x_j|<\frac\varepsilon2$. לפי אי-שוויון המשולש (משפט 0.9.7),
+          $|a_n-x|\le|a_n-x_j|+|x_j-x|<\varepsilon$. לפי משפט 2.9.5 (ג), $x\in A$.
+      - kind: step
+        text: >-
+          (ב) **1.** $A$ אינה ריקה לפי משפט בולצאנו-ויירשטראס (משפט 2.9.8). אם $|a_n|\le M$ לכל $n$, כל גבול חלקי $b$
+          מקיים $-M\le b\le M$ (מסקנה 2.5.2 על התת-סדרה), ולכן $A$ חסומה, ולפי אקסיומת השלמות יש לה סופרמום $s$.
+      - kind: step
+        text: >-
+          **2.** לכל $j\in\mathbb{N}$, לפי משפט 1.4.8 (א) יש $x_j\in A$ עם $s-\frac1j<x_j\le s$. לפי כלל הסנדוויץ'
+          $x_j\to s$, ולפי (א) $s\in A$.
+      - kind: check
+        text: >-
+          לפי משפט 6.1.7, ה-$\max A$ הזה הוא $\limsup a_n$. ב-$(-1)^n\left(1+\frac1n\right)$: $A=\{-1,1\}$ ו-$\max A=1$.
+          בסדרה של דוגמה 5 בשיעור 2.9, $A=[0,1]$, סגורה, עם מקסימום $1$. החסימות נחוצה ב-(ב): ל-$n^{(-1)^n}$,
+          $A=\{0\}$, אבל הגבול החלקי הגדול ביותר במובן הרחב הוא $\infty$.
+      - kind: result
+        text: '(א) $A$ סגורה תחת גבולות של סדרות; (ב) $\sup A\in A$: לקבוצת הגבולות החלקיים של סדרה חסומה יש מקסימום.'
+
+  - id: W-6.1-10
+    level: exam
+    objectives: [OBJ-6.1-2]
+    prompt: >-
+      תהי $(a_n)$ סדרה חסומה שמקיימת $a_{n+1}\le a_n+\frac1{2^n}$ לכל $n\in\mathbb{N}$. הוכיחו, בעזרת הגבול העליון
+      והתחתון, ש-$(a_n)$ מתכנסת.
+    answer: 'מראים ש-$\limsup a_n\le\liminf a_n+2\varepsilon$ לכל $\varepsilon>0$, ומשפט 6.1.8.'
+    solution:
+      - kind: idea
+        text: >-
+          הסדרה כמעט יורדת: אחרי מקום $m$ היא יכולה לעלות מעל $a_m$ רק בפחות מ-$\frac{2}{2^m}$. בוחרים $m$ מאוחר שבו
+          $a_m$ קרוב לגבול התחתון; כל הזנב שאחריו נשאר קרוב אליו מלמעלה, ולכן גם הגבול העליון.
+      - kind: step
+        text: >-
+          **1.** לכל $m<n$: $a_n\le a_m+\sum_{k=m}^{n-1}\frac1{2^k}$, באינדוקציה על $n$ (הצעד: ההנחה ועוד
+          $a_{n+1}\le a_n+\frac1{2^n}$). והסכום טלסקופי: $\frac1{2^k}=\frac2{2^k}-\frac2{2^{k+1}}$, ולכן
+          $\sum_{k=m}^{n-1}\frac1{2^k}=\frac2{2^m}-\frac2{2^n}<\frac2{2^m}$.
+      - kind: step
+        text: >-
+          **2.** נסמן $\ell=\liminf a_n$ ו-$L=\limsup a_n$, שניהם ממשיים (טענה 6.1.4 (ב)). יהי $\varepsilon>0$. לפי טענה
+          2.8.1 (א), $\frac2{2^m}=2\left(\frac12\right)^m\to0$, ולכן יש $M_0$ כך ש-$\frac2{2^m}<\varepsilon$ לכל $m>M_0$.
+      - kind: step
+        text: >-
+          **3.** לפי משפט 6.1.6 (ד) יש אינסוף מקומות $m$ עם $a_m<\ell+\varepsilon$; נבחר כזה עם $m>M_0$. לפי שלב 1, לכל
+          $n>m$: $a_n<\ell+\varepsilon+\frac2{2^m}<\ell+2\varepsilon$.
+      - kind: step
+        text: >-
+          **4.** לכן $\ell+2\varepsilon$ חסם מלעיל של $T_{m+1}$, ו-$s_{m+1}\le\ell+2\varepsilon$. $(s_n)$ יורדת ושואפת
+          ל-$L$, ולפי מסקנה 2.7.2 (ב) $L\le s_{m+1}\le\ell+2\varepsilon$.
+      - kind: step
+        text: >-
+          **5.** זה נכון לכל $\varepsilon>0$, ולכן $L\le\ell$ (אחרת $\varepsilon=\frac{L-\ell}{4}$ נותן סתירה). לפי
+          טענה 6.1.4 (א) $\ell\le L$, ולכן $L=\ell\in\mathbb{R}$, ולפי משפט 6.1.8 (א) $(a_n)$ מתכנסת.
+      - kind: check
+        text: >-
+          דרך שנייה: $b_n=a_n+\frac2{2^n}$ יורדת, כי $b_{n+1}\le a_n+\frac1{2^n}+\frac2{2^{n+1}}=b_n$, וחסומה, ולכן מתכנסת
+          (משפט 2.7.1), ו-$a_n=b_n-\frac2{2^n}$. החסימות נחוצה: $a_n=-n$ מקיימת את התנאי ואינה מתכנסת.
+      - kind: result
+        text: '$\limsup a_n=\liminf a_n\in\mathbb{R}$, ולכן $(a_n)$ מתכנסת.'
+
+challenge:
+  - id: W-6.1-c1
+    stars: 1
+    objectives: [OBJ-6.1-1, OBJ-6.1-2]
+    prompt: >-
+      תהי $(x_n)$ סדרה עם $x_n\ne0$ לכל $n$ (מבחן המנה, בגרסה חזקה יותר ממשפט 2.8.4).
+
+      (א) הוכיחו: אם $\limsup\frac{|x_{n+1}|}{|x_n|}<1$, אז $x_n\to0$.
+
+      (ב) הוכיחו: אם $\liminf\frac{|x_{n+1}|}{|x_n|}>1$, אז $(x_n)$ אינה חסומה.
+
+      (ג) הראו שהגרסה הזו חזקה יותר ממשפט 2.8.4: מצאו סדרה שבה המנה $\frac{|x_{n+1}|}{|x_n|}$ אינה מתכנסת, ובכל זאת
+      (א) מוכיח ש-$x_n\to0$.
+    answer: >-
+      (א) מאיזה $N$ המנה לכל היותר $q<1$, ולכן $|x_n|\le Cq^n$. (ב) מאיזה $N$ המנה לפחות $q>1$. (ג) למשל
+      $x_n=\frac{2+(-1)^n}{4^n}$, שהמנות שלה מתחלפות בין $\frac34$ ל-$\frac1{12}$.
+    solution:
+      - kind: idea
+        text: >-
+          הגבול העליון של המנות קטן מ-$1$, ולכן לפי משפט 6.1.6 רק מספר סופי של מנות מעל מספר $q$ שבין הגבול העליון
+          ל-$1$: מאיזה מקום הסדרה קטנה לפחות פי $q$ בכל צעד, כמו סדרה הנדסית.
+      - kind: step
+        text: >-
+          (א) **1.** $r_n=\frac{|x_{n+1}|}{|x_n|}>0$, ו-$\rho=\limsup r_n<1$. לכן $(r_n)$ חסומה מלעיל (משפט 6.1.6 (ב)) ומלרע
+          (על ידי $0$), ו-$\rho\in[0,1)$ (טענה 6.1.4 (ב)). נבחר $q=\frac{\rho+1}2$, כך ש-$\rho<q<1$.
+      - kind: step
+        text: >-
+          **2.** לפי משפט 6.1.6 (א) עם $\varepsilon=q-\rho>0$, רק מספר סופי של מקומות עם $r_n>q$; לפי למה 2.2.6 יש $N$ עם
+          $r_n\le q$ לכל $n>N$, כלומר $|x_{n+1}|\le q|x_n|$.
+      - kind: step
+        text: >-
+          **3.** באינדוקציה, $|x_n|\le q^{\,n-N-1}|x_{N+1}|=C q^n$ לכל $n>N$, עם $C=\frac{|x_{N+1}|}{q^{N+1}}$. לפי טענה 2.8.1 (א)
+          $q^n\to0$, ולפי טענה 2.2.13 (עם $b_n=q^n$) $x_n\to0$.
+      - kind: step
+        text: >-
+          (ב) **1.** $\lambda=\liminf r_n>1$, אולי $\infty$. נבחר $q$ עם $1<q<\lambda$ ($q=\frac{1+\lambda}2$ אם $\lambda$
+          ממשי, $q=2$ אם $\lambda=\infty$). אם $\lambda$ ממשי, לפי משפט 6.1.6 (ד) עם $\varepsilon=\lambda-q$ רק מספר סופי
+          של מקומות עם $r_n<q$; אם $\lambda=\infty$, לפי 6.1.6 (ד) $r_n\to\infty$. בשני המקרים יש $N$ עם $r_n\ge q$ לכל $n>N$.
+      - kind: step
+        text: >-
+          **2.** באינדוקציה $|x_n|\ge q^{\,n-N-1}|x_{N+1}|$ לכל $n>N$, ו-$|x_{N+1}|>0$. לפי טענה 2.8.1 (ב) $q^n\to\infty$,
+          ולכן $|x_n|$ אינה חסומה מלעיל, ו-$(x_n)$ אינה חסומה.
+      - kind: computation
+        text: >-
+          (ג) $x_n=\frac{2+(-1)^n}{4^n}$: $x_1=\frac14$, $x_2=\frac3{16}$, $x_3=\frac1{64}$. במעבר מאי-זוגי לזוגי
+          $r_n=\frac{3}{4}$, ומזוגי לאי-זוגי $r_n=\frac{1}{12}$. המנות מתחלפות, ולכן אינן מתכנסות (מסקנה 2.9.3א), ומשפט
+          2.8.4 אינו חל; אבל לפי למה 6.1.7ב $\limsup r_n=\frac34<1$, ו-(א) נותן $x_n\to0$.
+      - kind: check
+        text: >-
+          ההנחה של (א) אינה "כל המנות קטנות מ-$1$": ב-$x_n=\frac1n$ כל המנות $\frac{n}{n+1}<1$, והגבול העליון שלהן $1$, ו-(א)
+          אינו חל, אף ש-$x_n\to0$. וב-$x_n=1$ (קבועה) כל המנות $1$ והסדרה אינה שואפת לאפס.
+      - kind: result
+        text: >-
+          (א) $\limsup\frac{|x_{n+1}|}{|x_n|}<1\Rightarrow x_n\to0$. (ב) $\liminf\frac{|x_{n+1}|}{|x_n|}>1\Rightarrow$ הסדרה
+          אינה חסומה. (ג) $x_n=\frac{2+(-1)^n}{4^n}$.
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (HTML edition), Section 2.3'
+      year: 2026
+      problem: 'Exercise 2.3.15'
+      url: 'https://jirka.org/ra/html/sec_bw.html'
+      verified: '2026-11-27'
+      adapted: true
+
+  - id: W-6.1-c2
+    stars: 2
+    objectives: [OBJ-6.1-1, OBJ-6.1-3]
+    prompt: >-
+      תהי $(a_n)$ סדרה של מספרים חיוביים.
+
+      (א) הוכיחו: $\limsup_{n\to\infty} n\left(\frac{1+a_{n+1}}{a_n}-1\right)\ge1$.
+
+      (ב) נסמן $H_n=1+\frac12+\dots+\frac1n$ (שיעור 2.10). הראו שעבור $a_n=nH_n$ מתקיים שוויון ב-(א).
+    answer: >-
+      (א) בשלילה: מאיזה $N$, $\frac{a_{n+1}}{n+1}<\frac{a_n}{n}-\frac1{n+1}$, ואז $\frac{a_n}n$ יורדת מתחת לאפס כי
+      $H_n\to\infty$. (ב) הביטוי שווה ל-$1+\frac2{H_n}\to1$.
+    solution:
+      - kind: idea
+        text: >-
+          נסמן $c_n=n\left(\frac{1+a_{n+1}}{a_n}-1\right)$. אם הגבול העליון קטן מ-$1$, מאיזה מקום $c_n<1$, וזה אי-שוויון
+          על $b_n=\frac{a_n}{n}$: בכל צעד $b_n$ יורדת לפחות ב-$\frac1{n+1}$. הסכומים ההרמוניים גדלים בלי הגבלה, ולכן
+          $b_n$ הייתה נעשית שלילית.
+      - kind: step
+        text: >-
+          (א) **1.** נניח בשלילה ש-$\lambda=\limsup c_n<1$ ($\lambda$ ממשי או מינוס אינסוף). אם $\lambda\in\mathbb{R}$, לפי
+          משפט 6.1.6 (א) עם $\varepsilon=\frac{1-\lambda}{2}$ ולמה 2.2.6 יש $N$ עם $c_n\le\lambda+\varepsilon<1$ לכל $n>N$.
+          אם $\lambda=-\infty$, לפי משפט 6.1.6 (ג) $c_n$ שואפת למינוס אינסוף, ושוב יש $N$ עם $c_n<1$ לכל $n>N$.
+      - kind: step
+        text: >-
+          **2.** יהי $n>N$. $c_n<1$ שקול ל-$\frac{1+a_{n+1}}{a_n}<\frac{n+1}{n}$, וכפל ב-$\frac{a_n}{n+1}>0$ נותן
+          $\frac{1+a_{n+1}}{n+1}<\frac{a_n}{n}$. עם $b_n=\frac{a_n}n$: $b_{n+1}<b_n-\frac1{n+1}$.
+      - kind: step
+        text: >-
+          **3.** באינדוקציה על $m>N+1$: $b_m<b_{N+1}-\sum_{k=N+2}^{m}\frac1k=b_{N+1}-(H_m-H_{N+1})$.
+      - kind: step
+        text: >-
+          **4.** לפי שיעור 2.10 $H_m\to\infty$, ולכן יש $m>N+1$ עם $H_m>H_{N+1}+b_{N+1}$, ובו $b_m<0$. אבל
+          $b_m=\frac{a_m}m>0$: סתירה. לכן $\limsup c_n\ge1$.
+      - kind: computation
+        text: >-
+          (ב) $a_n=nH_n>0$, ו-$(n+1)H_{n+1}=(n+1)H_n+1$. לכן $1+a_{n+1}=(n+1)H_n+2$, ומכאן:
+
+          $$c_n=n\left(\frac{(n+1)H_n+2}{nH_n}-1\right)=n\left(\frac1n+\frac2{nH_n}\right)=1+\frac2{H_n}.$$
+      - kind: step
+        text: >-
+          $H_n\to\infty$, ולפי טענה 2.6.3 (א) ומשפט 2.4.1 $\frac2{H_n}\to0$, ולכן $c_n\to1$. לפי משפט 6.1.8 (א),
+          $\limsup c_n=1$: שוויון.
+      - kind: check
+        text: >-
+          $n=1$: $H_1=1$, $c_1=3$. $n=2$: $H_2=\frac32$, $c_2=1+\frac43=\frac73$. $n=10$: $H_{10}\approx2.929$,
+          $c_{10}\approx1.683$. הירידה אל $1$ איטית, כמו $\frac2{H_n}$. בסדרה $a_n=n^2$ הביטוי $c_n=\frac{n^2+2n+2}{n}-n=2+\frac2n\to2$,
+          גדול מ-$1$, כמו שצריך.
+      - kind: result
+        text: '(א) הגבול העליון לפחות $1$ לכל סדרה חיובית; (ב) עם $a_n=nH_n$ הוא בדיוק $1$.'
+    source:
+      name: '24th William Lowell Putnam Mathematical Competition (Kalva archive)'
+      year: 1963
+      problem: 'Problem A4'
+      url: 'https://prase.cz/kalva/putnam/psoln/psol634.html'
+      verified: '2026-11-27'
+      adapted: true

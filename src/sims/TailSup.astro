@@ -1,0 +1,7 @@
+---
+/** Lesson-6.1 figure: <Spread figure={TailSup} figureProps={{…}}>. The API is in the header of TailSup.tsx. */
+import TailSup, { type TailSupProps } from './TailSup';
+type Props = TailSupProps;
+---
+
+<TailSup client:visible {...Astro.props} />

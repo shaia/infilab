@@ -27,12 +27,13 @@ questions:
             text: 'נגדיר $g(x) = f_\alpha(x)$ לכל $x\in(0,1]$, ו-$g(0) = 0$.'
           - kind: step
             text: >-
-              $g$ רציפה בכל נקודה של $(0,1]$: היא מכפלה של $x^\alpha$ (רציפה ל-$x>0$, שיעור 4.6) ושל ההרכבה של
-              $\sin$ עם $\frac1x$ (רציפות, שיעור 4.1).
+              $g$ רציפה בכל נקודה של $(0,1]$: על $(0,1]$ היא מכפלה של $x^\alpha$ (רציפה ל-$x>0$, טענה 4.6.6 (ב))
+              ושל ההרכבה של $\sin$ עם $\frac1x$ (רציפות, שיעור 4.1); ולכל $x_0\in(0,1]$ הצמצום ל-$(0,1]$ מספיק
+              (טענה 4.1.1א (ב), עם $r = x_0$).
           - kind: step
             text: >-
               $g$ רציפה מימין ב-$0$: $|g(x)-g(0)| = x^\alpha\left|\sin\frac1x\right| \le x^\alpha \to 0$ כש-$x\to0^+$,
-              כי $\alpha>0$. לפי כלל הסנדוויץ' $g(x)\to0 = g(0)$.
+              כי $\alpha>0$ (טענה 4.6.6 (ד)). לפי כלל הסנדוויץ' $g(x)\to0 = g(0)$.
           - kind: theorem
             text: >-
               $g$ רציפה בקטע הסגור והחסום $[0,1]$, ולכן לפי משפט קנטור היא רציפה בו במידה שווה.
@@ -327,3 +328,113 @@ questions:
             feedback: >-
               הכלל עוסק רק בסביבה מנוקבת, והערך ב-$0$ לא משנה. ההנחה שנכשלת היא קיום הגבול של מנת הנגזרות.
             misconception: MC-lhopital-needs-value-at-point
+
+  - id: Q-6-exam-4
+    type: exam
+    title: גבול עליון וגבול תחתון של ממוצעים
+    prompt: >-
+      בשאלה הזו $\limsup$ ו-$\liminf$ הם הגבול העליון והגבול התחתון של סדרה (שיעור 6.1).
+    parts:
+      - label: א
+        points: 6
+        type: numeric
+        objectives: [OBJ-6.1-1]
+        prompt: >-
+          תהי $a_n = (-1)^n\left(2+\frac1n\right)+\cos\frac{n\pi}{2}$. חשבו את $\limsup a_n$.
+        answer: 3
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. לפי השארית של $n$ בחלוקה ב-$4$: $a_{4m} = 3+\frac1{4m}\to3$, $a_{4m+2} = 1+\frac1{4m+2}\to1$, ובמקומות
+          האי-זוגיים $a_n = -2-\frac1n\to-2$. התת-סדרות האלה מכסות את כל המקומות, ולפי למה 6.1.7ב הגבולות החלקיים
+          הם בדיוק $3$, $1$, $-2$; הגבול העליון הוא הגדול שבהם (משפט 6.1.7), $3$.
+        wrongFeedback: >-
+          פצלו לפי השארית של $n$ בחלוקה ב-$4$: $\cos\frac{n\pi}{2}$ מקבל את הערכים $0, -1, 0, 1$. מצאו את הגבול
+          של כל אחת מארבע התת-סדרות, ובחרו את הגדול ביותר (למה 6.1.7ב ומשפט 6.1.7).
+        commonWrong:
+          - value: 3.25
+            feedback: >-
+              $3.25 = a_4$ הוא הסופרמום של כל האיברים. הגבול העליון הוא הגבול של הסופרמומים של הזנבות: כש-$n = 4m$,
+              $a_n = 3+\frac1{4m}$, והזנבות "שוכחים" את $a_4$. ארבע התת-סדרות לפי השארית של $n$ בחלוקה ב-$4$ שואפות
+              ל-$3$, $-2$, $1$, $-2$, והגדול שבהם הוא $3$.
+            misconception: MC-limsup-is-sup
+
+      - label: ב
+        points: 12
+        type: open
+        objectives: [OBJ-6.1-1, OBJ-6.1-2]
+        prompt: >-
+          תהי $(a_n)$ סדרה חסומה, ונגדיר $b_n = \frac{a_n+a_{n+1}}{2}$. הוכיחו:
+
+          $$\liminf a_n\ \le\ \liminf b_n\ \le\ \limsup b_n\ \le\ \limsup a_n .$$
+        solution:
+          - kind: given
+            text: '$(a_n)$ חסומה, ו-$b_n = \frac{a_n+a_{n+1}}{2}$ לכל $n$.'
+          - kind: goal
+            text: '$\liminf a_n\le\liminf b_n\le\limsup b_n\le\limsup a_n$.'
+          - kind: idea
+            text: >-
+              $b_n$ הוא חצי מסכום של שתי סדרות, $(a_n)$ והסדרה המוזזת $(a_{n+1})$, שיש להן אותו גבול עליון. הגבול
+              העליון של סכום קטן או שווה לסכום הגבולות העליונים; את הגבול התחתון מקבלים מהגבול העליון של $-a_n$.
+          - kind: step
+            text: >-
+              $(a_n)$ חסומה, ולכן גם $(a_{n+1})$ ו-$(b_n)$ חסומות, וכל הגבולות העליונים והתחתונים כאן ממשיים (טענה
+              6.1.4 (ב)).
+          - kind: theorem
+            text: >-
+              לפי טענה 6.1.4 (ד) (מחיקת האיבר הראשון), $\limsup a_{n+1} = \limsup a_n$ ו-$\liminf a_{n+1} = \liminf a_n$.
+          - kind: computation
+            text: >-
+              לפי טענה 6.1.9 (ג) עם $c = \frac12$ ולפי 6.1.9 (א):
+              $\limsup b_n = \frac12\limsup\left(a_n+a_{n+1}\right) \le \frac12\left(\limsup a_n+\limsup a_{n+1}\right) = \limsup a_n$.
+          - kind: computation
+            text: >-
+              אותו חישוב עם $-a_n$ במקום $a_n$ (גם היא חסומה): $\limsup(-b_n)\le\limsup(-a_n)$. לפי טענה 6.1.4 (ג),
+              $-\liminf b_n\le-\liminf a_n$, כלומר $\liminf a_n\le\liminf b_n$.
+          - kind: theorem
+            text: 'האי-שוויון האמצעי, $\liminf b_n\le\limsup b_n$, הוא טענה 6.1.4 (א).'
+          - kind: result
+            text: '$\liminf a_n\le\liminf b_n\le\limsup b_n\le\limsup a_n$.'
+        rubric:
+          - text: מראים שלסדרה המוזזת אותו גבול עליון ואותו גבול תחתון, עם נימוק
+            weight: 3
+          - text: מוציאים את הקבוע חצי ומשתמשים באי-שוויון של הגבול העליון של סכום
+            weight: 4
+          - text: מקבלים את אי-השוויון של הגבולות התחתונים דרך הסדרה הנגדית (או בהוכחה ישירה על הזנבות)
+            weight: 3
+          - text: מצטטים את האי-שוויון האמצעי ומציינים שכל הגבולות ממשיים כי הסדרות חסומות
+            weight: 2
+
+      - label: ג
+        points: 7
+        type: twotier
+        objectives: [OBJ-6.1-2]
+        prompt: >-
+          עם $(a_n)$ ו-$(b_n)$ כמו בסעיף ב: אם $(b_n)$ מתכנסת, האם בהכרח $(a_n)$ מתכנסת?
+        choices:
+          - text: לא
+            correct: true
+            feedback: >-
+              נכון. ממוצע של שני איברים סמוכים יכול להתכנס גם כשהסדרה עצמה קופצת בלי סוף.
+          - text: כן
+            feedback: >-
+              סעיף ב נותן אי-שוויונות רק בכיוון אחד: הגבולות של $(b_n)$ כלואים בין אלה של $(a_n)$, ולא להפך.
+            misconception: MC-limsup-additive
+        reasons:
+          - text: '$a_n = (-1)^n$ חסומה ואינה מתכנסת, ו-$b_n = \frac{(-1)^n+(-1)^{n+1}}{2} = 0$ לכל $n$'
+            correct: true
+            feedback: >-
+              בדיוק. כאן $\liminf b_n = \limsup b_n = 0$, ואילו $\liminf a_n = -1<1 = \limsup a_n$: האי-שוויונות של
+              סעיף ב חזקים ממש.
+          - text: >-
+              הגבול העליון של סכום הוא סכום הגבולות העליונים, ולכן $\limsup b_n = \limsup a_n$ ובאותו אופן
+              $\liminf b_n = \liminf a_n$; אם $(b_n)$ מתכנסת, שניהם שווים, ו-$(a_n)$ מתכנסת
+            feedback: >-
+              הגבול העליון של סכום רק קטן או שווה לסכום הגבולות העליונים (טענה 6.1.9 (א)). ב-$a_n = (-1)^n$:
+              $\limsup\left(a_n+a_{n+1}\right) = 0<2 = \limsup a_n+\limsup a_{n+1}$.
+            misconception: MC-limsup-additive
+          - text: >-
+              ל-$(a_n)$ יש תת-סדרה מתכנסת (בולצאנו-ויירשטראס), ו-$(b_n)$ המתכנסת מושכת את כל הסדרה לאותו גבול
+            feedback: >-
+              תת-סדרה מתכנסת אינה גוררת התכנסות. ב-$a_n = (-1)^n$ יש תת-סדרה ששואפת ל-$1$ ותת-סדרה ששואפת ל-$-1$,
+              ובכל זאת $b_n = 0$.
+            misconception: MC-convergent-subsequence-implies-convergent
