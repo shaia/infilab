@@ -163,10 +163,15 @@ describe('convergence: Heine sequences against the limits the lesson proves', ()
           const tail = pts.slice(10000).map(([, y]) => y);
           expect(Math.max(...tail) - Math.min(...tail)).toBeCloseTo(2, 12);
         } else {
+          // One assertion per series: ~90 000 expect() calls per series timed out on CI's slower runners.
+          let worst = -Infinity;
+          let worstX = NaN;
           for (const [x, y] of pts.slice(9999)) {
             const bound = id === 'sqrt0' ? Math.sqrt(Math.abs(x)) : id === 'sq' || id === 'removable' ? 3 * Math.abs(x - 1) : id === 'xsin' ? Math.abs(x) : 1e-9;
-            expect(Math.abs(y - L!)).toBeLessThanOrEqual(bound + 1e-12);
+            const excess = Math.abs(y - L!) - (bound + 1e-12);
+            if (excess > worst) { worst = excess; worstX = x; }
           }
+          expect(worst, `${id}/${s}: worst excess at x = ${worstX}`).toBeLessThanOrEqual(0);
         }
       }
     }
