@@ -18,5 +18,26 @@
   en: bisection method
   definition: >-
     חוצים את הקטע $[a,b]$, שבקצותיו $f$ בסימנים הפוכים, ובוחרים את החצי שבקצותיו הסימנים עדיין הפוכים. אחרי $n$
-    שלבים הקטע באורך $\frac{b-a}{2^n}$, והקצוות שואפים לשורש של $f$.
+    שלבים הקטע באורך $\frac{b-a}{2^n}$, ואם $f$ רציפה הקצוות שואפים לשורש של $f$.
+  lesson: '4.3'
+- id: bolzano-theorem
+  term: משפט בולצאנו
+  en: Bolzano's theorem
+  definition: >-
+    הצורה של משפט ערך הביניים עם הערך 0: אם $f$ רציפה בקטע $[a,b]$ ו-$f(a)<0<f(b)$, יש $c\in(a,b)$ עם
+    $f(c)=0$. נקרא גם משפט האפס. אין לבלבל עם משפט בולצאנו-ויירשטראס על סדרות חסומות.
+  lesson: '4.3'
+- id: betweenness-property
+  term: תכונת הבין
+  en: betweenness property (convexity of a subset of the line)
+  definition: >-
+    לקבוצה $I\subseteq\mathbb{R}$ יש תכונת הבין אם לכל $x,y\in I$ ולכל $z$ עם $x<z<y$ מתקיים $z\in I$. קבוצה עם
+    לפחות שתי נקודות היא קטע אם ורק אם יש לה תכונת הבין (טענה 4.3.5א).
+  lesson: '4.3'
+- id: intermediate-value-property
+  term: תכונת ערך הביניים
+  en: intermediate value property
+  definition: >-
+    לפונקציה $f$ המוגדרת על קטע $I$ יש תכונת ערך הביניים אם לכל $u<v$ ב-$I$ ולכל $y$ בין $f(u)$ ל-$f(v)$ יש
+    $c\in[u,v]$ עם $f(c)=y$ (הגדרה 4.3.10). לכל פונקציה רציפה על קטע יש אותה (משפט 4.3.2).
   lesson: '4.3'

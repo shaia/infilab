@@ -1,0 +1,7 @@
+---
+/** Lesson-4.4 figure: <Spread figure={ExtremeValue} figureProps={{…}}>. */
+import ExtremeValue, { type ExtremeValueProps } from './ExtremeValue';
+type Props = ExtremeValueProps;
+---
+
+<ExtremeValue client:visible {...Astro.props} />

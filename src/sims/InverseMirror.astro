@@ -1,0 +1,7 @@
+---
+/** Lesson-4.5 figure: <Spread figure={InverseMirror} figureProps={{…}}>. */
+import InverseMirror, { type InverseMirrorProps } from './InverseMirror';
+type Props = InverseMirrorProps;
+---
+
+<InverseMirror client:visible {...Astro.props} />

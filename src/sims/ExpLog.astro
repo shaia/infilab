@@ -1,0 +1,7 @@
+---
+/** Lesson 4.6: <Spread figure={ExpLog} figureProps={{…}}>. The API (props, modes, step keys, tasks) is in the header of ExpLog.tsx. */
+import ExpLog, { type ExpLogProps } from './ExpLog';
+type Props = ExpLogProps;
+---
+
+<ExpLog client:visible {...Astro.props} />

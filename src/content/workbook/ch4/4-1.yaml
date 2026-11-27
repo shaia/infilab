@@ -1,0 +1,487 @@
+# Workbook of lesson 4.1 — continuity at a point.
+# Objectives (src/course.ts):
+#   OBJ-4.1-1  state continuity at a point in three equivalent ways (limit, ε-δ, sequences) and move between them
+#   OBJ-4.1-2  prove continuity of a sum, product, quotient and composition of continuous functions
+#   OBJ-4.1-3  prove that polynomials, rational and trigonometric functions are continuous on their domain
+# Every number below was recomputed with src/math/continuity.ts (largestDelta, fitsAt) and Math.sqrt.
+lesson: '4.1'
+practice:
+  - id: W-4.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.1-1]
+    prompt: >-
+      תהי $f(x)=3x+2$.
+
+      (א) כתבו במלואה, עם כל הכמתים, את הטענה "$f$ רציפה בנקודה $a=1$".
+
+      (ב) מצאו את ה-$\delta$ הגדול ביותר שמתאים ל-$\varepsilon=0.06$ בנקודה $1$.
+
+      (ג) הוכיחו מהגדרה 4.1.1 ש-$f$ רציפה בכל נקודה $a\in\mathbb{R}$.
+    answer: >-
+      (א) $\forall\varepsilon>0\ \exists\delta>0\ \forall x\in\mathbb{R}:\ |x-1|<\delta\Rightarrow|f(x)-5|<\varepsilon$.
+
+      (ב) $\delta=0.02$.
+
+      (ג) $\delta=\frac\varepsilon3$ מתאים בכל נקודה.
+    solution:
+      - kind: definition
+        text: >-
+          לפי הגדרה 4.1.1, עם $D=\mathbb{R}$ והערך $f(1)=3\cdot1+2=5$:
+          $\forall\varepsilon>0\ \exists\delta>0\ \forall x\in\mathbb{R}:\ |x-1|<\delta\Rightarrow|f(x)-5|<\varepsilon$.
+          מרכז הרצועה הוא הערך $f(1)$, ו-$x=1$ אינו מוצא.
+      - kind: computation
+        text: >-
+          (ב) $|f(x)-5|=|3x-3|=3|x-1|$. לכן $|f(x)-5|<0.06$ שקול ל-$|x-1|<0.02$.
+      - kind: step
+        text: >-
+          $\delta=0.02$ מתאים: אם $|x-1|<0.02$ אז $|f(x)-5|=3|x-1|<0.06$. ושום $\delta>0.02$ אינו מתאים: אם
+          $\delta>0.02$, הנקודה $x=1.02$ מקיימת $|x-1|=0.02<\delta$, אבל $|f(x)-5|=0.06$, שאינו קטן ממש מ-$0.06$.
+      - kind: step
+        text: >-
+          (ג) יהי $a\in\mathbb{R}$ ו-$\varepsilon>0$, ונבחר $\delta=\frac\varepsilon3>0$. לכל $x$ עם $|x-a|<\delta$:
+          $|f(x)-f(a)|=|3x-3a|=3|x-a|<3\cdot\frac\varepsilon3=\varepsilon$.
+      - kind: check
+        text: >-
+          כאן $\delta$ אינו תלוי ב-$a$, כי המרחק בין הערכים הוא תמיד פי 3 מהמרחק בין הנקודות. ב-$x^2$, לעומת זאת,
+          ה-$\delta$ של השיעור, $\min\left(1,\frac{\varepsilon}{2|a|+1}\right)$, קטן כש-$|a|$ גדל.
+      - kind: result
+        text: '(ב) $\delta=0.02$; (ג) $f$ רציפה בכל נקודה, עם $\delta=\frac\varepsilon3$.'
+
+  - id: W-4.1-02
+    level: basic
+    objectives: [OBJ-4.1-1]
+    prompt: >-
+      $f(x)=x^2$, $a=-2$ ו-$\varepsilon=0.05$.
+
+      (א) מצאו את ה-$\delta$ הגדול ביותר כך שלכל $x$ עם $|x+2|<\delta$ מתקיים $|x^2-4|<0.05$. הוכיחו שהוא
+      מתאים, ושאף $\delta$ גדול ממנו אינו מתאים.
+
+      (ב) מה נותנת הנוסחה $\delta=\min\left(1,\frac{\varepsilon}{2|a|+1}\right)$ של השיעור? האם גם הוא מתאים?
+    answer: >-
+      (א) $\delta=\sqrt{4.05}-2\approx0.012461$. (ב) $\delta=0.01$, והוא מתאים כי הוא קטן יותר.
+    solution:
+      - kind: idea
+        text: >-
+          פותרים במדויק את $|x^2-4|<0.05$ ליד $-2$, ומודדים את המרחק מ-$-2$ לכל אחד מקצות הקטע שמתקבל. הרצועה
+          $|x+2|<\delta$ סימטרית, ולכן $\delta$ הוא המרחק לקצה **הקרוב**.
+      - kind: computation
+        text: >-
+          ליד $-2$ המספרים שליליים, ו-$x^2=|x|^2$. $|x^2-4|<0.05$ שקול ל-$3.95<x^2<4.05$, ולשלילי $x$ זה
+          $\sqrt{3.95}<|x|<\sqrt{4.05}$, כלומר $-\sqrt{4.05}<x<-\sqrt{3.95}$.
+      - kind: computation
+        text: >-
+          המרחק מ-$-2$ לקצה השמאלי: $\sqrt{4.05}-2\approx0.012461$. לקצה הימני: $2-\sqrt{3.95}\approx0.012539$.
+          הקטן הוא השמאלי: משמאל ל-$-2$ הפרבולה תלולה יותר.
+      - kind: step
+        text: >-
+          $\delta=\sqrt{4.05}-2$ מתאים: אם $|x+2|<\delta$, אז $-\sqrt{4.05}<x<-2+\delta\le-2+(2-\sqrt{3.95})=-\sqrt{3.95}$,
+          ולפי החישוב $|x^2-4|<0.05$. שום $\delta'>\delta$ אינו מתאים: $x=-\sqrt{4.05}$ מקיים $|x+2|=\delta<\delta'$
+          ו-$|x^2-4|=0.05$, שאינו קטן ממש מ-$0.05$.
+      - kind: computation
+        text: >-
+          (ב) $\min\left(1,\frac{0.05}{2\cdot2+1}\right)=0.01<0.012461$. כל $\delta$ קטן מ-$\delta$ מתאים, מתאים גם
+          הוא (בודקים פחות נקודות), ולכן $0.01$ מתאים.
+      - kind: result
+        text: '(א) $\delta=\sqrt{4.05}-2\approx0.012461$; (ב) הנוסחה נותנת $0.01$, שמתאים.'
+
+  - id: W-4.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.1-3]
+    prompt: >-
+      הוכיחו או הפריכו, לכל אחת מהפונקציות, את הטענה "היא פונקציה רציפה" (כלומר רציפה בכל נקודה של תחום ההגדרה
+      שלה):
+
+      (א) $\dfrac{1}{x^2-1}$ על $\mathbb{R}\setminus\{-1,1\}$.
+
+      (ב) $\dfrac{\sin x}{\cos x+2}$ על $\mathbb{R}$.
+
+      (ג) $\lfloor x\rfloor$ על $\left[0,\frac12\right]$.
+
+      (ד) $\lfloor x\rfloor$ על $[0,1]$.
+    answer: >-
+      (א) רציפה. (ב) רציפה. (ג) רציפה. (ד) אינה רציפה: ב-$1$ היא אינה רציפה משמאל.
+    solution:
+      - kind: theorem
+        text: >-
+          (א) פונקציה רציונלית, והתחום הוא בדיוק $\{x^2-1\ne0\}$. לפי משפט 4.1.10 (א) היא רציפה בכל נקודה של
+          התחום. $\pm1$ אינן בתחום, ולכן אין בהן שאלה של רציפות.
+      - kind: step
+        text: >-
+          (ב) $\sin$ ו-$\cos$ רציפות (משפט 4.1.10 (ב)), ולכן גם $\cos x+2$ (משפט 4.1.6 (א)). לפי טענה 3.2.4א,
+          $\cos x+2\ge-1+2=1>0$, ולכן המכנה אף פעם לא מתאפס, ולפי משפט 4.1.6 (ג) המנה רציפה בכל $\mathbb{R}$.
+      - kind: step
+        text: >-
+          (ג) על $\left[0,\frac12\right]$, $\lfloor x\rfloor=0$ (כי $0\le x<1$). פונקציה קבועה רציפה: כל $\delta$ מתאים.
+      - kind: step
+        text: >-
+          (ד) על $[0,1]$: $\lfloor x\rfloor=0$ כש-$0\le x<1$, ו-$\lfloor1\rfloor=1$. בנקודה $1$, קצה ימני של התחום,
+          רציפות היא רציפות משמאל (טענה 4.1.5 (ב)). הסדרה $x_n=1-\frac1{n+1}$ נמצאת ב-$[0,1)$ ושואפת ל-$1$, ועליה
+          $\lfloor x_n\rfloor=0\to0\ne1$. לפי טענה 4.1.2 הפונקציה אינה רציפה ב-$1$.
+      - kind: check
+        text: >-
+          (ג) ו-(ד) הן אותה נוסחה על תחומים שונים: (ג) אינה מגיעה ל-$1$, ושם התשובה משתנה. "רציפה" היא תמיד ביחס
+          לתחום.
+      - kind: result
+        text: '(א), (ב), (ג) פונקציות רציפות; (ד) אינה רציפה, בגלל הנקודה $1$.'
+
+  - id: W-4.1-04
+    level: mid
+    objectives: [OBJ-4.1-1]
+    prompt: >-
+      תהי $f(x)=x^2\sin\frac1x$ לכל $x\ne0$, ו-$f(0)=0$. הוכיחו ש-$f$ רציפה ב-$0$ בשלוש דרכים: (א) מהגדרה 4.1.1
+      עם $\delta$ מפורש; (ב) בצורת היינה (טענה 4.1.2); (ג) בצורת הגבול (טענה 4.1.3 (ג)).
+    answer: >-
+      (א) $\delta=\sqrt\varepsilon$. (ב) $|f(x_n)|\le x_n^2\to0$. (ג) $x^2\to0$ כפול $\sin\frac1x$ חסומה (מסקנה 3.5.6).
+    solution:
+      - kind: idea
+        text: >-
+          בכל שלוש הדרכים העובדה היא אחת: $\left|\sin\frac1x\right|\le1$ (טענה 3.2.4א), ולכן $|f(x)|\le x^2$ לכל $x$
+          (גם ב-$x=0$, שם שני הצדדים $0$).
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$ ו-$\delta=\sqrt\varepsilon>0$. אם $|x|<\sqrt\varepsilon$, אז לפי למה 0.9.3
+          (השוואה בריבועים) $x^2<\varepsilon$, ולכן $|f(x)-f(0)|=|f(x)|\le x^2<\varepsilon$.
+      - kind: step
+        text: >-
+          (ב) תהי $(x_n)$ סדרה עם $x_n\to0$. לפי משפט 2.4.2, $x_n^2\to0$. לכל $n$, $|f(x_n)-0|\le x_n^2$, ולפי
+          טענה 2.2.13 (עם $C=1$, $b_n=x_n^2$) $f(x_n)\to0=f(0)$. לפי טענה 4.1.2, $f$ רציפה ב-$0$.
+      - kind: step
+        text: >-
+          (ג) $f$ מוגדרת על $\mathbb{R}$. לכל $x\ne0$, $f(x)=x^2\cdot\sin\frac1x$: $x^2\to0$ כש-$x\to0$ (מסקנה 3.5.2
+          (א)), ו-$\sin\frac1x$ חסומה ב-$1$. לפי מסקנה 3.5.6 (אפסה כפול חסומה), $\lim_{x\to0}f(x)=0=f(0)$, ולפי טענה
+          4.1.3 (ג) $f$ רציפה ב-$0$.
+      - kind: check
+        text: >-
+          ב-$x\sin\frac1x$ (דוגמה 1 בשיעור) $\delta=\varepsilon$; כאן $\delta=\sqrt\varepsilon$ גדול יותר כש-$\varepsilon<1$,
+          כי $x^2$ קטן מ-$|x|$ ליד $0$. למשל $\varepsilon=0.01$ נותן $\delta=0.1$.
+      - kind: result
+        text: '$f$ רציפה ב-$0$, בכל שלוש הצורות.'
+
+  - id: W-4.1-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.1-2]
+    prompt: >-
+      תהיינה $f,g:\mathbb{R}\to\mathbb{R}$ ו-$a\in\mathbb{R}$. הוכיחו או הפריכו:
+
+      (א) אם $f$ ו-$g$ אינן רציפות ב-$a$, אז $f\cdot g$ אינה רציפה ב-$a$.
+
+      (ב) אם $f$ רציפה ב-$a$, $f(a)\ne0$, ו-$g$ אינה רציפה ב-$a$, אז $f\cdot g$ אינה רציפה ב-$a$.
+
+      (ג) אם $f^3$ רציפה ב-$a$, אז $f$ רציפה ב-$a$.
+    answer: >-
+      (א) לא נכון: $u\cdot u=1$ כש-$u=1$ ל-$x\ge0$ ו-$u=-1$ ל-$x<0$. (ב) נכון. (ג) נכון: $f=\sqrt[3]{f^3}$.
+    solution:
+      - kind: step
+        text: >-
+          (א) הפרכה: $u(x)=1$ לכל $x\ge0$ ו-$u(x)=-1$ לכל $x<0$, $a=0$, $f=g=u$. $u$ אינה רציפה ב-$0$: על
+          $x_n=-\frac1n\to0$, $u(x_n)=-1\to-1\ne1=u(0)$ (טענה 4.1.2). אבל $u\cdot u=1$, קבועה ורציפה.
+      - kind: idea
+        text: >-
+          (ב) אילו $fg$ הייתה רציפה, היינו מחלקים ב-$f$ ומקבלים ש-$g$ רציפה. כדי לחלק צריך $f\ne0$, וזה נכון ליד
+          $a$ בזכות שמירת הסימן.
+      - kind: step
+        text: >-
+          לפי מסקנה 4.1.6א $|f|$ רציפה ב-$a$, ו-$|f(a)|>0$. לפי טענה 4.1.9 (ב) יש $\delta>0$ כך ש-$|f(x)|>0$, כלומר
+          $f(x)\ne0$, לכל $x\in E=(a-\delta,a+\delta)$.
+      - kind: step
+        text: >-
+          נניח בשלילה ש-$fg$ רציפה ב-$a$. לפי טענה 4.1.1א (א), הצמצומים של $fg$ ושל $f$ ל-$E$ רציפים ב-$a$, ועל $E$
+          מתקיים $g=\frac{fg}{f}$ עם מכנה שונה מאפס. לפי משפט 4.1.6 (ג), הצמצום $g|_E$ רציף ב-$a$.
+      - kind: step
+        text: >-
+          $E$ מכיל את $\mathbb{R}\cap(a-\delta,a+\delta)$, ולכן לפי טענה 4.1.1א (ב) $g$ רציפה ב-$a$: סתירה. לכן
+          $fg$ אינה רציפה ב-$a$.
+      - kind: step
+        text: >-
+          (ג) לכל ממשי $t$, $\sqrt[3]{t^3}=t$ (השורש השלישי יחיד, מסקנה 1.7.3). לכן $f=\sqrt[3]{\ }\circ f^3$. $f^3$
+          רציפה ב-$a$, ו-$\sqrt[3]{\ }$ רציפה ב-$\mathbb{R}$, ובפרט ב-$f(a)^3$ (משפט 4.1.10 (ג)). לפי משפט 4.1.7, $f$
+          רציפה ב-$a$.
+      - kind: check
+        text: >-
+          ב-(ב) ההנחה $f(a)\ne0$ נחוצה: עם $f=0$ המכפלה היא $0$, רציפה, לכל $g$ (דוגמה 4 (א) בשיעור). ב-(ג) החזקה
+          האי-זוגית חשובה: עבור $f^2$ הטענה נכשלת, כי $u^2=1$ רציפה.
+      - kind: result
+        text: '(א) לא נכון; (ב) נכון; (ג) נכון.'
+
+  - id: W-4.1-06
+    level: mid
+    objectives: [OBJ-4.1-2, OBJ-4.1-3]
+    prompt: >-
+      חשבו את הגבולות, ונמקו כל צעד ברציפות (משפטים 4.1.6, 4.1.7, 4.1.10 ומסקנה 4.1.8):
+
+      (א) $\displaystyle\lim_{x\to\pi}\cos(x+\sin x)$.
+
+      (ב) $\displaystyle\lim_{x\to1}\sqrt{x^3+3}$.
+
+      (ג) $\displaystyle\lim_{x\to0}\frac{x^2+1}{\cos x}$.
+
+      (ד) למה אי אפשר לחשב באותה דרך את $\displaystyle\lim_{x\to0}\frac{\sin x}{x}$, ומהו הגבול?
+    answer: >-
+      (א) $-1$. (ב) $2$. (ג) $1$. (ד) $\frac{\sin x}x$ אינה מוגדרת ב-$0$; הגבול $1$ (משפט 3.5.9).
+    solution:
+      - kind: theorem
+        text: >-
+          הכלל: אם $h$ רציפה ב-$a$ ומוגדרת בסביבה של $a$, אז לפי טענה 4.1.3 (ג) $\lim_{x\to a}h(x)=h(a)$: "מציבים".
+          לכן בכל סעיף מוכיחים ש-$h$ רציפה ב-$a$, ומציבים.
+      - kind: computation
+        text: >-
+          (א) $x+\sin x$ רציפה ב-$\mathbb{R}$ (משפטים 4.1.10 (א), (ב) ו-4.1.6 (א)); $\cos$ רציפה ב-$\mathbb{R}$; לפי
+          משפט 4.1.7 ההרכבה רציפה ב-$\pi$. הגבול: $\cos(\pi+\sin\pi)=\cos(\pi+0)=\cos\pi=-1$ ((ט5) בהגדרה 3.2.4).
+      - kind: computation
+        text: >-
+          (ב) $x^3+3$ פולינום, רציף, ו-$1^3+3=4>0$. $\sqrt{\ }$ רציפה ב-$4$ (משפט 4.1.10 (ג)). לפי מסקנה 4.1.8
+          (ב), $\lim_{x\to1}\sqrt{x^3+3}=\sqrt4=2$.
+      - kind: computation
+        text: >-
+          (ג) המונה והמכנה רציפים ב-$0$, ו-$\cos0=1\ne0$. לפי משפט 4.1.6 (ג) המנה רציפה ב-$0$ (על תחומה, שמכיל
+          סביבה של $0$ כי $\cos>0$ על $\left(-\frac\pi2,\frac\pi2\right)$, טענה 3.2.5 (ז)). הגבול: $\frac{0+1}{1}=1$.
+      - kind: step
+        text: >-
+          (ד) $\frac{\sin x}x$ אינה מוגדרת ב-$0$, ולכן אין ערך להציב, ומשפט 4.1.6 (ג) לא חל ($x$ מתאפס ב-$0$).
+          הגבול $1$ הוא משפט 3.5.9, מהשוואת שטחים וכלל הסנדוויץ'.
+      - kind: check
+        text: >-
+          בדיקה מספרית ל-(ב): ב-$x=1.001$, $\sqrt{1.001^3+3}\approx2.00075$, קרוב ל-$2$.
+      - kind: result
+        text: '(א) $-1$; (ב) $2$; (ג) $1$; (ד) אין ערך להציב; הגבול $1$.'
+
+  - id: W-4.1-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.1-1]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) $f(x)=x^2$ לכל $x\le1$ ו-$f(x)=2x-1$ לכל $x>1$ רציפה ב-$1$.
+
+      (ב) $g(x)=x^2$ לכל $x<1$, $g(1)=2$, ו-$g(x)=2x-1$ לכל $x>1$, רציפה ב-$1$.
+
+      (ג) $k$ על $D=[0,1]\cup\{2\}$, עם $k(x)=x$ על $[0,1]$ ו-$k(2)=5$, רציפה ב-$2$.
+    answer: >-
+      (א) נכון. (ב) לא נכון: הגבול ב-$1$ הוא $1$ והערך $2$. (ג) נכון: $2$ נקודה מבודדת של $D$.
+    solution:
+      - kind: theorem
+        text: >-
+          בתפר בודקים את שני הצדדים: לפי טענה 4.1.5 (א), כש-$f$ מוגדרת סביב $1$, היא רציפה ב-$1$ אם ורק אם
+          $\lim_{x\to1^-}f(x)=f(1)=\lim_{x\to1^+}f(x)$.
+      - kind: computation
+        text: >-
+          (א) $f(1)=1^2=1$. משמאל $f(x)=x^2$, ולכן $\lim_{x\to1^-}f(x)=1$; מימין $f(x)=2x-1$, ולכן
+          $\lim_{x\to1^+}f(x)=2-1=1$ (שני הגבולות לפי מסקנה 3.5.2 ומשפט 3.6.3 עבור הפולינום, וטענה 3.6.2 (ג) עם טענה 3.3.6 עבור $f$). שלושתם $1$, ו-$f$ רציפה ב-$1$.
+      - kind: computation
+        text: >-
+          (ב) אותם גבולות חד-צדדיים, $1$ ו-$1$, אבל $g(1)=2\ne1$. לפי טענה 4.1.5 (א) $g$ אינה רציפה ב-$1$.
+          בצורת היינה: $x_n=1+\frac1n\to1$ ו-$g(x_n)=1+\frac2n\to1\ne2$.
+      - kind: step
+        text: >-
+          (ג) הנקודה היחידה של $D$ בקטע $(1.5,\ 2.5)$ היא $2$, כי $[0,1]$ כולו משמאל ל-$1.5$. לפי טענה 4.1.3 (ב),
+          $k$ רציפה ב-$2$, מה שלא יהיה הערך $k(2)$.
+      - kind: check
+        text: >-
+          (א) ו-(ב) שונות רק בערך בנקודה $1$: הנוסחה לא קובעת, השוויון בין הגבול לערך כן. ב-(ג) עם $\varepsilon=0.1$
+          מתאים $\delta=0.5$: הנקודה היחידה של $D$ ב-$(1.5,\ 2.5)$ היא $2$ עצמה.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון; (ג) נכון.'
+
+  - id: W-4.1-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-4.1-1]
+    prompt: >-
+      $f:\mathbb{R}\to\mathbb{R}$ מקיימת $|f(x)|\le x^2$ לכל $x$.
+
+      (א) הוכיחו ש-$f(0)=0$ וש-$f$ רציפה ב-$0$.
+
+      (ב) הוכיחו או הפריכו: $f$ רציפה בכל נקודה.
+
+      (ג) הוכיחו שהפונקציה $g(x)=\frac{f(x)}{x}$ לכל $x\ne0$, $g(0)=0$, רציפה ב-$0$.
+    answer: >-
+      (א) $|f(0)|\le0$; $\delta=\sqrt\varepsilon$. (ב) לא נכון: $x^2D(x)$. (ג) $|g(x)|\le|x|$, $\delta=\varepsilon$.
+    solution:
+      - kind: step
+        text: >-
+          (א) $|f(0)|\le0^2=0$ ו-$|f(0)|\ge0$, ולכן $f(0)=0$. יהי $\varepsilon>0$ ו-$\delta=\sqrt\varepsilon$. אם
+          $|x|<\sqrt\varepsilon$, אז $x^2<\varepsilon$ (למה 0.9.3), ו-$|f(x)-f(0)|=|f(x)|\le x^2<\varepsilon$.
+      - kind: idea
+        text: >-
+          (ב) הנתון שולט ב-$f$ רק ליד $0$. בנקודות אחרות $f$ יכולה לקפוץ בין $x^2$ ל-$0$, כמו $x\,D(x)$ בדוגמה 6.
+      - kind: step
+        text: >-
+          הפרכה: $f(x)=x^2D(x)$ מקיימת $|f(x)|\le x^2$, כי $D\in\{0,1\}$. לפי הטענה הכללית שבדוגמה 6 בשיעור, עם
+          $p(x)=x^2$, $f$ רציפה ב-$a$ אם ורק אם $a^2=0$; לכן היא אינה רציפה באף $a\ne0$.
+      - kind: step
+        text: >-
+          (ג) לכל $x\ne0$: $|g(x)|=\frac{|f(x)|}{|x|}\le\frac{x^2}{|x|}=|x|$; וב-$0$, $|g(0)|=0$. יהי $\varepsilon>0$ ו-$\delta=\varepsilon$.
+          אם $|x|<\varepsilon$, אז $|g(x)-g(0)|\le|x|<\varepsilon$.
+      - kind: check
+        text: >-
+          (ג) הוא סקיצה של מה שיבוא בפרק 5: $\frac{f(x)-f(0)}{x-0}\to0$. דוגמה שמקיימת את הנתון ורציפה בכל
+          מקום: $f(x)=x^2\sin\frac1x$, $f(0)=0$ (תרגיל 4).
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון; (ג) נכון.'
+
+  - id: W-4.1-09
+    level: exam
+    objectives: [OBJ-4.1-2, OBJ-4.1-3]
+    prompt: >-
+      תהי $F(x)=\operatorname{sgn}(\sin x)$ על $\mathbb{R}$. מצאו את כל הנקודות שבהן $F$ רציפה, והוכיחו.
+    answer: >-
+      $F$ רציפה בדיוק בנקודות $x\notin\pi\mathbb{Z}$, כלומר $x\ne k\pi$ לכל $k\in\mathbb{Z}$.
+    solution:
+      - kind: idea
+        text: >-
+          $\operatorname{sgn}$ רציפה בכל נקודה פרט ל-$0$ (דוגמה 2), ו-$\sin$ רציפה בכל מקום. לכן ההרכבה רציפה בכל
+          מקום ש-$\sin$ אינה $0$. היכן ש-$\sin x=0$ הערך הוא $0$, וכל נקודה סמוכה נותנת $\pm1$.
+      - kind: step
+        text: >-
+          לפי (ט6) בהגדרה 3.2.4, $\sin a=0$ אם ורק אם $a=k\pi$ עם $k\in\mathbb{Z}$.
+      - kind: step
+        text: >-
+          $a\notin\pi\mathbb{Z}$: $\sin$ רציפה ב-$a$ (משפט 4.1.10 (ב)), ו-$\operatorname{sgn}$ רציפה ב-$\sin a\ne0$
+          (דוגמה 2 בשיעור). לפי משפט 4.1.7, $F$ רציפה ב-$a$.
+      - kind: step
+        text: >-
+          $a=k\pi$: $F(a)=\operatorname{sgn}0=0$. תהי $x_n=k\pi+\frac1n$. היא שואפת ל-$a$ (טענה 2.2.13), ו-$x_n\notin\pi\mathbb{Z}$:
+          אילו $k\pi+\frac1n=m\pi$, אז $\frac1n=(m-k)\pi$ היה כפולה שלמה של $\pi$ בקטע $(0,1]$, אבל $\pi>3$ (מסקנה
+          3.2.7א), ולכן הכפולות החיוביות של $\pi$ גדולות מ-$3$. לכן $\sin x_n\ne0$ ו-$|F(x_n)|=1$ לכל $n$.
+      - kind: step
+        text: >-
+          $|F(x_n)-F(a)|=1\ge\frac12$ לכל $n$, ולפי משפט 2.2.8 $F(x_n)$ אינה שואפת ל-$0=F(a)$. לפי טענה 4.1.2, $F$ אינה
+          רציפה ב-$k\pi$.
+      - kind: check
+        text: >-
+          למשל ב-$a=\frac\pi2$: $F=1$ על כל הקטע $(0,\pi)$ (טענה 3.2.5 (ז)), ולכן $\delta=\frac\pi2$ מתאים לכל
+          $\varepsilon$. וב-$a=\pi$: $F(\pi)=0$, אבל $F(\pi-0.01)=1$ ו-$F(\pi+0.01)=-1$.
+      - kind: result
+        text: '$F$ רציפה בדיוק ב-$\mathbb{R}\setminus\pi\mathbb{Z}$.'
+
+  - id: W-4.1-10
+    level: exam
+    objectives: [OBJ-4.1-1]
+    prompt: >-
+      $f,g:\mathbb{R}\to\mathbb{R}$ רציפות, ו-$f(q)\le g(q)$ לכל $q\in\mathbb{Q}$.
+
+      (א) הוכיחו ש-$f(x)\le g(x)$ לכל $x\in\mathbb{R}$.
+
+      (ב) הסיקו: אם $f(q)=g(q)$ לכל רציונלי $q$, אז $f=g$.
+
+      (ג) הראו שהנחת הרציפות של $g$ נחוצה ב-(א).
+    answer: >-
+      (א) רציונליים $q_n\to x$ וטענה 4.1.2, ואז משפט 2.5.1. (ב) $f\le g$ ו-$g\le f$. (ג) $f=0$, $g=D-1$.
+    solution:
+      - kind: idea
+        text: >-
+          כל ממשי הוא גבול של רציונליים (צפיפות), ופונקציה רציפה מעבירה את הגבול לערכים (צורת היינה). אי-שוויון
+          חלש שורד גבול.
+      - kind: step
+        text: >-
+          (א) יהי $x\in\mathbb{R}$. לכל $n$, לפי משפט 1.6.7 יש $q_n\in\mathbb{Q}$ עם $x<q_n<x+\frac1n$. אז
+          $|q_n-x|<\frac1n$, ולפי טענה 2.2.13 $q_n\to x$.
+      - kind: step
+        text: >-
+          לפי טענה 4.1.2, $f(q_n)\to f(x)$ ו-$g(q_n)\to g(x)$. לכל $n$, $f(q_n)\le g(q_n)$, ולפי משפט 2.5.1 (שימור
+          אי-שוויון חלש) $f(x)\le g(x)$.
+      - kind: step
+        text: >-
+          (ב) אם $f(q)=g(q)$ לכל רציונלי, אז $f(q)\le g(q)$ וגם $g(q)\le f(q)$. לפי (א), פעמיים, $f(x)\le g(x)$ וגם
+          $g(x)\le f(x)$ לכל $x$, ולכן $f=g$.
+      - kind: step
+        text: >-
+          (ג) $f=0$ ו-$g(x)=D(x)-1$, כלומר $0$ ברציונליים ו-$(-1)$ באי-רציונליים. $f(q)=0=g(q)$ לכל רציונלי, אבל
+          $g(\sqrt2)=-1<0=f(\sqrt2)$. $f$ רציפה, ו-$g$ אינה רציפה (כמו בדוגמה 4 (ב) בשיעור).
+      - kind: check
+        text: >-
+          השתמשנו ברציפות רק בנקודה $x$ עצמה: אם $f$ ו-$g$ רציפות רק ב-$x_0$, המסקנה $f(x_0)\le g(x_0)$ עדיין
+          נכונה. ב-(ג), $g$ אינה רציפה ב-$\sqrt2$, ובדיוק שם המסקנה נכשלת.
+      - kind: result
+        text: '(א) $f\le g$ בכל $\mathbb{R}$; (ב) $f=g$; (ג) $f=0$, $g=D-1$ מפריכות בלי רציפות.'
+
+challenge:
+  - id: W-4.1-c1
+    stars: 1
+    objectives: [OBJ-4.1-1]
+    prompt: >-
+      תהי $f:D\to\mathbb{R}$ ו-$a\in D$. נניח שלכל סדרה $(x_n)$ ב-$D$ עם $x_n\to a$ הסדרה $f(x_n)$ **מתכנסת**
+      (לגבול כלשהו, שאולי תלוי בסדרה). הוכיחו ש-$f$ רציפה ב-$a$.
+    answer: >-
+      משלבים כל סדרה עם הסדרה הקבועה $a$: הסדרה המשולבת מתכנסת, תת-הסדרה הזוגית שלה קבועה $f(a)$, ולכן גם
+      $f(x_n)\to f(a)$.
+    solution:
+      - kind: idea
+        text: >-
+          ההנחה לא אומרת לאן $f(x_n)$ מתכנסת. כדי לכפות את הגבול $f(a)$ "שוזרים" את $(x_n)$ עם הסדרה הקבועה $a$,
+          שעליה הערכים הם $f(a)$: הסדרה השזורה מתכנסת, ולשתי תתי-הסדרות שלה אותו גבול.
+      - kind: step
+        text: >-
+          תהי $(x_n)$ סדרה ב-$D$ עם $x_n\to a$. נגדיר $y_{2k-1}=x_k$ ו-$y_{2k}=a$ לכל $k\in\mathbb{N}$. כל איבריה ב-$D$.
+      - kind: step
+        text: >-
+          $y_n\to a$: לפי דוגמה 6 (ב) בשיעור 2.2, מספיק ש-$y_{2k}\to a$ (סדרה קבועה, טענה 2.2.2 (א)) וש-$y_{2k-1}=x_k\to a$.
+      - kind: step
+        text: >-
+          לפי ההנחה, $f(y_n)$ מתכנסת, לגבול $L$. לפי משפט 2.9.3 כל תת-סדרה שלה שואפת ל-$L$. תת-הסדרה של המקומות
+          הזוגיים היא $f(y_{2k})=f(a)$, קבועה, ולכן $L=f(a)$ (יחידות הגבול, משפט 2.3.1). תת-הסדרה של המקומות
+          האי-זוגיים היא $f(y_{2k-1})=f(x_k)$, ולכן $f(x_k)\to f(a)$.
+      - kind: step
+        text: >-
+          הסדרה $(x_n)$ הייתה כלשהי, ולפי טענה 4.1.2 $f$ רציפה ב-$a$.
+      - kind: check
+        text: >-
+          כאן חיוני שבטענה 4.1.2 מותר $x_n=a$: הסדרה השזורה פוגעת ב-$a$ אינסוף פעמים. בהגדרת היינה של **גבול**
+          (סדרות מותרות, $x_n\ne a$) אותו נימוק נותן רק שלכל הסדרות המותרות אותו גבול, ולא שהוא $f(a)$: הפונקציה
+          $0$ ל-$x\ne0$ ו-$1$ ב-$0$ מקיימת את ההנחה עבור סדרות מותרות, ואינה רציפה.
+      - kind: result
+        text: '$f$ רציפה ב-$a$.'
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (version 6.3, HTML edition), Section 3.2'
+      year: 2026
+      problem: 'Exercise 3.2.13'
+      url: 'https://jirka.org/ra/html/sec_cont.html#exercise_contseqalt'
+      verified: '2026-11-27'
+      adapted: true
+
+  - id: W-4.1-c2
+    stars: 1
+    objectives: [OBJ-4.1-1, OBJ-4.1-2]
+    prompt: >-
+      $f:\mathbb{R}\to\mathbb{R}$ מקיימת $f(x+y)=f(x)+f(y)$ לכל $x,y$, והיא רציפה בנקודה $0$. הוכיחו שיש
+      $c\in\mathbb{R}$ כך ש-$f(x)=cx$ לכל $x\in\mathbb{R}$.
+    answer: >-
+      $c=f(1)$: $f$ רציפה בכל מקום, $f(q)=cq$ לכל רציונלי, ולכל ממשי עוברים לגבול לאורך רציונליים.
+    solution:
+      - kind: idea
+        text: >-
+          ארבעה שלבים: מהמשוואה, $f(0)=0$ ו-$f(qx)=qf(x)$ לכל רציונלי $q$; מרציפות ב-$0$, רציפות בכל מקום (צורת $h$);
+          ומצפיפות הרציונליים, $f(x)=cx$ לכל ממשי.
+      - kind: step
+        text: >-
+          $f(0)=f(0+0)=2f(0)$, ולכן $f(0)=0$. לכל $x$: $0=f(x+(-x))=f(x)+f(-x)$, ולכן $f(-x)=-f(x)$.
+      - kind: step
+        text: >-
+          לכל $n\in\mathbb{N}$ ו-$x$: $f(nx)=nf(x)$, באינדוקציה ($f((n+1)x)=f(nx)+f(x)$). עם $x=\frac{y}{n}$: $f(y)=nf\left(\frac yn\right)$.
+          לכן לכל $m,n\in\mathbb{N}$: $f\left(\frac mn\right)=mf\left(\frac1n\right)=\frac mnf(1)$; עם $f(-x)=-f(x)$ ו-$f(0)=0$,
+          $f(q)=cq$ לכל $q\in\mathbb{Q}$, כאשר $c=f(1)$.
+      - kind: step
+        text: >-
+          רציפות בכל $a$: לפי טענה 4.1.3 (ג), $\lim_{h\to0}f(h)=f(0)=0$. לכל $h$, $f(a+h)=f(a)+f(h)$, ולפי משפט
+          3.5.1 $\lim_{h\to0}f(a+h)=f(a)$. שוב לפי טענה 4.1.3 (ג), $f$ רציפה ב-$a$.
+      - kind: step
+        text: >-
+          יהי $x\in\mathbb{R}$. לפי משפט 1.6.7 יש $q_n\in\mathbb{Q}$ עם $x<q_n<x+\frac1n$, ו-$q_n\to x$ (טענה 2.2.13).
+          לפי טענה 4.1.2, $f(q_n)\to f(x)$; וגם $f(q_n)=cq_n\to cx$ (משפט 2.4.1 (ב)). לפי יחידות הגבול, $f(x)=cx$.
+      - kind: check
+        text: >-
+          $f(x)=cx$ אכן מקיימת את המשוואה ורציפה. בלי הרציפות ב-$0$ השלב האחרון נופל: השלבים שלפניו נותנים רק
+          $f(q)=cq$ על הרציונליים (ויש פתרונות שאינם מהצורה $cx$, שבנייתם דורשת כלים מעבר לקורס).
+      - kind: result
+        text: '$f(x)=f(1)\,x$ לכל $x\in\mathbb{R}$.'
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (version 6.3, HTML edition), Section 3.2'
+      year: 2026
+      problem: 'Exercise 3.2.16'
+      url: 'https://jirka.org/ra/html/sec_cont.html#sec_cont-6-16'
+      verified: '2026-11-27'
+      adapted: true

@@ -13,10 +13,3 @@
   definition: >-
     אם $f$ ו-$g$ גזירות ב-$x$ ו-$g(x)\neq0$, אז גם $\frac fg$ גזירה שם, ו-$\left(\frac fg\right)'(x)=\frac{f'(x)g(x)-f(x)g'(x)}{g(x)^2}$.
   lesson: '5.2'
-- id: piecewise-seam
-  term: נקודת תפר
-  en: seam point (of a piecewise function)
-  definition: >-
-    נקודה שבה פונקציה מוגדרת למקוטעין עוברת מביטוי אחד לאחר. כדי לבדוק גזירות בנקודת תפר בודקים קודם רציפות,
-    ואחר כך שהנגזרות החד-צדדיות קיימות ושוות.
-  lesson: '5.2'

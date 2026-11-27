@@ -1,0 +1,482 @@
+# Workbook of lesson 4.5 — continuity of monotone and inverse functions.
+# Objectives (src/course.ts):
+#   OBJ-4.5-1  a monotone function whose image is an interval is continuous
+#   OBJ-4.5-2  continuous and injective on an interval ⇒ strictly monotone, and the inverse is continuous
+#   OBJ-4.5-3  continuity of roots and of the inverse trigonometric functions
+# Numbers recomputed with npx tsx (src/math/inverse.ts for inverses; Math.atan only as a reference).
+lesson: '4.5'
+practice:
+  - id: W-4.5-01
+    level: basic
+    objectives: [OBJ-4.5-3]
+    prompt: >-
+      הוכיחו שהפונקציה $h(x)=\sqrt[5]{x^3-2x}+\sqrt{4-x^2}$ רציפה בכל נקודה של הקטע $[-2,2]$, וחשבו את $h(2)$
+      ואת $h(0)$.
+    answer: >-
+      $h$ רציפה כסכום של הרכבות של פונקציות רציפות; $h(2)=\sqrt[5]{4}\approx1.3195$ ו-$h(0)=2$.
+    solution:
+      - kind: idea
+        text: >-
+          כל אחד משני המחוברים הוא הרכבה: פולינום, ואחריו שורש. השורש החמישי רציף בכל $\mathbb{R}$ כי $5$
+          אי-זוגי, והשורש הריבועי רציף רק ב-$[0,\infty)$, ולכן צריך לבדוק שהביטוי שבתוכו אינו שלילי.
+      - kind: theorem
+        text: >-
+          לפי מסקנה 4.5.6, $\sqrt[5]{t}$ רציפה בכל $t\in\mathbb{R}$, ו-$\sqrt{t}$ רציפה בכל $t\in[0,\infty)$.
+      - kind: step
+        text: >-
+          המחובר הראשון: $x^3-2x$ פולינום, ולכן רציף (משפט 4.1.10 (א)). לפי משפט 4.1.7 (הרכבה)
+          $\sqrt[5]{x^3-2x}$ רציפה בכל $x$, ובפרט ב-$[-2,2]$.
+      - kind: step
+        text: >-
+          המחובר השני: לכל $x\in[-2,2]$, $x^2\le4$, ולכן $4-x^2\ge0$: הערך נמצא בתחום של השורש. $4-x^2$ רציף,
+          ולפי משפט 4.1.7 $\sqrt{4-x^2}$ רציפה בכל נקודה של $[-2,2]$ (בקצוות זו רציפות על התחום, הגדרה 4.1.1).
+      - kind: step
+        text: 'סכום של פונקציות רציפות רציף (משפט 4.1.6), ולכן $h$ רציפה ב-$[-2,2]$.'
+      - kind: computation
+        text: >-
+          $h(2)=\sqrt[5]{8-4}+\sqrt{0}=\sqrt[5]{4}\approx1.3195$, ו-$h(0)=\sqrt[5]{0}+\sqrt{4}=0+2=2$.
+      - kind: result
+        text: '$h$ רציפה ב-$[-2,2]$; $h(2)=\sqrt[5]4\approx1.3195$, $h(0)=2$.'
+
+  - id: W-4.5-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.5-1]
+    prompt: >-
+      $f$ יורדת (במובן החלש) בקטע $[1,4]$, והתמונה שלה היא $f([1,4])=[-2,3]$.
+
+      (א) מצאו את $f(1)$ ואת $f(4)$.
+
+      (ב) הוכיחו ש-$f$ רציפה בכל נקודה של $[1,4]$.
+    answer: '(א) $f(1)=3$ ו-$f(4)=-2$. (ב) לפי משפט 4.5.1: $f$ מונוטונית והתמונה שלה קטע.'
+    solution:
+      - kind: idea
+        text: >-
+          לפונקציה יורדת הערך הגדול ביותר הוא בקצה השמאלי והקטן ביותר בקצה הימני. את הרציפות נותן משפט 4.5.1 בלי
+          שום חישוב.
+      - kind: step
+        text: >-
+          (א) לכל $x\in[1,4]$, $1\le x$ ולכן $f(x)\le f(1)$; ו-$x\le4$ ולכן $f(x)\ge f(4)$. כלומר
+          $f([1,4])\subseteq[f(4),f(1)]$, ו-$f(1)$, $f(4)$ עצמם בתמונה: $f(1)$ הוא המקסימום של התמונה ו-$f(4)$
+          המינימום שלה.
+      - kind: step
+        text: >-
+          המקסימום של $[-2,3]$ הוא $3$ והמינימום הוא $-2$. לכן $f(1)=3$ ו-$f(4)=-2$.
+      - kind: theorem
+        text: >-
+          (ב) $f$ מונוטונית בקטע $[1,4]$, והתמונה $[-2,3]$ היא קטע. לפי משפט 4.5.1, $f$ רציפה בכל נקודה של
+          $[1,4]$, כולל הקצוות.
+      - kind: check
+        text: >-
+          דוגמה שמקיימת את הנתונים: $f(x)=\frac{14-5x}{3}$ יורדת ממש, $f(1)=\frac93=3$ ו-$f(4)=\frac{-6}{3}=-2$, ולפי
+          משפט 4.3.6 התמונה שלה $[-2,3]$. פונקציה יורדת שקופצת לא יכולה לקיים את הנתונים: הקפיצה הייתה משאירה חור
+          בתמונה.
+      - kind: result
+        text: '(א) $f(1)=3$, $f(4)=-2$. (ב) $f$ רציפה ב-$[1,4]$ לפי משפט 4.5.1.'
+
+  - id: W-4.5-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.5-2]
+    prompt: >-
+      $f$ רציפה וחד-חד-ערכית בקטע $[0,5]$, עם $f(0)=3$ ו-$f(5)=1$.
+
+      (א) האם $f$ עולה ממש או יורדת ממש? נמקו.
+
+      (ב) מהי $f([0,5])$?
+
+      (ג) האם ייתכן ש-$f(2)=4$? האם ייתכן ש-$f(2)=2$?
+    answer: >-
+      (א) יורדת ממש. (ב) $[1,3]$. (ג) $f(2)=4$ אינו אפשרי; $f(2)=2$ אפשרי (דוגמה בפתרון).
+    solution:
+      - kind: theorem
+        text: >-
+          (א) לפי משפט 4.5.2, $f$ מונוטונית ממש. אילו הייתה עולה ממש, היה $f(0)<f(5)$, כלומר $3<1$. לכן $f$
+          יורדת ממש.
+      - kind: step
+        text: >-
+          (ב) לכל $x\in[0,5]$: $f(5)\le f(x)\le f(0)$, כלומר $f([0,5])\subseteq[1,3]$. לכל $y\in(1,3)$ יש לפי
+          משפט 4.3.2 $c\in(0,5)$ עם $f(c)=y$, ו-$1$, $3$ מתקבלים בקצוות. לכן $f([0,5])=[1,3]$.
+      - kind: step
+        text: >-
+          (ג) $4\notin[1,3]$, ולכן לפי (ב) $f(2)=4$ אינו אפשרי. $f(2)=2$ אפשרי: הפונקציה $f$ שעוברת בקווים ישרים
+          דרך $(0,3)$, $(2,2)$ ו-$(5,1)$, כלומר $f(x)=3-\frac x2$ ב-$[0,2]$ ו-$f(x)=2-\frac{x-2}{3}$ ב-$[2,5]$, רציפה
+          (שני החלקים מסכימים ב-$2$), יורדת ממש, ולכן חד-חד-ערכית.
+      - kind: check
+        text: >-
+          בדוגמה של (ג): $f(0)=3$, $f(2)=3-1=2$, ומהחלק השני $f(2)=2-0=2$ ו-$f(5)=2-1=1$. גם ההגבלה של (ב)
+          מתקיימת: $2\in[1,3]$.
+      - kind: result
+        text: '(א) יורדת ממש. (ב) $f([0,5])=[1,3]$. (ג) $f(2)=4$ לא ייתכן; $f(2)=2$ ייתכן.'
+
+  - id: W-4.5-04
+    level: mid
+    objectives: [OBJ-4.5-2]
+    prompt: >-
+      תהי $f(x)=2x+\sin x$ על $\mathbb{R}$.
+
+      (א) הוכיחו ש-$f$ עולה ממש ו-$f(\mathbb{R})=\mathbb{R}$.
+
+      (ב) הוכיחו ש-$f^{-1}:\mathbb{R}\to\mathbb{R}$ רציפה, וחשבו את $f^{-1}(0)$ ואת $f^{-1}(2\pi)$.
+    answer: '(א) $f(y)-f(x)\ge y-x>0$; התמונה $\mathbb{R}$ לפי ערך הביניים. (ב) משפט 4.5.4; $f^{-1}(0)=0$, $f^{-1}(2\pi)=\pi$.'
+    solution:
+      - kind: idea
+        text: >-
+          $\sin$ אינה מונוטונית, אבל השיפוע שלה, במובן של טענה 3.2.9, לא עולה על 1: $|\sin y-\sin x|\le|y-x|$.
+          המחובר $2x$ "מנצח" אותה.
+      - kind: step
+        text: >-
+          (א) יהיו $x<y$. לפי טענה 3.2.9, $\sin y-\sin x\ge-|\sin y-\sin x|\ge-(y-x)$. לכן
+          $f(y)-f(x)=2(y-x)+(\sin y-\sin x)\ge2(y-x)-(y-x)=y-x>0$. $f$ עולה ממש.
+      - kind: step
+        text: >-
+          התמונה: יהי $y\in\mathbb{R}$. לפי טענה 3.2.4א $|\sin x|\le1$, ולכן $2x-1\le f(x)\le2x+1$. עבור
+          $a=\frac{y-1}{2}-1$: $f(a)\le2a+1=y-2<y$. עבור $b=\frac{y+1}2+1$: $f(b)\ge2b-1=y+2>y$. $f$ רציפה
+          (משפט 4.1.6 עם 4.1.10), ולפי משפט 4.3.2 בקטע $[a,b]$ יש $c$ עם $f(c)=y$.
+      - kind: theorem
+        text: >-
+          (ב) $f$ רציפה ועולה ממש על הקטע $\mathbb{R}$, ו-$f(\mathbb{R})=\mathbb{R}$. לפי משפט 4.5.4,
+          $f^{-1}:\mathbb{R}\to\mathbb{R}$ רציפה ועולה ממש.
+      - kind: computation
+        text: >-
+          $f(0)=0+\sin0=0$ ו-$f(\pi)=2\pi+\sin\pi=2\pi$ (העובדה (ט5) של שיעור 3.2). לפי חד-חד-ערכיות
+          $f^{-1}(0)=0$ ו-$f^{-1}(2\pi)=\pi$.
+      - kind: check
+        text: >-
+          החסם של (א) גס: $f(1)-f(0)=2+\sin1\approx2.84\ge1$. המקדם $2$ הוא מה שנותן עלייה ממש: עם מקדם $1$
+          אותו חישוב נותן רק $f(y)-f(x)\ge0$, כלומר עלייה במובן החלש.
+      - kind: result
+        text: '(א) עולה ממש, $f(\mathbb{R})=\mathbb{R}$. (ב) $f^{-1}$ רציפה; $f^{-1}(0)=0$, $f^{-1}(2\pi)=\pi$.'
+
+  - id: W-4.5-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.5-1]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) אם $f$ עולה ב-$[0,1]$ ו-$f([0,1])\supseteq[f(0),f(1)]$, אז $f$ רציפה ב-$[0,1]$.
+
+      (ב) קיימת $f$ עולה ורציפה ב-$[0,1]$ עם $f([0,1])=[0,1]\cup[2,3]$.
+
+      (ג) אם $f$ מונוטונית ב-$\mathbb{R}$, ולכל $n\in\mathbb{Z}$ התמונה $f([n,n+1])$ היא קטע או נקודה, אז $f$
+      רציפה ב-$\mathbb{R}$.
+    answer: '(א) נכון. (ב) לא נכון. (ג) נכון.'
+    solution:
+      - kind: step
+        text: >-
+          (א) לכל $x\in[0,1]$, $f(0)\le f(x)\le f(1)$, ולכן $f([0,1])\subseteq[f(0),f(1)]$. עם ההנחה,
+          $f([0,1])=[f(0),f(1)]$, קטע או נקודה. לפי משפט 4.5.1 $f$ רציפה. נכון.
+      - kind: step
+        text: >-
+          (ב) אילו $f$ הייתה עולה ורציפה ב-$[0,1]$, לפי טענה 4.5.1א $f([0,1])$ היה קטע או נקודה. אבל
+          $[0,1]\cup[2,3]$ אינה כזו: $1$ ו-$2$ בה, ו-$\frac32$ לא. לא נכון.
+      - kind: step
+        text: >-
+          (ג) לפי משפט 4.5.1, לכל $n$ הצמצום של $f$ ל-$[n,n+1]$ רציף בכל נקודה של $[n,n+1]$ (צמצום של פונקציה
+          מונוטונית מונוטוני). יהי $a\in\mathbb{R}$.
+      - kind: step
+        text: >-
+          אם $a\notin\mathbb{Z}$, עם $n=\lfloor a\rfloor$ יש $r>0$ כך ש-$(a-r,a+r)\subseteq(n,n+1)$. ה-$\delta$
+          של הצמצום, מוקטן ל-$\min(\delta,r)$, מתאים ל-$f$ עצמה: כל $x$ עם $|x-a|<\min(\delta,r)$ נמצא ב-$[n,n+1]$.
+      - kind: step
+        text: >-
+          אם $a=n\in\mathbb{Z}$: הצמצום ל-$[n,n+1]$ רציף ב-$n$, כלומר $f$ רציפה מימין ב-$n$ (עם $\delta\le1$,
+          כל $x$ עם $n\le x<n+\delta$ נמצא ב-$[n,n+1]$); הצמצום ל-$[n-1,n]$ רציף ב-$n$, כלומר $f$ רציפה משמאל ב-$n$
+          (שוב עם $\delta\le1$). לפי טענה 4.1.5 $f$ רציפה ב-$n$.
+      - kind: check
+        text: >-
+          ב-(ג) צריך את התנאי לכל $n$: $\lfloor x\rfloor$ עולה, ו-$\lfloor x\rfloor([n,n+1])=\{n,n+1\}$, שאינה קטע
+          ואינה נקודה, וזה בדיוק המקום שבו היא קופצת.
+      - kind: result
+        text: '(א) נכון, לפי משפט 4.5.1. (ב) לא נכון, לפי טענה 4.5.1א. (ג) נכון: רציפות בכל קטע ובכל שלם משני הצדדים.'
+
+  - id: W-4.5-06
+    level: mid
+    objectives: [OBJ-4.5-3]
+    prompt: >-
+      (א) הוכיחו ש-$\arcsin x+\arccos x=\frac\pi2$ לכל $x\in[-1,1]$.
+
+      (ב) הסיקו מ-(א) וממסקנה 4.5.7 (א) ש-$\arccos$ רציפה ב-$[-1,1]$, בלי להשתמש במסקנה 4.5.7 (ב).
+    answer: '(א) $t=\frac\pi2-\arcsin x\in[0,\pi]$ ו-$\cos t=x$. (ב) $\arccos x=\frac\pi2-\arcsin x$, הפרש של רציפות.'
+    solution:
+      - kind: idea
+        text: >-
+          $\arccos x$ הוא המספר **היחיד** ב-$[0,\pi]$ שהקוסינוס שלו $x$ (הגדרה 3.2.10). לכן מספיק להראות
+          ש-$\frac\pi2-\arcsin x$ הוא מספר כזה.
+      - kind: step
+        text: >-
+          (א) יהי $x\in[-1,1]$ ו-$s=\arcsin x\in\left[-\frac\pi2,\frac\pi2\right]$, עם $\sin s=x$. נסמן
+          $t=\frac\pi2-s$. אז $0\le t\le\pi$.
+      - kind: computation
+        text: >-
+          לפי נוסחת החיבור (ט4) והעובדה (ט5): $\cos t=\cos\frac\pi2\cos s+\sin\frac\pi2\sin s=0+\sin s=x$.
+      - kind: step
+        text: >-
+          $t\in[0,\pi]$ ו-$\cos t=x$, ולפי היחידות בהגדרה 3.2.10 $t=\arccos x$. כלומר
+          $\arccos x=\frac\pi2-\arcsin x$.
+      - kind: step
+        text: >-
+          (ב) לפי (א), $\arccos x=\frac\pi2-\arcsin x$ לכל $x\in[-1,1]$. $\arcsin$ רציפה ב-$[-1,1]$ (מסקנה 4.5.7
+          (א)), והקבוע רציף, ולפי משפט 4.1.6 ההפרש רציף.
+      - kind: check
+        text: >-
+          $x=1$: $\arcsin1=\frac\pi2$, $\arccos1=0$, והסכום $\frac\pi2$. $x=0$: $0+\frac\pi2$. $x=-1$:
+          $-\frac\pi2+\pi=\frac\pi2$.
+      - kind: result
+        text: '(א) $\arcsin x+\arccos x=\frac\pi2$. (ב) $\arccos=\frac\pi2-\arcsin$ רציפה.'
+
+  - id: W-4.5-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.5-2]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) אם $f$ רציפה וחד-חד-ערכית בקטע $(0,1)$, אז $f$ חסומה ב-$(0,1)$.
+
+      (ב) אם $f$ רציפה וחד-חד-ערכית בקטע $[0,1]$, אז $f$ מקבלת את המקסימום שלה ב-$0$ או ב-$1$.
+    answer: '(א) לא נכון: $\frac1x$. (ב) נכון: $f$ מונוטונית ממש, והמקסימום בקצה.'
+    solution:
+      - kind: step
+        text: >-
+          (א) $f(x)=\frac1x$ רציפה ב-$(0,1)$ (משפט 4.1.10 (א)) וחד-חד-ערכית (אם $\frac1x=\frac1{x'}$ אז $x=x'$).
+          היא אינה חסומה: לכל $M>0$, $x=\frac{1}{M+1}\in(0,1)$ נותן $f(x)=M+1>M$. לא נכון.
+      - kind: theorem
+        text: >-
+          (ב) לפי משפט 4.5.2, $f$ מונוטונית ממש ב-$[0,1]$.
+      - kind: step
+        text: >-
+          אם $f$ עולה ממש, לכל $x\in[0,1]$ מתקיים $x\le1$ ולכן $f(x)\le f(1)$: המקסימום מתקבל ב-$1$. אם $f$ יורדת
+          ממש, $f(x)\le f(0)$ לכל $x$: המקסימום מתקבל ב-$0$.
+      - kind: check
+        text: >-
+          ב-(ב) נחוצה החד-חד-ערכיות: $\sin(\pi x)$ רציפה ב-$[0,1]$ ומקבלת את המקסימום $1$ רק ב-$\frac12$. ובלי
+          רציפות: $f(x)=x$ ב-$\left[0,\frac12\right)$, $f(x)=x-2$ ב-$\left[\frac12,1\right]$ חד-חד-ערכית (ערכי החלק
+          הראשון ב-$\left[0,\frac12\right)$ ושל השני ב-$\left[-\frac32,-1\right]$), וערכיה
+          קטנים מ-$\frac12$, אבל אין לה מקסימום כלל: הסופרמום $\frac12$ אינו מתקבל.
+      - kind: result
+        text: '(א) לא נכון ($\frac1x$). (ב) נכון, לפי משפט 4.5.2.'
+
+  - id: W-4.5-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-4.5-2]
+    prompt: >-
+      הוכיחו שאין פונקציה רציפה $f:\mathbb{R}\to\mathbb{R}$ כך ש-$f(f(x))=-x$ לכל $x\in\mathbb{R}$.
+    answer: >-
+      $f$ חד-חד-ערכית, ולכן לפי משפט 4.5.2 מונוטונית ממש; אז $f\circ f$ עולה ממש, ואילו $-x$ יורדת ממש.
+    solution:
+      - kind: idea
+        text: >-
+          משוואה כזו מכריחה את $f$ להיות חד-חד-ערכית. רציפה וחד-חד-ערכית על קטע היא מונוטונית ממש, והרכבה של
+          פונקציה מונוטונית ממש עם עצמה תמיד **עולה**. אבל $-x$ יורדת.
+      - kind: step
+        text: >-
+          נניח בשלילה ש-$f$ כזו קיימת. $f$ חד-חד-ערכית: אם $f(x)=f(y)$, אז $f(f(x))=f(f(y))$, כלומר $-x=-y$
+          ו-$x=y$.
+      - kind: theorem
+        text: >-
+          $f$ רציפה וחד-חד-ערכית על הקטע $\mathbb{R}$, ולפי משפט 4.5.2 היא עולה ממש או יורדת ממש.
+      - kind: step
+        text: >-
+          יהיו $x<y$. אם $f$ עולה ממש: $f(x)<f(y)$, ושוב $f(f(x))<f(f(y))$. אם $f$ יורדת ממש: $f(x)>f(y)$, ולכן
+          $f(f(x))<f(f(y))$ (הפונקציה היורדת הופכת שוב את הכיוון). בשני המקרים $f(f(x))<f(f(y))$.
+      - kind: step
+        text: >-
+          אבל $f(f(x))=-x$ ו-$f(f(y))=-y$, ו-$x<y$ נותן $-x>-y$. סתירה, ולכן אין $f$ כזו.
+      - kind: check
+        text: >-
+          הרציפות נחוצה: יש פונקציות לא רציפות עם $f(f(x))=-x$, למשל $f(0)=0$, ולכל $n\in\mathbb{N}$ ולכל
+          $x\in(2n-2,2n-1]$: $f(x)=x+1$, $f(x+1)=-x$, $f(-x)=-x-1$, $f(-x-1)=x$. בדיקה עבור $x\in(0,1]$: $f(f(x))
+          =f(x+1)=-x$, ו-$f(f(x+1))=f(-x)=-x-1=-(x+1)$.
+      - kind: result
+        text: 'אין פונקציה רציפה $f$ עם $f(f(x))=-x$: היא הייתה מונוטונית ממש, ואז $f\circ f$ עולה.'
+
+  - id: W-4.5-09
+    level: exam
+    objectives: [OBJ-4.5-3]
+    prompt: >-
+      (א) הוכיחו ש-$\lim_{x\to\infty}\left(\frac\pi2-\arctan x\right)=0$.
+
+      (ב) הוכיחו ש-$\lim_{x\to\infty}x\left(\frac\pi2-\arctan x\right)=1$.
+    answer: >-
+      (א) מסקנה 4.5.7 (ד). (ב) עם $t=\frac\pi2-\arctan x\in\left(0,\frac\pi2\right)$: $x=\tan\left(\frac\pi2-t\right)=\frac{\cos t}{\sin t}$,
+      ולכן $x\,t=\frac{t}{\sin t}\cos t\to1$.
+    solution:
+      - kind: step
+        text: >-
+          (א) לפי מסקנה 4.5.7 (ד), $\arctan x\to\frac\pi2$ כש-$x\to\infty$, ולפי חשבון הגבולות באינסוף (שיעור
+          3.6) $\frac\pi2-\arctan x\to0$.
+      - kind: idea
+        text: >-
+          (ב) מחליפים משתנה: $t=\frac\pi2-\arctan x$. אז $x$ מתבטא דרך $t$ בעזרת $\tan$, והגבול הופך ל-$\frac{t}{\sin t}$,
+          שאותו אנחנו מכירים משיעור 3.5. את המעבר מגבול ב-$x$ לגבול ב-$t$ עושים בסדרות.
+      - kind: step
+        text: >-
+          לכל $x>0$, $\arctan x\in\left(0,\frac\pi2\right)$ (היא עולה ממש ו-$\arctan0=0$), ולכן $t\in\left(0,\frac\pi2\right)$.
+          לפי הגדרה 3.2.10 $\tan(\arctan x)=x$, ולפי נוסחאות החיבור (ט4):
+          $x=\tan\left(\frac\pi2-t\right)=\frac{\sin\left(\frac\pi2-t\right)}{\cos\left(\frac\pi2-t\right)}=\frac{\cos t}{\sin t}$.
+          לכן $x\left(\frac\pi2-\arctan x\right)=\frac{t}{\sin t}\cdot\cos t$.
+      - kind: step
+        text: >-
+          תהי $x_n\to\infty$ עם $x_n>0$, ונסמן $t_n=\frac\pi2-\arctan x_n$. לפי (א) (בצורת היינה לגבול באינסוף,
+          שיעור 3.6) $t_n\to0$, ו-$t_n\ne0$. לפי משפט 3.5.9 בצורת היינה (משפט 3.4.2) $\frac{\sin t_n}{t_n}\to1$, ולכן
+          $\frac{t_n}{\sin t_n}\to1$ (משפט 2.4.4); ו-$\cos t_n\to\cos0=1$ (רציפות $\cos$, מסקנה 4.1.8 (א)).
+      - kind: step
+        text: >-
+          לפי אריתמטיקה של גבולות (משפט 2.4.2, מכפלה) $x_nt_n\to1$. זה לכל סדרה כזו, ולפי צורת היינה של הגבול באינסוף
+          $\lim_{x\to\infty}x\left(\frac\pi2-\arctan x\right)=1$.
+      - kind: check
+        text: >-
+          במספרים: $x=10$ נותן $\approx0.99669$, $x=100$ נותן $\approx0.999967$, ו-$x=1000$ נותן
+          $\approx0.9999997$. זו עדות, לא הוכחה.
+      - kind: result
+        text: '(א) $\frac\pi2-\arctan x\to0$. (ב) $x\left(\frac\pi2-\arctan x\right)\to1$.'
+
+  - id: W-4.5-10
+    level: exam
+    objectives: [OBJ-4.5-2]
+    prompt: >-
+      $f$ רציפה וחד-חד-ערכית בקטע $[0,1]$, עם $f(0)=1$ ו-$f(1)=0$.
+
+      (א) הוכיחו שיש ל-$f$ נקודת שבת אחת בדיוק: $c\in[0,1]$ עם $f(c)=c$.
+
+      (ב) הוכיחו ש-$c$ היא גם נקודת השבת היחידה של $f^{-1}:[0,1]\to[0,1]$.
+    answer: >-
+      (א) $g(x)=f(x)-x$ רציפה, $g(0)=1>0>-1=g(1)$, ו-$g$ יורדת ממש. (ב) $f(c)=c$ שקול ל-$f^{-1}(c)=c$.
+    solution:
+      - kind: idea
+        text: >-
+          קיום: ערך הביניים על $f(x)-x$. יחידות: לפי משפט 4.5.2 $f$ יורדת ממש, ו-$x$ עולה ממש, ולכן ההפרש יורד
+          ממש ומתאפס לכל היותר פעם אחת.
+      - kind: step
+        text: >-
+          (א) $g(x)=f(x)-x$ רציפה ב-$[0,1]$ (משפט 4.1.6). $g(0)=1>0$ ו-$g(1)=-1<0$, ולפי משפט 4.3.2 יש
+          $c\in(0,1)$ עם $g(c)=0$, כלומר $f(c)=c$.
+      - kind: theorem
+        text: >-
+          לפי משפט 4.5.2 $f$ מונוטונית ממש; $f(0)=1>0=f(1)$, ולכן היא יורדת ממש.
+      - kind: step
+        text: >-
+          יהיו $x<y$ ב-$[0,1]$. אז $f(x)>f(y)$ ו-$-x>-y$, ובחיבור $g(x)>g(y)$: $g$ יורדת ממש, ולכן חד-חד-ערכית
+          (טענה 3.1.8). לכן יש לכל היותר $c$ אחד עם $g(c)=0$.
+      - kind: step
+        text: >-
+          (ב) התמונה של $f$ היא $[0,1]$ (טענה 4.5.1א ו-$f(0)$, $f(1)$ בקצוות), ולכן $f^{-1}:[0,1]\to[0,1]$. לכל
+          $t\in[0,1]$: $f^{-1}(t)=t$ אם ורק אם $f(t)=t$, לפי הגדרת ההפוכה. לכן לשתיהן אותן נקודות שבת, ולפי (א) רק
+          $c$.
+      - kind: check
+        text: >-
+          דוגמה: $f(x)=1-x$; $g(x)=1-2x$, ו-$c=\frac12$. בלי חד-חד-ערכיות היחידות נכשלת: $f(x)=x+(1-2x)\big(1-8x(1-x)\big)$
+          רציפה, $f(0)=1$ ו-$f(1)=0$, ו-$f(x)-x=(1-2x)\big(1-8x(1-x)\big)$ מתאפס ב-$\frac12$ וגם כש-$x(1-x)=\frac18$,
+          כלומר ב-$x=\frac{2\pm\sqrt2}{4}\approx0.1464,\ 0.8536$: שלוש נקודות שבת.
+      - kind: result
+        text: '(א) נקודת שבת יחידה $c$. (ב) $c$ היא גם נקודת השבת היחידה של $f^{-1}$.'
+
+challenge:
+  - id: W-4.5-c1
+    stars: 1
+    objectives: [OBJ-4.5-2, OBJ-4.5-1]
+    prompt: >-
+      יהי $I$ קטע, ותהי $f:I\to\mathbb{R}$ עולה ממש. **אין** הנחה ש-$f$ רציפה. הוכיחו שההפוכה
+      $f^{-1}:f(I)\to I$ רציפה בכל נקודה של התחום שלה $f(I)$ (שאינו חייב להיות קטע).
+    answer: >-
+      יהיו $b\in f(I)$ ו-$\varepsilon>0$. אם יש ב-$I$ נקודה מימין ל-$f^{-1}(b)$, בוחרים $s\in I$ ביניהן במרחק
+      קטן מ-$\varepsilon$, ו-$\delta_1=f(s)-b$; משמאל באותה דרך; $\delta=\min(\delta_1,\delta_2)$.
+    solution:
+      - kind: idea
+        text: >-
+          $g=f^{-1}$ עולה ממש (טענה 4.5.3), והתמונה שלה היא כל $I$. בהוכחה של משפט 4.5.1 (שלבים 7–8) השתמשנו
+          בתחום רק כדי לבחור נקודות; כאן לא צריך שהתחום $f(I)$ יהיה קטע, כי את הערך $s$ שאנחנו רוצים לקבל בוחרים
+          ב-$I$, והוא מתקבל: $s=g(f(s))$.
+      - kind: step
+        text: >-
+          נסמן $g=f^{-1}:J\to I$, $J=f(I)$. לפי טענה 4.5.3 $g$ עולה ממש, ו-$g(J)=I$. יהיו $b\in J$, $a=g(b)\in I$
+          ו-$\varepsilon>0$.
+      - kind: step
+        text: >-
+          **מימין ל-$b$.** אם אין ב-$I$ נקודה גדולה מ-$a$, אין גם ב-$J$ נקודה גדולה מ-$b$ (אם $y>b$ ב-$J$, אז
+          $g(y)>g(b)=a$), ונבחר $\delta_1=1$. אחרת יש $u\in I$ עם $u>a$. נבחר $s=\min\left(u,\ a+\frac\varepsilon2\right)$;
+          אז $a<s\le u$, ולכן $s\in I$ (קטע), ו-$s-a\le\frac\varepsilon2$. נגדיר $\delta_1=f(s)-b>0$ ($f$ עולה ממש).
+      - kind: step
+        text: >-
+          לכל $y\in J$ עם $b\le y<b+\delta_1=f(s)$: $g(b)\le g(y)<g(f(s))=s$, כלומר $a\le g(y)<s\le a+\frac\varepsilon2$,
+          ולכן $|g(y)-g(b)|<\varepsilon$.
+      - kind: step
+        text: >-
+          **משמאל ל-$b$.** אם אין ב-$I$ נקודה קטנה מ-$a$, נבחר $\delta_2=1$ (אין ב-$J$ נקודה קטנה מ-$b$). אחרת יש
+          $v\in I$ עם $v<a$; נבחר $s'=\max\left(v,\ a-\frac\varepsilon2\right)\in I$ ו-$\delta_2=b-f(s')>0$. לכל $y\in J$ עם
+          $f(s')=b-\delta_2<y\le b$: $s'<g(y)\le a$, ולכן $|g(y)-g(b)|\le\frac\varepsilon2<\varepsilon$.
+      - kind: step
+        text: >-
+          עם $\delta=\min(\delta_1,\delta_2)$, כל $y\in J$ עם $|y-b|<\delta$ נופל באחד משני המקרים, ולכן
+          $|g(y)-g(b)|<\varepsilon$. זו רציפות של $g$ ב-$b$ לפי הגדרה 4.1.1 על התחום $J$.
+      - kind: check
+        text: >-
+          דוגמה: $f(x)=x+\lfloor x\rfloor$ (דוגמה 6 בשיעור) עולה ממש ואינה רציפה, וההפוכה שלה רציפה על
+          $\bigcup_n[2n,2n+1)$. ההנחה ש-$I$ קטע נחוצה: היא נתנה $s\in I$. על $[0,1]\cup(2,3]$ עם $x$ ו-$x-1$
+          (משפט 4.5.4) הנקודה $a+\frac\varepsilon2$ ליד $a=1$ אינה בתחום, וההפוכה קופצת.
+      - kind: check
+        text: >-
+          המקרה היורד. תהי $f:I\to\mathbb{R}$ יורדת ממש. הקבוצה $I'=\{-x:\ x\in I\}$ קטע (אם $-x<z<-x'$ עם
+          $x,x'\in I$, אז $x'<-z<x$, ולכן $-z\in I$ ו-$z\in I'$). נגדיר $h:I'\to\mathbb{R}$, $h(t)=f(-t)$. אם $t<t'$
+          אז $-t>-t'$, ולכן $h(t)=f(-t)<f(-t')=h(t')$: $h$ עולה ממש, ו-$h(I')=f(I)=J$. לכל $y\in J$, אם $t=h^{-1}(y)$
+          אז $f(-t)=y$, כלומר $f^{-1}(y)=-t=-h^{-1}(y)$. לפי מה שהוכחנו $h^{-1}$ רציפה על $J$, ולכן גם
+          $f^{-1}=(-1)\cdot h^{-1}$ (משפט 4.1.6, כפל בקבוע).
+      - kind: result
+        text: 'ההפוכה של פונקציה מונוטונית ממש על קטע רציפה בכל התחום שלה, גם כש-$f$ אינה רציפה.'
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (HTML edition), Section 3.6'
+      year: 2026
+      problem: 'Exercise 3.6.5 (finish the proof of Proposition 3.6.6)'
+      url: 'https://www.jirka.org/ra/html/sec_monotonefunc.html#sec_monotonefunc-5-5'
+      verified: '2026-11-27'
+      adapted: true
+
+  - id: W-4.5-c2
+    stars: 1
+    objectives: [OBJ-4.5-1]
+    prompt: >-
+      יהיו $a<b$ ו-$c<d$ מספרים ממשיים, ותהי $f:(a,b)\to(c,d)$ עולה ממש ועל.
+
+      (א) הוכיחו ש-$f$ רציפה.
+
+      (ב) הוכיחו שיש $g:(a,b)\to(c,d)$ עולה ממש ועל, כך ש-$g(x)<f(x)$ לכל $x\in(a,b)$.
+    answer: >-
+      (א) משפט 4.5.1. (ב) $g=f\circ\varphi$ עם $\varphi(x)=a+\frac{(x-a)^2}{b-a}$, שעולה ממש ועל $(a,b)$ ומקיימת
+      $\varphi(x)<x$.
+    solution:
+      - kind: step
+        text: >-
+          (א) $f$ מונוטונית בקטע $(a,b)$, והתמונה שלה, $(c,d)$, היא קטע (היא "על"). לפי משפט 4.5.1 $f$ רציפה.
+      - kind: idea
+        text: >-
+          (ב) אם נזיז את הקלט "שמאלה" בעזרת פונקציה $\varphi$ מ-$(a,b)$ על עצמו עם $\varphi(x)<x$, אז
+          $f(\varphi(x))<f(x)$, כי $f$ עולה ממש. צריך רק $\varphi$ עולה ממש ועל.
+      - kind: step
+        text: >-
+          נגדיר $\varphi(x)=a+\frac{(x-a)^2}{b-a}$. **עולה ממש:** אם $a<x<x'<b$, אז $0<x-a<x'-a$, ולפי טענה 1.2.8
+          (ב) $(x-a)^2<(x'-a)^2$. **ב-$(a,b)$ ומתחת לאלכסון:** $\varphi(x)>a$, ו-$\varphi(x)<x$ שקול
+          ל-$(x-a)^2<(x-a)(b-a)$, כלומר (חילוק ב-$x-a>0$) ל-$x-a<b-a$, נכון. בפרט $\varphi(x)<x<b$.
+      - kind: step
+        text: >-
+          **על:** יהי $t\in(a,b)$. נגדיר $x=a+\sqrt{(t-a)(b-a)}$ (משפט 1.7.2). כיוון ש-$0<(t-a)(b-a)<(b-a)^2$,
+          לפי טענה 1.7.5 (ג) $0<\sqrt{(t-a)(b-a)}<b-a$, ולכן $x\in(a,b)$, ו-$\varphi(x)=a+\frac{(t-a)(b-a)}{b-a}=t$.
+      - kind: step
+        text: >-
+          נגדיר $g=f\circ\varphi$. היא עולה ממש (הרכבה של שתי עולות ממש), "על" $(c,d)$ (כי $\varphi$ על $(a,b)$
+          ו-$f$ על $(c,d)$), ו-$g(x)=f(\varphi(x))<f(x)$ כי $\varphi(x)<x$ ו-$f$ עולה ממש.
+      - kind: check
+        text: >-
+          עם $(a,b)=(c,d)=(0,1)$ ו-$f(x)=x$: $g(x)=x^2$, ואכן $x^2<x$ ב-$(0,1)$ ו-$x^2$ עולה ממש ועל $(0,1)$. לפי
+          (א), גם $g$ רציפה, בלי לחשב.
+      - kind: result
+        text: '(א) $f$ רציפה (משפט 4.5.1). (ב) $g=f\circ\varphi$ עם $\varphi(x)=a+\frac{(x-a)^2}{b-a}$.'
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (HTML edition), Section 3.6'
+      year: 2026
+      problem: 'Exercise 3.6.15'
+      url: 'https://www.jirka.org/ra/html/sec_monotonefunc.html#sec_monotonefunc-5-15'
+      verified: '2026-11-27'
+      adapted: true

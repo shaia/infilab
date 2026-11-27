@@ -1,0 +1,495 @@
+# Workbook of lesson 4.6 — the exponential and the logarithm.
+# Objectives (src/course.ts):
+#   OBJ-4.6-1  define the exponential function and prove its properties: power laws, monotonicity, continuity
+#   OBJ-4.6-2  define the logarithm as the inverse function and deduce its properties
+#   OBJ-4.6-3  compute limits with powers and logarithms, including forms like one to the power infinity
+# Every number below was recomputed by a command (npx tsx, src/math/explog.ts and Math.* as the reference).
+lesson: '4.6'
+practice:
+  - id: W-4.6-01
+    level: basic
+    objectives: [OBJ-4.6-1]
+    prompt: >-
+      חשבו, וציינו ליד כל מעבר את החוק שמצדיק אותו:
+
+      (א) $3^{\sqrt2}\cdot3^{2-\sqrt2}$;
+
+      (ב) $\left(5^{\sqrt3}\right)^{\sqrt3}$;
+
+      (ג) $2^{\pi}\cdot8^{-\pi/3}$.
+
+      (ד) הוכיחו ש-$4^x=2^{2x}$ לכל $x$ ממשי.
+    answer: >-
+      (א) $9$; (ב) $125$; (ג) $1$; (ד) $4^x=\left(2^2\right)^x=2^{2x}$ לפי משפט 4.6.2 (ד).
+    solution:
+      - kind: idea
+        text: >-
+          המעריכים אי-רציונליים, ולכן חוקי החזקות של שיעור 1.7 (למעריך רציונלי) אינם מספיקים: צריך את משפט 4.6.2.
+          בכל סעיף מביאים את הביטוי לבסיס אחד ולמעריך אחד, שבו האי-רציונליים מתבטלים.
+      - kind: computation
+        text: >-
+          (א) לפי משפט 4.6.2 (א), $3^{\sqrt2}\cdot3^{2-\sqrt2}=3^{\sqrt2+2-\sqrt2}=3^2=9$.
+      - kind: computation
+        text: >-
+          (ב) לפי משפט 4.6.2 (ד), $\left(5^{\sqrt3}\right)^{\sqrt3}=5^{\sqrt3\cdot\sqrt3}=5^3=125$.
+      - kind: computation
+        text: >-
+          (ג) $8=2^3$, ולפי משפט 4.6.2 (ד) $8^{-\pi/3}=\left(2^3\right)^{-\pi/3}=2^{-\pi}$. לפי משפט 4.6.2 (א),
+          $2^\pi\cdot2^{-\pi}=2^0=1$.
+      - kind: step
+        text: >-
+          (ד) $4=2^2$ (חזקה שלמה, שהיא החזקה הממשית לפי טענה 1.7.12). לפי משפט 4.6.2 (ד) עם $a=2$, $x=2$ ו-$y=x$:
+          $4^x=\left(2^2\right)^x=2^{2x}$.
+      - kind: check
+        text: >-
+          בחישוב: $3^{\sqrt2}\cdot3^{2-\sqrt2}\approx9.000$ ו-$2^\pi\cdot8^{-\pi/3}\approx1.000$. שימו לב שהחוק
+          $\left(a^x\right)^y=a^{xy}$ דורש בסיס חיובי: $\left((-2)^2\right)^{1/2}=2$ ואילו $(-2)^1=-2$.
+      - kind: result
+        text: '(א) $9$; (ב) $125$; (ג) $1$; (ד) נכון לכל $x$.'
+
+  - id: W-4.6-02
+    level: basic
+    objectives: [OBJ-4.6-2]
+    prompt: >-
+      פתרו את המשוואות, ובדקו בכל אחת שהפתרונות בתחום:
+
+      (א) $e^{2x}-3e^x+2=0$;
+
+      (ב) $\log_2x+\log_2(x-2)=3$;
+
+      (ג) $\ln x=\ln2+\ln3$.
+    answer: >-
+      (א) $x=0$ או $x=\ln2$; (ב) $x=4$; (ג) $x=6$.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) מציבים $u=e^x>0$ ומקבלים משוואה ריבועית. ב-(ב) וב-(ג) מאחדים את הלוגריתמים לפי משפט 4.6.5 (א), ואז
+          משתמשים בכך שהלוגריתם חד-חד-ערכי. התחום של $\log$ הוא $(0,\infty)$, ולכן בודקים כל פתרון.
+      - kind: computation
+        text: >-
+          (א) לפי משפט 4.6.2 (ד), $e^{2x}=\left(e^x\right)^2$. עם $u=e^x$: $u^2-3u+2=(u-1)(u-2)=0$, ולכן $u=1$ או
+          $u=2$. $e^x=1$ נותן $x=\ln1=0$, ו-$e^x=2$ נותן $x=\ln2\approx0.6931$ (הגדרה 4.6.4). שני הערכים של $u$
+          חיוביים, ולכן שניהם בתמונה של $e^x$.
+      - kind: computation
+        text: >-
+          (ב) התחום: $x>0$ וגם $x-2>0$, כלומר $x>2$. שם, לפי משפט 4.6.5 (א), האגף השמאלי הוא $\log_2\big(x(x-2)\big)$,
+          והמשוואה היא $x(x-2)=2^3=8$, כלומר $x^2-2x-8=(x-4)(x+2)=0$. $x=-2$ אינו בתחום; $x=4$ בתחום.
+      - kind: computation
+        text: >-
+          (ג) לפי משפט 4.6.5 (א), $\ln2+\ln3=\ln6$. $\ln$ חד-חד-ערכית (טענה 4.6.4א), ולכן $\ln x=\ln6$ גורר $x=6$.
+      - kind: check
+        text: >-
+          (ב) $\log_24+\log_22=2+1=3$. ו-$x=-2$: $\log_2(-2)$ אינו מוגדר, אף ש-$x(x-2)=8$ גם שם. המעבר
+          $\log_2x+\log_2(x-2)=\log_2(x(x-2))$ נכון רק כששני הלוגריתמים מוגדרים.
+      - kind: result
+        text: '(א) $x\in\{0,\ln2\}$; (ב) $x=4$; (ג) $x=6$.'
+
+  - id: W-4.6-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.6-1, OBJ-4.6-2]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) לכל $a>0$ ולכל $x\in\mathbb R$: $a^x>0$.
+
+      (ב) לכל $a>0$ עם $a\ne1$ ולכל $x>1$: $\log_ax>0$.
+
+      (ג) אם $a>b>1$, אז $a^x>b^x$ לכל $x\in\mathbb R$.
+
+      (ד) אם $a>b>1$, אז $\log_ax<\log_bx$ לכל $x>1$.
+    answer: >-
+      (א) נכון; (ב) לא נכון ($a=\frac12$, $x=2$); (ג) לא נכון ($x=-1$, או $x=0$); (ד) נכון.
+    solution:
+      - kind: idea
+        text: >-
+          (א) הוא טענה 1.7.12 (ד). ב-(ב) הסימן תלוי בכיוון של $\log_a$, כלומר בבסיס. ב-(ג) מעריך שלילי הופך את הסדר.
+          ב-(ד) עוברים ל-$\ln$ בעזרת $\log_ax=\frac{\ln x}{\ln a}$.
+      - kind: step
+        text: >-
+          (א) נכון: טענה 1.7.12 (ד). (גם $1^x=1>0$.)
+      - kind: step
+        text: >-
+          (ב) לא נכון: $a=\frac12$, $x=2$. $\left(\frac12\right)^{-1}=2$, ולכן $\log_{1/2}2=-1<0$. לפי טענה 4.6.4א,
+          $\log_a$ עולה רק כש-$a>1$; אז $x>1$ גורר $\log_ax>\log_a1=0$.
+      - kind: step
+        text: >-
+          (ג) לא נכון: $a=3$, $b=2$, $x=-1$: $3^{-1}=\frac13<\frac12=2^{-1}$. (וגם $x=0$: $3^0=2^0$.) מה שנכון: לפי
+          טענה 4.6.6 (ג), אם $a>b>0$ ו-$x>0$ אז $a^x>b^x$.
+      - kind: step
+        text: >-
+          (ד) נכון. לפי משפט 4.6.5 (ד), $\log_ax=\frac{\ln x}{\ln a}$ ו-$\log_bx=\frac{\ln x}{\ln b}$. לפי משפט 4.6.5 (ה),
+          $\ln x>0$ ו-$\ln a>\ln b>0$. לכן $\frac1{\ln a}<\frac1{\ln b}$, וכפל ב-$\ln x>0$ נותן $\log_ax<\log_bx$.
+      - kind: check
+        text: >-
+          (ד) עם $x=8$: $\log_48=1.5<3=\log_28$.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון; (ג) לא נכון; (ד) נכון.'
+
+  - id: W-4.6-04
+    level: mid
+    objectives: [OBJ-4.6-1]
+    prompt: >-
+      נגדיר $f(x)=2^x+3^x$ על $\mathbb R$.
+
+      (א) הוכיחו ש-$f$ רציפה ועולה ממש.
+
+      (ב) הוכיחו שהתמונה של $f$ היא $(0,\infty)$.
+
+      (ג) הסיקו שלמשוואה $2^x+3^x=5$ יש פתרון יחיד, ומצאו אותו. ולמשוואה $2^x+3^x=4$ יש פתרון יחיד, והוא בקטע
+      $(0,1)$.
+    answer: >-
+      (א) סכום של שתי פונקציות רציפות ועולות ממש. (ב) גבולות $0$ ו-$\infty$ בקצוות, וערך הביניים. (ג) $x=1$;
+      הפתרון של $f(x)=4$ בקטע $(0,1)$, כי $f(0)=2<4<5=f(1)$.
+    solution:
+      - kind: idea
+        text: >-
+          רציפות ומונוטוניות ממש עוברות לסכום. לתמונה צריך שני דברים: שהערכים חיוביים, ושכל $y>0$ מתקבל; את
+          השני נותנים הגבולות בקצוות (משפט 4.6.3 (ד)) ומשפט ערך הביניים.
+      - kind: step
+        text: >-
+          (א) לפי משפט 4.6.3 (ב), $2^x$ ו-$3^x$ רציפות, ולפי משפט 4.1.6 גם הסכום. אם $x<y$, לפי משפט 4.6.3 (א)
+          $2^x<2^y$ ו-$3^x<3^y$, ובחיבור $f(x)<f(y)$.
+      - kind: step
+        text: >-
+          (ב) $f(x)>0$ כסכום של חיוביים (טענה 1.7.12 (ד)). יהי $y>0$. לפי משפט 4.6.3 (ד), $2^x\to0$ ו-$3^x\to0$
+          כש-$x\to-\infty$, ולכן (טענה 3.6.5 (ב), (ג)) $f(x)\to0$: יש $x_1$ עם $f(x_1)<y$. $f(x)\ge2^x\to\infty$
+          כש-$x\to\infty$, ולכן יש $x_2$ עם $f(x_2)>y$; ו-$x_1<x_2$, כי $f$ עולה.
+      - kind: step
+        text: >-
+          $f$ רציפה על $[x_1,x_2]$ ו-$f(x_1)<y<f(x_2)$, ולפי משפט ערך הביניים (משפט 4.3.2) יש $c$ עם $f(c)=y$.
+      - kind: step
+        text: >-
+          (ג) $f(1)=2+3=5$: $x=1$ פתרון, ולפי (א) $f$ חד-חד-ערכית (טענה 3.1.8), ולכן הוא יחיד. $4\in(0,\infty)$,
+          ולפי (ב) יש פתרון, יחיד לפי (א). $f(0)=1+1=2<4<5=f(1)$, ולפי משפט ערך הביניים יש פתרון ב-$(0,1)$; זה
+          הפתרון היחיד.
+      - kind: check
+        text: >-
+          "עולה ממש" לבד אינו מבטיח שהתמונה היא כל $(0,\infty)$: גם $\frac{2^x}{1+2^x}$ עולה ממש וחיובית, והתמונה
+          שלה רק $(0,1)$. הגבולות בקצוות הם שהשלימו את ההוכחה.
+      - kind: result
+        text: '(א) רציפה ועולה ממש; (ב) התמונה $(0,\infty)$; (ג) $x=1$, והפתרון של $f(x)=4$ יחיד ונמצא ב-$(0,1)$.'
+
+  - id: W-4.6-05
+    level: mid
+    objectives: [OBJ-4.6-3]
+    prompt: >-
+      חשבו:
+
+      (א) $\displaystyle\lim_{n\to\infty}\left(1+\frac1{2n}\right)^n$;
+
+      (ב) $\displaystyle\lim_{n\to\infty}\left(\frac{n+3}{n+1}\right)^n$;
+
+      (ג) $\displaystyle\lim_{x\to\infty}\left(1+\frac1{x^2}\right)^x$.
+    answer: >-
+      (א) $\sqrt e$; (ב) $e^2$; (ג) $1$.
+    solution:
+      - kind: idea
+        text: >-
+          שלוש צורות של אחד בחזקת אינסוף. בכל אחת מחשבים $\lambda$, הגבול של המעריך כפול (הבסיס פחות אחד), לפי טענה
+          4.6.9.
+      - kind: computation
+        text: >-
+          (א) $a_n=1+\frac1{2n}\to1$, $b_n=n$, ו-$b_n(a_n-1)=\frac n{2n}=\frac12$. לפי טענה 4.6.9 (א) הגבול
+          $e^{1/2}=\sqrt e\approx1.6487$.
+      - kind: computation
+        text: >-
+          (ב) $\frac{n+3}{n+1}=1+\frac2{n+1}$, ולכן $a_n-1=\frac2{n+1}\to0$ ו-$b_n(a_n-1)=\frac{2n}{n+1}\to2$ (משפט
+          2.4.4). לפי טענה 4.6.9 (א) הגבול $e^2\approx7.389$.
+      - kind: computation
+        text: >-
+          (ג) $f(x)=1+\frac1{x^2}\to1$, $g(x)=x$, ו-$g(x)(f(x)-1)=\frac1x\to0$ כש-$x\to\infty$. לפי טענה 4.6.9 (ב)
+          הגבול $e^0=1$.
+      - kind: check
+        text: >-
+          בחישוב, ב-$n=10^6$: (א) $1.64872$ ו-(ב) $7.38903$. ב-(ג), ב-$x=10^6$ הערך $1.000001$. הטעות הנפוצה ב-(א)
+          היא $e$ או $\frac e2$: הקבוע $\frac12$ עובר למעריך של $e$.
+      - kind: result
+        text: '(א) $\sqrt e$; (ב) $e^2$; (ג) $1$.'
+
+  - id: W-4.6-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.6-3]
+    prompt: >-
+      תהיינה $(a_n)$, $(b_n)$ סדרות עם $a_n>0$ לכל $n$. הוכיחו או הפריכו:
+
+      (א) אם $a_n\to1$ ו-$b_n\to\infty$, אז $a_n^{b_n}\to1$.
+
+      (ב) אם $a_n\to1$ ו-$(b_n)$ חסומה, אז $a_n^{b_n}\to1$.
+
+      (ג) אם $a_n\to a>1$ ו-$b_n\to\infty$, אז $a_n^{b_n}\to\infty$.
+    answer: >-
+      (א) לא נכון: $\left(1+\frac1n\right)^n\to e$. (ב) נכון. (ג) נכון.
+    solution:
+      - kind: idea
+        text: >-
+          (א) היא בדיוק הצורה הלא-מוגדרת. ב-(ב) המכפלה $b_n(a_n-1)$ היא חסומה כפול אפסה, וטענה 4.6.9 נותנת
+          $e^0$. ב-(ג) הבסיס גדול מאיזה מקום ממספר קבוע $q>1$, ו-$q^{b_n}\to\infty$.
+      - kind: step
+        text: >-
+          (א) לא נכון: $a_n=1+\frac1n\to1$ ו-$b_n=n\to\infty$, אבל $a_n^{b_n}\to e\ne1$ (הגדרה 2.7.5).
+      - kind: step
+        text: >-
+          (ב) $a_n-1\to0$ ו-$(b_n)$ חסומה, ולפי משפט 2.5.4 $b_n(a_n-1)\to0$. לפי טענה 4.6.9 (א) עם $\lambda=0$:
+          $a_n^{b_n}\to e^0=1$.
+      - kind: step
+        text: >-
+          (ג) נסמן $q=\frac{1+a}2$; אז $1<q<a$, ולפי טענה 2.2.15 (א) יש $N_1$ עם $a_n>q$ לכל $n>N_1$. $b_n\to\infty$,
+          ולכן יש $N_2$ עם $b_n>0$ לכל $n>N_2$. לכל $n>\max(N_1,N_2)$, לפי טענה 4.6.6 (ג) (המעריך $b_n>0$):
+          $a_n^{b_n}>q^{b_n}$.
+      - kind: step
+        text: >-
+          לפי משפט 4.6.3 (ד), $q^t\to\infty$ כש-$t\to\infty$, ולפי היינה לגבול אינסופי (למה 3.6.7א (ב))
+          $q^{b_n}\to\infty$. סדרה שגדולה מאיזה מקום מסדרה ששואפת לאינסוף שואפת לאינסוף (משפט 2.6.4 (ג)).
+      - kind: check
+        text: >-
+          (ב) עם $a_n=1+\frac1n$ ו-$b_n=(-1)^n$: $a_n^{b_n}$ מתחלפת בין $1+\frac1n$ ל-$\frac1{1+1/n}$, ושתיהן שואפות
+          ל-$1$. ב-(ג) ההנחה $a>1$ נחוצה: עם $a=1$ זו (א).
+      - kind: result
+        text: '(א) לא נכון; (ב) נכון; (ג) נכון.'
+
+  - id: W-4.6-07
+    level: mid
+    objectives: [OBJ-4.6-2, OBJ-4.6-3]
+    prompt: >-
+      (א) יהי $a>0$ עם $a\ne1$. הוכיחו ש-$\displaystyle\lim_{x\to0}\frac{\log_a(1+x)}{x}=\frac1{\ln a}$.
+
+      (ב) הוכיחו ש-$\displaystyle\lim_{x\to1}\frac{\ln x}{x-1}=1$.
+    answer: >-
+      (א) $\frac{\log_a(1+x)}{x}=\frac1{\ln a}\cdot\frac{\ln(1+x)}{x}\to\frac1{\ln a}$. (ב) הצבה $h=x-1$.
+    solution:
+      - kind: idea
+        text: >-
+          שני הסעיפים חוזרים למשפט 4.6.7 (ג): ב-(א) משנים בסיס, וב-(ב) מזיזים את הנקודה ל-$0$.
+      - kind: step
+        text: >-
+          (א) לפי משפט 4.6.5 (ד), $\log_a(1+x)=\frac{\ln(1+x)}{\ln a}$, ו-$\ln a\ne0$ כי $a\ne1$. לכן לכל $x>-1$ עם
+          $x\ne0$: $\frac{\log_a(1+x)}{x}=\frac1{\ln a}\cdot\frac{\ln(1+x)}{x}$.
+      - kind: step
+        text: >-
+          לפי משפט 4.6.7 (ג), $\frac{\ln(1+x)}{x}\to1$, ולפי משפט 3.5.1 (כפל בקבוע) הגבול $\frac1{\ln a}$.
+      - kind: step
+        text: >-
+          (ב) נסמן $g(x)=x-1$: $g(x)\to0$ כש-$x\to1$, ו-$g(x)\ne0$ כש-$x\ne1$. עם $F(h)=\frac{\ln(1+h)}{h}$, ששואפת
+          ל-$1$ כש-$h\to0$ (משפט 4.6.7 (ג)), $F(g(x))=\frac{\ln x}{x-1}$ לכל $x>0$ עם $x\ne1$. לפי משפט 3.5.10 עם
+          תנאי (1), הגבול $1$.
+      - kind: check
+        text: >-
+          (א) עם $a=10$: $\frac1{\ln10}\approx0.43429$, ובחישוב $\frac{\log_{10}(1+10^{-7})}{10^{-7}}\approx0.43429$.
+          (ב) ב-$x=1.000001$ המנה בערך $0.9999995$.
+      - kind: result
+        text: '(א) $\frac1{\ln a}$; (ב) $1$.'
+
+  - id: W-4.6-08
+    level: exam
+    objectives: [OBJ-4.6-2]
+    prompt: >-
+      (א) הוכיחו: לכל $x>-1$ עם $x\ne0$, $\ \frac{x}{1+x}<\ln(1+x)<x$.
+
+      (ב) הסיקו: לכל $n\in\mathbb N$, $\ \frac1{n+1}<\ln\left(1+\frac1n\right)<\frac1n$.
+
+      (ג) הסיקו מ-(ב), בלי טענה 2.7.6 (ג), ש-$\left(1+\frac1n\right)^n<e<\left(1+\frac1n\right)^{n+1}$ לכל $n\in\mathbb N$.
+    answer: >-
+      (א) $\ln y<y-1$ עם $y=1+x$ ועם $y=\frac1{1+x}$. (ב) $x=\frac1n$. (ג) כופלים ב-$n$ ובערך $n+1$, ומפעילים
+      את $\exp$ העולה.
+    solution:
+      - kind: idea
+        text: >-
+          המשפט 4.6.8 (ג), $\ln y\le y-1$ עם שוויון רק ב-$y=1$, נותן את החסם העליון ישירות; את החסם התחתון הוא נותן
+          כשמציבים את ההופכי, כי $\ln\frac1y=-\ln y$.
+      - kind: step
+        text: >-
+          (א) יהי $x>-1$, $x\ne0$, ונסמן $y=1+x>0$, $y\ne1$. לפי משפט 4.6.8 (ג), עם אי-שוויון חזק כי $y\ne1$:
+          $\ln(1+x)<(1+x)-1=x$.
+      - kind: step
+        text: >-
+          גם $\frac1y>0$ ו-$\frac1y\ne1$, ולכן $\ln\frac1y<\frac1y-1=\frac{1-(1+x)}{1+x}=-\frac{x}{1+x}$. לפי משפט 4.6.5
+          (ב), $\ln\frac1y=-\ln y$, ולכן $-\ln(1+x)<-\frac{x}{1+x}$, כלומר $\ln(1+x)>\frac{x}{1+x}$.
+      - kind: step
+        text: >-
+          (ב) (א) עם $x=\frac1n$: $\frac{1/n}{1+1/n}=\frac1{n+1}$.
+      - kind: step
+        text: >-
+          (ג) כפל של החסם העליון ב-$n>0$: $n\ln\left(1+\frac1n\right)<1$. לפי משפט 4.6.5 (ג) זה
+          $\ln\left(\left(1+\frac1n\right)^n\right)<1=\ln e$, ו-$\ln$ עולה ממש (משפט 4.6.5 (ה)), ולכן
+          $\left(1+\frac1n\right)^n<e$.
+      - kind: step
+        text: >-
+          כפל של החסם התחתון ב-$n+1$: $(n+1)\ln\left(1+\frac1n\right)>1$, כלומר
+          $\ln\left(\left(1+\frac1n\right)^{n+1}\right)>\ln e$, ולכן $\left(1+\frac1n\right)^{n+1}>e$.
+      - kind: check
+        text: >-
+          $n=1$: $\frac12<\ln2\approx0.6931<1$. $n=2$: $\frac13<\ln1.5\approx0.4055<\frac12$. ב-(א) עם $x=-\frac12$:
+          $-1<\ln\frac12\approx-0.6931<-\frac12$. (ג) הוא טענה 2.7.6 (ג), שהוכחה שם בדרך אחרת; ההוכחה כאן אינה
+          מעגלית, כי משפט 4.6.8 נשען על ההגדרה של $e$ כגבול ולא על 2.7.6 (ג).
+      - kind: result
+        text: >-
+          (א) $\frac x{1+x}<\ln(1+x)<x$; (ב) $\frac1{n+1}<\ln\left(1+\frac1n\right)<\frac1n$; (ג)
+          $\left(1+\frac1n\right)^n<e<\left(1+\frac1n\right)^{n+1}$.
+
+  - id: W-4.6-09
+    level: exam
+    objectives: [OBJ-4.6-3]
+    prompt: >-
+      הוכיחו ש-$\displaystyle\lim_{n\to\infty}\left(\frac{2^{1/n}+3^{1/n}}{2}\right)^n=\sqrt6$.
+    answer: >-
+      $\lambda=\lim n\left(\frac{2^{1/n}+3^{1/n}}2-1\right)=\frac{\ln2+\ln3}2=\ln\sqrt6$, והגבול $e^{\lambda}=\sqrt6$.
+    solution:
+      - kind: idea
+        text: >-
+          הבסיס הוא ממוצע של שני מספרים ששואפים ל-$1$, והמעריך $n$: צורה של אחד בחזקת אינסוף. את $\lambda$ מחשבים
+          בעזרת $n\left(a^{1/n}-1\right)\to\ln a$ (משפט 4.6.7 (ה)).
+      - kind: computation
+        text: >-
+          נסמן $a_n=\frac{2^{1/n}+3^{1/n}}2$. לפי טענה 2.8.2, $2^{1/n}\to1$ ו-$3^{1/n}\to1$, ולכן $a_n\to1$
+          (משפט 2.4.1).
+      - kind: computation
+        text: >-
+          $n(a_n-1)=\frac12\left[n\left(2^{1/n}-1\right)+n\left(3^{1/n}-1\right)\right]$. לפי משפט 4.6.7 (ה) והגדרת
+          היינה (משפט 3.4.2) עם $h_n=\frac1n$: $n\left(2^{1/n}-1\right)\to\ln2$ ו-$n\left(3^{1/n}-1\right)\to\ln3$.
+          לכן $n(a_n-1)\to\frac{\ln2+\ln3}2=\frac12\ln6$ (משפט 4.6.5 (א)).
+      - kind: step
+        text: >-
+          לפי טענה 4.6.9 (א) עם $b_n=n$: $a_n^n\to e^{\frac12\ln6}$. לפי משפט 4.6.5 (ד), $e^{\frac12\ln6}=6^{1/2}=\sqrt6$.
+      - kind: check
+        text: >-
+          בחישוב, ב-$n=10^5$ הערך בערך $2.44949$, ו-$\sqrt6\approx2.44949$. זה הממוצע ההנדסי של $2$ ו-$3$: הממוצע
+          החשבוני של השורשים, בחזקת $n$, שואף לממוצע ההנדסי. שימו לב שהתשובה אינה $1$ ("אחד בחזקת אינסוף") ואינה
+          $\frac{2+3}2$.
+      - kind: result
+        text: '$\sqrt6$.'
+
+  - id: W-4.6-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-4.6-1, OBJ-4.6-3]
+    prompt: >-
+      תהיינה $(a_n)$, $(b_n)$ סדרות עם $a_n>0$ לכל $n$.
+
+      (א) הוכיחו: אם $a_n\to a>0$ ו-$b_n\to b$, אז $a_n^{b_n}\to a^b$.
+
+      (ב) הפריכו: אם $a_n\to0$ ו-$b_n\to0$, אז $a_n^{b_n}\to1$.
+
+      (ג) הפריכו: אם $a_n\to1$, $b_n\to\infty$ ו-$a_n^{b_n}$ מתכנסת, אז הגבול שלה גדול מ-$1$.
+    answer: >-
+      (א) $a_n^{b_n}=e^{b_n\ln a_n}\to e^{b\ln a}=a^b$. (ב) $a_n=e^{-n}$, $b_n=\frac1n$: $a_n^{b_n}=e^{-1}$. (ג)
+      $a_n=1-\frac1n$, $b_n=n$: הגבול $\frac1e<1$.
+    solution:
+      - kind: idea
+        text: >-
+          כל חזקה עם בסיס חיובי היא $e^{b\ln a}$ (משפט 4.6.5 (ד)), ולכן רציפות של $\ln$ ושל $\exp$ מעבירה גבולות
+          כשאין צורה לא-מוגדרת. ב-(ב) וב-(ג) יש צורה לא-מוגדרת ($0^0$, $1^\infty$), ובוחרים סדרות שבהן המעריך
+          $b_n\ln a_n$ שואף למה שנוח.
+      - kind: step
+        text: >-
+          (א) לפי משפט 4.6.5 (ד), $a_n^{b_n}=e^{b_n\ln a_n}$. $\ln$ רציפה ב-$a>0$ (טענה 4.6.4א), ולפי מסקנה 4.1.8 (א)
+          $\ln a_n\to\ln a$. לפי משפט 2.4.2, $b_n\ln a_n\to b\ln a$. $\exp$ רציפה ב-$b\ln a$, ולפי מסקנה 4.1.8 (א)
+          $e^{b_n\ln a_n}\to e^{b\ln a}=a^b$.
+      - kind: step
+        text: >-
+          (ב) $a_n=e^{-n}\to0$ (משפט 4.6.3 (ד) והיינה) ו-$b_n=\frac1n\to0$, אבל לפי משפט 4.6.2 (ד)
+          $a_n^{b_n}=e^{-n\cdot\frac1n}=e^{-1}$ לכל $n$, ולכן $a_n^{b_n}\to\frac1e\ne1$.
+      - kind: step
+        text: >-
+          (ג) $a_n=1-\frac1n$ ($n\ge2$) ו-$b_n=n$: $b_n(a_n-1)=-1$, ולפי טענה 4.6.9 (א) $a_n^{b_n}\to e^{-1}<1$.
+      - kind: check
+        text: >-
+          ב-(א) ההנחה $a>0$ נחוצה בדיוק בשלב שבו $\ln$ רציפה ב-$a$: עם $a=0$ זה (ב). ב-(ב), לכל $c$ ממשי, עם
+          $a_n=e^{-n}$ ו-$b_n=-\frac cn$ מתקבל $a_n^{b_n}=e^{c}$ לכל $n$: "אפס בחזקת אפס" יכול להיות כל מספר חיובי.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון; (ג) לא נכון.'
+
+challenge:
+  - id: W-4.6-c1
+    stars: 1
+    objectives: [OBJ-4.6-1, OBJ-4.6-2]
+    prompt: >-
+      (א) תהי $E:\mathbb R\to\mathbb R$ רציפה, עם $E(x+y)=E(x)E(y)$ לכל $x,y$ ו-$E(1)=e$. הוכיחו ש-$E(x)=e^x$ לכל
+      $x$.
+
+      (ב) תהי $L:(0,\infty)\to\mathbb R$ רציפה, עם $L(xy)=L(x)+L(y)$ לכל $x,y>0$ ו-$L(e)=1$. הוכיחו ש-$L(x)=\ln x$
+      לכל $x>0$.
+    answer: >-
+      (א) $E>0$, $E(0)=1$, $E(r)=e^r$ לכל רציונלי $r$, ואז רציפות ולמה 4.6.1. (ב) $G(t)=e^{L(e^t)}$ מקיימת את (א).
+    solution:
+      - kind: idea
+        text: >-
+          המשוואה קובעת את $E$ על המספרים הרציונליים, כמו שחוקי החזקות קבעו את $a^r$ בשיעור 1.7; הרציפות מעבירה את
+          השוויון לכל $x$, כי כל ממשי הוא גבול של רציונליים. (ב) מחזירים ל-(א) דרך $\exp$.
+      - kind: step
+        text: >-
+          (א) **חיוביות.** לכל $x$: $E(x)=E\left(\frac x2\right)^2\ge0$. אילו $E(x_0)=0$, אז
+          $E(1)=E(x_0)E(1-x_0)=0\ne e$. לכן $E(x)>0$ לכל $x$. מ-$E(0)=E(0)^2$ ו-$E(0)>0$: $E(0)=1$, ומ-$E(x)E(-x)=E(0)$:
+          $E(-x)=\frac1{E(x)}$.
+      - kind: step
+        text: >-
+          **שלמים.** באינדוקציה $E(kx)=E(x)^k$ לכל $k\in\mathbb N$ ($E((k+1)x)=E(kx)E(x)$). עם $x=1$: $E(k)=e^k$, ועם
+          $E(-x)=\frac1{E(x)}$ גם $E(-k)=e^{-k}$.
+      - kind: step
+        text: >-
+          **רציונליים.** יהי $q\in\mathbb N$. $E\left(\frac1q\right)>0$ ו-$E\left(\frac1q\right)^q=E(1)=e$, ולפי יחידות
+          השורש (משפט 1.7.2) $E\left(\frac1q\right)=e^{1/q}$. לכל $p\in\mathbb Z$: $E\left(\frac pq\right)=E\left(\frac1q\right)^p=e^{p/q}$
+          (הגדרה 1.7.6; ל-$p<0$ דרך $E(-x)=\frac1{E(x)}$).
+      - kind: step
+        text: >-
+          **ממשיים.** יהי $x\in\mathbb R$, ו-$r_n$ רציונליים עם $r_n\to x$ (משפט 1.6.7). $E$ רציפה ב-$x$, ולפי טענה
+          4.1.2 $E(r_n)\to E(x)$. לפי למה 4.6.1 $e^{r_n}\to e^x$. אבל $E(r_n)=e^{r_n}$, ולפי יחידות הגבול
+          (משפט 2.3.1) $E(x)=e^x$.
+      - kind: step
+        text: >-
+          (ב) נגדיר $G(t)=e^{L(e^t)}$ על $\mathbb R$. היא רציפה (הרכבה של רציפות, משפט 4.1.7), ולפי משפט 4.6.2 (א)
+          $G(s+t)=e^{L(e^se^t)}=e^{L(e^s)+L(e^t)}=G(s)G(t)$, ו-$G(1)=e^{L(e)}=e$. לפי (א), $G(t)=e^t$, ולפי החד-חד-ערכיות
+          של $\exp$, $L(e^t)=t$ לכל $t$. לכל $x>0$, עם $t=\ln x$: $L(x)=L\left(e^{\ln x}\right)=\ln x$.
+      - kind: check
+        text: >-
+          בלי רציפות (א) נכשל, אבל הדוגמה הנגדית דורשת כלים שמעבר לקורס. רציפות בנקודה אחת כבר מספיקה: היא עוברת לכל
+          נקודה דרך $E(x+h)=E(x)E(h)$, כמו בהוכחה של משפט 4.6.3 (ב).
+      - kind: result
+        text: '(א) $E(x)=e^x$; (ב) $L(x)=\ln x$.'
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (HTML edition), Section 5.4'
+      year: 2026
+      problem: 'Exercise 5.4.10'
+      url: 'https://jirka.org/ra/html/sec_logandexp.html#sec_logandexp-5-10'
+      verified: '2026-11-27'
+      adapted: true
+
+  - id: W-4.6-c2
+    stars: 1
+    objectives: [OBJ-4.6-3, OBJ-4.6-1]
+    prompt: >-
+      יהי $m\in\mathbb N$. הוכיחו ש-$\displaystyle\lim_{x\to0^+}\frac{e^{-1/x}}{x^m}=0$.
+    answer: >-
+      עם $t=\frac1x$ הביטוי הוא $t^me^{-t}$, ומ-$e^s\ge1+s$ עם $s=\frac t{m+1}$: $0<t^me^{-t}<\frac{(m+1)^{m+1}}{t}\to0$.
+    solution:
+      - kind: idea
+        text: >-
+          הצבה $t=\frac1x$ הופכת את השאלה ל"$e^t$ גדל מהר מכל חזקה של $t$". את זה נותן אי-השוויון $e^s>s$ (משפט 4.6.8
+          (ב)) כשמפעילים אותו על $s=\frac t{m+1}$ ומעלים בחזקה $m+1$: חזקה אחת יותר מ-$t^m$.
+      - kind: step
+        text: >-
+          נסמן $F(t)=t^me^{-t}$ על $(0,\infty)$. לכל $x>0$: $F\left(\frac1x\right)=x^{-m}e^{-1/x}=\frac{e^{-1/x}}{x^m}$.
+          לפי טענה 3.6.6 (א), מספיק להוכיח ש-$F(t)\to0$ כש-$t\to\infty$.
+      - kind: step
+        text: >-
+          יהי $t>0$ ו-$s=\frac t{m+1}>0$. לפי משפט 4.6.8 (ב), $e^s\ge1+s>s>0$. שני האגפים חיוביים, ולפי למה 1.7.1 (א)
+          $\left(e^s\right)^{m+1}>s^{m+1}$; לפי משפט 4.6.2 (ד) $\left(e^s\right)^{m+1}=e^t$. לכן
+          $e^t>\frac{t^{m+1}}{(m+1)^{m+1}}$.
+      - kind: step
+        text: >-
+          מכאן $0<F(t)=\frac{t^m}{e^t}<\frac{t^m(m+1)^{m+1}}{t^{m+1}}=\frac{(m+1)^{m+1}}{t}$. החסם שואף ל-$0$ כש-$t\to\infty$,
+          ולפי כלל הסנדוויץ' באינסוף (טענה 3.6.5 (ג)) $F(t)\to0$.
+      - kind: check
+        text: >-
+          עם $m=3$: $F(10)\approx0.0454$ והחסם $\frac{256}{10}=25.6$; $F(50)\approx2.4\cdot10^{-17}$ והחסם $5.12$. החסם
+          גס מאוד, וזה מותר: צריך רק שישאף ל-$0$.
+      - kind: result
+        text: 'הגבול $0$ לכל $m\in\mathbb N$.'
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (HTML edition), Section 5.4'
+      year: 2026
+      problem: 'Exercise 5.4.11, part (a)'
+      url: 'https://jirka.org/ra/html/sec_logandexp.html#exercise_nonanalytic'
+      verified: '2026-11-27'
+      adapted: true
