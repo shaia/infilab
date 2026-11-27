@@ -1,4 +1,12 @@
 # Terms first defined in lesson 5.7.
+- id: differentiable-on-interval
+  term: גזירה בקטע
+  en: differentiable on an interval
+  definition: >-
+    $f$ גזירה בקטע $I$ (פתוח, סגור או חצי-פתוח) אם היא גזירה בכל נקודה פנימית של $I$, ובכל קצה של $I$ ששייך ל-$I$
+    יש לה נגזרת חד-צדדית מתוך הקטע: מימין בקצה השמאלי, משמאל בקצה הימני. בקצה כזה $f'$ פירושה הנגזרת
+    החד-צדדית.
+  lesson: '5.7'
 - id: darboux-theorem
   term: משפט דרבו
   en: Darboux's theorem

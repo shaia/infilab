@@ -1,0 +1,7 @@
+---
+/** Lesson-5.7 figure: <Spread figure={DarbouxProbe} figureProps={{…}}>. */
+import DarbouxProbe, { type DarbouxProbeProps } from './DarbouxProbe';
+type Props = DarbouxProbeProps;
+---
+
+<DarbouxProbe client:visible {...Astro.props} />

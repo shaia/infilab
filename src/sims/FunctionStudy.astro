@@ -1,0 +1,20 @@
+---
+/**
+ * Lessons 5.8, 5.10: <Spread figure={FunctionStudy} figureProps={{…}}>. The API (props, modes, presets, tasks, DOM hooks)
+ * is in the header of FunctionStudy.tsx. Checks the preset ids and modes at build time and renders the TeX formula of
+ * every preset with KaTeX (a text step may name any of them; a TeX error fails the build).
+ */
+import { tex } from '~/lib/tex';
+import { PRESETS, STUDY_IDS, isStudyId, isStudyMode } from '~/math/study';
+import FunctionStudy, { type FunctionStudyProps } from './FunctionStudy';
+
+type Props = Omit<FunctionStudyProps, 'formulas'>;
+const props = Astro.props;
+for (const id of [...(props.fns ?? []), ...(props.fn ? [props.fn] : [])]) if (!isStudyId(id)) throw new Error(`FunctionStudy: unknown preset "${id}" (src/math/study.ts)`);
+for (const m of [...(props.modes ?? []), ...(props.mode ? [props.mode] : [])]) if (!isStudyMode(m)) throw new Error(`FunctionStudy: unknown mode "${m}"`);
+
+const formulas: Record<string, string> = {};
+for (const id of STUDY_IDS) formulas[id] = tex(`$${PRESETS[id].tex}$`, `FunctionStudy ${id}`);
+---
+
+<FunctionStudy client:visible {...props} formulas={formulas} />

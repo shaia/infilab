@@ -1,0 +1,462 @@
+# Workbook of lesson 5.6 — the mean value theorem (Lagrange, Cauchy) and its consequences.
+# Objectives (src/course.ts):
+#   OBJ-5.6-1  state and prove Lagrange's theorem and Cauchy's theorem
+#   OBJ-5.6-2  use Lagrange's theorem to prove inequalities and estimate differences
+#   OBJ-5.6-3  zero derivative on an interval ⇒ constant; bounded derivative ⇒ Lipschitz
+# Every number below was recomputed by a command (npx tsx with src/math/analysis.ts: bisect, centralDiff) on 2026-11-27.
+lesson: '5.6'
+practice:
+  - id: W-5.6-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.6-1]
+    prompt: >-
+      $f(x)=\frac1x$.
+
+      (א) בדקו ש-$f$ מקיימת את ההנחות של משפט 5.6.1 בקטע $[1,3]$, ומצאו את כל הנקודות $c$ שהמשפט מבטיח.
+
+      (ב) הוכיחו שבקטע $[-1,1]$ אין $c\in(-1,1)$ עם $f'(c)=\frac{f(1)-f(-1)}{2}$, והסבירו למה זה אינו סותר את
+      המשפט.
+    answer: >-
+      (א) $c=\sqrt3$. (ב) שיפוע המיתר $1$, ו-$f'(c)=-\frac1{c^2}<0$; $f$ אינה מוגדרת ב-$0$, ולכן אינה רציפה ב-$[-1,1]$.
+    solution:
+      - kind: given
+        text: '$f(x)=\frac1x$, מוגדרת לכל $x\neq0$, עם $f''(x)=-\frac{1}{x^2}$ (טענה 5.1.3 (ג)).'
+      - kind: step
+        text: >-
+          (א) $[1,3]$ אינו מכיל את $0$, ולכן $f$ רציפה ב-$[1,3]$ (משפט 4.1.10) וגזירה ב-$(1,3)$. ההנחות מתקיימות.
+      - kind: computation
+        text: >-
+          שיפוע המיתר: $\frac{f(3)-f(1)}{3-1}=\frac{\frac13-1}{2}=-\frac13$. המשוואה $-\frac1{c^2}=-\frac13$ שקולה
+          ל-$c^2=3$, ומשני הפתרונות $\pm\sqrt3$ רק $c=\sqrt3\approx1.732$ בקטע $(1,3)$.
+      - kind: step
+        text: >-
+          (ב) שיפוע המיתר בקטע $[-1,1]$: $\frac{f(1)-f(-1)}{2}=\frac{1-(-1)}{2}=1$. אבל לכל $c\neq0$,
+          $f'(c)=-\frac1{c^2}<0<1$, ולכן אין $c$ כזו (וב-$c=0$ הפונקציה אינה מוגדרת).
+      - kind: check
+        text: >-
+          אין סתירה: $0\in[-1,1]$ אינו בתחום של $f$, ולכן $f$ אינה רציפה ב-$[-1,1]$ ואינה גזירה ב-$(-1,1)$. ההנחות
+          נכשלות, והמשפט אינו אומר דבר. ב-(א): $f'(\sqrt3)=-\frac13$, כמו שיפוע המיתר.
+      - kind: result
+        text: >-
+          (א) $c=\sqrt3$, יחידה. (ב) אין $c$; המשפט אינו חל, כי $f$ אינה מוגדרת בנקודה של הקטע.
+
+  - id: W-5.6-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.6-1]
+    prompt: >-
+      $f(x)=\left(\sqrt[3]{x}\right)^2$ בקטע $[-1,8]$. הוכיחו שאין $c\in(-1,8)$ עם $f'(c)=\frac{f(8)-f(-1)}{9}$, וקבעו
+      איזו הנחה של משפט 5.6.1 נכשלת.
+    answer: >-
+      שיפוע המיתר $\frac13$; $f'<0$ ב-$(-1,0)$, $f'>\frac13$ ב-$(0,8)$, ו-$f$ אינה גזירה ב-$0$. נכשלת הגזירות ב-$0$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים את שיפוע המיתר ואת $f'$ בכל חלק של הקטע, ומראים שהשיפוע לא מתקבל. ההנחה שנכשלת חייבת להיות זו
+          שקשורה לנקודה $0$, שם השורש השלישי מתנהג רע.
+      - kind: computation
+        text: >-
+          $f(-1)=(-1)^2=1$ ו-$f(8)=2^2=4$, ולכן שיפוע המיתר $\frac{4-1}{9}=\frac13$.
+      - kind: step
+        text: >-
+          לכל $x\neq0$, לפי כלל השרשרת ו-$(\sqrt[3]x)'=\frac{1}{3(\sqrt[3]x)^2}$ (שיעור 5.3):
+          $f'(x)=2\sqrt[3]x\cdot\frac{1}{3(\sqrt[3]x)^2}=\frac{2}{3\sqrt[3]x}$.
+      - kind: step
+        text: >-
+          אם $-1<c<0$, אז $\sqrt[3]c<0$ ו-$f'(c)<0<\frac13$. אם $0<c<8$, אז $0<\sqrt[3]c<2$ (השורש השלישי עולה ממש),
+          ולכן $f'(c)=\frac{2}{3\sqrt[3]c}>\frac{2}{3\cdot2}=\frac13$.
+      - kind: step
+        text: >-
+          ב-$0$: מנת ההפרשים היא $\frac{f(h)-f(0)}{h}=\frac{(\sqrt[3]h)^2}{h}=\frac{1}{\sqrt[3]h}$, שאינה חסומה כש-$h\to0$,
+          ולכן אין לה גבול סופי, ו-$f$ אינה גזירה ב-$0$.
+      - kind: check
+        text: >-
+          $f$ רציפה ב-$[-1,8]$ (מסקנה 4.5.6 ומשפט 4.1.7), ולכן הרציפות אינה ההנחה שנכשלה. ב-$c=7.99$, למשל,
+          $f'(c)\approx0.3335>\frac13$: קרוב לשיפוע המיתר, אבל מעליו.
+      - kind: result
+        text: >-
+          אין $c$ כזו. ההנחה שנכשלת: $f$ אינה גזירה בנקודה הפנימית $0$.
+
+  - id: W-5.6-03
+    level: basic
+    objectives: [OBJ-5.6-2]
+    prompt: >-
+      הוכיחו: $0.045<\arctan(1.1)-\frac\pi4<0.05$.
+    answer: >-
+      לפי לגרנז' על $[1,1.1]$: $\arctan1.1-\frac\pi4=\frac{0.1}{1+c^2}$ עם $1<c<1.1$, ולכן ההפרש בין $\frac{0.1}{2.21}$ ל-$\frac{0.1}{2}$.
+    solution:
+      - kind: idea
+        text: >-
+          $\frac\pi4=\arctan1$, ולכן זה הפרש של ערכי $\arctan$ בקצות הקטע $[1,1.1]$. לגרנז' הופך אותו לנגזרת כפול
+          $0.1$.
+      - kind: theorem
+        text: >-
+          $\arctan$ רציפה (מסקנה 4.5.7) וגזירה, עם $\arctan'(t)=\frac{1}{1+t^2}$ (משפט 5.3.5). לפי משפט 5.6.1 יש
+          $c\in(1,1.1)$ עם $\arctan(1.1)-\arctan1=\frac{0.1}{1+c^2}$, ו-$\arctan1=\frac\pi4$ כי $\tan\frac\pi4=1$.
+      - kind: step
+        text: >-
+          מ-$1<c<1.1$: $2<1+c^2<2.21$, ולכן $\frac{1}{2.21}<\frac{1}{1+c^2}<\frac12$. כופלים ב-$0.1$:
+          $\frac{0.1}{2.21}<\arctan(1.1)-\frac\pi4<0.05$.
+      - kind: computation
+        text: >-
+          $\frac{0.1}{2.21}\approx0.04525>0.045$.
+      - kind: check
+        text: '$\arctan(1.1)-\frac\pi4\approx0.04758$, בין $0.04525$ ל-$0.05$.'
+      - kind: result
+        text: '$0.045<\arctan(1.1)-\frac\pi4<0.05$.'
+
+  - id: W-5.6-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.6-3]
+    prompt: >-
+      $h(x)=\arctan\frac{1+x}{1-x}-\arctan x$, לכל $x\neq1$.
+
+      (א) הוכיחו ש-$h(x)=\frac\pi4$ לכל $x<1$.
+
+      (ב) הוכיחו ש-$h$ קבועה גם ב-$(1,\infty)$, ומצאו את הקבוע. האם $h$ קבועה בתחום שלה?
+    answer: >-
+      (א) $h'=0$ ו-$h(0)=\frac\pi4$. (ב) $h=-\frac{3\pi}4$ ב-$(1,\infty)$; $h$ אינה קבועה בתחום, שאינו קטע.
+    solution:
+      - kind: idea
+        text: >-
+          מראים ש-$h'=0$ בכל התחום ומשתמשים במסקנה 5.6.3 על כל אחד משני הקטעים בנפרד. הקבוע בכל קטע נמצא מנקודה
+          אחת, או מגבול.
+      - kind: computation
+        text: >-
+          נסמן $u(x)=\frac{1+x}{1-x}$. לפי כלל המנה $u'(x)=\frac{(1-x)+(1+x)}{(1-x)^2}=\frac{2}{(1-x)^2}$, ו-
+          $1+u^2=\frac{(1-x)^2+(1+x)^2}{(1-x)^2}=\frac{2(1+x^2)}{(1-x)^2}$.
+      - kind: step
+        text: >-
+          לפי כלל השרשרת ומשפט 5.3.5: $\bigl(\arctan u\bigr)'=\frac{u'}{1+u^2}=\frac{2}{2(1+x^2)}=\frac{1}{1+x^2}$, ולכן
+          $h'(x)=\frac{1}{1+x^2}-\frac{1}{1+x^2}=0$ לכל $x\neq1$.
+      - kind: theorem
+        text: >-
+          (א) $(-\infty,1)$ קטע פתוח ו-$h$ גזירה בו עם $h'=0$; לפי מסקנה 5.6.3 (א) $h$ קבועה שם, ו-$h(0)=\arctan1-0=\frac\pi4$.
+      - kind: step
+        text: >-
+          (ב) גם ב-$(1,\infty)$, לפי מסקנה 5.6.3 (א), $h$ שווה לקבוע $K$. כש-$x\to\infty$, $u(x)=\frac{1+x}{1-x}\to-1$
+          (מחלקים מונה ומכנה ב-$x$), ולכן $\arctan u(x)\to\arctan(-1)=-\frac\pi4$ ($\arctan$ רציפה: טענה 3.6.5 (א) ומסקנה 4.1.8 (א)),
+          ו-$\arctan x\to\frac\pi2$ (מסקנה 4.5.7 (ד)). לכן $K=\lim_{x\to\infty}h(x)=-\frac\pi4-\frac\pi2=-\frac{3\pi}{4}$.
+      - kind: check
+        text: >-
+          במספרים: $h(-5)$, $h(0)$, $h(0.9)$ שווים כולם ל-$0.785398\approx\frac\pi4$, ו-$h(1.1)$, $h(2)$, $h(50)$ ל-$-2.356194\approx-\frac{3\pi}4$.
+          הנגזרת אפס בכל התחום, אבל התחום $\mathbb{R}\setminus\{1\}$ אינו קטע.
+      - kind: result
+        text: >-
+          $h=\frac\pi4$ ב-$(-\infty,1)$ ו-$h=-\frac{3\pi}4$ ב-$(1,\infty)$. $h$ אינה קבועה בתחום שלה.
+
+  - id: W-5.6-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.6-3]
+    prompt: >-
+      (א) הוכיחו ש-$f(x)=x^2$ מקיימת תנאי ליפשיץ ב-$[-3,3]$ עם הקבוע $6$, ושאין לה שם קבוע קטן יותר.
+
+      (ב) הוכיחו או הפריכו: $f(x)=x^2$ מקיימת תנאי ליפשיץ ב-$\mathbb{R}$.
+    answer: '(א) $|f''|=2|x|\le6$; ליד $3$ המנות מתקרבות ל-$6$. (ב) לא נכון: $|f(x+1)-f(x)|=|2x+1|$ אינו חסום.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) נגזרת חסומה נותנת תנאי ליפשיץ (מסקנה 5.6.4 (א)); כדי שאין קבוע קטן יותר, מוצאים מיתרים ששיפועם קרוב ל-$6$.
+          (ב) מיתרים באורך $1$ עם שיפוע שגדל בלי גבול.
+      - kind: theorem
+        text: >-
+          (א) $f'(x)=2x$, ו-$|f'(x)|=2|x|\le6$ לכל $x\in[-3,3]$. לפי מסקנה 5.6.4 (א), $|x^2-y^2|\le6|x-y|$ לכל $x,y\in[-3,3]$.
+      - kind: step
+        text: >-
+          נניח ש-$M<6$ קבוע ליפשיץ. ניקח $x=3$ ו-$y=3-h$ עם $0<h<6-M$: $\frac{|9-(3-h)^2|}{h}=\frac{6h-h^2}{h}=6-h>M$,
+          סתירה. לכן כל קבוע ליפשיץ הוא לפחות $6$.
+      - kind: step
+        text: >-
+          (ב) נניח בשלילה ש-$M$ קבוע ליפשיץ ב-$\mathbb{R}$. לכל $x\ge0$: $|f(x+1)-f(x)|=2x+1\le M\cdot1$. עם $x=M$ מקבלים
+          $2M+1\le M$, כלומר $M\le-1$, בסתירה ל-$M\ge0$.
+      - kind: check
+        text: >-
+          עם $h=0.01$ המנה היא $5.99$: קרובה ל-$6$ מתחת. ב-(ב) הנגזרת $2x$ אינה חסומה ב-$\mathbb{R}$, וזה מה שמשתבש.
+      - kind: result
+        text: >-
+          (א) ליפשיץ ב-$[-3,3]$ עם הקבוע הקטן ביותר $6$. (ב) לא נכון: $x^2$ אינה מקיימת תנאי ליפשיץ ב-$\mathbb{R}$.
+
+  - id: W-5.6-06
+    level: mid
+    objectives: [OBJ-5.6-2]
+    prompt: >-
+      הוכיחו: לכל $0<a<b<\frac\pi2$,
+      $$\frac{b-a}{\cos^2a}<\tan b-\tan a<\frac{b-a}{\cos^2b}.$$
+    answer: >-
+      לגרנז' על $[a,b]$: $\tan b-\tan a=\frac{b-a}{\cos^2c}$, ו-$\cos^2$ יורדת ממש ב-$\left[0,\frac\pi2\right)$.
+    solution:
+      - kind: idea
+        text: >-
+          הפרש של ערכי $\tan$ הוא $\tan'(c)(b-a)=\frac{b-a}{\cos^2c}$. מכיוון ש-$\cos$ יורדת וחיובית ב-$\left[0,\frac\pi2\right)$,
+          $\frac{1}{\cos^2}$ עולה, והחסם התחתון בא מהקצה השמאלי.
+      - kind: theorem
+        text: >-
+          $\tan$ רציפה וגזירה ב-$\left(-\frac\pi2,\frac\pi2\right)$ עם $\tan'=\frac{1}{\cos^2}$ (מסקנה 5.2.4). לפי משפט 5.6.1
+          יש $c\in(a,b)$ עם $\tan b-\tan a=\frac{b-a}{\cos^2c}$.
+      - kind: step
+        text: >-
+          $\cos$ יורדת ממש ב-$[0,\pi]$ (טענה 3.2.9א) וחיובית ב-$\left[0,\frac\pi2\right)$ (טענה 3.2.5 (ז)). מ-$a<c<b$:
+          $\cos a>\cos c>\cos b>0$, ובהעלאה בריבוע של חיוביים $\cos^2a>\cos^2c>\cos^2b$.
+      - kind: step
+        text: >-
+          לכן $\frac{1}{\cos^2a}<\frac{1}{\cos^2c}<\frac{1}{\cos^2b}$, ואחרי כפל ב-$b-a>0$ מקבלים את שני אי-השוויונות.
+      - kind: check
+        text: >-
+          $a=0.2$, $b=0.5$: $\frac{0.3}{\cos^2 0.2}\approx0.3123$, $\tan0.5-\tan0.2\approx0.3436$, $\frac{0.3}{\cos^20.5}\approx0.3895$.
+      - kind: result
+        text: >-
+          $\frac{b-a}{\cos^2a}<\tan b-\tan a<\frac{b-a}{\cos^2b}$ לכל $0<a<b<\frac\pi2$.
+
+  - id: W-5.6-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.6-1]
+    prompt: >-
+      $f(x)=e^x$ ו-$g(x)=e^{-x}$, ו-$a<b$.
+
+      (א) הוכיחו: הנקודה $c$ של משפט קושי (משפט 5.6.2) עבור $f,g$ בקטע $[a,b]$ היא $c=\frac{a+b}2$, והיא יחידה.
+
+      (ב) הוכיחו או הפריכו: גם הנקודה של משפט לגרנז' עבור $f$ לבדה בקטע $[a,b]$ היא תמיד אמצע הקטע.
+    answer: >-
+      (א) המשוואה של קושי שקולה ל-$e^{-c}=e^{c-a-b}$, כלומר $c=\frac{a+b}2$. (ב) לא נכון: ב-$[0,1]$ הנקודה היא $\ln(e-1)\approx0.541$.
+    solution:
+      - kind: idea
+        text: >-
+          כותבים את המשוואה של קושי במפורש. ההפרש $g(b)-g(a)$ הוא כפולה של $f(b)-f(a)$, ולכן המשוואה מתקצרת למשוואה
+          פשוטה ב-$c$.
+      - kind: computation
+        text: >-
+          $A=f(b)-f(a)=e^b-e^a>0$, ו-$B=g(b)-g(a)=e^{-b}-e^{-a}=\frac{e^a-e^b}{e^{a+b}}=-A\,e^{-(a+b)}$.
+          $f'(c)=e^c$, $g'(c)=-e^{-c}$.
+      - kind: step
+        text: >-
+          המשוואה $A\,g'(c)=B\,f'(c)$ היא $-A\,e^{-c}=-A\,e^{-(a+b)}e^{c}$. מחלקים ב-$-A\neq0$: $e^{-c}=e^{c-a-b}$.
+          $\exp$ חד-חד-ערכית (עולה ממש, משפט 4.6.3), ולכן $-c=c-a-b$, כלומר $c=\frac{a+b}2$, והיא בקטע.
+      - kind: step
+        text: >-
+          (ב) ב-$[0,1]$ לגרנז' עבור $e^x$: $e^c=e-1$, כלומר $c=\ln(e-1)\approx0.5413\neq\frac12$.
+      - kind: check
+        text: >-
+          (א) עם $a=0.3$, $b=1.7$: פתרון נומרי של המשוואה של קושי (חצייה) נותן $c\approx1.0000=\frac{0.3+1.7}{2}$, ואילו
+          לגרנז' עבור $e^x$ באותו קטע נותן $c\approx1.0804$.
+      - kind: result
+        text: >-
+          (א) $c=\frac{a+b}2$, יחידה. (ב) לא נכון: הנקודה של קושי לזוג אינה הנקודה של לגרנז' לכל פונקציה לבד.
+
+  - id: W-5.6-08
+    level: exam
+    objectives: [OBJ-5.6-1]
+    prompt: >-
+      $f$ רציפה ב-$[a,b]$, גזירה פעמיים ב-$(a,b)$, $f(a)=f(b)=0$, ויש $x_0\in(a,b)$ עם $f(x_0)>0$. הוכיחו שקיימת
+      $\xi\in(a,b)$ עם $f''(\xi)<0$.
+    answer: >-
+      לגרנז' על $[a,x_0]$ ועל $[x_0,b]$ נותן $f'(\xi_1)>0>f'(\xi_2)$ עם $\xi_1<\xi_2$, ולגרנז' על $f'$ ב-$[\xi_1,\xi_2]$ נותן $f''(\xi)<0$.
+    solution:
+      - kind: idea
+        text: >-
+          הגרף עולה מ-$0$ ל-$f(x_0)>0$ ויורד חזרה ל-$0$, ולכן יש שיפוע חיובי משמאל ושיפוע שלילי מימין. השיפוע ירד,
+          ולגרנז' על $f'$ הופך את הירידה הזו לנקודה שבה $f''<0$.
+      - kind: step
+        text: >-
+          לפי משפט 5.6.1 על $[a,x_0]$ יש $\xi_1\in(a,x_0)$ עם $f'(\xi_1)=\frac{f(x_0)-0}{x_0-a}>0$.
+      - kind: step
+        text: >-
+          לפי משפט 5.6.1 על $[x_0,b]$ יש $\xi_2\in(x_0,b)$ עם $f'(\xi_2)=\frac{0-f(x_0)}{b-x_0}<0$.
+      - kind: step
+        text: >-
+          $a<\xi_1<x_0<\xi_2<b$. $f'$ גזירה ב-$(a,b)$ (כי $f$ גזירה פעמיים), ולכן רציפה ב-$[\xi_1,\xi_2]$ (משפט 5.1.6)
+          וגזירה ב-$(\xi_1,\xi_2)$. לפי משפט 5.6.1 על $f'$ יש $\xi\in(\xi_1,\xi_2)$ עם
+          $f''(\xi)=\frac{f'(\xi_2)-f'(\xi_1)}{\xi_2-\xi_1}$.
+      - kind: step
+        text: 'המונה שלילי ($f''(\xi_2)<0<f''(\xi_1)$) והמכנה חיובי, ולכן $f''''(\xi)<0$, ו-$\xi\in(a,b)$.'
+      - kind: check
+        text: >-
+          $f=\sin$ ב-$[0,\pi]$ עם $x_0=\frac\pi2$: $f''=-\sin<0$ בכל $(0,\pi)$, כמו שהמשפט אומר. ובלי $f(x_0)>0$ הטענה
+          נכשלת: $f=0$ מקיימת $f''=0$ בכל מקום.
+      - kind: result
+        text: 'קיימת $\xi\in(a,b)$ עם $f''''(\xi)<0$.'
+
+  - id: W-5.6-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-5.6-1]
+    prompt: >-
+      $f(x)=\sin x$ כש-$x\le0$, ו-$f(x)=\ln(1+x)$ כש-$x>0$.
+
+      (א) הוכיחו ש-$f$ גזירה ב-$0$ ומצאו את $f'(0)$.
+
+      (ב) הוכיחו ש-$f'$ רציפה ב-$0$, אבל $f$ אינה גזירה פעמיים ב-$0$.
+    answer: '(א) $f''(0)=1$. (ב) $f''$ רציפה ב-$0$; הנגזרות החד-צדדיות של $f''$ ב-$0$ הן $0$ משמאל ו-$-1$ מימין.'
+    solution:
+      - kind: idea
+        text: >-
+          משפט 5.6.6: פונקציה רציפה בנקודה, שהנגזרת שלה שואפת לגבול משני הצדדים, גזירה שם. מפעילים אותו פעם על $f$
+          ופעם על $f'$, מכל צד בנפרד.
+      - kind: step
+        text: >-
+          (א) $f$ רציפה ב-$0$: $f(0)=\sin0=0$, ו-$\lim_{x\to0^+}\ln(1+x)=\ln1=0$ (טענה 4.6.4א). לכל $x<0$, $f'(x)=\cos x$,
+          ולכל $x>0$, $f'(x)=\frac{1}{1+x}$ (משפטים 5.1.4, 5.3.3).
+      - kind: theorem
+        text: >-
+          $\cos x\to1$ כש-$x\to0^-$ ו-$\frac1{1+x}\to1$ כש-$x\to0^+$, ולפי משפט 3.6.3 $\lim_{x\to0}f'(x)=1$. לפי משפט 5.6.6 (א),
+          $f'(0)=1$.
+      - kind: step
+        text: >-
+          (ב) לפי (א), $f'(x)=\cos x$ כש-$x<0$, $f'(0)=1$, ו-$f'(x)=\frac1{1+x}$ כש-$x>0$. הגבולות החד-צדדיים של $f'$ ב-$0$ שווים
+          ל-$1=f'(0)$, ולכן $f'$ רציפה ב-$0$ (משפט 3.6.3 ומשפט 4.1.3).
+      - kind: step
+        text: >-
+          $f'$ רציפה ב-$0$ וגזירה משני צדדיו: $(f')'(x)=-\sin x\to0$ כש-$x\to0^-$, ו-$(f')'(x)=-\frac{1}{(1+x)^2}\to-1$ כש-$x\to0^+$.
+          לפי משפט 5.6.6 (ב), הנגזרות החד-צדדיות של $f'$ ב-$0$ הן $0$ ו-$-1$. הן שונות, ולפי טענה 5.1.5א $f'$ אינה גזירה ב-$0$.
+      - kind: check
+        text: >-
+          מנות ההפרשים של $f'$ ב-$0$: עם $h=10^{-4}$ בערך $-0.9999$, ועם $h=-10^{-4}$ בערך $0.00005$; של $f$ עצמה, משני הצדדים,
+          בערך $1$.
+      - kind: result
+        text: >-
+          $f'(0)=1$ ו-$f'$ רציפה ב-$0$, אבל $f$ אינה גזירה פעמיים ב-$0$.
+
+  - id: W-5.6-10
+    level: exam
+    objectives: [OBJ-5.6-2]
+    prompt: >-
+      יהי $x>-1$ עם $x\neq0$.
+
+      (א) הוכיחו: אם $\alpha>1$, אז $(1+x)^\alpha>1+\alpha x$.
+
+      (ב) הוכיחו: אם $0<\alpha<1$, אז $(1+x)^\alpha<1+\alpha x$.
+    answer: >-
+      לגרנז': $(1+x)^\alpha-1=\alpha(1+c)^{\alpha-1}x$ עם $c$ בין $0$ ל-$x$; משווים את $(1+c)^{\alpha-1}$ ל-$1$ לפי הסימנים של $c$ ושל $\alpha-1$.
+    solution:
+      - kind: idea
+        text: >-
+          זה אי-שוויון ברנולי (משפט 0.6.6) למעריך ממשי. לגרנז' על $t\mapsto(1+t)^\alpha$ בין $0$ ל-$x$ הופך את ההפרש
+          ל-$\alpha(1+c)^{\alpha-1}x$, וכל השאלה היא אם $(1+c)^{\alpha-1}$ גדול מ-$1$ או קטן ממנו.
+      - kind: theorem
+        text: >-
+          $\varphi(t)=(1+t)^\alpha$ רציפה וגזירה ב-$(-1,\infty)$ עם $\varphi'(t)=\alpha(1+t)^{\alpha-1}$ (משפט 5.3.4 וכלל
+          השרשרת). לפי משפט 5.6.1 בקטע שבין $0$ ל-$x$ יש $c$ ממש בין $0$ ל-$x$ עם $(1+x)^\alpha-1=\alpha(1+c)^{\alpha-1}x$.
+      - kind: step
+        text: >-
+          עובדה: אם $\beta>0$, $s\mapsto s^\beta$ עולה ממש על $(0,\infty)$, ואם $\beta<0$ היא יורדת ממש (טענה 4.6.6), ו-$1^\beta=1$.
+      - kind: step
+        text: >-
+          (א) $\beta=\alpha-1>0$. אם $x>0$: $c>0$, $1+c>1$, ולכן $(1+c)^{\beta}>1$; כפל ב-$\alpha x>0$ נותן
+          $\alpha(1+c)^\beta x>\alpha x$. אם $-1<x<0$: $x<c<0$, $0<1+c<1$, ולכן $(1+c)^\beta<1$; כפל ב-$\alpha x<0$ **הופך**
+          את הכיוון: $\alpha(1+c)^\beta x>\alpha x$. בשני המקרים $(1+x)^\alpha-1>\alpha x$.
+      - kind: step
+        text: >-
+          (ב) $\beta=\alpha-1<0$, והחזקה יורדת. אם $x>0$: $1+c>1$ נותן $(1+c)^\beta<1$, וכפל ב-$\alpha x>0$ נותן
+          $(1+x)^\alpha-1<\alpha x$. אם $-1<x<0$: $0<1+c<1$ נותן $(1+c)^\beta>1$, וכפל ב-$\alpha x<0$ נותן שוב $<\alpha x$.
+      - kind: check
+        text: >-
+          $\alpha=2.5$, $x=0.4$: $1.4^{2.5}\approx2.319>2$; $x=-0.6$: $0.4^{2.5}\approx0.101>-0.5$. $\alpha=0.5$, $x=0.4$:
+          $\sqrt{1.4}\approx1.183<1.2$; $x=-0.6$: $\sqrt{0.4}\approx0.632<0.7$.
+      - kind: result
+        text: >-
+          לכל $x>-1$, $x\neq0$: $(1+x)^\alpha>1+\alpha x$ כש-$\alpha>1$, ו-$(1+x)^\alpha<1+\alpha x$ כש-$0<\alpha<1$.
+
+challenge:
+  - id: W-5.6-c1
+    stars: 1
+    objectives: [OBJ-5.6-3]
+    prompt: >-
+      (א) תהי $f:\mathbb{R}\to\mathbb{R}$, ויהיו $C\ge0$ ו-$\alpha>1$ כך ש-$|f(x)-f(y)|\le C|x-y|^\alpha$ לכל $x,y$. הוכיחו
+      ש-$f$ קבועה.
+
+      (ב) הראו שעם $\alpha=1$ הטענה אינה נכונה.
+    answer: '(א) מנות ההפרשים חסומות ב-$C|h|^{\alpha-1}\to0$, ולכן $f''=0$ בכל מקום. (ב) $f(x)=x$ עם $C=1$.'
+    solution:
+      - kind: idea
+        text: >-
+          האי-שוויון חוסם את מנת ההפרשים ב-$C|h|^{\alpha-1}$, ששואף לאפס כי המעריך חיובי. לכן הנגזרת קיימת ושווה
+          לאפס בכל נקודה, ומסקנה 5.6.3 מסיימת.
+      - kind: step
+        text: >-
+          יהי $x\in\mathbb{R}$ ו-$h\neq0$. עם $y=x+h$: $\left|\frac{f(x+h)-f(x)}{h}\right|\le\frac{C|h|^\alpha}{|h|}=C|h|^{\alpha-1}$.
+      - kind: step
+        text: >-
+          $\alpha-1>0$, ולכן $|h|^{\alpha-1}\to0$ כש-$h\to0$: $s\mapsto s^{\alpha-1}$ רציפה ב-$(0,\infty)$ ועולה ממש, ולכל
+          $\varepsilon>0$, אם $0<|h|<\varepsilon^{1/(\alpha-1)}$ אז $|h|^{\alpha-1}<\varepsilon$ (טענה 4.6.6).
+      - kind: theorem
+        text: >-
+          לפי כלל הסנדוויץ' (משפט 3.5.5) עם $-C|h|^{\alpha-1}\le\frac{f(x+h)-f(x)}{h}\le C|h|^{\alpha-1}$, מנת ההפרשים
+          שואפת ל-$0$: $f$ גזירה ב-$x$ ו-$f'(x)=0$.
+      - kind: step
+        text: >-
+          $x$ היה כלשהו, ולכן $f$ גזירה ב-$\mathbb{R}$ עם $f'=0$. $\mathbb{R}$ קטע פתוח, ולפי מסקנה 5.6.3 (א) $f$ קבועה.
+      - kind: step
+        text: >-
+          (ב) $f(x)=x$ מקיימת $|f(x)-f(y)|=|x-y|$, כלומר את התנאי עם $C=1$ ו-$\alpha=1$, ואינה קבועה. כאן מנת ההפרשים
+          חסומה ב-$C$ אבל אינה שואפת לאפס.
+      - kind: check
+        text: >-
+          המקרה $C=0$: אז $f(x)=f(y)$ ישירות, בלי נגזרות. והשוואה: עם $\alpha=1$ זה תנאי ליפשיץ, שגורר רק $|f'|\le C$
+          (מסקנה 5.6.4 (ב)), לא $f'=0$.
+      - kind: result
+        text: >-
+          (א) $f$ קבועה. (ב) עם $\alpha=1$ הטענה אינה נכונה: $f(x)=x$.
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (version 6.3)'
+      year: 2026
+      problem: 'Exercise 4.2.5'
+      url: 'https://www.jirka.org/ra/html/sec_mvt.html#sec_mvt-8-5'
+      verified: '2026-11-27'
+      adapted: true
+
+  - id: W-5.6-c2
+    stars: 2
+    objectives: [OBJ-5.6-1]
+    prompt: >-
+      $f:\mathbb{R}\to\mathbb{R}$ גזירה פעמיים, $f''$ רציפה ו-$f(0)=0$. נגדיר $g(x)=\frac{f(x)}{x}$ כש-$x\neq0$,
+      ו-$g(0)=f'(0)$. הוכיחו ש-$g$ גזירה בכל נקודה ושהנגזרת $g'$ רציפה בכל נקודה. (רמז: משפט קושי עם המכנה $t^2$.)
+    answer: >-
+      $g'(x)=\frac{xf'(x)-f(x)}{x^2}$ כש-$x\neq0$, ו-$g'(0)=\frac{f''(0)}2$. בשני המקרים משפט קושי עם $t^2$ הופך את
+      המנה ל-$\frac{f'(c)-f'(0)}{2c}$ או ל-$\frac{f''(c)}{2}$.
+    solution:
+      - kind: idea
+        text: >-
+          ב-$0$ מופיעות מנות מהצורה "פונקציה שמתאפסת ב-$0$, חלקי $x^2$". משפט קושי (משפט 5.6.2) עם $Q(t)=t^2$ מחליף
+          אותן במנה של הנגזרות בנקודה $c$ שבין $0$ ל-$x$, וכש-$x\to0$ גם $c\to0$.
+      - kind: step
+        text: >-
+          **1. מחוץ ל-$0$.** לכל $x\neq0$, לפי כלל המנה (משפט 5.2.3), $g'(x)=\frac{xf'(x)-f(x)}{x^2}$. $f$ ו-$f'$ רציפות
+          (משפט 5.1.6, כי $f$ ו-$f'$ גזירות), ולכן $g'$ רציפה בכל $x\neq0$ (משפט 4.1.6).
+      - kind: step
+        text: >-
+          **2. מנת ההפרשים ב-$0$.** לכל $h\neq0$: $\frac{g(h)-g(0)}{h}=\frac{f(h)-hf'(0)}{h^2}$. נגדיר $P(t)=f(t)-tf'(0)$
+          ו-$Q(t)=t^2$; $P(0)=Q(0)=0$, $P'(t)=f'(t)-f'(0)$, $Q'(t)=2t\neq0$ כש-$t\neq0$. לפי משפט 5.6.2 (ב) בקטע שבין $0$
+          ל-$h$ יש $c$ ממש בין $0$ ל-$h$ עם $\frac{P(h)}{Q(h)}=\frac{P'(c)}{Q'(c)}=\frac12\cdot\frac{f'(c)-f'(0)}{c}$.
+      - kind: step
+        text: >-
+          **3.** $f'$ גזירה ב-$0$: לכל $\varepsilon>0$ יש $\delta>0$ כך ש-$\left|\frac{f'(t)-f'(0)}{t}-f''(0)\right|<2\varepsilon$
+          לכל $0<|t|<\delta$. אם $0<|h|<\delta$, אז $0<|c|<|h|<\delta$, ולכן
+          $\left|\frac{g(h)-g(0)}{h}-\frac{f''(0)}2\right|<\varepsilon$. לכן $g$ גזירה ב-$0$ ו-$g'(0)=\frac{f''(0)}{2}$.
+      - kind: step
+        text: >-
+          **4. רציפות $g'$ ב-$0$.** $N(t)=tf'(t)-f(t)$ מקיימת $N(0)=0$, ולפי כלל המכפלה $N'(t)=f'(t)+tf''(t)-f'(t)=tf''(t)$.
+          לפי משפט 5.6.2 (ב) עם $Q(t)=t^2$, לכל $x\neq0$ יש $c$ ממש בין $0$ ל-$x$ עם
+          $g'(x)=\frac{N(x)}{Q(x)}=\frac{cf''(c)}{2c}=\frac{f''(c)}{2}$.
+      - kind: step
+        text: >-
+          **5.** $f''$ רציפה ב-$0$: לכל $\varepsilon>0$ יש $\delta>0$ עם $|f''(t)-f''(0)|<2\varepsilon$ כש-$|t|<\delta$. אם
+          $0<|x|<\delta$, אז $|c|<\delta$, ו-$\left|g'(x)-g'(0)\right|=\frac{|f''(c)-f''(0)|}{2}<\varepsilon$. לכן $g'$ רציפה
+          ב-$0$, ויחד עם שלב 1 בכל נקודה.
+      - kind: check
+        text: >-
+          $f=\sin$: $g(x)=\frac{\sin x}x$ ו-$g'(0)=\frac{-\sin0}{2}=0$, כמו שמצפים מפונקציה זוגית. $f(x)=\sin2x+x^3+e^x-1$:
+          $f''(0)=1$, ומנת ההפרשים הסימטרית של $g$ ב-$0$ עם $h=10^{-3}$ היא בערך $0.5000$. בפתרון הרשמי משתמשים בנוסחת טיילור;
+          כאן משפט קושי מחליף אותה, ושלבים 2–3 צריכים רק ש-$f$ גזירה פעמיים ב-$0$.
+      - kind: result
+        text: >-
+          $g$ גזירה בכל נקודה, עם $g'(0)=\frac{f''(0)}2$ ו-$g'(x)=\frac{xf'(x)-f(x)}{x^2}$ כש-$x\neq0$, ו-$g'$ רציפה.
+    source:
+      name: 'William Lowell Putnam Mathematical Competition 1955 (John Scholes archive)'
+      year: 1955
+      problem: 'Problem B2'
+      url: 'https://prase.cz/kalva/putnam/psoln/psol559.html'
+      verified: '2026-11-27'
+      adapted: true

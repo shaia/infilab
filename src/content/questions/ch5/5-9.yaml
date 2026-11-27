@@ -127,7 +127,7 @@ questions:
     objectives: [OBJ-5.9-2]
     level: basic
     prompt: >-
-      באיזה קטע $f(x)=x^3-6x^2+5$ קמורה (במובן $f(tx+(1-t)y)\le t f(x)+(1-t)f(y)$)?
+      מהו הקטע **הגדול ביותר** שבו $f(x)=x^3-6x^2+5$ קמורה (במובן $f(tx+(1-t)y)\le t f(x)+(1-t)f(y)$)?
     choices:
       - text: '$[2,\infty)$'
         correct: true
@@ -143,7 +143,8 @@ questions:
         misconception: MC-convexity-from-f-prime-sign
       - text: '$[4,\infty)$'
         feedback: >-
-          שם $f'\ge0$ ו-$f$ עולה. אבל קמירות היא תכונה של $f''$: $f$ קמורה כבר מ-$2$.
+          $f$ אכן קמורה ב-$[4,\infty)$, אבל זה אינו הקטע הגדול ביותר. שם $f'\ge0$ ו-$f$ עולה; אבל קמירות היא תכונה של
+          $f''$: $f$ קמורה כבר מ-$2$.
         misconception: MC-convex-means-increasing
 
   - id: Q-5.9-x4

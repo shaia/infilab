@@ -302,7 +302,7 @@ questions:
   - id: Q-5.6-lip-const
     type: numeric
     objectives: [OBJ-5.6-3]
-    level: basic
+    level: mid
     prompt: >-
       עבור $f(x)=3\sin x-4\cos x$, מהו המספר הקטן ביותר $M$ כך ש-$|f'(x)|\le M$ לכל $x$? (לפי לגרנז' זה גם
       קבוע ליפשיץ: $|f(x)-f(y)|\le M|x-y|$.)
@@ -349,3 +349,31 @@ questions:
           לא. עם $y=0$: $\frac{|\sqrt x-0|}{|x-0|}=\frac{1}{\sqrt x}$, שאינו חסום כש-$x\to0^+$. הנגזרת
           $\frac{1}{2\sqrt x}$ אינה חסומה ליד $0$, וזה בדיוק מה שמשתבש.
         misconception: MC-continuous-implies-lipschitz
+
+  - id: Q-5.6-deriv-limit
+    type: multi
+    objectives: [OBJ-5.6-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f$ מוגדרת בסביבה של $0$ וגזירה בכל נקודה $x\neq0$ של הסביבה. אילו מהטענות נכונות? סמנו את כולן.
+    choices:
+      - text: 'אם $f$ רציפה ב-$0$ ו-$\lim_{x\to0}f''(x)=3$, אז $f$ גזירה ב-$0$ ו-$f''(0)=3$'
+        correct: true
+        feedback: >-
+          נכון: זה משפט גבול הנגזרת. לגרנז' בקטע $[0,h]$ (או $[h,0]$) נותן $\frac{f(h)-f(0)}{h}=f'(c_h)$ עם $c_h$ בין
+          $0$ ל-$h$, וכש-$h\to0$ גם $c_h\to0$.
+      - text: 'אם $f$ גזירה ב-$0$, אז הגבול $\lim_{x\to0}f''(x)$ קיים ושווה ל-$f''(0)$'
+        feedback: >-
+          לא. $x^2\sin\frac1x$ (עם $0$ ב-$0$) גזירה ב-$0$ עם נגזרת $0$, אבל $f'(x)=2x\sin\frac1x-\cos\frac1x$ אין לה גבול
+          ב-$0$. המשפט הולך רק בכיוון אחד.
+        misconception: MC-derivative-via-limit-of-derivative
+      - text: 'אם $\lim_{x\to0}f''(x)=1$, אז $f$ גזירה ב-$0$, גם בלי לדעת דבר על $f(0)$'
+        feedback: >-
+          לא. $f(x)=x$ כש-$x\neq0$ ו-$f(0)=1$: $f'(x)=1$ לכל $x\neq0$, אבל $f$ אינה רציפה ב-$0$, ולכן אינה גזירה בו.
+          הרציפות ב-$0$ היא הנחה של המשפט.
+        misconception: MC-derivative-limit-without-continuity
+      - text: 'אם $f$ רציפה ב-$0$, $f''(x)\to1$ כש-$x\to0^+$ ו-$f''(x)\to-1$ כש-$x\to0^-$, אז $f$ אינה גזירה ב-$0$'
+        correct: true
+        feedback: >-
+          נכון. לפי הגרסה החד-צדדית של המשפט $f'_+(0)=1$ ו-$f'_-(0)=-1$, והנגזרות החד-צדדיות שונות. דוגמה: $|x|$.

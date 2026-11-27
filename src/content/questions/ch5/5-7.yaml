@@ -149,7 +149,7 @@ questions:
     qualitative: true
     level: basic
     prompt: >-
-      $f$ גזירה בקטע $[a,b]$ (בקצוות: נגזרות חד-צדדיות). מה אומר משפט דרבו?
+      $f$ גזירה בקטע $[a,b]$ (בקצוות: נגזרות חד-צדדיות), ועל $f'$ לא ידוע דבר נוסף. מה אומר משפט דרבו?
     choices:
       - text: 'לכל $y$ שנמצא ממש בין $f''(a)$ ל-$f''(b)$ קיימת $c\in(a,b)$ כך ש-$f''(c)=y$'
         correct: true
@@ -260,25 +260,25 @@ questions:
     qualitative: true
     level: basic
     prompt: >-
-      האם קיימת פונקציה $f$ גזירה ב-$\mathbb{R}$ כך ש-$f'(x)=\operatorname{sign}(x)$ לכל $x$? (כאן
-      $\operatorname{sign}(x)=1$ ל-$x>0$, $-1$ ל-$x<0$, ו-$0$ ב-$x=0$.)
+      האם קיימת פונקציה $f$ גזירה ב-$\mathbb{R}$ כך ש-$f'(x)=\operatorname{sgn}(x)$ לכל $x$? (כאן
+      $\operatorname{sgn}(x)=1$ ל-$x>0$, $-1$ ל-$x<0$, ו-$0$ ב-$x=0$.)
     choices:
       - text: לא
         correct: true
         feedback: נכון. לנגזרת אין נקודות קפיצה.
       - text: 'כן, $f(x)=|x|$'
         feedback: >-
-          $|x|$ אינה גזירה ב-$0$: הנגזרות החד-צדדיות שם הן $-1$ ו-$1$. היא מקיימת $f'=\operatorname{sign}$ רק ב-$x\neq0$.
+          $|x|$ אינה גזירה ב-$0$: הנגזרות החד-צדדיות שם הן $-1$ ו-$1$. היא מקיימת $f'=\operatorname{sgn}$ רק ב-$x\neq0$.
         misconception: MC-abs-derivative-sign
     reasons:
-      - text: '$f''(-1)=-1$ ו-$f''(1)=1$, ולפי דרבו $f''$ הייתה מקבלת גם את $\frac12$; אבל $\operatorname{sign}$ לא מקבלת אותו'
+      - text: '$f''(-1)=-1$ ו-$f''(1)=1$, ולפי דרבו $f''$ הייתה מקבלת גם את $\frac12$; אבל $\operatorname{sgn}$ לא מקבלת אותו'
         correct: true
         feedback: >-
           בדיוק. אותו טיעון מראה שאף פונקציה עם קפיצה אינה נגזרת.
-      - text: '$\operatorname{sign}$ אינה רציפה, וכל נגזרת רציפה'
+      - text: '$\operatorname{sgn}$ אינה רציפה, וכל נגזרת רציפה'
         feedback: >-
           לא כל נגזרת רציפה (הנגזרת של $x^2\sin\frac1x$ אינה רציפה ב-$0$). הסיבה כאן מדויקת יותר: לנגזרת יש
-          תכונת ערך הביניים, ול-$\operatorname{sign}$ אין.
+          תכונת ערך הביניים, ול-$\operatorname{sgn}$ אין.
         misconception: MC-derivative-always-continuous
       - text: '$|x|$ מקיימת את זה, אם מגדירים את הנגזרת שלה ב-$0$ להיות $0$'
         feedback: >-

@@ -12,5 +12,13 @@
   en: derivative of an inverse function
   symbol: '(f^{-1})''(y_0)=\frac{1}{f''(x_0)}'
   definition: >-
-    אם $f$ רציפה ומונוטונית ממש בקטע, גזירה ב-$x_0$ ו-$f'(x_0)\neq0$, אז $f^{-1}$ גזירה ב-$y_0=f(x_0)$, ו-$(f^{-1})'(y_0)=\frac{1}{f'(x_0)}$.
+    אם $f$ רציפה ומונוטונית ממש בקטע פתוח, גזירה ב-$x_0$ ו-$f'(x_0)\neq0$, אז $f^{-1}$ גזירה ב-$y_0=f(x_0)$, ו-$(f^{-1})'(y_0)=\frac{1}{f'(x_0)}$.
+  lesson: '5.3'
+- id: logarithmic-differentiation
+  term: גזירה לוגריתמית
+  en: logarithmic differentiation
+  symbol: 'u^{v}=e^{v\ln u}'
+  definition: >-
+    גזירה של חזקה שבה הבסיס $u>0$ והמעריך $v$ משתנים: כותבים $u^v=e^{v\ln u}$ וגוזרים לפי כלל השרשרת וכלל המכפלה,
+    $\left(u^v\right)'=u^v\left(v'\ln u+\frac{vu'}{u}\right)$. למשל $\left(x^x\right)'=x^x(\ln x+1)$.
   lesson: '5.3'

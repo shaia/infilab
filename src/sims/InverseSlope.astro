@@ -1,0 +1,7 @@
+---
+/** Lesson-5.3 figure: <Spread figure={InverseSlope} figureProps={{…}}>. */
+import InverseSlope, { type InverseSlopeProps } from './InverseSlope';
+type Props = InverseSlopeProps;
+---
+
+<InverseSlope client:visible {...Astro.props} />

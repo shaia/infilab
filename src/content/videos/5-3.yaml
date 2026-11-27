@@ -1,0 +1,27 @@
+- id: v-5-3-chain-picture
+  youtubeId: YG15m2VwSjA
+  title: Visualizing the chain rule and product rule | Chapter 4, Essence of calculus
+  channel: 3Blue1Brown
+  lang: en
+  captions: []
+  start: 0
+  minutes: 16
+  why: >-
+    לפי עמוד השיעור של הערוץ: כלל השרשרת מוצג בשלושה צירי מספרים זה מעל זה, של $x$, של $x^2$ ושל $\sin(x^2)$, ותזוזה
+    קטנה של $x$ עוברת מציר לציר. שימו לב שהנגזרת של הפונקציה החיצונית מחושבת בנקודה $x^2$, ולא בנקודה $x$: זה
+    בדיוק $f'(g(x_0))$ במשפט 5.3.1. הסרטון הוא אינטואיציה; ההוכחה, עם הפונקציה $\varphi$ שאינה מחלקת באפס, היא
+    בשיעור.
+  verified: 2026-11-27
+- id: v-5-3-exp
+  youtubeId: m2MIpDrF7Es
+  title: What's so special about Euler's number e? | Chapter 5, Essence of calculus
+  channel: 3Blue1Brown
+  lang: en
+  captions: []
+  start: 0
+  minutes: 14
+  why: >-
+    לפי עמוד השיעור של הערוץ: הנגזרת של $2^t$ פרופורציונלית ל-$2^t$ עם קבוע בערך $0.6931$, הבסיס $e$ הוא זה שבו
+    הקבוע הוא $1$, וכל $a^t$ נכתב כ-$e^{ct}$ עם $c=\ln a$, כך שכלל השרשרת נותן $a^t\ln a$. השוו לטענה 4.6.7 (ה)
+    ולמשפט 5.3.3: הקבוע $0.6931$ הוא $\ln 2$.
+  verified: 2026-11-27

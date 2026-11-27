@@ -1,0 +1,7 @@
+---
+/** Lesson-5.2 figure: <Spread figure={SeamDerivative} figureProps={{…}}>. */
+import SeamDerivative, { type SeamDerivativeProps } from './SeamDerivative';
+type Props = SeamDerivativeProps;
+---
+
+<SeamDerivative client:visible {...Astro.props} />

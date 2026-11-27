@@ -1,0 +1,24 @@
+- id: v-5-4-discontinuous-derivative
+  youtubeId: 6sQ4zjksZHo
+  title: Does Derivative Have to be Continuous? (feat. x^2sin(1/x))
+  channel: LetsSolveMathProblems
+  lang: en
+  captions: []
+  start: 0
+  minutes: 9
+  why: >-
+    לפי הכותרת והתיאור: הסרטון שואל אם הנגזרת של פונקציה רציפה וגזירה חייבת להיות רציפה, ובוחן את
+    $x^2\sin\frac1x$. השוו לכל שלב של משפט 5.4.4: הגזירות ב-0 מההגדרה, והסדרה שמראה שלנגזרת אין גבול.
+  verified: 2026-11-27
+- id: v-5-4-leibniz
+  youtubeId: o_3Dqrzt6H4
+  title: חדו"א 1 - נוסחת לייבניץ www.GOOL.co.il אתר התרגול של ישראל
+  channel: Gool.co.il
+  lang: he
+  captions: []
+  start: 0
+  minutes: 5
+  why: >-
+    לפי הכותרת והתיאור: שיעור קצר בעברית על נוסחת לייבניץ, מתוך קורס חדו"א 1. בזמן הצפייה, זהו אילו מחוברים
+    בסכום מתאפסים, והשוו למשפט 5.4.6 ולדוגמאות 2 ו-6.
+  verified: 2026-11-27

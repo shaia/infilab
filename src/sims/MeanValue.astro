@@ -1,0 +1,23 @@
+---
+/**
+ * Lessons 5.5, 5.6: <Spread figure={MeanValue} figureProps={{…}}>. The API (props, modes, presets, tasks) is in the
+ * header of MeanValue.tsx. Renders the TeX formula of every preset the figure can show (fn, fns, and each mode's
+ * default) with KaTeX at build time (a TeX error fails the build) and hands the HTML to the island. An unknown preset
+ * id or mode fails the build.
+ */
+import { tex } from '~/lib/tex';
+import { DEFAULT_FN, MV_MODES, PRESETS, isMode, isMvId } from '~/math/meanvalue';
+import MeanValue, { type MeanValueProps } from './MeanValue';
+
+type Props = Omit<MeanValueProps, 'formulas'>;
+const props = Astro.props;
+if (props.mode !== undefined && !isMode(props.mode)) throw new Error(`MeanValue: unknown mode "${props.mode}" (${MV_MODES.join(', ')})`);
+for (const id of [...(props.fns ?? []), ...(props.fn ? [props.fn] : [])]) {
+  if (!isMvId(id)) throw new Error(`MeanValue: unknown preset "${id}" (src/math/meanvalue.ts)`);
+}
+const ids = [...new Set([...(props.fns ?? []), ...(props.fn ? [props.fn] : []), ...Object.values(DEFAULT_FN)])];
+const formulas: Record<string, string> = {};
+for (const id of ids) formulas[id] = tex(`$${PRESETS[id].tex}$`, `MeanValue ${id}`);
+---
+
+<MeanValue client:visible {...props} formulas={formulas} />

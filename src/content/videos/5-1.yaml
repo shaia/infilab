@@ -1,0 +1,30 @@
+# Videos for lesson 5.1 (the definition of the derivative).
+# Both ids verified by oEmbed on 2026-11-27 (HTTP 200, title and channel as below); length, captions and the chapter
+# list read from the watch pages the same day (557 s, Hebrew captions; 1010 s, the description credits a Hebrew
+# translation of the subtitles).
+- id: v-5-1-definition
+  youtubeId: nukvxlHm2kQ
+  title: ארז שיינר מציג - הגדרת הנגזרת
+  channel: Erez Sheiner
+  lang: he
+  captions: [he]
+  start: 0
+  minutes: 9
+  why: >-
+    לפי רשימת הפרקים: הגדרת הנגזרת (0:00), הגדרת המשיק (2:54), הנגזרת בעזרת נקודה וצעד $h$ (3:22), ערך מוחלט אינה
+    גזירה באפס (4:05), רציפה ואינה גזירה (5:42) וגזירות גוררת רציפות (6:57). זה בדיוק המסלול של השיעור: השוו את
+    הצעד $h$ להגדרה 5.1.1, את הערך המוחלט לטענה 5.1.7 (א), ואת ההוכחה האחרונה למשפט 5.1.6.
+  verified: 2026-11-27
+- id: v-5-1-paradox
+  youtubeId: 9vKqVkMQHKk
+  title: The paradox of the derivative | Chapter 2, Essence of calculus
+  channel: 3Blue1Brown
+  lang: en
+  captions: [en, he]
+  start: 0
+  minutes: 17
+  why: >-
+    לפי תיאור הסרטון, השאלה שלו היא מה פירוש "קצב שינוי רגעי" כשכל שינוי קורה לאורך זמן. הוא בונה את הנגזרת
+    ממהירות של מכונית ומשיפוע של מיתר קצר, כמו הדוגמה של נפילה חופשית אחרי הגדרה 5.1.2 בשיעור. כתוביות בעברית
+    זמינות (התרגום מוזכר בתיאור).
+  verified: 2026-11-27

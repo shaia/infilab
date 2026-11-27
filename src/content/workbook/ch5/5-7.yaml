@@ -1,0 +1,424 @@
+# Workbook of lesson 5.7 — monotonicity and Darboux's theorem.
+# Objectives (src/course.ts):
+#   OBJ-5.7-1  the sign of the derivative and monotonicity; proving inequalities by monotonicity
+#   OBJ-5.7-2  state and prove Darboux's theorem: a derivative has the intermediate value property
+#   OBJ-5.7-3  deduce from Darboux that a derivative has no jump discontinuities
+# Every number below was recomputed with a command (npx tsx); the inequalities also on a grid in tests/math/darboux.test.ts.
+lesson: '5.7'
+practice:
+  - id: W-5.7-01
+    level: basic
+    objectives: [OBJ-5.7-1]
+    prompt: >-
+      מצאו את קטעי העלייה והירידה של $f(x)=x^4-2x^2$, והוכיחו את התשובה.
+    answer: >-
+      יורדת ממש ב-$(-\infty,-1]$ וב-$[0,1]$, עולה ממש ב-$[-1,0]$ וב-$[1,\infty)$.
+    solution:
+      - kind: idea
+        text: >-
+          מפרקים את $f'$ לגורמים, קובעים את הסימן שלה בכל קטע בין האפסים, ומפעילים את טענה 5.7.2 (א) על כל קטע סגור
+          כזה. הקצוות נכללים, כי הטענה מסתכלת רק על הנקודות הפנימיות.
+      - kind: computation
+        text: >-
+          $f'(x)=4x^3-4x=4x(x^2-1)=4x(x-1)(x+1)$. האפסים: $-1$, $0$, $1$.
+      - kind: computation
+        text: >-
+          הסימן של מכפלה נקבע לפי מספר הגורמים השליליים. ב-$(-\infty,-1)$ שלושת הגורמים $x$, $x-1$, $x+1$ שליליים:
+          $f'<0$. ב-$(-1,0)$ שניים שליליים: $f'>0$. ב-$(0,1)$ רק $x-1$ שלילי: $f'<0$. ב-$(1,\infty)$ אף אחד: $f'>0$.
+      - kind: theorem
+        text: >-
+          $f$ פולינום, ולכן רציפה וגזירה ב-$\mathbb{R}$. לפי טענה 5.7.2 (א), על כל אחד מהקטעים הסגורים
+          $(-\infty,-1]$, $[-1,0]$, $[0,1]$, $[1,\infty)$ הסימן של $f'$ בנקודות הפנימיות קובע עלייה ממש או ירידה ממש.
+      - kind: check
+        text: >-
+          $f(-1)=-1$, $f(0)=0$, $f(1)=-1$: עלייה מ-$-1$ ל-$0$, וירידה חזרה ל-$1$. אי אפשר לאחד את $(-\infty,-1]$ ו-$[0,1]$
+          לקטע ירידה אחד: $f(-1)=-1<0=f(0)$.
+      - kind: result
+        text: >-
+          $f$ יורדת ממש ב-$(-\infty,-1]$ וב-$[0,1]$, ועולה ממש ב-$[-1,0]$ וב-$[1,\infty)$.
+
+  - id: W-5.7-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.7-1]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) אם $f$ גזירה ועולה בקטע $(a,b)$, אז $f'(x)\ge0$ לכל $x\in(a,b)$.
+
+      (ב) אם $f$ גזירה ב-$[0,1]$, $f'\ge0$ שם ו-$f'(\frac12)>0$, אז $f$ עולה ממש ב-$[0,1]$.
+    answer: >-
+      (א) נכון (משפט 5.7.1 (א)). (ב) לא נכון: $f=0$ על $[0,\frac14]$ ו-$f(x)=(x-\frac14)^2$ אחר כך.
+    solution:
+      - kind: theorem
+        text: >-
+          (א) זה הכיוון "$\Leftarrow$" של משפט 5.7.1 (א): לפונקציה עולה כל מנות ההפרשים אי-שליליות, ולכן גם הגבול שלהן.
+          נכון.
+      - kind: idea
+        text: >-
+          (ב) נגזרת חיובית בנקודה אחת לא מונעת מהפונקציה להיות קבועה בקטע אחר. מחפשים פונקציה גזירה שקבועה בהתחלה.
+      - kind: definition
+        text: >-
+          נגדיר $f(x)=0$ ל-$0\le x\le\frac14$ ו-$f(x)=\left(x-\frac14\right)^2$ ל-$\frac14<x\le1$.
+      - kind: step
+        text: >-
+          בנקודת התפר $\frac14$: הערכים מתאימים ($\left(\frac14-\frac14\right)^2=0$), הנגזרת משמאל $0$ והנגזרת מימין
+          $2\left(\frac14-\frac14\right)=0$. לפי מסקנה 5.2.6, $f$ גזירה ב-$\frac14$ עם $f'(\frac14)=0$. בשאר הנקודות
+          $f'(x)=0$ או $f'(x)=2\left(x-\frac14\right)\ge0$.
+      - kind: check
+        text: >-
+          $f'(\frac12)=2\cdot\frac14=\frac12>0$, ו-$f'\ge0$ בכל $[0,1]$. אבל $0<\frac14$ ו-$f(0)=f(\frac14)=0$: $f$ אינה עולה
+          ממש. כאן קבוצת האפסים של $f'$ מכילה את הקטע $[0,\frac14]$, ולכן טענה 5.7.2 (ב) לא חלה.
+      - kind: result
+        text: '(א) נכון. (ב) לא נכון; הדוגמה הנגדית קבועה על $[0,\frac14]$.'
+
+  - id: W-5.7-03
+    level: basic
+    objectives: [OBJ-5.7-2]
+    prompt: >-
+      $f$ גזירה ב-$\mathbb{R}$, $f'(1)=3$ ו-$f'(4)=-2$.
+
+      (א) הוכיחו שקיימת $c\in(1,4)$ עם $f'(c)=\sqrt2$.
+
+      (ב) האם בהכרח קיימת $c\in(1,4)$ עם $f'(c)=4$? הוכיחו או הפריכו.
+    answer: >-
+      (א) לפי משפט דרבו. (ב) לא: $f(x)=3x-\frac56(x-1)^2$ מקיימת $f'(c)\in(-2,3)$ לכל $c\in(1,4)$.
+    solution:
+      - kind: theorem
+        text: >-
+          (א) $f$ גזירה בכל $\mathbb{R}$, ובפרט ב-$[1,4]$. $\sqrt2$ נמצא ממש בין $-2$ ל-$3$ (כי $1<\sqrt2<2$). לפי משפט 5.7.4
+          (דרבו) יש $c\in(1,4)$ עם $f'(c)=\sqrt2$.
+      - kind: idea
+        text: >-
+          (ב) דרבו מבטיח רק את הערכים **שבין** $f'(1)$ ל-$f'(4)$. מחפשים פונקציה שהנגזרת שלה בקטע לא יוצאת מהם: נגזרת
+          לינארית.
+      - kind: computation
+        text: >-
+          $f(x)=3x-\frac56(x-1)^2$: $f'(x)=3-\frac53(x-1)$. אז $f'(1)=3$ ו-$f'(4)=3-5=-2$.
+      - kind: step
+        text: >-
+          $f'$ יורדת ממש, ולכן לכל $c\in(1,4)$: $-2=f'(4)<f'(c)<f'(1)=3<4$. הערך $4$ מתקבל רק ב-$c=1-\frac35=0.4$, מחוץ
+          לקטע.
+      - kind: result
+        text: '(א) קיימת. (ב) לא בהכרח; בדוגמה $f''$ מקבלת ב-$(1,4)$ רק ערכים ב-$(-2,3)$.'
+
+  - id: W-5.7-04
+    level: mid
+    objectives: [OBJ-5.7-1]
+    prompt: >-
+      הוכיחו ש-$e^x>1+x+\frac{x^2}2$ לכל $x>0$.
+    answer: >-
+      $h(x)=e^x-1-x-\frac{x^2}2$ עולה ממש ב-$[0,\infty)$, כי $h'$ עולה ממש מ-$h'(0)=0$.
+    solution:
+      - kind: idea
+        text: >-
+          $h(0)=0$, ולכן מספיק ש-$h$ תעלה ממש. הנגזרת $h'(x)=e^x-1-x$ גם היא מתאפסת ב-$0$, ולכן חוקרים אותה באותה דרך:
+          $h''(x)=e^x-1$.
+      - kind: computation
+        text: >-
+          לפי משפט 5.3.3 (א) ומסקנה 5.2.4: $h'(x)=e^x-1-x$ ו-$h''(x)=e^x-1$.
+      - kind: step
+        text: >-
+          לכל $x>0$: $e^x>e^0=1$, כי $e^x$ עולה ממש (משפט 4.6.3). לכן $h''>0$ ב-$(0,\infty)$. $h'$ רציפה ב-$[0,\infty)$,
+          ולפי טענה 5.7.2 (א) עולה ממש שם: $h'(x)>h'(0)=1-1-0=0$ לכל $x>0$.
+      - kind: step
+        text: >-
+          עכשיו $h$ רציפה ב-$[0,\infty)$ ו-$h'>0$ ב-$(0,\infty)$. שוב לפי טענה 5.7.2 (א), $h$ עולה ממש ב-$[0,\infty)$, ולכן
+          $h(x)>h(0)=1-1-0-0=0$ לכל $x>0$.
+      - kind: check
+        text: >-
+          ב-$x=1$: $e\approx2.7183>2.5=1+1+\frac12$. ב-$x=-2$ אי-השוויון נכשל: $e^{-2}\approx0.135<1=1-2+2$. לכן ההנחה
+          $x>0$ נחוצה, והיא נכנסה בשלב שבו $e^x>1$.
+      - kind: result
+        text: '$e^x>1+x+\frac{x^2}2$ לכל $x>0$.'
+
+  - id: W-5.7-05
+    level: mid
+    objectives: [OBJ-5.7-1]
+    prompt: >-
+      (א) הוכיחו ש-$\ln x\le\frac xe$ לכל $x>0$, עם שוויון רק ב-$x=e$.
+
+      (ב) הסיקו ש-$\pi^e<e^\pi$.
+    answer: >-
+      (א) $h(x)=\frac xe-\ln x$ יורדת ממש ב-$(0,e]$ ועולה ממש ב-$[e,\infty)$, ו-$h(e)=0$. (ב) $x=\pi$ ב-(א).
+    solution:
+      - kind: computation
+        text: >-
+          $h(x)=\frac xe-\ln x$ על $(0,\infty)$. לפי משפט 5.3.3 (ב), $h'(x)=\frac1e-\frac1x=\frac{x-e}{ex}$.
+      - kind: step
+        text: >-
+          המכנה $ex>0$. לכן $h'<0$ ב-$(0,e)$ ו-$h'>0$ ב-$(e,\infty)$. $h$ רציפה ב-$(0,\infty)$. לפי טענה 5.7.2 (א) על הקטעים
+          $(0,e]$ ו-$[e,\infty)$: $h$ יורדת ממש בראשון ועולה ממש בשני.
+      - kind: step
+        text: >-
+          לכל $x\neq e$: אם $x<e$, אז $h(x)>h(e)$; אם $x>e$, גם $h(x)>h(e)$. ו-$h(e)=1-\ln e=0$. לכן $h(x)>0$ לכל $x\neq e$,
+          כלומר $\ln x<\frac xe$, ושוויון רק ב-$x=e$.
+      - kind: step
+        text: >-
+          (ב) $\pi\neq e$, ולכן $\ln\pi<\frac\pi e$. כופלים ב-$e>0$: $e\ln\pi<\pi$. $e^x$ עולה ממש (משפט 4.6.3), ולכן
+          $e^{e\ln\pi}<e^\pi$, ו-$e^{e\ln\pi}=\pi^e$ (טענה 4.6.6).
+      - kind: check
+        text: '$\pi^e\approx22.459$ ו-$e^\pi\approx23.141$.'
+      - kind: result
+        text: '(א) $\ln x\le\frac xe$, שוויון רק ב-$e$. (ב) $\pi^e<e^\pi$.'
+
+  - id: W-5.7-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.7-3]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) קיימת $f$ גזירה ב-$(0,2)$ עם $f'(x)=x$ ל-$0<x<1$ ו-$f'(x)=x+1$ ל-$1<x<2$.
+
+      (ב) קיימת $f$ גזירה ב-$\mathbb{R}$ עם $f'(x)=0$ ל-$x\le0$ ו-$f'(x)=x$ ל-$x>0$.
+
+      (ג) קיימת $f$ גזירה ב-$\mathbb{R}$ שהנגזרת שלה היא $1$ ברציונליים ו-$0$ באי-רציונליים.
+    answer: '(א) לא (קפיצה ב-$1$). (ב) כן: $0$ ל-$x\le0$ ו-$\frac{x^2}2$ ל-$x>0$. (ג) לא (אין תכונת ערך הביניים).'
+    solution:
+      - kind: step
+        text: >-
+          (א) נניח ש-$f$ כזו קיימת. הגבול של $f'$ ב-$1$ משמאל הוא $\lim_{x\to1^-}x=1$, ומימין $\lim_{x\to1^+}(x+1)=2$. לפי
+          מסקנה 5.7.5 (א) שניהם שווים ל-$f'(1)$: $1=2$, סתירה. אין $f$ כזו.
+      - kind: definition
+        text: >-
+          (ב) נגדיר $f(x)=0$ ל-$x\le0$ ו-$f(x)=\frac{x^2}2$ ל-$x>0$.
+      - kind: step
+        text: >-
+          ב-$x<0$, $f'=0$; ב-$x>0$, $f'(x)=x$. ב-$0$: $f(h)=0$ ל-$h<0$ ו-$f(h)=\frac{h^2}2$ ל-$h>0$, ולכן
+          $\left|\frac{f(h)-f(0)}h\right|\le\frac{|h|}2\to0$: $f'(0)=0$. זה מתאים לדרישה $f'(0)=0$.
+      - kind: check
+        text: >-
+          ב-(ב) הגבולות החד-צדדיים של $f'$ ב-$0$ הם $0$ ו-$0$, ושווים ל-$f'(0)$, כמו שמסקנה 5.7.5 (א) מחייבת.
+      - kind: step
+        text: >-
+          (ג) הפונקציה $g$ ששווה $1$ ברציונליים ו-$0$ באי-רציונליים מקיימת $g(0)=1$, $g(\sqrt2)=0$, ו-$\frac12$ ביניהם. אילו
+          $g=f'$, לפי מסקנה 5.7.4א הייתה $c\in[0,\sqrt2]$ עם $g(c)=\frac12$, אבל $g$ מקבלת רק $0$ ו-$1$. אין $f$ כזו.
+      - kind: result
+        text: '(א) לא נכון. (ב) נכון. (ג) לא נכון.'
+
+  - id: W-5.7-07
+    level: mid
+    objectives: [OBJ-5.7-2]
+    prompt: >-
+      $f$ גזירה ב-$[a,b]$ (בקצוות: נגזרות חד-צדדיות), עם $f'(a)<0<f'(b)$.
+
+      (א) הוכיחו שהמינימום של $f$ ב-$[a,b]$ מתקבל בנקודה $c\in(a,b)$, ושם $f'(c)=0$.
+
+      (ב) הוכיחו ש-$f$ אינה חד-חד-ערכית ב-$[a,b]$.
+    answer: >-
+      (א) ויירשטראס ו-טענה 5.5.2א (ג) שמים את המינימום בפנים, ופרמה. (ב) ערך מעט מעל המינימום מתקבל משני צדי $c$.
+    solution:
+      - kind: theorem
+        text: >-
+          (א) $f$ רציפה ב-$[a,b]$, ולפי משפט 4.4.2 מקבלת מינימום בנקודה $c$. לפי טענה 5.5.2א (ג), $f'_+(a)<0$ גורר ש-$a$
+          אינה נקודת מינימום, ו-$f'_-(b)>0$ גורר ש-$b$ אינה. לכן $c\in(a,b)$, $c$ נקודת מינימום מקומי (טענה 5.5.1א),
+          ולפי משפט 5.5.2 $f'(c)=0$.
+      - kind: step
+        text: >-
+          (ב) $c\neq a$ ו-$c$ נקודת מינימום, ולכן $f(c)\le f(a)$; ו-$f(c)\neq f(a)$, אחרת גם $a$ הייתה נקודת מינימום. לכן
+          $f(c)<f(a)$, ובאותה דרך $f(c)<f(b)$. נסמן $t=\min(f(a),f(b))$; אז $f(c)<t$.
+      - kind: theorem
+        text: >-
+          לפי משפט 4.3.2 (ערך הביניים) על $[a,c]$, עם $f(c)<t\le f(a)$, יש $x_1\in[a,c)$ עם $f(x_1)=t$ ($x_1\neq c$ כי
+          $f(c)\neq t$). ועל $[c,b]$, עם $f(c)<t\le f(b)$, יש $x_2\in(c,b]$ עם $f(x_2)=t$.
+      - kind: step
+        text: '$x_1<c<x_2$, ולכן $x_1\neq x_2$ ו-$f(x_1)=f(x_2)$: $f$ אינה חד-חד-ערכית.'
+      - kind: result
+        text: >-
+          (א) $c\in(a,b)$ עם $f'(c)=0$. (ב) $f$ אינה חד-חד-ערכית ב-$[a,b]$; זה גם מסביר למה נגזרת שמחליפה סימן מתאפסת
+          (מסקנה 5.7.6).
+
+  - id: W-5.7-08
+    level: exam
+    objectives: [OBJ-5.7-1]
+    prompt: >-
+      הוכיחו ש-$\sin x>\frac{2x}\pi$ לכל $0<x<\frac\pi2$.
+    answer: >-
+      $\varphi(x)=\frac{\sin x}x$ יורדת ממש ב-$\left(0,\frac\pi2\right]$, ולכן $\varphi(x)>\varphi(\frac\pi2)=\frac2\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          אי-השוויון שקול ל-$\frac{\sin x}x>\frac2\pi=\frac{\sin(\pi/2)}{\pi/2}$. לכן מספיק להראות ש-$\frac{\sin x}x$ יורדת ממש
+          עד $\frac\pi2$.
+      - kind: computation
+        text: >-
+          $\varphi(x)=\frac{\sin x}x$ על $\left(0,\frac\pi2\right]$. לפי כלל המנה, $\varphi'(x)=\frac{x\cos x-\sin x}{x^2}$.
+      - kind: step
+        text: >-
+          לכל $0<x<\frac\pi2$: לפי משפט 3.2.7, $x<\tan x=\frac{\sin x}{\cos x}$, ו-$\cos x>0$, ולכן $x\cos x<\sin x$. המונה של
+          $\varphi'$ שלילי והמכנה חיובי: $\varphi'(x)<0$.
+      - kind: theorem
+        text: >-
+          $\varphi$ רציפה ב-$\left(0,\frac\pi2\right]$, ו-$\varphi'<0$ בנקודות הפנימיות $\left(0,\frac\pi2\right)$. לפי טענה
+          5.7.2 (א), $\varphi$ יורדת ממש בקטע, כולל הקצה $\frac\pi2$.
+      - kind: step
+        text: >-
+          לכן לכל $0<x<\frac\pi2$: $\varphi(x)>\varphi(\frac\pi2)=\frac{1}{\pi/2}=\frac2\pi$. כופלים ב-$x>0$:
+          $\sin x>\frac{2x}\pi$.
+      - kind: check
+        text: '$x=1$: $\sin1\approx0.8415>0.6366\approx\frac2\pi$.'
+      - kind: result
+        text: '$\sin x>\frac{2x}\pi$ לכל $0<x<\frac\pi2$.'
+
+  - id: W-5.7-09
+    level: exam
+    objectives: [OBJ-5.7-1]
+    prompt: >-
+      (א) הוכיחו ש-$\frac t{1+t}<\ln(1+t)<t$ לכל $t>0$.
+
+      (ב) הסיקו ש-$\left(1+\frac1x\right)^x<e<\left(1+\frac1x\right)^{x+1}$ לכל $x>0$.
+    answer: '(א) שתי השוואות לפי טענה 5.7.3 (ב). (ב) $t=\frac1x$, כפל ב-$x$ ובשורה של $e^{(\cdot)}$.'
+    solution:
+      - kind: step
+        text: >-
+          (א) הצד הימני: $u(t)=t-\ln(1+t)$ רציפה ב-$[0,\infty)$, $u(0)=0$ ו-$u'(t)=1-\frac1{1+t}=\frac t{1+t}>0$ ל-$t>0$. לפי
+          טענה 5.7.2 (א), $u(t)>u(0)=0$ לכל $t>0$.
+      - kind: step
+        text: >-
+          הצד השמאלי: $w(t)=\ln(1+t)-\frac t{1+t}$, $w(0)=0$, ו-$w'(t)=\frac1{1+t}-\frac{(1+t)-t}{(1+t)^2}=\frac{(1+t)-1}{(1+t)^2}=\frac t{(1+t)^2}>0$
+          ל-$t>0$. שוב $w(t)>0$ לכל $t>0$.
+      - kind: step
+        text: >-
+          (ב) יהי $x>0$ ו-$t=\frac1x>0$. מ-(א): $\frac{1/x}{1+1/x}=\frac1{x+1}<\ln\left(1+\frac1x\right)<\frac1x$.
+      - kind: step
+        text: >-
+          כופלים את אי-השוויון הימני ב-$x>0$: $x\ln\left(1+\frac1x\right)<1$. כופלים את השמאלי ב-$x+1>0$:
+          $1<(x+1)\ln\left(1+\frac1x\right)$.
+      - kind: theorem
+        text: >-
+          $e^s$ עולה ממש (משפט 4.6.3) ו-$e^{a\ln b}=b^a$ (טענה 4.6.6). לכן $\left(1+\frac1x\right)^x<e^1<\left(1+\frac1x\right)^{x+1}$.
+      - kind: check
+        text: '$x=1$: $2<e<4$. $x=10$: $(1.1)^{10}\approx2.5937<e<2.8531\approx(1.1)^{11}$.'
+      - kind: result
+        text: '$\left(1+\frac1x\right)^x<e<\left(1+\frac1x\right)^{x+1}$ לכל $x>0$.'
+
+  - id: W-5.7-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-5.7-3, OBJ-5.7-2]
+    prompt: >-
+      $f$ גזירה ב-$\mathbb{R}$. הוכיחו או הפריכו:
+
+      (א) אם $\lim_{x\to0^+}f'(x)=5$, אז $f'(0)=5$.
+
+      (ב) אם $f'(0)=5$, אז $\lim_{x\to0}f'(x)=5$.
+
+      (ג) אם $f'(x)\neq0$ לכל $x\neq0$ ו-$f'(0)=0$, אז $f'$ שומרת על סימן אחד בכל $(0,\infty)$.
+    answer: '(א) נכון (מסקנה 5.7.5 (א)). (ב) לא: $5x+x^2\sin\frac1x$. (ג) נכון (מסקנה 5.7.6 על $(0,\infty)$).'
+    solution:
+      - kind: theorem
+        text: >-
+          (א) $f$ גזירה בקטע הפתוח $\mathbb{R}$, והגבול החד-צדדי של $f'$ ב-$0$ מימין קיים וסופי. לפי מסקנה 5.7.5 (א) הוא
+          שווה ל-$f'(0)$. נכון.
+      - kind: definition
+        text: '(ב) נגדיר $f(x)=5x+x^2\sin\frac1x$ ל-$x\neq0$ ו-$f(0)=0$.'
+      - kind: step
+        text: >-
+          לפי משפט 5.4.4 ומשפט 5.2.1, $f$ גזירה ב-$\mathbb{R}$, $f'(0)=5+0=5$, ו-$f'(x)=5+2x\sin\frac1x-\cos\frac1x$ ל-$x\neq0$.
+          ב-$x_n=\frac1{2\pi n}$: $f'(x_n)=5-1=4$; ב-$y_n=\frac1{(2n+1)\pi}$: $f'(y_n)=5+1=6$. שתי הסדרות שואפות ל-$0$, ולפי
+          היינה אין ל-$f'$ גבול ב-$0$.
+      - kind: check
+        text: >-
+          (ב) אינו סותר את (א): כאן הגבולות החד-צדדיים של $f'$ אינם קיימים, ומסקנה 5.7.5 מתירה בדיוק אי-רציפות כזו.
+      - kind: step
+        text: >-
+          (ג) $(0,\infty)$ הוא קטע, $f$ גזירה בו ו-$f'\neq0$ בכל נקודה שלו. לפי מסקנה 5.7.6, $f'>0$ בכל $(0,\infty)$ או $f'<0$
+          בכל $(0,\infty)$. נכון. (ב-$\mathbb{R}$ כולו לא: $f(x)=x^2$ מקיימת את ההנחות, ו-$f'$ שלילית משמאל וחיובית מימין.)
+      - kind: result
+        text: '(א) נכון. (ב) לא נכון. (ג) נכון.'
+
+challenge:
+  - id: W-5.7-c1
+    stars: 1
+    objectives: [OBJ-5.7-3]
+    prompt: >-
+      $f$ גזירה בקטע $[a,b]$ (בקצוות: נגזרות חד-צדדיות), ו-$c\in[a,b]$.
+
+      (א) הוכיחו שיש סדרה $(x_n)$ בקטע, עם $x_n\neq c$ לכל $n$ ו-$x_n\to c$, כך ש-$f'(x_n)\to f'(c)$.
+
+      (ב) הסבירו למה (א) **אינו** אומר ש-$f'$ רציפה ב-$c$, ותנו דוגמה.
+    answer: >-
+      (א) $x_n$ = נקודת לגרנז' בקטע $[c,c+h_n]$ (או $[c-h_n,c]$ כש-$c=b$). (ב) רציפות דורשת **כל** סדרה; ב-$x^2\sin\frac1x$
+      הסדרה $\frac1{2\pi n}$ נותנת $f'=-1$.
+    solution:
+      - kind: idea
+        text: >-
+          מנת ההפרשים שואפת ל-$f'(c)$, ולפי לגרנז' כל מנת הפרשים היא ערך של $f'$ בנקודה שבין $c$ ל-$c+h$. הנקודות האלה הן
+          הסדרה.
+      - kind: step
+        text: >-
+          נניח $c<b$. נגדיר $h_n=\frac{b-c}{n+1}$, כך ש-$0<h_n<b-c$ ו-$h_n\to0$. $f$ רציפה ב-$[c,c+h_n]$ (גזירה בקטע) וגזירה
+          ב-$(c,c+h_n)$. לפי משפט 5.6.1 יש $x_n\in(c,c+h_n)$ עם $f'(x_n)=\frac{f(c+h_n)-f(c)}{h_n}$.
+      - kind: step
+        text: >-
+          $c<x_n<c+h_n$, ולכן $x_n\neq c$ ו-$|x_n-c|<h_n\to0$: $x_n\to c$. ו-$h_n>0$, $h_n\to0$, ולכן לפי צורת היינה של
+          הנגזרת מימין (טענה 3.6.2 (א)) $\frac{f(c+h_n)-f(c)}{h_n}\to f'_+(c)=f'(c)$.
+      - kind: step
+        text: >-
+          אם $c=b$: אותו דבר משמאל, עם $h_n=\frac{b-a}{n+1}$ והקטע $[b-h_n,b]$; אז $f'(x_n)$ שווה למנה עם $-h_n$, שואפת ל-$f'_-(b)=f'(b)$.
+      - kind: step
+        text: >-
+          (ב) רציפות של $f'$ ב-$c$ פירושה (צורת היינה, טענה 4.1.2) ש-$f'(x_n)\to f'(c)$ לכל סדרה $x_n\to c$ בקטע; (א) נותן רק
+          **סדרה אחת**. דוגמה: $f(x)=x^2\sin\frac1x$, $f(0)=0$, על $[-1,1]$ עם $c=0$. לפי משפט 5.4.4, $f'(0)=0$, ובסדרה
+          $y_n=\frac1{2\pi n}$: $f'(y_n)=2y_n\sin(2\pi n)-\cos(2\pi n)=-1\not\to0$. לכן $f'$ אינה רציפה ב-$0$, אף ש-(א) חל עליה.
+      - kind: result
+        text: >-
+          (א) הסדרה של נקודות לגרנז' בקטעים $[c,c+h_n]$. (ב) (א) הוא סדרה אחת, ורציפות דורשת את כולן: $x^2\sin\frac1x$ ב-$0$.
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (HTML edition), Section 4.2 (Mean value theorem)'
+      year: 2026
+      problem: 'Exercise 4.2.4'
+      url: 'https://www.jirka.org/ra/html/sec_mvt.html#sec_mvt-8-4'
+      verified: '2026-11-27'
+      adapted: true
+
+  - id: W-5.7-c2
+    stars: 2
+    objectives: [OBJ-5.7-1]
+    prompt: >-
+      תהי $f$ גזירה בקטע $(a,b)$, עם $\lim_{x\to a^+}f(x)=\infty$, $\lim_{x\to b^-}f(x)=-\infty$, ו-$f'(x)+f(x)^2\ge-1$
+      לכל $x\in(a,b)$. הוכיחו ש-$b-a\ge\pi$, ותנו דוגמה שבה $b-a=\pi$.
+    answer: >-
+      $g(x)=\arctan f(x)+x$ עולה, ולכן $\frac\pi2+a\le-\frac\pi2+b$. שוויון: $f(x)=\frac{\cos x}{\sin x}$ על $(0,\pi)$.
+    solution:
+      - kind: idea
+        text: >-
+          הביטוי $f'+f^2+1$ הוא המונה של הנגזרת של $\arctan f$ ועוד $1$. לכן $g(x)=\arctan f(x)+x$ עולה, וההשוואה בין
+          הגבולות שלה בשני הקצוות נותנת את אי-השוויון.
+      - kind: computation
+        text: >-
+          לפי כלל השרשרת (משפט 5.3.1) ומשפט 5.3.5, $g$ גזירה ב-$(a,b)$ ו-
+          $g'(x)=\frac{f'(x)}{1+f(x)^2}+1=\frac{f'(x)+f(x)^2+1}{1+f(x)^2}\ge0$, כי המונה אינו שלילי לפי ההנחה והמכנה חיובי.
+      - kind: theorem
+        text: 'לפי משפט 5.7.1 (א) על הקטע $(a,b)$, $g$ עולה בו.'
+      - kind: step
+        text: >-
+          הגבול בקצה $a$: יהי $\varepsilon>0$. לפי מסקנה 4.5.7, $\arctan t\to\frac\pi2$ כש-$t\to\infty$ ו-$\arctan t<\frac\pi2$,
+          ולכן יש $M$ עם $\frac\pi2-\varepsilon<\arctan t<\frac\pi2$ לכל $t>M$. כיוון ש-$f\to\infty$ ב-$a^+$, יש $\delta>0$ עם
+          $f(x)>M$ לכל $a<x<a+\delta$, ואז $\left|\arctan f(x)-\frac\pi2\right|<\varepsilon$. לכן $\arctan f(x)\to\frac\pi2$
+          ו-$g(x)\to\frac\pi2+a$ כש-$x\to a^+$. באותה דרך, עם $\arctan t\to-\frac\pi2$ כש-$t\to-\infty$ (אי-זוגיות),
+          $g(x)\to-\frac\pi2+b$ כש-$x\to b^-$.
+      - kind: step
+        text: >-
+          יהיו $a<x<y<b$. $g$ עולה, ולכן $g(x)\le g(y)$. נקבע את $y$ ונשאיף $x\to a^+$: לפי משפט 3.5.4 בגרסה החד-צדדית
+          (טענה 3.6.2 (ג)), $\frac\pi2+a\le g(y)$. עכשיו נשאיף $y\to b^-$: $\frac\pi2+a\le-\frac\pi2+b$, כלומר $b-a\ge\pi$.
+      - kind: computation
+        text: >-
+          הדוגמה: $f(x)=\frac{\cos x}{\sin x}$ על $(0,\pi)$, שם $\sin x>0$. לפי כלל המנה,
+          $f'(x)=\frac{-\sin^2x-\cos^2x}{\sin^2x}=-\frac1{\sin^2x}=-1-\frac{\cos^2x}{\sin^2x}=-1-f(x)^2$, ולכן
+          $f'+f^2=-1$. כש-$x\to0^+$: $\cos x\to1$ ו-$\sin x\to0$ דרך ערכים חיוביים, ולכן $f\to\infty$; כש-$x\to\pi^-$:
+          $\cos x\to-1$, ו-$f\to-\infty$.
+      - kind: check
+        text: >-
+          בדוגמה $g(x)=\arctan\frac{\cos x}{\sin x}+x=\frac\pi2$ קבועה ב-$(0,\pi)$ (הנגזרת שלה אפס), ולכן שני הגבולות שווים
+          ו-$b-a=\pi$ בדיוק. הנחת הגזירות ברציפות של המקור לא נחוצה: השתמשנו רק בגזירות של $f$.
+      - kind: result
+        text: '$b-a\ge\pi$, ושוויון ל-$f(x)=\frac{\cos x}{\sin x}$ על $(0,\pi)$.'
+    source:
+      name: 'International Mathematics Competition for University Students (IMC), Plovdiv 1994: Problems and Solutions'
+      year: 1994
+      problem: 'First day, Problem 2'
+      url: 'https://imc-math.org.uk/archive/problems/1994/IMC_1994_Problems_and_Solutions.pdf'
+      verified: '2026-11-27'
+      adapted: true

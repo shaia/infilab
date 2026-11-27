@@ -13,3 +13,11 @@
   definition: >-
     אם $f$ ו-$g$ גזירות ב-$x$ ו-$g(x)\neq0$, אז גם $\frac fg$ גזירה שם, ו-$\left(\frac fg\right)'(x)=\frac{f'(x)g(x)-f(x)g'(x)}{g(x)^2}$.
   lesson: '5.2'
+- id: sum-rule
+  term: כלל הסכום
+  en: sum rule
+  symbol: '(f+g)''=f''+g'''
+  definition: >-
+    אם $f$ ו-$g$ גזירות ב-$x$, אז גם $f+g$ ו-$cf$ (לכל קבוע $c$) גזירות שם, ו-$(f+g)'(x)=f'(x)+g'(x)$,
+    $(cf)'(x)=cf'(x)$. הנגזרת היא פעולה ליניארית.
+  lesson: '5.2'

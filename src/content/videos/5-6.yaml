@@ -1,0 +1,26 @@
+# Videos of lesson 5.6 (the mean value theorem). Both IDs verified by oEmbed on 2026-11-27 (HTTP 200, title and
+# channel as below); durations from the watch pages (562 s and 622 s).
+- id: v-5-6-lagrange
+  youtubeId: jFwREhH6flk
+  title: משפט לגרנז׳
+  channel: הטכניון מלמדים - TECHNION TEACHES
+  lang: he
+  captions: []
+  start: 0
+  minutes: 9
+  why: >-
+    סרטון קצר מתוך קורס אינפי 1 של הטכניון, על משפט לגרנז'. בזמן הצפייה השוו את הניסוח להנחות של משפט 5.6.1
+    (רציפות בקטע הסגור, גזירות בקטע הפתוח), ואם מוצגת הוכחה, זהו את הפונקציה שמחסירים מ-$f$ כדי להגיע למשפט רול.
+  verified: 2026-11-27
+- id: v-5-6-inequality
+  youtubeId: p7DV6EQH5Kg
+  title: 'אינפי 1 / חדו"א 1 - שימוש במשפט לגראנז'' להוכחת אי שיוויון'
+  channel: אבירם יעקביאן - מורה פרטי למתמטיקה
+  lang: he
+  captions: []
+  start: 0
+  minutes: 10
+  why: >-
+    לפי הכותרת והתיאור: שימוש במשפט לגרנז' להוכחת אי-שוויון. עקבו אחרי השיטה של טענה 5.6.5: באיזה קטע מפעילים
+    את המשפט, ואיך חוסמים את $f'(c)$ כשכל מה שידוע על $c$ הוא שהיא בתוך הקטע.
+  verified: 2026-11-27

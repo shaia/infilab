@@ -1,0 +1,7 @@
+---
+/** Lesson-5.4 figure: <Spread figure={DerivativeLadder} figureProps={{…}}>. */
+import DerivativeLadder, { type DerivativeLadderProps } from './DerivativeLadder';
+type Props = DerivativeLadderProps;
+---
+
+<DerivativeLadder client:visible {...Astro.props} />
