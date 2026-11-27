@@ -84,6 +84,13 @@ describe('exact constants in numeric answers', () => {
     expect(evalConstant('3π/2')).toBeCloseTo((3 * Math.PI) / 2, 12);
     expect(evalConstant('2√3')).toBeCloseTo(2 * Math.sqrt(3), 12);
     expect(evalConstant('ln 2')).toBeCloseTo(Math.LN2, 12);
+    // hand-written forms with no space or operator (infi2lab's bank review found them rejected)
+    expect(evalConstant('ln2')).toBeCloseTo(Math.LN2, 12);
+    expect(evalConstant('2ln(2)')).toBeCloseTo(2 * Math.LN2, 12);
+    expect(evalConstant('1-2ln2')).toBeCloseTo(1 - 2 * Math.LN2, 12);
+    expect(evalConstant('2ln2-1')).toBeCloseTo(2 * Math.LN2 - 1, 12);
+    expect(evalConstant('2 ln 2')).toBeCloseTo(2 * Math.LN2, 12);
+    expect(evalConstant('ln(2)/3+pi/(3*sqrt(3))')).toBeCloseTo(Math.LN2 / 3 + Math.PI / (3 * Math.sqrt(3)), 12);
     expect(evalConstant('e^2')).toBeCloseTo(Math.E ** 2, 12);
     expect(evalConstant('x+1')).toBeNull();
   });

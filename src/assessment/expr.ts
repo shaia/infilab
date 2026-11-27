@@ -45,7 +45,8 @@ export function normalizeExpr(input: string): string {
     .replace(/π/g, 'pi')
     .replace(/\barc(sin|cos|tan)\b/g, 'a$1')
     .replace(/\btg\b/g, 'tan')
-    .replace(/\bln\b/g, 'log');
+    // ln, also glued to a coefficient or an argument as written by hand: "2ln(2)", "ln2", "1-2ln2"
+    .replace(/(?<![a-z])ln(?![a-z])/gi, 'log');
   // √x, √2, √(…) → sqrt(…)
   s = s.replace(/√\s*\(/g, 'sqrt(').replace(/√\s*([a-z]|\d+(?:\.\d+)?)/gi, 'sqrt($1)');
   // |…| → abs(…), innermost pairs first; "ln|x|" keeps its function: log(abs(x)). An odd bar is left for the parser.
@@ -53,7 +54,9 @@ export function normalizeExpr(input: string): string {
     s = s.replace(new RegExp(`\\b(${FUNCTIONS})\\s*\\|([^|]*)\\|`, 'g'), '$1(abs($2))').replace(/\|([^|]*)\|/g, 'abs($1)');
   }
   // a function applied without parentheses to one short argument, as written by hand: "sin x", "ln 2", "cos 2t"
-  s = s.replace(new RegExp(`\\b(${FUNCTIONS})\\s+(\\d+(?:\\.\\d+)?[a-z]?|[a-z])(?![\\w(])`, 'g'), '$1($2)');
+  s = s.replace(new RegExp(`(?<![a-z])(${FUNCTIONS})\\s+(\\d+(?:\\.\\d+)?[a-z]?|[a-z])(?![\\w(])`, 'g'), '$1($2)');
+  // a function glued to a number, as in "ln2" or "2sin3": only a number, so "sinx" stays an unknown name to report
+  s = s.replace(new RegExp(`(?<![a-z])(${FUNCTIONS})(\\d+(?:\\.\\d+)?)(?![\\w.(])`, 'g'), '$1($2)');
   // a space before "(" is a product, not a call: mathjs reads "e^x (x-1)" as e^(x(x-1)), a student means e^x·(x-1)
   s = s.replace(/([\w.)])\s+\(/g, (m, before: string, offset: number) => {
     const word = s.slice(0, offset + 1).match(/[a-z]+$/i)?.[0];
