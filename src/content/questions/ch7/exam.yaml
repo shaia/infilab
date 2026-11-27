@@ -1,0 +1,337 @@
+# Chapter 7 — exam questions in the style of a final exam (original questions, not from a real exam).
+# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# Keys recomputed in screens/tools/recompute-ch7.py.
+chapter: 7
+questions:
+  - id: Q-7-exam-1
+    type: exam
+    title: התכנסות בהחלט ובתנאי של משפחת טורים
+    prompt: >-
+      לכל $p\in\mathbb{R}$ נתבונן בטור
+      $$\sum_{n=2}^{\infty}\frac{(-1)^n}{n^p\ln n}.$$
+    parts:
+      - label: א
+        points: 5
+        type: mc
+        objectives: [OBJ-7.7-1, OBJ-7.4-2]
+        prompt: >-
+          סווגו את הטור עבור $p=2$.
+        choices:
+          - text: מתכנס בהחלט
+            correct: true
+            feedback: >-
+              נכון. ל-$n\ge3$ מתקיים $\ln n\ge1$, ולכן $\left|\frac{(-1)^n}{n^2\ln n}\right|\le\frac1{n^2}$, ו-$\sum\frac1{n^2}$ מתכנס.
+          - text: מתכנס בתנאי
+            feedback: >-
+              הטור של הערכים המוחלטים חסום על ידי $\sum\frac1{n^2}$ (מ-$n=3$), ולכן מתכנס: ההתכנסות בהחלט.
+            misconception: MC-c7-convergent-implies-absolute
+          - text: מתבדר
+            feedback: >-
+              האיברים קטנים מ-$\frac1{n^2}$ בערך מוחלט, והטור מתכנס אפילו בהחלט.
+            misconception: MC-c7-comparison-wrong-direction
+
+      - label: ב
+        points: 12
+        type: open
+        objectives: [OBJ-7.7-1, OBJ-7.6-1, OBJ-7.4-3]
+        prompt: >-
+          הוכיחו שלכל $0<p\le1$ הטור מתכנס בתנאי.
+        solution:
+          - kind: given
+            text: '$0<p\le1$, ו-$b_n=\frac{1}{n^p\ln n}$ לכל $n\ge2$; הטור הוא $\sum_{n=2}^{\infty}(-1)^nb_n$.'
+          - kind: goal
+            text: 'הטור מתכנס, ו-$\sum_{n=2}^{\infty}b_n$ מתבדר.'
+          - kind: idea
+            text: >-
+              את ההתכנסות נותן משפט לייבניץ, אחרי שנראה ש-$b_n$ יורדת לאפס. את ההתבדרות של הערכים המוחלטים נותן מבחן
+              ההשוואה עם $\frac{1}{n\ln n}$, שהטור שלו מתבדר לפי מבחן העיבוי.
+          - kind: step
+            text: >-
+              $n^p$ עולה ב-$n$ (כי $p>0$) וחיובית, ו-$\ln n$ עולה וחיובית ל-$n\ge2$. מכפלה של שתי סדרות חיוביות עולות
+              עולה, ולכן $n^p\ln n$ עולה ו-$b_n$ יורדת.
+          - kind: step
+            text: >-
+              $n^p\ln n\ge\ln n\to\infty$ (ל-$n\ge2$ מתקיים $n^p\ge1$), ולכן $n^p\ln n\to\infty$ ו-$b_n\to0$.
+          - kind: theorem
+            text: >-
+              לפי משפט לייבניץ, טור מתחלף שאיבריו יורדים לאפס מתכנס. לכן $\sum_{n=2}^{\infty}(-1)^nb_n$ מתכנס.
+          - kind: step
+            text: >-
+              כי $p\le1$, לכל $n\ge2$ מתקיים $n^p\le n$, ולכן $b_n=\frac{1}{n^p\ln n}\ge\frac{1}{n\ln n}>0$.
+          - kind: computation
+            text: >-
+              $c_n=\frac1{n\ln n}$ חיובית ויורדת. הטור המעובה שלה (מ-$k=1$) הוא
+              $\sum_{k=1}^{\infty}2^kc_{2^k}=\sum_{k=1}^{\infty}\frac{2^k}{2^k\cdot k\ln2}=\frac1{\ln2}\sum_{k=1}^{\infty}\frac1k$, שמתבדר.
+              לפי מבחן העיבוי $\sum_{n=2}^{\infty}\frac1{n\ln n}$ מתבדר.
+          - kind: theorem
+            text: >-
+              לפי מבחן ההשוואה ($0<c_n\le b_n$, והטור של $c_n$ מתבדר) הטור $\sum_{n=2}^{\infty}b_n=\sum\left|\frac{(-1)^n}{n^p\ln n}\right|$
+              מתבדר.
+          - kind: result
+            text: 'לכל $0<p\le1$ הטור מתכנס, ואינו מתכנס בהחלט: הוא מתכנס בתנאי.'
+        rubric:
+          - text: מוכיחים ש-b_n יורדת (עם נימוק) ושואפת לאפס
+            weight: 3
+          - text: מפעילים את משפט לייבניץ ומציינים את שתי ההנחות שלו
+            weight: 2
+          - text: משווים את הערך המוחלט לאחד חלקי n כפול לוגריתם n, ומשתמשים ב-p קטן או שווה לאחת
+            weight: 3
+          - text: מוכיחים במבחן העיבוי (או בדרך שקולה) שהטור של אחד חלקי n כפול לוגריתם n מתבדר
+            weight: 3
+          - text: מסיקים התכנסות בתנאי, ומבדילים אותה מהתכנסות בהחלט
+            weight: 1
+
+      - label: ג
+        points: 4
+        type: mc
+        objectives: [OBJ-7.1-2]
+        prompt: >-
+          מה קורה עבור $p=-1$?
+        choices:
+          - text: 'הטור מתבדר, כי $\frac{n}{\ln n}\to\infty$ והאיברים אינם שואפים ל-$0$'
+            correct: true
+            feedback: >-
+              נכון. $|a_n|=\frac{n}{\ln n}\to\infty$ (שיעור 2.8), והתנאי ההכרחי נכשל.
+          - text: 'הטור מתכנס לפי לייבניץ, כי הוא מתחלף'
+            feedback: >-
+              לייבניץ דורש איברים ששואפים ל-$0$. כאן $\frac{n}{\ln n}\to\infty$.
+            misconception: MC-c7-alternating-converges
+          - text: 'הטור מתכנס בתנאי, כמו במקרה $0<p\le1$'
+            feedback: >-
+              עם $p<0$ החזקה עוברת למונה: $\frac{n}{\ln n}$ גדל, ואין התכנסות.
+            misconception: MC-c7-alternating-converges
+
+      - label: ד
+        points: 4
+        type: numeric
+        objectives: [OBJ-7.6-2]
+        prompt: >-
+          עבור $p=1$ נסמן $S_N=\sum_{n=2}^{N}\frac{(-1)^n}{n\ln n}$. מהו ה-$N$ הקטן ביותר שעבורו הערכת השגיאה של לייבניץ
+          מבטיחה $|S-S_N|<\frac1{100}$?
+        answer: 29
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. צריך $\frac{1}{(N+1)\ln(N+1)}<\frac1{100}$, כלומר $(N+1)\ln(N+1)>100$: $29\ln29\approx97.7$ ו-$30\ln30\approx102.0$,
+          ולכן $N+1=30$.
+        wrongFeedback: >-
+          החסם הוא האיבר הראשון שהושמט, $\frac{1}{(N+1)\ln(N+1)}$. חפשו את $N+1$ הקטן ביותר עם $(N+1)\ln(N+1)>100$.
+        commonWrong:
+          - value: 30
+            feedback: >-
+              חסמתם באיבר האחרון שנסכם, $\frac{1}{N\ln N}$. החסם הוא האיבר הבא, ולכן $N=29$ מספיק.
+            misconception: MC-c7-leibniz-error-wrong-term
+
+  - id: Q-7-exam-2
+    type: exam
+    title: מכפלת קושי ומשפט מרטנס
+    prompt: >-
+      כל הטורים בשאלה מתחילים ב-$n=0$. מכפלת קושי של $\sum a_n$ ו-$\sum b_n$ היא $\sum c_n$ עם $c_n=\sum_{k=0}^{n}a_kb_{n-k}$.
+    parts:
+      - label: א
+        points: 6
+        type: expr
+        objectives: [OBJ-7.9-1]
+        prompt: >-
+          עבור $a_n=\left(\frac23\right)^n$ ו-$b_n=\left(\frac13\right)^n$, כתבו ביטוי סגור ל-$c_n$ (במשתנה n).
+        answer: '(2^(n+1) - 1)/3^n'
+        answerTex: '$c_n=\frac{2^{n+1}-1}{3^n}$'
+        variables: [n]
+        domain: [0, 12]
+        correctFeedback: >-
+          נכון. $a_kb_{n-k}=\frac{2^k}{3^k}\cdot\frac{1}{3^{n-k}}=\frac{2^k}{3^n}$, ולכן $c_n=\frac{1+2+\dots+2^n}{3^n}=\frac{2^{n+1}-1}{3^n}$.
+        wrongFeedback: >-
+          כתבו את $a_kb_{n-k}$: המכנה $3^n$ לא תלוי ב-$k$. נשאר סכום סופי של חזקות של $2$.
+        commonWrong:
+          - expr: '2^n/9^n'
+            feedback: >-
+              $\frac{2^n}{9^n}=a_nb_n$ היא מכפלה איבר באיבר. $c_n$ סוכם את כל הזוגות עם $k+j=n$.
+            misconception: MC-c7-cauchy-product-termwise
+          - expr: '2^n/3^n'
+            feedback: >-
+              לקחתם רק את המחובר $k=n$. $c_n$ סוכם את כל ה-$k$ מ-$0$ עד $n$.
+            misconception: MC-c7-cauchy-product-termwise
+
+      - label: ב
+        points: 4
+        type: numeric
+        standalone: false
+        objectives: [OBJ-7.9-2]
+        prompt: >-
+          חשבו את $\sum_{n=0}^{\infty}c_n$ מסעיף א. תשובה מדויקת (אפשר שבר).
+        answer: 4.5
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac92$. שני הטורים הנדסיים ומתכנסים בהחלט, ולפי משפט מרטנס הסכום $3\cdot\frac32$. בדיקה ישירה:
+          $\sum\frac{2^{n+1}-1}{3^n}=2\cdot3-\frac32=\frac92$.
+        wrongFeedback: >-
+          לפי משפט מרטנס הסכום הוא מכפלת הסכומים של שני הטורים ההנדסיים.
+        commonWrong:
+          - value: 1.285714285714
+            feedback: >-
+              $\frac97=\sum\left(\frac29\right)^n$ הוא הטור של המכפלות איבר באיבר.
+            misconception: MC-c7-cauchy-product-termwise
+
+      - label: ג
+        points: 12
+        type: open
+        objectives: [OBJ-7.9-3, OBJ-7.6-1]
+        prompt: >-
+          יהי $a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$. הוכיחו ש-$\sum a_n$ מתכנס, ושמכפלת קושי של $\sum a_n$ עם עצמו מתבדרת.
+        solution:
+          - kind: given
+            text: '$a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$ לכל $n\ge0$, ו-$c_n=\sum_{k=0}^{n}a_ka_{n-k}$.'
+          - kind: goal
+            text: '$\sum a_n$ מתכנס, ו-$\sum c_n$ מתבדר.'
+          - kind: idea
+            text: >-
+              את ההתכנסות נותן לייבניץ. להתבדרות נראה ש-$c_n$ אינו שואף ל-$0$: בתוך כל $c_n$ כל המחוברים באותו סימן,
+              וכל אחד מהם חסום מלרע בעזרת אי-שוויון הממוצעים.
+          - kind: step
+            text: >-
+              $\frac1{\sqrt{n+1}}$ יורדת (כי $\sqrt{n+1}$ עולה) ושואפת ל-$0$. לפי משפט לייבניץ $\sum a_n$ מתכנס.
+          - kind: computation
+            text: >-
+              $a_ka_{n-k}=\frac{(-1)^k(-1)^{n-k}}{\sqrt{(k+1)(n-k+1)}}=\frac{(-1)^n}{\sqrt{(k+1)(n-k+1)}}$, ולכן
+              $|c_n|=\sum_{k=0}^{n}\frac1{\sqrt{(k+1)(n-k+1)}}$.
+          - kind: theorem
+            text: >-
+              לפי אי-שוויון הממוצעים, $\sqrt{(k+1)(n-k+1)}\le\frac{(k+1)+(n-k+1)}{2}=\frac{n+2}{2}$ לכל $0\le k\le n$.
+          - kind: computation
+            text: >-
+              לכן כל אחד מ-$n+1$ המחוברים לפחות $\frac2{n+2}$, ו-$|c_n|\ge\frac{2(n+1)}{n+2}\ge1$ לכל $n\ge0$.
+          - kind: step
+            text: >-
+              $c_n$ אינו שואף ל-$0$ (כל איבריו בערך מוחלט לפחות $1$). לפי התנאי ההכרחי, אילו $\sum c_n$ היה מתכנס, היה
+              $c_n\to0$. לכן $\sum c_n$ מתבדר.
+          - kind: result
+            text: '$\sum a_n$ מתכנס, ומכפלת קושי שלו עם עצמו מתבדרת.'
+        rubric:
+          - text: מוכיחים את התכנסות הטור בעזרת לייבניץ, עם שתי ההנחות
+            weight: 2
+          - text: מחשבים את הסימן של כל מחובר ב-c_n ומראים שכולם באותו סימן
+            weight: 3
+          - text: חוסמים כל מחובר מלרע באי-שוויון הממוצעים (או בדרך שקולה)
+            weight: 4
+          - text: מסיקים ש-c_n אינו שואף לאפס ומשתמשים בתנאי ההכרחי
+            weight: 3
+
+      - label: ד
+        points: 3
+        type: mc
+        standalone: false
+        objectives: [OBJ-7.9-2]
+        prompt: >-
+          למה סעיף ג אינו סותר את משפט מרטנס?
+        choices:
+          - text: 'כי $\sum a_n$ אינו מתכנס בהחלט: $\sum\frac1{\sqrt{n+1}}$ מתבדר'
+            correct: true
+            feedback: >-
+              נכון. מרטנס דורש שלפחות אחד הטורים יתכנס בהחלט, ושני הטורים כאן זהים ומתכנסים בתנאי.
+          - text: 'כי $\sum a_n$ מתבדר'
+            feedback: >-
+              הוא מתכנס, לפי לייבניץ (סעיף ג). מה שחסר הוא התכנסות **בהחלט**.
+            misconception: MC-c7-convergent-implies-absolute
+          - text: 'הוא כן סותר: מכפלת קושי של טורים מתכנסים תמיד מתכנסת'
+            feedback: >-
+              זו בדיוק הטענה שסעיף ג מפריך.
+            misconception: MC-c7-cauchy-product-always-converges
+
+  - id: Q-7-exam-3
+    type: exam
+    title: סידור מחדש
+    prompt: >-
+      סידור מחדש של טור $\sum a_n$ הוא טור $\sum a_{\sigma(n)}$, כאשר $\sigma:\mathbb{N}\to\mathbb{N}$ חד-חד-ערכית ועל.
+    parts:
+      - label: א
+        points: 12
+        type: open
+        objectives: [OBJ-7.8-1]
+        prompt: >-
+          הוכיחו: אם $\sum a_n$ מתכנס בהחלט וסכומו $S$, אז כל סידור מחדש שלו מתכנס ל-$S$.
+        solution:
+          - kind: given
+            text: '$\sum|a_n|$ מתכנס, $S_N=\sum_{n=1}^{N}a_n\to S$, ו-$\sigma$ חד-חד-ערכית ועל. נסמן $T_m=\sum_{k=1}^{m}a_{\sigma(k)}$.'
+          - kind: goal
+            text: '$T_m\to S$.'
+          - kind: idea
+            text: >-
+              אחרי מספיק צעדים הסידור החדש כבר כולל את כל האיברים הראשונים של הטור. מה שנשאר הוא איברים מהזנב, וסכום
+              כלשהו של איברים מהזנב קטן, כי הזנב של $\sum|a_n|$ קטן.
+          - kind: step
+            text: >-
+              יהי $\varepsilon>0$. הזנבות של טור מתכנס שואפים ל-$0$, ולכן יש $N$ כך ש-$\sum_{n>N}|a_n|<\frac\varepsilon2$.
+              מאי-שוויון המשולש $|S-S_N|=\left|\sum_{n>N}a_n\right|\le\sum_{n>N}|a_n|<\frac\varepsilon2$.
+          - kind: step
+            text: >-
+              $\sigma$ על, ולכן לכל $j\in\{1,\dots,N\}$ יש $k_j$ עם $\sigma(k_j)=j$. נגדיר $M=\max(k_1,\dots,k_N)$; אז
+              $\{1,\dots,N\}\subseteq\{\sigma(1),\dots,\sigma(M)\}$.
+          - kind: step
+            text: >-
+              יהי $m\ge M$. הסכום $T_m$ כולל את $a_1,\dots,a_N$, כל אחד פעם אחת ($\sigma$ חד-חד-ערכית), ולכן
+              $T_m-S_N=\sum_{k\in F}a_{\sigma(k)}$, כאשר $F$ קבוצה סופית של אינדקסים $k\le m$ עם $\sigma(k)>N$, וכל
+              $\sigma(k)$ מופיע פעם אחת.
+          - kind: computation
+            text: >-
+              לכן $|T_m-S_N|\le\sum_{k\in F}|a_{\sigma(k)}|\le\sum_{n>N}|a_n|<\frac\varepsilon2$, ולפי אי-שוויון המשולש
+              $|T_m-S|\le|T_m-S_N|+|S_N-S|<\varepsilon$.
+          - kind: result
+            text: 'לכל $\varepsilon>0$ יש $M$ כך ש-$|T_m-S|<\varepsilon$ לכל $m\ge M$: הסידור מחדש מתכנס ל-$S$.'
+        rubric:
+          - text: בוחרים N כך שזנב הטור של הערכים המוחלטים קטן, ומסיקים ש-S_N קרוב ל-S
+            weight: 3
+          - text: בוחרים M שאחריו הסידור כולל את כל האיברים עד N, ומנמקים בכך ש-σ על
+            weight: 3
+          - text: מראים שההפרש T_m פחות S_N הוא סכום של איברים מהזנב, כל אחד פעם אחת (σ חד-חד-ערכית)
+            weight: 3
+          - text: חוסמים את ההפרש בזנב של הערכים המוחלטים ומסיימים באי-שוויון המשולש
+            weight: 3
+
+      - label: ב
+        points: 5
+        type: numeric
+        objectives: [OBJ-7.8-3]
+        prompt: >-
+          ידוע ש-$1-\frac12+\frac13-\frac14+\dots=\ln2$. חשבו את סכום הסידור מחדש
+          $1+\frac13-\frac12+\frac15+\frac17-\frac14+\dots$ (שני חיוביים ואחריהם שלילי אחד). תשובה מדויקת (אפשר לכתוב ln).
+        answer: 1.03972077084
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac32\ln2$. אחרי $3k$ איברים הסכום $H_{4k}-\frac12H_{2k}-\frac12H_k$, ועם $H_n=\ln n+c+o(1)$ הוא שואף
+          ל-$\ln4-\frac12\ln2$.
+        wrongFeedback: >-
+          בטאו את הסכום אחרי $3k$ איברים בעזרת $H_n=1+\frac12+\dots+\frac1n$, והשתמשו בכך ש-$H_n-\ln n$ מתכנסת.
+        commonWrong:
+          - value: 0.69314718056
+            feedback: >-
+              הטור מתכנס בתנאי, ולכן סידור מחדש יכול לשנות את הסכום, וכאן הוא משנה.
+            misconception: MC-c7-rearrangement-preserves-sum
+
+      - label: ג
+        points: 8
+        type: twotier
+        objectives: [OBJ-7.8-2]
+        prompt: >-
+          נכון או לא נכון: יש סידור מחדש של $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}$ שסכומו $7$.
+        choices:
+          - text: נכון
+            correct: true
+            feedback: >-
+              נכון: לפי משפט רימן, כי הטור מתכנס בתנאי.
+          - text: לא נכון
+            feedback: >-
+              סכום החיוביים $1+\frac13+\frac15+\dots$ אינו חסום, ולכן אפשר לעלות מעל $7$ כמה פעמים שרוצים, ולתקן למטה
+              בעזרת השליליים.
+            misconception: MC-c7-rearrangement-preserves-sum
+        reasons:
+          - text: 'הטור מתכנס בתנאי: החיוביים והשליליים מתבדרים בנפרד והאיברים שואפים ל-$0$, ולכן בניית רימן (לעלות מעל $7$, לרדת מתחת, וחוזר חלילה) מתכנסת ל-$7$'
+            correct: true
+            feedback: >-
+              בדיוק. הסטייה מ-$7$ אחרי כל מעבר חסומה באיבר האחרון שנלקח, והוא שואף ל-$0$.
+          - text: 'סידור מחדש לא משנה סכום, ולכן הסכום תמיד $\ln2$'
+            feedback: >-
+              זה נכון לטור מתכנס בהחלט בלבד (סעיף א). כאן הטור מתכנס בתנאי, וסעיף ב כבר הראה סידור עם סכום אחר.
+            misconception: MC-c7-rearrangement-preserves-sum
+          - text: 'אפשר רק לסכומים בין $\frac12\ln2$ ל-$\frac32\ln2$'
+            feedback: >-
+              הסידורים בסעיף ב ובשיעור הם דוגמאות בלבד. משפט רימן נותן כל מספר ממשי.
+            misconception: MC-c7-riemann-misread

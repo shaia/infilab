@@ -1,0 +1,349 @@
+# Lesson 7.3 — series of non-negative terms, the comparison tests.
+# Objectives (src/course.ts):
+#   OBJ-7.3-1  a series with non-negative terms converges iff its partial sums are bounded
+#   OBJ-7.3-2  the comparison test and the limit comparison test; choosing the series to compare with
+#   OBJ-7.3-3  decide series of quotients of polynomials and of roots by the order of magnitude of the term
+# Before 7.4 the known comparison series are: geometric, 1/n (diverges), 1/n^2 (converges, below), 1/sqrt(n) (diverges).
+# Keys recomputed in screens/tools/recompute-ch7.py.
+chapter: 7
+questions:
+  - id: Q-7.3-bounded
+    type: twotier
+    objectives: [OBJ-7.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: טור $\sum a_n$ עם $a_n\ge0$ לכל $n$ מתכנס אם ורק אם סדרת הסכומים החלקיים שלו חסומה.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. זה המשפט הבסיסי על טורים חיוביים, וכל מבחני ההשוואה נשענים עליו.
+      - text: לא נכון
+        feedback: >-
+          לטור כללי חסימות לא מספיקה ($\sum(-1)^n$), אבל כאן $a_n\ge0$, ואז הסכומים החלקיים עולים.
+        misconception: MC-c7-bounded-partial-sums-converge
+    reasons:
+      - text: '$S_{n+1}-S_n=a_{n+1}\ge0$, ולכן $(S_n)$ עולה; סדרה עולה מתכנסת אם ורק אם היא חסומה (שיעורים 2.3 ו-2.7)'
+        correct: true
+        feedback: >-
+          בדיוק. מתכנסת גורר חסומה תמיד (שיעור 2.3); מונוטונית וחסומה גורר מתכנסת (שיעור 2.7), וכאן המונוטוניות
+          באה מ-$a_n\ge0$.
+      - text: 'לסדרה חסומה יש תת-סדרה מתכנסת (בולצאנו-ויירשטראס)'
+        feedback: >-
+          תת-סדרה מתכנסת אחת לא מספיקה: ל-$S_n$ של $\sum(-1)^n$ יש תת-סדרות מתכנסות והיא מתבדרת. מה שמציל כאן הוא
+          המונוטוניות.
+        misconception: MC-c7-bounded-partial-sums-converge
+
+  - id: Q-7.3-inverse-squares
+    type: numeric
+    objectives: [OBJ-7.3-1]
+    level: basic
+    prompt: >-
+      כדי להראות שהסכומים החלקיים של $\sum\frac1{n^2}$ חסומים משתמשים ב-$\frac1{k^2}\le\frac1{k(k-1)}$ לכל $k\ge2$. חשבו
+      את $\sum_{k=2}^{\infty}\frac1{k(k-1)}$. תשובה מדויקת.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac1{k(k-1)}=\frac1{k-1}-\frac1k$, והסכום החלקי עד $n$ הוא $1-\frac1n\to1$. מכאן לכל $n$:
+      $S_n=1+\sum_{k=2}^{n}\frac1{k^2}\le1+\left(1-\frac1n\right)<2$, ולכן $\sum\frac1{n^2}$ מתכנס, וסכומו לכל היותר $2$.
+    wrongFeedback: >-
+      פרקו $\frac1{k(k-1)}=\frac1{k-1}-\frac1k$ וכתבו את הסכום החלקי של הטור הטלסקופי.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $2$ הוא החסם שמתקבל על $S_n$ אחרי שמוסיפים את האיבר $k=1$ של $\sum\frac1{n^2}$. הטור שהשאלה שואלת עליו
+          מתחיל ב-$k=2$, וסכומו $1$.
+
+  - id: Q-7.3-direction
+    type: multi
+    objectives: [OBJ-7.3-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נתון $0\le a_n\le b_n$ לכל $n$. אילו מסקנות נכונות תמיד? סמנו את כולן.
+    choices:
+      - text: 'אם $\sum b_n$ מתכנס אז $\sum a_n$ מתכנס'
+        correct: true
+        feedback: >-
+          נכון: הסכומים החלקיים של $\sum a_n$ חסומים על ידי סכום הטור $\sum b_n$.
+      - text: 'אם $\sum a_n$ מתבדר אז $\sum b_n$ מתבדר'
+        correct: true
+        feedback: >-
+          נכון: זה הקונטרפוזיטיב של המסקנה הראשונה.
+      - text: 'אם $\sum a_n$ מתכנס אז $\sum b_n$ מתכנס'
+        feedback: >-
+          $a_n=\frac1{n^2}\le\frac1n=b_n$: הקטן מתכנס והגדול מתבדר.
+        misconception: MC-c7-comparison-wrong-direction
+      - text: 'אם $\sum b_n$ מתבדר אז $\sum a_n$ מתבדר'
+        feedback: >-
+          אותה דוגמה: $\sum\frac1n$ מתבדר ו-$\sum\frac1{n^2}$ מתכנס. חסם מלעיל מתבדר לא אומר דבר.
+        misconception: MC-c7-comparison-wrong-direction
+
+  - id: Q-7.3-limit-value
+    type: numeric
+    objectives: [OBJ-7.3-2]
+    level: basic
+    prompt: >-
+      כדי להכריע את $\sum\frac{2n+1}{3n^3+n}$ משווים ל-$b_n=\frac1{n^2}$. חשבו את $\lim_{n\to\infty}\frac{a_n}{b_n}$. תשובה
+      מדויקת (אפשר שבר).
+    answer: 0.666666666667
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac23$. $\frac{a_n}{b_n}=\frac{2n^3+n^2}{3n^3+n}\to\frac23$ (מחלקים ב-$n^3$, שיעור 2.4). הגבול חיובי וסופי
+      ו-$\sum\frac1{n^2}$ מתכנס, ולכן גם הטור הנתון מתכנס.
+    wrongFeedback: >-
+      כתבו את המנה $\frac{a_n}{1/n^2}=n^2a_n$ כמנה של פולינומים וחלקו בחזקה הגבוהה.
+    commonWrong:
+      - value: 1.5
+        feedback: >-
+          זו המנה ההפוכה, $\frac{b_n}{a_n}$. גם היא מובילה לאותה מסקנה, אבל השאלה שואלת על $\frac{a_n}{b_n}$.
+      - value: 0
+        feedback: >-
+          $0$ מתקבל אם משווים ל-$\frac1n$: $\frac{(2n+1)n}{3n^3+n}\to0$. השאלה מבקשת השוואה ל-$\frac1{n^2}$, ורק
+          היא נותנת גבול חיובי סופי, שממנו יש מסקנה בשני הכיוונים.
+        misconception: MC-c7-limit-comparison-zero
+
+  - id: Q-7.3-choose
+    type: mc
+    objectives: [OBJ-7.3-2, OBJ-7.3-3]
+    level: basic
+    prompt: >-
+      מה נכון לגבי $\sum_{n=2}^{\infty}\frac{n+1}{n^3-2}$?
+    choices:
+      - text: 'מתכנס: משווים ל-$\frac1{n^2}$, והמנה שואפת ל-$1$'
+        correct: true
+        feedback: >-
+          נכון. $\frac{(n+1)/(n^3-2)}{1/n^2}=\frac{n^3+n^2}{n^3-2}\to1$, ו-$\sum\frac1{n^2}$ מתכנס. (האיברים חיוביים
+          ל-$n\ge2$, ולכן מבחני ההשוואה חלים.)
+      - text: 'מתבדר: משווים ל-$\frac1n$, והמנה שואפת ל-$0$, ולכן הטורים מתנהגים אותו דבר'
+        feedback: >-
+          מבחן ההשוואה הגבולי נותן "מתנהגים אותו דבר" רק כשהגבול חיובי וסופי. גבול $0$ אומר רק ש-$a_n$ קטן מ-$\frac1n$
+          מאיזשהו מקום, וחסם מלעיל מתבדר לא אומר דבר.
+        misconception: MC-c7-limit-comparison-zero
+      - text: 'מתבדר: $\frac{n+1}{n^3-2}\ge\frac{1}{n^3}$, ו-$\sum\frac1{n^3}$...'
+        feedback: >-
+          חסם מלרע בטור מתכנס לא אומר דבר: כדי להוכיח התבדרות צריך חסם מלרע בטור **מתבדר**.
+        misconception: MC-c7-comparison-wrong-direction
+      - text: 'אי אפשר להכריע במבחני ההשוואה, כי $n^3-2$ שלילי ב-$n=1$'
+        feedback: >-
+          הטור מתחיל ב-$n=2$, וממילא מספר סופי של איברים לא משפיע על ההתכנסות. מ-$n=2$ כל האיברים חיוביים.
+        misconception: MC-c7-drop-terms-keeps-sum
+
+  - id: Q-7.3-degree
+    type: mc
+    objectives: [OBJ-7.3-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $P$ ו-$Q$ פולינומים עם מקדמים מובילים חיוביים, ו-$Q(n)>0$ לכל $n\in\mathbb{N}$. מתי $\sum\frac{P(n)}{Q(n)}$ מתכנס?
+    choices:
+      - text: 'בדיוק כשהמעלה של $Q$ גדולה ממעלת $P$ לפחות ב-$2$'
+        correct: true
+        feedback: >-
+          נכון. אם $d=\deg Q-\deg P$, אז $\frac{P(n)/Q(n)}{1/n^d}$ שואף ליחס המקדמים המובילים, חיובי וסופי. $d\ge2$:
+          השוואה ל-$\frac1{n^2}$ (ול-$\frac1{n^d}\le\frac1{n^2}$), מתכנס; $d=1$: השוואה ל-$\frac1n$, מתבדר; $d\le0$: האיברים
+          אינם שואפים ל-$0$.
+      - text: 'בדיוק כשהמעלה של $Q$ גדולה ממעלת $P$'
+        feedback: >-
+          זה התנאי ל-$\frac{P(n)}{Q(n)}\to0$, ההכרחי בלבד. עם $d=1$, למשל $\frac{n}{n^2+1}$, הטור מתבדר כמו $\sum\frac1n$.
+        misconception: MC-c7-terms-to-zero-enough
+      - text: 'תמיד, כי מנת פולינומים חסומה'
+        feedback: >-
+          $\frac{n}{n+1}$ חסומה, והטור מתבדר: האיברים שואפים ל-$1$.
+        misconception: MC-c7-bounded-partial-sums-converge
+
+  - id: Q-7.3-where-positive
+    type: mc
+    objectives: [OBJ-7.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בלי ההנחה $a_n\ge0$ המשפט "הטור מתכנס אם ורק אם הסכומים החלקיים חסומים" נכשל. איזו דוגמה מראה את זה?
+    choices:
+      - text: '$\sum_{n=1}^{\infty}(-1)^n$: הסכומים החלקיים $-1,0,-1,0,\dots$ חסומים והטור מתבדר'
+        correct: true
+        feedback: >-
+          נכון. הכיוון "מתכנס גורר חסום" נכון לכל טור; הכיוון ההפוך הוא שדורש איברים אי-שליליים.
+      - text: '$\sum_{n=1}^{\infty}\frac1n$: הסכומים החלקיים לא חסומים והטור מתבדר'
+        feedback: >-
+          זה מתאים למשפט, לא סותר אותו: הסכומים לא חסומים, והטור מתבדר.
+        misconception: MC-c7-bounded-partial-sums-converge
+      - text: '$\sum_{n=1}^{\infty}\frac{(-1)^n}{2^n}$: הסכומים החלקיים חסומים והטור מתכנס'
+        feedback: >-
+          גם זה מתאים למשפט. דוגמה נגדית צריכה סכומים חלקיים חסומים **וטור מתבדר**.
+        misconception: MC-c7-bounded-partial-sums-converge
+
+  - id: Q-7.3-bounded-proof
+    type: rank
+    objectives: [OBJ-7.3-1]
+    level: mid
+    prompt: >-
+      הוכחת הכיוון: אם $a_n\ge0$ והסכומים החלקיים של $\sum a_n$ חסומים, אז הטור מתכנס.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: given
+        label: 'נניח $a_n\ge0$ לכל $n$, וקיים $M$ כך ש-$S_n\le M$ לכל $n$.'
+      - id: mono
+        label: '$S_{n+1}-S_n=a_{n+1}\ge0$, ולכן $(S_n)$ עולה.'
+      - id: mct
+        label: 'סדרה עולה וחסומה מלעיל מתכנסת לסופרמום שלה (שיעור 2.7).'
+      - id: done
+        label: 'לכן $S_n\to\sup_n S_n\le M$, כלומר הטור מתכנס וסכומו לכל היותר $M$.'
+    order: [given, mono, mct, done]
+    correctFeedback: >-
+      נכון. ההוכחה נותנת יותר מהתכנסות: הסכום הוא הסופרמום של הסכומים החלקיים, וכל חסם עליהם חוסם גם אותו.
+    wrongFeedback: >-
+      הנתון הוא חסימות; מה שחסר כדי להפעיל את משפט הסדרה המונוטונית הוא מונוטוניות. מאיפה היא באה?
+
+  - id: Q-7.3-sign
+    type: twotier
+    objectives: [OBJ-7.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $a_n\le\frac1{n^2}$ לכל $n$, אז $\sum a_n$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. מבחן ההשוואה דורש $0\le a_n$.
+      - text: נכון
+        feedback: >-
+          $a_n=-\frac1n\le\frac1{n^2}$, ו-$\sum a_n$ מתבדר: הסכומים החלקיים $-\left(1+\frac12+\dots+\frac1n\right)\to-\infty$.
+        misconception: MC-c7-comparison-needs-positive
+    reasons:
+      - text: 'עם $a_n=-\frac1n$ ההנחה מתקיימת והטור מתבדר; בלי $a_n\ge0$ הסכומים החלקיים אינם עולים, וחסם מלעיל לא מבטיח גבול'
+        correct: true
+        feedback: >-
+          בדיוק. בהוכחת מבחן ההשוואה $a_n\ge0$ נותן ש-$S_n$ עולה; בלי זה אפשר לרדת בלי חסם.
+      - text: 'מבחן ההשוואה: הטור $\sum\frac1{n^2}$ מתכנס והוא גדול מ-$\sum a_n$'
+        feedback: >-
+          מבחן ההשוואה דורש $0\le a_n\le b_n$. חסם מלעיל לבדו לא מונע מהטור לברוח ל-$-\infty$.
+        misconception: MC-c7-comparison-needs-positive
+
+  - id: Q-7.3-limit-zero
+    type: twotier
+    objectives: [OBJ-7.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $a_n,b_n>0$, $\frac{a_n}{b_n}\to0$, והטור $\sum a_n$ מתבדר. נכון או לא נכון: $\sum b_n$ מתבדר.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. גבול $0$ נותן מסקנה בכיוון אחד, וזה הכיוון.
+      - text: 'לא נכון: מבחן ההשוואה הגבולי לא חל כשהגבול $0$'
+        feedback: >-
+          הגרסה עם "מתנהגים אותו דבר" לא חלה, אבל גבול $0$ עדיין נותן $a_n\le b_n$ מאיזשהו מקום, ומזה מבחן ההשוואה
+          הרגיל נותן את המסקנה.
+        misconception: MC-c7-limit-comparison-zero
+    reasons:
+      - text: 'מאיזשהו $N$ מתקיים $\frac{a_n}{b_n}<1$, כלומר $a_n<b_n$; אילו $\sum b_n$ התכנס, גם $\sum a_n$ היה מתכנס'
+        correct: true
+        feedback: >-
+          בדיוק. (עם $\varepsilon=1$ בהגדרת הגבול.) הכיוון ההפוך לא נכון: $\frac{1/n^2}{1/n}\to0$, ו-$\sum\frac1n$
+          מתבדר בזמן ש-$\sum\frac1{n^2}$ מתכנס.
+      - text: 'גבול $0$ פירושו שהטורים מתנהגים אותו דבר'
+        feedback: >-
+          לא: $\frac{1/n^2}{1/n}\to0$, ו-$\sum\frac1n$ מתבדר בזמן ש-$\sum\frac1{n^2}$ מתכנס. כאן המסקנה נכונה רק
+          בגלל הכיוון שבו היא נשאלת.
+        misconception: MC-c7-limit-comparison-zero
+
+  - id: Q-7.3-orders
+    type: multi
+    objectives: [OBJ-7.3-3]
+    level: mid
+    prompt: >-
+      אילו מהטורים הבאים מתכנסים? סמנו את כולם.
+    choices:
+      - text: '$\sum\frac{1}{n^2+n}$'
+        correct: true
+        feedback: >-
+          נכון: $0<\frac1{n^2+n}\le\frac1{n^2}$ (או טלסקופי, סכומו $1$).
+      - text: '$\sum\frac{1}{\sqrt{n^4+1}}$'
+        correct: true
+        feedback: >-
+          נכון: $\sqrt{n^4+1}>n^2$, ולכן האיבר קטן מ-$\frac1{n^2}$.
+      - text: '$\sum\frac{n}{n^2+1}$'
+        feedback: >-
+          $\frac{n/(n^2+1)}{1/n}=\frac{n^2}{n^2+1}\to1$: מתבדר יחד עם הטור ההרמוני. האיברים שואפים ל-$0$, וזה לא מספיק.
+        misconception: MC-c7-terms-to-zero-enough
+      - text: '$\sum\frac{1}{\sqrt n+1}$'
+        feedback: >-
+          $\sqrt n+1\le2\sqrt n\le2n$, ולכן $\frac{1}{\sqrt n+1}\ge\frac1{2n}$: חסם מלרע מתבדר, והטור מתבדר.
+        misconception: MC-c7-terms-to-zero-enough
+
+  - id: Q-7.3-conjugate
+    type: mc
+    objectives: [OBJ-7.3-3, OBJ-7.3-2]
+    level: exam
+    prompt: >-
+      מה נכון לגבי $\sum_{n=1}^{\infty}\left(\sqrt{n^4+1}-n^2\right)$?
+    choices:
+      - text: 'מתכנס: אחרי כפל בצמוד האיבר הוא $\frac{1}{\sqrt{n^4+1}+n^2}$, ומנתו עם $\frac1{n^2}$ שואפת ל-$\frac12$'
+        correct: true
+        feedback: >-
+          נכון. $\sqrt{n^4+1}-n^2=\frac{1}{\sqrt{n^4+1}+n^2}$ (שיעור 2.4), ו-$\frac{n^2}{\sqrt{n^4+1}+n^2}=\frac{1}{\sqrt{1+1/n^4}+1}\to\frac12$.
+          גבול חיובי סופי, ו-$\sum\frac1{n^2}$ מתכנס.
+      - text: 'מתבדר: האיבר הוא הפרש של שני ביטויים ששואפים לאינסוף, ושניהם מסדר גודל $n^2$'
+        feedback: >-
+          הפרש של שני ביטויים גדולים יכול להיות קטן מאוד: כפל בצמוד מראה שהאיבר בערך $\frac1{2n^2}$.
+        misconception: MC-c7-terms-to-zero-enough
+      - text: 'מתבדר: האיבר בערך $\frac{1}{2n}$, כמו בטור ההרמוני'
+        feedback: >-
+          בערך $\frac1{2n}$ הוא $\sqrt{n^2+1}-n$. כאן במכנה אחרי כפל בצמוד יש $\sqrt{n^4+1}+n^2$, מסדר גודל $n^2$.
+        misconception: MC-c7-limit-comparison-zero
+
+  - id: Q-7.3-square
+    type: twotier
+    objectives: [OBJ-7.3-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $a_n\ge0$ ו-$\sum a_n$ מתכנס, אז $\sum a_n^2$ מתכנס.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. (ההנחה $a_n\ge0$ נחוצה; עם סימנים מתחלפים זה ייכשל, כפי שנראה בשיעור 7.7.)
+      - text: לא נכון
+        feedback: >-
+          ריבוע של מספר קטן מ-$1$ קטן ממנו, ומאיזשהו מקום כל האיברים קטנים מ-$1$: מבחן ההשוואה חל.
+        misconception: MC-c7-comparison-wrong-direction
+    reasons:
+      - text: 'הטור מתכנס ולכן $a_n\to0$; מאיזשהו $N$ מתקיים $0\le a_n\le1$, ואז $0\le a_n^2\le a_n$; מבחן ההשוואה'
+        correct: true
+        feedback: >-
+          בדיוק. מספר סופי של איברים (עד $N$) לא משנה את ההתכנסות (שיעור 7.1).
+      - text: '$a_n^2\le a_n$ לכל $n$, ומבחן ההשוואה'
+        feedback: >-
+          לא לכל $n$: עם $a_1=5$ מתקיים $a_1^2=25>5$. החסם נכון רק כש-$a_n\le1$, כלומר מאיזשהו מקום, וזה מה שהתנאי
+          ההכרחי נותן.
+      - text: '$\sum a_n^2=\left(\sum a_n\right)^2$, וזה מספר סופי'
+        feedback: >-
+          ריבוע של סכום אינו סכום הריבועים: $(a_1+a_2)^2=a_1^2+2a_1a_2+a_2^2$. (בפרט $\sum a_n^2\le\left(\sum a_n\right)^2$
+          כשהאיברים אי-שליליים, אבל זו כבר טענה שצריך להוכיח.)
+
+  - id: Q-7.3-sqrt-over-n
+    type: rank
+    objectives: [OBJ-7.3-2]
+    level: exam
+    prompt: >-
+      הוכחה: אם $a_n\ge0$ ו-$\sum a_n$ מתכנס, אז $\sum\frac{\sqrt{a_n}}{n}$ מתכנס.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: amgm
+        label: 'לפי אי-שוויון הממוצעים (שיעור 0.9), $\sqrt{xy}\le\frac{x+y}{2}$ לכל $x,y\ge0$.'
+      - id: apply
+        label: 'עם $x=a_n$ ו-$y=\frac1{n^2}$: $0\le\frac{\sqrt{a_n}}{n}\le\frac12\left(a_n+\frac1{n^2}\right)$.'
+      - id: sum
+        label: '$\sum a_n$ ו-$\sum\frac1{n^2}$ מתכנסים, ולכן לפי הלינאריות גם $\sum\frac12\left(a_n+\frac1{n^2}\right)$ מתכנס.'
+      - id: compare
+        label: 'לפי מבחן ההשוואה $\sum\frac{\sqrt{a_n}}{n}$ מתכנס.'
+    order: [amgm, apply, sum, compare]
+    correctFeedback: >-
+      נכון. הטריק הוא לפרק את המכפלה $\sqrt{a_n}\cdot\frac1n$ לסכום של שני דברים שכל אחד מהם מתכנס.
+    wrongFeedback: >-
+      ההוכחה הולכת מאי-שוויון כללי, דרך הצבה, אל טור מתכנס שחוסם, ורק בסוף מבחן ההשוואה.

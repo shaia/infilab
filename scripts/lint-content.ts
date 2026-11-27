@@ -23,6 +23,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { parse } from 'yaml';
 import { allObjectives, chapters, lessonOrder } from '../src/course.ts';
+import { compileExpr, sameFunction } from '../src/assessment/expr.ts';
 import { tex } from '../src/lib/tex.ts';
 import { bankSchema, glossarySchema, misconceptionSchema, videoSchema, workbookSchema } from '../src/lib/schemas.ts';
 
@@ -78,7 +79,12 @@ interface Question {
   prompt: string;
   choices?: Choice[];
   reasons?: Choice[];
-  commonWrong?: { misconception?: string; feedback: string }[];
+  commonWrong?: { misconception?: string; feedback: string; expr?: string }[];
+  /** expr questions */
+  answer?: unknown;
+  variables?: string[];
+  domain?: [number, number];
+  upToConstant?: boolean;
   wrong?: { misconception?: string; feedback: string }[];
   /** Exam questions: lettered parts, each a question-like object */
   parts?: Part[];
@@ -234,7 +240,7 @@ const units = questions.flatMap(({ q, file }) =>
     : [{ q, file, part: null as Part | null, parent: null as Question | null }],
 );
 /** Every student-facing string of a question or part, for the TeX check (the build renders them all). */
-const TEXT_KEYS = new Set(['prompt', 'text', 'feedback', 'explanation', 'correctFeedback', 'wrongFeedback', 'reasonPrompt', 'title', 'help', 'label']);
+const TEXT_KEYS = new Set(['prompt', 'text', 'feedback', 'explanation', 'correctFeedback', 'wrongFeedback', 'reasonPrompt', 'title', 'help', 'label', 'answerTex']);
 const texStrings = (x: unknown, path: string, out: [string, string][] = []): [string, string][] => {
   if (Array.isArray(x)) x.forEach((v, i) => texStrings(v, `${path}[${i}]`, out));
   else if (x && typeof x === 'object') {
@@ -320,6 +326,19 @@ for (const { q, file, part, parent } of units) {
   if ((q.type === 'mc' || q.type === 'twotier') && correctCount(q.choices) !== 1) fail(w, 'needs exactly one correct choice');
   if (q.type === 'twotier' && correctCount(q.reasons) !== 1) fail(w, 'needs exactly one correct reason');
   if (q.type === 'multi' && correctCount(q.choices) < 1) fail(w, 'needs at least one correct choice');
+  if (q.type === 'expr') {
+    // the key must parse and be finite somewhere on the box; a commonWrong equal to the key could never fire
+    const spec = { variables: q.variables ?? ['x'], domain: q.domain ?? [-2, 2], upToConstant: q.upToConstant ?? false, seed: q.id };
+    try {
+      if (!sameFunction(String(q.answer), String(q.answer), spec)) fail(w, `the key ${q.answer} is not finite on the box [${spec.domain}]`);
+      for (const cw of q.commonWrong ?? []) {
+        if (!compileExpr(cw.expr ?? '', spec.variables, true).ok) fail(w, `commonWrong ${cw.expr} does not parse`);
+        else if (sameFunction(cw.expr ?? '', String(q.answer), spec)) fail(w, `commonWrong ${cw.expr} is the same function as the key`);
+      }
+    } catch (e) {
+      fail(w, (e as Error).message);
+    }
+  }
   for (const c of [...(q.choices ?? []), ...(q.reasons ?? [])]) {
     if (!c.feedback?.trim()) fail(w, `choice "${c.text}" has no feedback`);
   }
@@ -346,7 +365,9 @@ for (const c of chapters.filter((c) => bankChapters.has(c.n))) {
   for (const level of ['basic', 'mid', 'exam']) {
     if (review.length && !review.some((q) => (q.level ?? 'basic') === level)) fail(where, `chapter ${c.n} has no ${level} review question`, true);
   }
-  for (const l of c.lessons) {
+  // the core review leaves enrichment lessons out (a core question never relies on one), except in a beyondSyllabus
+  // chapter, whose lessons are all outside the core anyway
+  for (const l of c.lessons.filter((l) => c.beyondSyllabus || !l.enrichment)) {
     if (review.length && !review.some((q) => q.objectives.some((o) => o.startsWith(`OBJ-${l.id}-`)))) fail(where, `no review question of chapter ${c.n} touches lesson ${l.id}`, true);
   }
   if (review.length && !review.some((q) => new Set(q.objectives.map((o) => o.match(/^OBJ-(\d+\.\d+)-/)?.[1])).size > 1)) {

@@ -1,0 +1,320 @@
+# Lesson 7.5 — the ratio and root tests.
+# Objectives (src/course.ts):
+#   OBJ-7.5-1  state and prove d'Alembert's ratio test and Cauchy's root test, limit and lim sup versions
+#   OBJ-7.5-2  recognise the inconclusive case; both p-series give the same limit there
+#   OBJ-7.5-3  compare the tests; a series the root test decides and the ratio test does not
+# lim sup / lim inf come from the lesson on upper and lower limits; (1+1/n)^n -> e from 2.7; nth root of n from 2.8.
+# Keys recomputed in screens/tools/recompute-ch7.py.
+chapter: 7
+questions:
+  - id: Q-7.5-nfact
+    type: numeric
+    objectives: [OBJ-7.5-1]
+    level: basic
+    prompt: >-
+      עבור $a_n=\frac{n!}{n^n}$ חשבו את $\lim_{n\to\infty}\frac{a_{n+1}}{a_n}$. תשובה מדויקת (אפשר לכתוב e).
+    answer: 0.367879441171
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac1e$. $\frac{a_{n+1}}{a_n}=\frac{(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^n}{n!}=\left(\frac{n}{n+1}\right)^n=\frac{1}{\left(1+\frac1n\right)^n}\to\frac1e$
+      (שיעור 2.7). $\frac1e<1$, ולכן $\sum\frac{n!}{n^n}$ מתכנס.
+    wrongFeedback: >-
+      צמצמו את $\frac{(n+1)!}{n!}=n+1$ ואת החזקות, ותגיעו ל-$\left(\frac{n}{n+1}\right)^n$. מה הגבול שלה?
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $\left(\frac{n}{n+1}\right)^n$ היא צורה מהסוג אחת בחזקת אינסוף: הבסיס שואף ל-$1$ והמעריך לאינסוף, ואי אפשר
+          לקבוע את הגבול לפי הבסיס. הגבול הוא $\frac1e$, ולכן המבחן כן מכריע.
+        misconception: MC-one-power-infinity-is-one
+      - value: 2.718281828459
+        feedback: >-
+          $e$ הוא הגבול של $\frac{a_n}{a_{n+1}}$, המנה ההפוכה. במבחן המנה מחלקים את האיבר הבא בנוכחי.
+
+  - id: Q-7.5-root-basic
+    type: numeric
+    objectives: [OBJ-7.5-1]
+    level: basic
+    prompt: >-
+      עבור $a_n=\left(\frac{n}{2n+1}\right)^n$ חשבו את $\lim_{n\to\infty}\sqrt[n]{a_n}$. תשובה מדויקת.
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\sqrt[n]{a_n}=\frac{n}{2n+1}\to\frac12<1$, ולכן לפי מבחן השורש הטור $\sum a_n$ מתכנס.
+    wrongFeedback: >-
+      כשהאיבר הוא חזקה $n$-ית, השורש ה-$n$-י פשוט מוריד את החזקה.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $0$ הוא הגבול של $a_n$ עצמו. מבחן השורש מסתכל על $\sqrt[n]{a_n}=\frac{n}{2n+1}$.
+
+  - id: Q-7.5-limit-one
+    type: twotier
+    objectives: [OBJ-7.5-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: אם $a_n>0$ ו-$\frac{a_{n+1}}{a_n}\to1$, אז $\sum a_n$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. כשהגבול $1$ המבחן לא מכריע לשום כיוון.
+      - text: נכון
+        feedback: >-
+          $\sum\frac1n$: המנה $\frac{n}{n+1}\to1$ והטור מתבדר.
+        misconception: MC-c7-ratio-one-decides
+    reasons:
+      - text: 'ב-$\frac1n$ וב-$\frac1{n^2}$ המנה שואפת ל-$1$; הראשון מתבדר והשני מתכנס'
+        correct: true
+        feedback: >-
+          בדיוק: אותו גבול, התנהגות הפוכה. לכן גבול $1$ לא יכול להכריע.
+      - text: 'גבול $1$ אינו גדול מ-$1$, ולכן החלק "מתבדר" של המבחן לא חל, והטור מתכנס'
+        feedback: >-
+          למבחן שלושה מקרים, לא שניים: $L<1$ מתכנס, $L>1$ מתבדר, $L=1$ לא ידוע.
+        misconception: MC-c7-ratio-one-decides
+
+  - id: Q-7.5-pseries-both
+    type: mc
+    objectives: [OBJ-7.5-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מה נותנים מבחני המנה והשורש לטורים $\sum\frac1n$ ו-$\sum\frac1{n^2}$?
+    choices:
+      - text: 'בשניהם גבול המנה וגבול השורש שווים ל-$1$, והמבחנים לא מכריעים; מבחן ההשוואה או העיבוי מכריעים'
+        correct: true
+        feedback: >-
+          נכון. $\frac{n}{n+1}\to1$ ו-$\left(\frac{n}{n+1}\right)^2\to1$; $\frac1{\sqrt[n]n}\to1$ ו-$\frac{1}{\left(\sqrt[n]n\right)^2}\to1$
+          (שיעור 2.8). שני טורים עם אותם גבולות ותשובות הפוכות.
+      - text: 'מבחן השורש נותן $1$ לראשון ו-$\frac12$ לשני, ולכן השני מתכנס'
+        feedback: >-
+          $\sqrt[n]{1/n^2}=\frac{1}{\left(\sqrt[n]n\right)^2}\to1$, לא $\frac12$. החזקה $2$ נבלעת בשורש ה-$n$-י.
+        misconception: MC-c7-ratio-one-decides
+      - text: 'המבחנים מכריעים שהראשון מתבדר, כי הגבול $1$ אינו קטן מ-$1$'
+        feedback: >-
+          גבול $1$ לא אומר "מתבדר": בשני הטורים הגבול $1$, והשני מתכנס.
+        misconception: MC-c7-ratio-one-decides
+
+  - id: Q-7.5-limsup-root
+    type: numeric
+    objectives: [OBJ-7.5-1]
+    level: mid
+    prompt: >-
+      עבור $a_n=\left(\frac{2+(-1)^n}{4}\right)^n$ חשבו את $\limsup_{n\to\infty}\sqrt[n]{a_n}$. תשובה מדויקת.
+    answer: 0.75
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac34$. $\sqrt[n]{a_n}$ שווה $\frac34$ ל-$n$ זוגי ו-$\frac14$ ל-$n$ אי-זוגי: הגבולות החלקיים $\frac14$
+      ו-$\frac34$, והגבול העליון $\frac34<1$. הגבול $\lim\sqrt[n]{a_n}$ לא קיים, ובכל זאת גרסת הגבול העליון של מבחן
+      השורש מוכיחה שהטור מתכנס.
+    wrongFeedback: >-
+      חשבו את $\sqrt[n]{a_n}$ בנפרד ל-$n$ זוגי ול-$n$ אי-זוגי, וקחו את הגבול החלקי הגדול.
+    commonWrong:
+      - value: 0.25
+        feedback: >-
+          $\frac14$ הוא הגבול **התחתון**. מבחן השורש בודק את הגבול העליון: אם רק תת-סדרה של השורשים קטנה, הטור עלול
+          להתבדר.
+        misconception: MC-c7-root-liminf-enough
+      - value: 0.5
+        feedback: >-
+          $\frac12$ הוא ממוצע שני הגבולות החלקיים, לא אחד מהם. הגבול העליון הוא הגבול החלקי הגדול ביותר.
+
+  - id: Q-7.5-pointwise
+    type: twotier
+    objectives: [OBJ-7.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $a_n>0$ ו-$\frac{a_{n+1}}{a_n}<1$ לכל $n$, אז $\sum a_n$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. צריך חסם אחיד $q<1$, לא רק "קטן מ-$1$ בכל מקום".
+      - text: נכון
+        feedback: >-
+          $a_n=\frac1n$: $\frac{a_{n+1}}{a_n}=\frac{n}{n+1}<1$ לכל $n$, והטור ההרמוני מתבדר.
+        misconception: MC-c7-ratio-less-than-one-pointwise
+    reasons:
+      - text: 'ב-$\frac1n$ המנות $\frac{n}{n+1}$ קטנות מ-$1$ אבל שואפות ל-$1$; אין $q<1$ שחוסם את כולן מאיזשהו מקום'
+        correct: true
+        feedback: >-
+          בדיוק. ההוכחה של מבחן המנה משווה לטור הנדסי $\sum q^n$, וזה דורש $q<1$ אחד לכל המנות.
+      - text: 'האיברים יורדים, וטור עם איברים יורדים מתכנס'
+        feedback: >-
+          ירידה לא מספיקה, וגם לא ירידה לאפס: $\frac1n$ יורדת לאפס והטור מתבדר.
+        misconception: MC-c7-terms-to-zero-enough
+
+  - id: Q-7.5-ratio-proof
+    type: rank
+    objectives: [OBJ-7.5-1]
+    level: mid
+    prompt: >-
+      הוכחת מבחן המנה: אם $a_n>0$ ו-$\limsup\frac{a_{n+1}}{a_n}=L<1$, אז $\sum a_n$ מתכנס.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: q
+        label: 'נבחר $q$ עם $L<q<1$.'
+      - id: n0
+        label: 'לפי אפיון הגבול העליון, רק מספר סופי של מנות גדולות מ-$q$: קיים $N$ כך ש-$\frac{a_{n+1}}{a_n}\le q$ לכל $n\ge N$.'
+      - id: ind
+        label: 'באינדוקציה, $a_n\le a_Nq^{n-N}$ לכל $n\ge N$.'
+      - id: geo
+        label: '$\sum_{n\ge N}a_Nq^{n-N}$ הוא טור הנדסי עם $0<q<1$, ולכן מתכנס.'
+      - id: cmp
+        label: 'לפי מבחן ההשוואה $\sum_{n\ge N}a_n$ מתכנס, ולכן גם $\sum a_n$ (שיעור 7.1).'
+    order: [q, n0, ind, geo, cmp]
+    correctFeedback: >-
+      נכון. ה-$q$ שבין $L$ ל-$1$ הוא כל הסוד: הוא החסם האחיד שחסר כשהמנות רק קטנות מ-$1$.
+    wrongFeedback: >-
+      בוחרים קודם $q$, ממנו מקבלים $N$, ממנו חסם הנדסי, ורק בסוף משווים.
+
+  - id: Q-7.5-root-one-minus
+    type: mc
+    objectives: [OBJ-7.5-1]
+    level: mid
+    prompt: >-
+      מה נכון לגבי $\sum_{n=1}^{\infty}\left(1-\frac1n\right)^{n^2}$?
+    choices:
+      - text: 'מתכנס: $\sqrt[n]{a_n}=\left(1-\frac1n\right)^n\to\frac1e<1$'
+        correct: true
+        feedback: >-
+          נכון. ל-$n\ge2$: $\left(1-\frac1n\right)^n=\frac{1}{\left(1+\frac1{n-1}\right)^{n-1}\left(1+\frac1{n-1}\right)}\to\frac1e$
+          (שיעור 2.7 וחשבון גבולות).
+      - text: 'מבחן השורש לא מכריע: $\sqrt[n]{a_n}=\left(1-\frac1n\right)^n\to1$, כי הבסיס שואף ל-$1$'
+        feedback: >-
+          זו צורה מהסוג אחת בחזקת אינסוף. הגבול $\frac1e$, לא $1$.
+        misconception: MC-one-power-infinity-is-one
+      - text: 'מתבדר: $1-\frac1n\to1$, ולכן האיברים שואפים ל-$1$'
+        feedback: >-
+          המעריך $n^2$ גדל, ו-$a_n=\left(\left(1-\frac1n\right)^n\right)^n\le\left(\frac12\right)^n$ מאיזשהו מקום: האיברים
+          שואפים ל-$0$, ומהר.
+        misconception: MC-one-power-infinity-is-one
+
+  - id: Q-7.5-inconclusive
+    type: multi
+    objectives: [OBJ-7.5-2]
+    level: mid
+    prompt: >-
+      לאילו מהטורים הבאים גבול המנה $\lim\frac{a_{n+1}}{a_n}$ קיים ושווה ל-$1$ (ולכן מבחן המנה לא מכריע)? סמנו את כולם.
+    choices:
+      - text: '$\sum\frac{1}{n^2+1}$'
+        correct: true
+        feedback: >-
+          נכון: $\frac{n^2+1}{(n+1)^2+1}\to1$. הטור מתכנס, אבל לא בגלל מבחן המנה.
+      - text: '$\sum_{n\ge2}\frac{1}{n\ln n}$'
+        correct: true
+        feedback: >-
+          נכון: $\frac{n}{n+1}\cdot\frac{\ln n}{\ln(n+1)}$, ו-$1\le\frac{\ln(n+1)}{\ln n}\le1+\frac{1}{n\ln n}\to1$ (כי
+          $\ln(n+1)-\ln n=\ln\left(1+\frac1n\right)\le\frac1n$). הטור מתבדר (שיעור 7.4).
+      - text: '$\sum\frac{n}{2^n}$'
+        feedback: >-
+          $\frac{n+1}{2n}\to\frac12<1$: המבחן מכריע שהטור מתכנס.
+        misconception: MC-c7-ratio-one-decides
+      - text: '$\sum\frac{n!}{n^n}$'
+        feedback: >-
+          המנה שואפת ל-$\frac1e$: המבחן מכריע.
+        misconception: MC-one-power-infinity-is-one
+
+  - id: Q-7.5-root-not-ratio
+    type: twotier
+    objectives: [OBJ-7.5-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: מבחן המנה מכריע את הטור $\sum_{n=1}^{\infty}2^{-n+(-1)^n}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. המנות מתחלפות בין $2$ ל-$\frac18$, ולכן $\limsup\frac{a_{n+1}}{a_n}=2>1$ ו-$\liminf\frac{a_{n+1}}{a_n}=\frac18<1$:
+          אף אחד מתנאי מבחן המנה לא מתקיים. מבחן השורש מכריע שהטור מתכנס.
+      - text: נכון
+        feedback: >-
+          $\frac{a_{n+1}}{a_n}$ שווה $2$ ל-$n$ אי-זוגי ו-$\frac18$ ל-$n$ זוגי: אין גבול, הגבול העליון גדול מ-$1$ והתחתון
+          קטן מ-$1$.
+        misconception: MC-c7-ratio-root-equivalent
+    reasons:
+      - text: 'המנות מתחלפות בין $2$ ל-$\frac18$, ואילו $\sqrt[n]{a_n}=\frac12\sqrt[n]{2^{(-1)^n}}\to\frac12$'
+        correct: true
+        feedback: >-
+          בדיוק. $\sqrt[n]{2}\to1$ ו-$\sqrt[n]{1/2}\to1$ (שיעור 2.8), ולכן השורש שואף ל-$\frac12<1$: הטור מתכנס. השורש
+          "ממצע" את הקפיצות שהמנה רואה.
+      - text: 'המנה גדולה מ-$1$ באינסוף מקומות, ולכן הטור מתבדר'
+        feedback: >-
+          מנה גדולה מ-$1$ באינסוף מקומות לא מספיקה להתבדרות: צריך שהגבול **התחתון** של המנות יהיה גדול מ-$1$. והטור
+          מתכנס: $a_n\le2^{-n+1}$.
+        misconception: MC-c7-root-liminf-enough
+
+  - id: Q-7.5-limsup-ratio
+    type: numeric
+    objectives: [OBJ-7.5-3]
+    level: mid
+    prompt: >-
+      עבור $a_n=2^{-n+(-1)^n}$ חשבו את $\limsup_{n\to\infty}\frac{a_{n+1}}{a_n}$. תשובה מדויקת.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac{a_{n+1}}{a_n}=2^{-1+(-1)^{n+1}-(-1)^n}$: ל-$n$ אי-זוגי $2^{-1+2}=2$, ול-$n$ זוגי $2^{-1-2}=\frac18$.
+    wrongFeedback: >-
+      הציבו $n$ זוגי ו-$n$ אי-זוגי בנפרד במעריך $-(n+1)+(-1)^{n+1}+n-(-1)^n$.
+    commonWrong:
+      - value: 0.125
+        feedback: >-
+          $\frac18$ הוא הגבול **התחתון** של המנות.
+        misconception: MC-c7-root-liminf-enough
+      - value: 0.5
+        feedback: >-
+          $\frac12$ הוא הגבול של $\sqrt[n]{a_n}$, לא של המנות. כאן בדיוק שני המבחנים נבדלים.
+        misconception: MC-c7-ratio-root-equivalent
+
+  - id: Q-7.5-ratio-implies-root
+    type: twotier
+    objectives: [OBJ-7.5-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: כל טור חיובי שמבחן המנה (בגרסת הגבול העליון) מוכיח שהוא מתכנס, גם מבחן השורש מוכיח שהוא מתכנס.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. מבחן השורש חזק יותר: הוא מכריע כל טור שמבחן המנה מכריע, ועוד.
+      - text: לא נכון
+        feedback: >-
+          הדוגמה $2^{-n+(-1)^n}$ מראה את הכיוון ההפוך (השורש מכריע, המנה לא). בכיוון הזה אין דוגמה נגדית, בגלל
+          אי-השוויון $\limsup\sqrt[n]{a_n}\le\limsup\frac{a_{n+1}}{a_n}$.
+        misconception: MC-c7-ratio-root-equivalent
+    reasons:
+      - text: 'אם $\frac{a_{n+1}}{a_n}\le q$ ל-$n\ge N$ אז $a_n\le Cq^n$ עם $C=a_Nq^{-N}$, ולכן $\sqrt[n]{a_n}\le\sqrt[n]{C}\,q\to q$; מכאן $\limsup\sqrt[n]{a_n}\le q$ לכל $q$ מעל הגבול העליון של המנות'
+        correct: true
+        feedback: >-
+          בדיוק. זה נותן $\limsup\sqrt[n]{a_n}\le\limsup\frac{a_{n+1}}{a_n}$, ולכן אם הצד הימני קטן מ-$1$ גם השמאלי.
+          ($\sqrt[n]{C}\to1$, שיעור 2.8.)
+      - text: 'שני המבחנים שקולים: הם מכריעים בדיוק את אותם טורים'
+        feedback: >-
+          לא שקולים: ב-$2^{-n+(-1)^n}$ השורש מכריע והמנה לא.
+        misconception: MC-c7-ratio-root-equivalent
+
+  - id: Q-7.5-threshold
+    type: numeric
+    objectives: [OBJ-7.5-1]
+    level: exam
+    prompt: >-
+      לכל $a>0$ נתבונן בטור $\sum_{n=1}^{\infty}\frac{a^n\,n!}{n^n}$. מבחן המנה מראה שהטור מתכנס כש-$a<A$ ומתבדר
+      כש-$a>A$. מהו $A$? תשובה מדויקת (אפשר לכתוב e).
+    answer: 2.718281828459
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $A=e$. המנה היא $a\left(\frac{n}{n+1}\right)^n\to\frac ae$, שקטן מ-$1$ בדיוק כש-$a<e$. (ב-$a=e$ המבחן לא
+      מכריע; אפשר להראות שהטור מתבדר שם, כי $e\left(\frac{n}{n+1}\right)^n=\frac{e}{(1+1/n)^n}>1$, כלומר האיברים עולים.)
+    wrongFeedback: >-
+      חשבו את $\frac{a_{n+1}}{a_n}$ כמו ב-$\frac{n!}{n^n}$, עם הגורם הנוסף $a$, ומצאו מתי הגבול קטן מ-$1$.
+    commonWrong:
+      - value: 0.367879441171
+        feedback: >-
+          $\frac1e$ הוא גבול המנה כש-$a=1$. התנאי הוא $\frac ae<1$, כלומר $a<e$.
+      - value: 1
+        feedback: >-
+          $\left(\frac{n}{n+1}\right)^n$ אינו שואף ל-$1$ אלא ל-$\frac1e$, ולכן הסף אינו $a=1$.
+        misconception: MC-one-power-infinity-is-one

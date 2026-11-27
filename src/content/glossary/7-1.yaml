@@ -1,0 +1,49 @@
+# Terms first defined in lesson 7.1 (series and partial sums). The partial sum and the telescoping sum are terms of
+# lesson 2.10 (partial-sums, telescoping-sum) and are reused, not redefined.
+- id: series
+  term: טור
+  en: series
+  symbol: '\sum_{n=1}^{\infty}a_n'
+  definition: >-
+    הביטוי $\sum_{n=1}^{\infty}a_n$ שמתאים לסדרה $(a_n)$ את סדרת הסכומים החלקיים $S_n=a_1+\dots+a_n$. הטור
+    **מתכנס** אם $(S_n)$ מתכנסת, ו**מתבדר** אחרת. $a_n$ נקרא האיבר הכללי של הטור.
+  reject: []
+  lesson: '7.1'
+
+- id: series-sum
+  term: סכום של טור
+  en: sum of a series
+  definition: >-
+    כשהטור $\sum_{n=1}^{\infty}a_n$ מתכנס, הסכום שלו הוא הגבול $\lim_{n\to\infty}S_n$ של סדרת הסכומים החלקיים, ומסמנים
+    אותו באותו סימן: $\sum_{n=1}^{\infty}a_n=\lim_{n\to\infty}S_n$. לטור מתבדר אין סכום.
+  reject: []
+  lesson: '7.1'
+
+- id: geometric-series
+  term: טור הנדסי
+  en: geometric series
+  symbol: '\sum_{n=0}^{\infty}q^n'
+  definition: >-
+    הטור $\sum_{n=0}^{\infty}q^n$. הסכום החלקי הוא $\frac{1-q^{n+1}}{1-q}$ כש-$q\ne1$, ולכן הטור מתכנס אם ורק אם
+    $|q|<1$, ואז סכומו $\frac1{1-q}$. טור שמתחיל ב-$q^k$ סכומו $\frac{q^k}{1-q}$: האיבר הראשון חלקי $1-q$.
+  reject: []
+  lesson: '7.1'
+
+- id: telescoping-series
+  term: טור טלסקופי
+  en: telescoping series
+  definition: >-
+    טור שהאיבר הכללי שלו הפרש $a_n=b_n-b_{n+1}$. הסכום החלקי הוא סכום טלסקופי, $S_n=b_1-b_{n+1}$, ולכן הטור מתכנס
+    אם ורק אם $(b_n)$ מתכנסת, ואז סכומו $b_1-\lim b_n$. דוגמה: $\frac1{n(n+1)}=\frac1n-\frac1{n+1}$, והסכום $1$.
+  reject: []
+  lesson: '7.1'
+
+- id: harmonic-series
+  term: הטור ההרמוני
+  en: harmonic series
+  symbol: '\sum_{n=1}^{\infty}\frac1n'
+  definition: >-
+    הטור $\sum_{n=1}^{\infty}\frac1n$. האיבר הכללי שואף ל-$0$, ובכל זאת הטור מתבדר: $S_{2n}-S_n\ge n\cdot\frac{1}{2n}=\frac12$
+    לכל $n$. זו הדוגמה הנגדית לכך ש-$a_n\to0$ מספיק להתכנסות.
+  reject: []
+  lesson: '7.1'

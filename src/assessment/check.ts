@@ -8,6 +8,7 @@
 
 import type { Question } from '~/content.config';
 import { isOpen, partQuestion } from './exam';
+import { evalConstant, sameFunction } from './expr';
 
 export type Dir = 'e' | 'ne' | 'n' | 'nw' | 'w' | 'sw' | 's' | 'se' | 'out' | 'in' | 'zero';
 
@@ -15,6 +16,7 @@ export type Answer =
   | { type: 'mc'; choice: number }
   | { type: 'multi'; choices: number[] }
   | { type: 'numeric'; value: number }
+  | { type: 'expr'; text: string }
   | { type: 'vector'; dir: Dir }
   | { type: 'rank'; order: string[]; tied: boolean[] }
   | { type: 'twotier'; choice: number; reason: number };
@@ -41,6 +43,7 @@ export function probesOf(q: Question): string[] {
       q.reasons.forEach((c) => add(c.misconception));
       break;
     case 'numeric':
+    case 'expr':
       q.commonWrong.forEach((w) => add(w.misconception));
       break;
     case 'vector':
@@ -102,6 +105,17 @@ export function grade(q: Question, a: Answer): Verdict {
       const feedback = off ? [`התוצאה שלכם רחוקה פי ${off} מהתשובה. בדקו את סדר הגודל: חזקה של 10, נקודה עשרונית במקום הלא נכון, או שבר שהתהפך.`, q.wrongFeedback] : [q.wrongFeedback];
       return { correct: false, feedback, misconception: null };
     }
+    case 'expr': {
+      const text = (a as Extract<Answer, { type: 'expr' }>).text;
+      const spec = { variables: q.variables, domain: q.domain, upToConstant: q.upToConstant, seed: q.id };
+      const reveal = `התשובה: ${q.answerTex}`;
+      if (sameFunction(text, q.answer, spec)) return { correct: true, feedback: [q.correctFeedback, reveal], misconception: null };
+      const known = q.commonWrong.find((w) => sameFunction(text, w.expr, spec));
+      if (known) return { correct: false, feedback: [known.feedback, q.wrongFeedback], misconception: known.misconception ?? null };
+      // an antiderivative off by a constant factor, or a derivative with a wrong sign, is worth naming
+      if (sameFunction(`-(${text})`, q.answer, spec)) return { correct: false, feedback: ['הסימן הפוך: התשובה שלכם היא מינוס התשובה הנכונה.', q.wrongFeedback], misconception: null };
+      return { correct: false, feedback: [q.wrongFeedback], misconception: null };
+    }
     case 'vector': {
       const d = (a as Extract<Answer, { type: 'vector' }>).dir;
       if (d === q.answer) return { correct: true, feedback: [q.correctFeedback], misconception: null };
@@ -151,11 +165,21 @@ function sameGrouping(a: string[][], b: string[][]): boolean {
  * Read a number the way students type it: "2.5", "2,5", "2.5e-3", "2.5*10^-3", "2.5·10^-3",
  * "2.5x10^-3", "10^5", with optional spaces and a leading minus (ASCII or U+2212), and a fraction of
  * two such numbers, "3/4" or "-1/3" (exact answers are common in mathematics). A zero denominator is null.
+ * Failing that, an exact expression without variables: "3π/2", "2√3", "ln 2", "e^2" (src/assessment/expr.ts).
  */
 export function parseNumber(input: string): number | null {
+  const plain = parsePlain(input);
+  if (plain !== null) return plain;
+  // an exact value as written in mathematics: 3π/2, 2√3, ln 2, e^2, sqrt(5)/5, (1+√2)/2. Only when the input has a
+  // constant, a function or a bracket: plain arithmetic like "--3" or "1/2/3" stays a typo, not a number.
+  if (!/[a-zπ√(]/i.test(input)) return null;
+  return evalConstant(input.replace(/,/g, '.'));
+}
+
+function parsePlain(input: string): number | null {
   const slash = input.split('/');
   if (slash.length === 2) {
-    const [p, q] = slash.map(parseNumber);
+    const [p, q] = slash.map(parsePlain);
     return p === null || q === null || q === 0 ? null : p / q;
   }
   if (slash.length > 2) return null;

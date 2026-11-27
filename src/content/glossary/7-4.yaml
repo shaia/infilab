@@ -1,0 +1,20 @@
+# Terms first defined in lesson 7.4 (the condensation test and the p-series).
+- id: condensation-test
+  term: מבחן העיבוי
+  en: Cauchy condensation test
+  symbol: '\sum_{k=0}^{\infty}2^k a_{2^k}'
+  definition: >-
+    מבחן העיבוי של קושי: אם $a_n\ge0$ ו-$(a_n)$ יורדת, אז $\sum_{n=1}^{\infty}a_n$ מתכנס אם ורק אם הטור המעובה
+    $\sum_{k=0}^{\infty}2^k a_{2^k}$ מתכנס. כל איבר $a_{2^k}$ מייצג בלוק של $2^k$ איברים.
+  reject: []
+  lesson: '7.4'
+
+- id: p-series
+  term: הטור של p
+  en: p-series
+  symbol: '\sum_{n=1}^{\infty}\frac{1}{n^p}'
+  definition: >-
+    הטור $\sum_{n=1}^{\infty}\frac{1}{n^p}$ עם $p$ ממשי קבוע. הוא מתכנס אם ורק אם $p>1$: לפי מבחן העיבוי הוא מתכנס
+    יחד עם הטור ההנדסי $\sum\left(2^{1-p}\right)^k$. משמש כטור השוואה.
+  reject: []
+  lesson: '7.4'

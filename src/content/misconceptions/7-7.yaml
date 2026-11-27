@@ -1,0 +1,20 @@
+# Misconceptions first detected in lesson 7.7 (absolute and conditional convergence, Dirichlet and Abel).
+- id: MC-c7-convergent-implies-absolute
+  title: מערבבים בין התכנסות להתכנסות בהחלט
+  belief: >-
+    אם $\sum a_n$ מתכנס אז גם $\sum|a_n|$ מתכנס; ושקול לזה, אם $\sum|a_n|$ מתבדר אז $\sum a_n$ מתבדר.
+  truth: >-
+    רק הכיוון ההפוך נכון: התכנסות בהחלט גוררת התכנסות (קריטריון קושי ואי-שוויון המשולש). $\sum\frac{(-1)^{n+1}}{n}$
+    מתכנס (לייבניץ) ו-$\sum\frac1n$ מתבדר: הטור מתכנס בתנאי. כך גם $\sum\frac{\sin n}{n}$.
+  remedy: { lesson: '7.7', label: 'התכנסות בהחלט ובתנאי' }
+
+- id: MC-c7-dirichlet-hypotheses
+  title: מפעילים את מבחן דיריכלה או את מבחן אבל בלי ההנחות שלהם
+  belief: >-
+    מספיק ש-$\sum a_n$ מתכנס ו-$b_n\to0$, או ש-$a_n$ חסומה ו-$b_n$ יורדת לאפס, או ש-$\sum a_n$ מתכנס ו-$b_n$ חסומה,
+    כדי ש-$\sum a_nb_n$ יתכנס.
+  truth: >-
+    דיריכלה: הסכומים **החלקיים** של $\sum a_n$ חסומים, ו-$b_n$ **מונוטונית** ושואפת ל-$0$. אבל: $\sum a_n$ מתכנס,
+    ו-$b_n$ **מונוטונית** וחסומה. כל הנחה נחוצה: $a_n=1$, $b_n=\frac1n$ (סכומים חלקיים לא חסומים);
+    $a_n=b_n=\frac{(-1)^n}{\sqrt n}$ (בלי מונוטוניות) נותן $\sum\frac1n$.
+  remedy: { lesson: '7.7', label: 'מבחני דיריכלה ואבל וההנחות שלהם' }

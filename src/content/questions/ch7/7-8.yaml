@@ -1,0 +1,353 @@
+# Lesson 7.8 — rearrangements.
+# Objectives (src/course.ts):
+#   OBJ-7.8-1  every rearrangement of an absolutely convergent series converges to the same sum
+#   OBJ-7.8-2  Riemann's theorem for conditionally convergent series and the construction behind it
+#   OBJ-7.8-3  the sum of a particular rearrangement of the alternating harmonic series
+# The sums use H_n = 1 + 1/2 + ... + 1/n = ln n + c + o(1), where c = lim (H_n - ln n) exists: H_n - ln n decreases and
+# stays positive, by 1/(n+1) < ln(1 + 1/n) < 1/n, which follows from (1+1/n)^n < e < (1+1/n)^(n+1) (lesson 2.7).
+# Hence 1 - 1/2 + 1/3 - ... = lim (H_2n - H_n) = ln 2. Keys recomputed in screens/tools/recompute-ch7.py.
+chapter: 7
+questions:
+  - id: Q-7.8-abs-rearr
+    type: twotier
+    objectives: [OBJ-7.8-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: כל סידור מחדש של טור מתכנס **בהחלט** מתכנס, ולאותו סכום.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. זה המשפט של השיעור: בטור מתכנס בהחלט הזנב קטן גם בערך מוחלט, ולכן הסדר לא משנה.
+      - text: 'לא נכון: לפי משפט רימן אפשר לסדר מחדש כל טור לכל סכום'
+        feedback: >-
+          משפט רימן הוא על טורים מתכנסים **בתנאי**. טור מתכנס בהחלט אי אפשר לסדר מחדש לסכום אחר.
+        misconception: MC-c7-riemann-misread
+    reasons:
+      - text: 'לכל $\varepsilon$ יש $N$ עם $\sum_{n>N}|a_n|<\varepsilon$; אחרי שהסידור החדש כבר כלל את $a_1,\dots,a_N$, ההפרש בין הסכום החלקי שלו ל-$S_N$ הוא סכום של איברים מהזנב'
+        correct: true
+        feedback: >-
+          בדיוק, וזה מה שמבחין בין בהחלט לבתנאי: סכום של איברים כלשהם מהזנב חסום ב-$\sum_{n>N}|a_n|$.
+      - text: 'חיבור הוא חילופי, ולכן הסדר לא משנה'
+        feedback: >-
+          חילופיות מכסה מספר סופי של מחוברים. לטור מתכנס בתנאי הסדר משנה: $1+\frac13-\frac12+\frac15+\frac17-\frac14+\dots$
+          מתכנס לסכום אחר מ-$1-\frac12+\frac13-\dots$.
+        misconception: MC-c7-rearrangement-preserves-sum
+
+  - id: Q-7.8-abs-example
+    type: numeric
+    objectives: [OBJ-7.8-1]
+    level: basic
+    prompt: >-
+      חשבו את סכום הסידור מחדש $1+\frac14-\frac12+\frac1{16}+\frac1{64}-\frac18+\dots$ של הטור $\sum_{n=0}^{\infty}\left(-\frac12\right)^n$
+      (שני איברים חיוביים ואחריהם שלילי אחד, כל קבוצה בסדר המקורי שלה). תשובה מדויקת.
+    answer: 0.666666666667
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac23$. $\sum\left|\left(-\frac12\right)^n\right|=2$ מתכנס, ולכן כל סידור מחדש מתכנס לסכום המקורי,
+      $\frac{1}{1+1/2}=\frac23$.
+    wrongFeedback: >-
+      האם הטור המקורי מתכנס בהחלט? אם כן, מה המשפט אומר על כל סידור מחדש שלו?
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $2$ הוא $\sum\frac1{2^n}$, סכום הערכים המוחלטים. הסידור מחדש לא משנה סימנים, רק סדר.
+      - value: 1.5
+        feedback: >-
+          מכפלה ב-$\frac32$ שייכת לסידור של הטור ההרמוני המתחלף, שמתכנס בתנאי. כאן הטור מתכנס בהחלט, והסכום לא משתנה.
+        misconception: MC-c7-riemann-misread
+
+  - id: Q-7.8-cond-rearr
+    type: twotier
+    objectives: [OBJ-7.8-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: כל סידור מחדש של טור מתכנס מתכנס לאותו סכום.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. זה נכון לטור מתכנס בהחלט, ונכשל לטור מתכנס בתנאי.
+      - text: נכון
+        feedback: >-
+          $1+\frac13-\frac12+\frac15+\frac17-\frac14+\dots=\frac32\ln2$, ואילו $1-\frac12+\frac13-\frac14+\dots=\ln2$.
+        misconception: MC-c7-rearrangement-preserves-sum
+    reasons:
+      - text: 'לפי משפט רימן, לטור מתכנס בתנאי יש סידור שמתכנס לכל מספר נתון'
+        correct: true
+        feedback: >-
+          בדיוק. ודוגמה מפורשת: שני חיוביים ואחריהם שלילי אחד בטור ההרמוני המתחלף נותן $\frac32\ln2$.
+      - text: 'חיבור הוא חילופי, ולכן הסכום לא תלוי בסדר'
+        feedback: >-
+          חילופיות היא למספר סופי של מחוברים. סכום של טור הוא גבול, וגבולות יכולים להשתנות כשמשנים את הסדר.
+        misconception: MC-c7-rearrangement-preserves-sum
+
+  - id: Q-7.8-riemann-statement
+    type: mc
+    objectives: [OBJ-7.8-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מה אומר משפט רימן על סידור מחדש?
+    choices:
+      - text: 'אם $\sum a_n$ מתכנס בתנאי, אז לכל $L\in\mathbb{R}$ יש סידור מחדש שמתכנס ל-$L$'
+        correct: true
+        feedback: >-
+          נכון. (ויש גם סידורים ששואפים ל-$\infty$ ול-$-\infty$.)
+      - text: 'אם $\sum a_n$ מתכנס, אז לכל $L\in\mathbb{R}$ יש סידור מחדש שמתכנס ל-$L$'
+        feedback: >-
+          לטור מתכנס בהחלט כל סידור נותן את אותו סכום. ההנחה "בתנאי" נחוצה.
+        misconception: MC-c7-riemann-misread
+      - text: 'אם $\sum a_n$ מתכנס בתנאי, אז כל סידור מחדש שלו מתכנס לסכום אחר'
+        feedback: >-
+          המשפט אומר שיש סידורים כאלה, לא שכל סידור כזה. סידור שמזיז מספר סופי של איברים שומר על הסכום.
+        misconception: MC-c7-riemann-misread
+      - text: 'אם $\sum a_n$ מתכנס בתנאי, אז כל סידור מחדש שלו מתבדר'
+        feedback: >-
+          הסידור הטריוויאלי ($\sigma(n)=n$) מתכנס. ויש סידורים שמתכנסים לכל מספר.
+        misconception: MC-c7-riemann-misread
+
+  - id: Q-7.8-three-halves
+    type: numeric
+    objectives: [OBJ-7.8-3]
+    level: basic
+    prompt: >-
+      ידוע ש-$1-\frac12+\frac13-\frac14+\dots=\ln2$. מהו הסכום של הסידור מחדש
+      $1+\frac13-\frac12+\frac15+\frac17-\frac14+\dots$ (שני חיוביים ואחריהם שלילי אחד)? תשובה מדויקת (אפשר לכתוב ln).
+    answer: 1.03972077084
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac32\ln2$. אחרי $3k$ איברים: $H_{4k}-\frac12H_{2k}-\frac12H_k$, ועם $H_n=\ln n+c+o(1)$ זה שואף
+      ל-$\ln4-\frac12\ln2=\frac32\ln2$.
+    wrongFeedback: >-
+      כתבו את הסכום החלקי אחרי $3k$ איברים בעזרת $H_n=1+\frac12+\dots+\frac1n$: החיוביים עד $\frac1{4k-1}$ והשליליים עד
+      $\frac1{2k}$.
+    commonWrong:
+      - value: 0.69314718056
+        feedback: >-
+          הטור מתכנס בתנאי, והסידור משנה את הסכום: יש כאן יותר חיוביים "מוקדם", והסכום גדל ל-$\frac32\ln2$.
+        misconception: MC-c7-rearrangement-preserves-sum
+
+  - id: Q-7.8-abs-proof
+    type: rank
+    objectives: [OBJ-7.8-1]
+    level: mid
+    prompt: >-
+      הוכחה: $\sum a_n=S$ מתכנס בהחלט, $\sigma:\mathbb{N}\to\mathbb{N}$ חד-חד-ערכית ועל, ו-$T_m=\sum_{k=1}^{m}a_{\sigma(k)}$. צריך
+      להראות $T_m\to S$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: eps
+        label: 'יהי $\varepsilon>0$. נבחר $N$ כך ש-$\sum_{n>N}|a_n|<\frac{\varepsilon}{2}$; אז גם $|S-S_N|<\frac\varepsilon2$.'
+      - id: m0
+        label: 'נבחר $M$ כך ש-$\{1,\dots,N\}\subseteq\{\sigma(1),\dots,\sigma(M)\}$ (קיים, כי $\sigma$ על).'
+      - id: diff
+        label: 'לכל $m\ge M$, $T_m-S_N$ הוא סכום של איברים $a_n$ עם $n>N$ בלבד, כל אחד פעם אחת, ולכן $|T_m-S_N|\le\sum_{n>N}|a_n|<\frac\varepsilon2$.'
+      - id: tri
+        label: 'לפי אי-שוויון המשולש, $|T_m-S|\le|T_m-S_N|+|S_N-S|<\varepsilon$ לכל $m\ge M$.'
+    order: [eps, m0, diff, tri]
+    correctFeedback: >-
+      נכון. ההתכנסות בהחלט נכנסת בצעד השלישי: בלי ערכים מוחלטים, סכום של איברים מהזנב שנבחרו בסדר אחר יכול להיות
+      גדול.
+    wrongFeedback: >-
+      בוחרים קודם $N$ לזנב, ממנו $M$ שאחריו הסידור החדש "כיסה" את ההתחלה, ורק אז משווים.
+
+  - id: Q-7.8-finite
+    type: twotier
+    objectives: [OBJ-7.8-1, OBJ-7.8-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $\sum a_n$ מתכנס בתנאי, ו-$\sigma$ סידור מחדש שמזיז רק מספר סופי של מקומות: $\sigma(n)=n$ לכל $n>K$. נכון או לא נכון:
+      $\sum a_{\sigma(n)}$ מתכנס לאותו סכום.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. משפט רימן אומר שיש סידורים שמשנים את הסכום, לא שכל סידור משנה אותו.
+      - text: 'לא נכון: לפי משפט רימן סידור מחדש של טור מתכנס בתנאי משנה את הסכום'
+        feedback: >-
+          לכל $m\ge K$ האיברים $a_{\sigma(1)},\dots,a_{\sigma(m)}$ הם בדיוק $a_1,\dots,a_m$ בסדר אחר, ולכן $T_m=S_m$.
+        misconception: MC-c7-riemann-misread
+    reasons:
+      - text: 'לכל $m\ge K$ הקבוצה $\{\sigma(1),\dots,\sigma(m)\}$ היא $\{1,\dots,m\}$, ולכן $T_m=S_m$ וזה סכום סופי'
+        correct: true
+        feedback: >-
+          בדיוק. הסכומים החלקיים שווים מ-$K$ והלאה, ולכן גם הגבולות.
+      - text: 'כל סידור מחדש של טור מתכנס שומר על הסכום'
+        feedback: >-
+          לא כל סידור: $1+\frac13-\frac12+\dots$ משנה את סכום הטור ההרמוני המתחלף. כאן זה עובד רק כי הסידור סופי.
+        misconception: MC-c7-rearrangement-preserves-sum
+
+  - id: Q-7.8-construction
+    type: rank
+    objectives: [OBJ-7.8-2]
+    level: mid
+    prompt: >-
+      בניית סידור מחדש של טור מתכנס בתנאי $\sum a_n$ שמתכנס למספר $L$ נתון.
+    help: 'סדרו את שלבי הבנייה וההוכחה לפי הסדר הנכון.'
+    items:
+      - id: parts
+        label: 'הטורים של האיברים החיוביים ושל השליליים מתבדרים שניהם, ו-$a_n\to0$.'
+      - id: up
+        label: 'לוקחים איברים חיוביים, לפי הסדר, עד שהסכום עובר את $L$ בפעם הראשונה (אפשרי, כי סכום החיוביים לא חסום).'
+      - id: down
+        label: 'אחר כך לוקחים איברים שליליים, לפי הסדר, עד שהסכום יורד מתחת ל-$L$ (אפשרי מאותה סיבה).'
+      - id: repeat
+        label: 'חוזרים על שני הצעדים שוב ושוב; כל איבר של הטור נלקח בשלב כלשהו, ולכן זה סידור מחדש.'
+      - id: close
+        label: 'אחרי כל מעבר של $L$ הסכום החלקי רחוק מ-$L$ לכל היותר באיבר האחרון שנלקח, ואלה שואפים ל-$0$; לכן הסכומים החלקיים שואפים ל-$L$.'
+    order: [parts, up, down, repeat, close]
+    correctFeedback: >-
+      נכון. שתי העובדות מהשלב הראשון עושות את כל העבודה: התבדרות החלקים מאפשרת לעבור את $L$ שוב ושוב, ו-$a_n\to0$
+      מקטינה את הסטיות.
+    wrongFeedback: >-
+      מתחילים מהעובדות שמאפשרות את הבנייה, בונים, ורק בסוף מוכיחים שהסכומים החלקיים מתכנסים.
+
+  - id: Q-7.8-why-diverge
+    type: mc
+    objectives: [OBJ-7.8-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בבניית משפט רימן, למה צריך ש**שני** הטורים, של החיוביים ושל השליליים, יתבדרו?
+    choices:
+      - text: 'כדי שאחרי כל סיבוב יהיה אפשר לעבור שוב את $L$ בשני הכיוונים, לא משנה כמה איברים כבר נלקחו'
+        correct: true
+        feedback: >-
+          נכון. אם סכום החיוביים היה סופי, אחרי מספר סיבובים לא היה מספיק "דלק" כדי לעלות מעל $L$. ובטור מתכנס בתנאי
+          שניהם אכן מתבדרים (שיעור 7.7).
+      - text: 'כדי ש-$a_n\to0$'
+        feedback: >-
+          $a_n\to0$ נובע מכך שהטור מתכנס, ומשמש לחלק אחר: הקטנת הסטיות מ-$L$.
+        misconception: MC-c7-terms-to-zero-enough
+      - text: 'זה לא נחוץ: מספיק שהטור מתכנס'
+        feedback: >-
+          בטור מתכנס בהחלט שני החלקים מתכנסים, ואז אי אפשר לבנות סידור עם סכום אחר.
+        misconception: MC-c7-riemann-misread
+
+  - id: Q-7.8-greedy
+    type: numeric
+    objectives: [OBJ-7.8-2]
+    level: mid
+    prompt: >-
+      מפעילים את הבנייה של משפט רימן על $1-\frac12+\frac13-\frac14+\dots$ עם $L=2$: לוקחים את האיברים החיוביים
+      $1,\frac13,\frac15,\dots$ עד שהסכום גדול מ-$2$ בפעם הראשונה. כמה איברים חיוביים נלקחים בסיבוב הראשון?
+    answer: 8
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. אחרי $7$ איברים (עד $\frac1{13}$) הסכום בערך $1.955$, ואחרי $8$ (עד $\frac1{15}$) בערך $2.022>2$.
+    wrongFeedback: >-
+      סכמו $1+\frac13+\frac15+\dots$ צעד אחר צעד ועצרו ברגע שהסכום עובר את $2$.
+    commonWrong:
+      - value: 7
+        feedback: >-
+          אחרי $7$ איברים הסכום עוד לא עבר את $2$ (בערך $1.955$). צריך עוד איבר אחד.
+      - value: 4
+        feedback: >-
+          $4$ איברים מספיקים כדי לעבור את $1.5$, לא את $2$: $1+\frac13+\frac15+\frac17\approx1.676$.
+
+  - id: Q-7.8-half
+    type: numeric
+    objectives: [OBJ-7.8-3]
+    level: mid
+    prompt: >-
+      מהו הסכום של הסידור מחדש $1-\frac12-\frac14+\frac13-\frac16-\frac18+\frac15-\frac1{10}-\frac1{12}+\dots$ של הטור ההרמוני
+      המתחלף (חיובי אחד ואחריו שני שליליים)? תשובה מדויקת (אפשר לכתוב ln).
+    answer: 0.34657359028
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac12\ln2$. בכל שלישייה: $\frac{1}{2k-1}-\frac{1}{4k-2}-\frac1{4k}=\frac1{4k-2}-\frac1{4k}=\frac12\left(\frac1{2k-1}-\frac1{2k}\right)$,
+      ולכן הסכום חצי מסכום הטור המקורי.
+    wrongFeedback: >-
+      קבצו לשלישיות: חברו את $\frac1{2k-1}$ עם $-\frac{1}{4k-2}$ הראשון שאחריו.
+    commonWrong:
+      - value: 0.69314718056
+        feedback: >-
+          הסידור משנה את הסכום: השליליים מופיעים "מהר" יותר, והסכום קטן לחצי.
+        misconception: MC-c7-rearrangement-preserves-sum
+      - value: 1.03972077084
+        feedback: >-
+          $\frac32\ln2$ הוא הסכום כשיש שני **חיוביים** ושלילי אחד. כאן ההפך.
+
+  - id: Q-7.8-blocks
+    type: twotier
+    objectives: [OBJ-7.8-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בסידור $1+\frac13-\frac12+\frac15+\frac17-\frac14+\dots$ הוכחנו ש-$T_{3k}\to\frac32\ln2$ (סכומים חלקיים בסוף כל
+      בלוק של שלושה). נכון או לא נכון: מכאן נובע שכל הטור המסודר מתכנס ל-$\frac32\ln2$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון, אבל בזכות נימוק נוסף: האיברים שואפים ל-$0$ ואורך הבלוק חסום.
+      - text: 'לא נכון: מתת-סדרה מתכנסת של סכומים חלקיים אי אפשר להסיק דבר על כל הסדרה'
+        feedback: >-
+          באופן כללי זה נכון (כמו ב-$1-1+1-1\dots$), אבל כאן $T_{3k+1}=T_{3k}+a$ ו-$T_{3k+2}=T_{3k}+a+a'$ עם איברים
+          ששואפים ל-$0$, ולכן גם הם שואפים לאותו גבול.
+    reasons:
+      - text: '$T_{3k+1}$ ו-$T_{3k+2}$ שונים מ-$T_{3k}$ באיבר אחד או בשניים של הטור, והאיברים שואפים ל-$0$; שלוש התת-סדרות מכסות את כל ה-$m$'
+        correct: true
+        feedback: >-
+          בדיוק. אם שלוש תת-סדרות שמכסות את כל האינדקסים שואפות לאותו גבול, הסדרה כולה שואפת אליו.
+      - text: 'קיבוץ איברים לא משנה אף פעם התכנסות, ולכן מותר לפתוח את הבלוקים'
+        feedback: >-
+          פתיחת סוגריים אינה מותרת תמיד: $(1-1)+(1-1)+\dots$ מתכנס והטור בלי הסוגריים מתבדר. כאן היא מותרת בגלל
+          $a_n\to0$ ואורך בלוק חסום.
+        misconception: MC-c7-grouping-always-allowed
+
+  - id: Q-7.8-zero
+    type: numeric
+    objectives: [OBJ-7.8-3]
+    level: exam
+    prompt: >-
+      בסידור מחדש של $1-\frac12+\frac13-\dots$ לוקחים חיובי אחד ואחריו ארבעה שליליים:
+      $1-\frac12-\frac14-\frac16-\frac18+\frac13-\frac1{10}-\frac1{12}-\frac1{14}-\frac1{16}+\dots$. מהו הסכום? תשובה מדויקת.
+    answer: 0
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $0$. אחרי $5k$ איברים הסכום $\left(H_{2k}-\frac12H_k\right)-\frac12H_{4k}$, ועם $H_n=\ln n+c+o(1)$ זה שואף
+      ל-$\ln2k-\frac12\ln k-\frac12\ln4k=\ln2-\ln2=0$. האיברים שבאמצע בלוק שואפים ל-$0$, ולכן כל הסכומים החלקיים
+      שואפים לאותו גבול.
+    wrongFeedback: >-
+      כתבו את הסכום אחרי $k$ בלוקים: החיוביים הם $\frac1{2j-1}$ עד $j=k$, והשליליים $\frac1{2j}$ עד $j=4k$. השתמשו
+      ב-$H_n=\ln n+c+o(1)$.
+    commonWrong:
+      - value: 0.69314718056
+        feedback: >-
+          הטור מתכנס בתנאי, וסידור עם הרבה שליליים מקטין את הסכום.
+        misconception: MC-c7-rearrangement-preserves-sum
+      - value: 1.386294361120
+        feedback: >-
+          $2\ln2=\ln2+\frac12\ln4$ הוא הסכום עם **ארבעה חיוביים** ושלילי אחד. כאן היחס הפוך, והסכום
+          $\ln2+\frac12\ln\frac14=0$.
+
+  - id: Q-7.8-derivation
+    type: rank
+    objectives: [OBJ-7.8-3]
+    level: exam
+    prompt: >-
+      חישוב הסכום של $1+\frac13-\frac12+\frac15+\frac17-\frac14+\dots$, עם $H_n=1+\frac12+\dots+\frac1n$ והגבול
+      $c=\lim(H_n-\ln n)$.
+    help: 'סדרו את שלבי החישוב לפי הסדר הנכון.'
+    items:
+      - id: pos
+        label: 'אחרי $3k$ איברים נלקחו $2k$ חיוביים: $1+\frac13+\dots+\frac1{4k-1}=H_{4k}-\frac12H_{2k}$.'
+      - id: neg
+        label: 'ו-$k$ שליליים: $\frac12+\frac14+\dots+\frac1{2k}=\frac12H_k$.'
+      - id: sub
+        label: 'מציבים $H_n=\ln n+c+\varepsilon_n$ עם $\varepsilon_n\to0$: $T_{3k}=\ln4k-\frac12\ln2k-\frac12\ln k+\left(\varepsilon_{4k}-\frac12\varepsilon_{2k}-\frac12\varepsilon_k\right)$.'
+      - id: lim
+        label: 'הקבוע $c$ מצטמצם, ו-$\ln4k-\frac12\ln2k-\frac12\ln k=\ln4-\frac12\ln2=\frac32\ln2$, ולכן $T_{3k}\to\frac32\ln2$.'
+      - id: rest
+        label: '$T_{3k+1}$ ו-$T_{3k+2}$ שונים מ-$T_{3k}$ באיברים ששואפים ל-$0$, ולכן כל הסדרה $T_m$ שואפת ל-$\frac32\ln2$.'
+    order: [pos, neg, sub, lim, rest]
+    correctFeedback: >-
+      נכון. אותה שיטה נותנת לכל $p$ חיוביים ו-$q$ שליליים את הסכום $\ln2+\frac12\ln\frac pq$.
+    wrongFeedback: >-
+      קודם מבטאים את החיוביים ואת השליליים בעזרת $H_n$, אחר כך מציבים את האסימפטוטיקה, ורק בסוף מטפלים בסכומים
+      החלקיים שאינם בסוף בלוק.

@@ -10,11 +10,11 @@ export const objective = z.object({ id: z.string().regex(/^OBJ-\d+\.\d+-\d+$/), 
 
 export const lessonSchema = z.object({
     id: z.string().regex(/^\d+\.\d+$/),
-    chapter: z.number().int().min(0).max(6),
+    chapter: z.number().int().min(0).max(7),
     order: z.number().int().min(1),
     title: z.string(),
     subtitle: z.string().optional(),
-    // the time cap lives in lint-content (MINUTES_CAP); chapter 6 (beyond the syllabus) has none
+    // the time cap lives in lint-content (MINUTES_CAP); chapters 6 and 7 (beyond the syllabus) have none
     minutes: z.number().int().min(5).max(180),
     objectives: z.array(objective).min(1),
     prerequisites: z.array(z.string()).default([]),
@@ -71,6 +71,26 @@ const bodies = {
       .array(z.object({ value: z.number(), feedback: z.string(), misconception: z.string().optional() }))
       .default([]),
   },
+  /** a formula typed by the learner (a derivative, an antiderivative, a closed-form sum), graded by src/assessment/expr.ts */
+  expr: {
+    type: z.literal('expr'),
+    /** the key in the input syntax (mathjs): x^2*exp(x), sin(2*t)/2, log(abs(x)) */
+    answer: z.string(),
+    /** the key as the learner should read it, with TeX in $…$: shown once the question is solved */
+    answerTex: z.string(),
+    /** the variables the learner may use */
+    variables: z.array(z.string().regex(/^[a-z]$/)).min(1).default(['x']),
+    /** the interval each variable's test points come from: keep it where the key is defined (x > 0 for ln x) */
+    domain: z.tuple([z.number(), z.number()]).default([-2, 2]),
+    /** an antiderivative: any answer that differs from the key by a constant is right ("+ C" may be typed) */
+    upToConstant: z.boolean().default(false),
+    correctFeedback: z.string(),
+    wrongFeedback: z.string(),
+    /** recognisable wrong formulas, each traced to a misconception */
+    commonWrong: z
+      .array(z.object({ expr: z.string(), feedback: z.string(), misconception: z.string().optional() }))
+      .default([]),
+  },
   vector: {
     type: z.literal('vector'),
     answer: z.enum(directions),
@@ -104,6 +124,7 @@ const bodies = {
 const mc = z.object({ ...common, ...bodies.mc });
 const multi = z.object({ ...common, ...bodies.multi });
 const numeric = z.object({ ...common, ...bodies.numeric });
+const expr = z.object({ ...common, ...bodies.expr });
 const vector = z.object({ ...common, ...bodies.vector });
 const rank = z.object({ ...common, ...bodies.rank });
 const twotier = z.object({ ...common, ...bodies.twotier });
@@ -146,6 +167,7 @@ const part = z.discriminatedUnion('type', [
   z.object({ ...partCommon, ...bodies.mc }),
   z.object({ ...partCommon, ...bodies.multi }),
   z.object({ ...partCommon, ...bodies.numeric }),
+  z.object({ ...partCommon, ...bodies.expr }),
   z.object({ ...partCommon, ...bodies.vector }),
   z.object({ ...partCommon, ...bodies.rank }),
   z.object({ ...partCommon, ...bodies.twotier }),
@@ -169,7 +191,7 @@ const exam = z.object({
   parts: z.array(part).min(2).max(6),
 });
 
-export const question = z.discriminatedUnion('type', [mc, multi, numeric, vector, rank, twotier, exam]);
+export const question = z.discriminatedUnion('type', [mc, multi, numeric, expr, vector, rank, twotier, exam]);
 export type Question = z.infer<typeof question>;
 export type ExamQuestion = Extract<Question, { type: 'exam' }>;
 export type Part = ExamQuestion['parts'][number];
@@ -261,4 +283,4 @@ export const workbookSchema = z.object({
   });
 
 /** End-of-chapter summary: what to remember and how to solve the chapter's problems. */
-export const summarySchema = z.object({ chapter: z.number().int().min(0).max(6), title: z.string() });
+export const summarySchema = z.object({ chapter: z.number().int().min(0).max(7), title: z.string() });

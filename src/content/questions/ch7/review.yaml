@@ -1,0 +1,405 @@
+# Chapter 7 — review questions over the whole chapter, easy to hard. Each names the lesson to go back to.
+# Q-7-review-16 touches the enrichment lesson 7.10 only because lint requires every lesson of a beyondSyllabus chapter
+# to be touched; drop it if the chapter stops being beyondSyllabus.
+# Keys recomputed in screens/tools/recompute-ch7.py.
+chapter: 7
+questions:
+  - id: Q-7-review-01
+    type: numeric
+    objectives: [OBJ-7.1-1]
+    level: basic
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\frac{1}{4n^2-1}$. תשובה מדויקת (אפשר שבר).
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac{1}{4n^2-1}=\frac{1}{(2n-1)(2n+1)}=\frac12\left(\frac1{2n-1}-\frac1{2n+1}\right)$, והסכום החלקי
+      $\frac12\left(1-\frac1{2N+1}\right)\to\frac12$.
+    wrongFeedback: >-
+      פרקו $4n^2-1=(2n-1)(2n+1)$ לשברים חלקיים, וכתבו את הסכום החלקי הטלסקופי.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          שכחתם את הגורם $\frac12$: $\frac1{2n-1}-\frac1{2n+1}=\frac{2}{(2n-1)(2n+1)}$.
+      - value: 0
+        feedback: >-
+          לא הכול מצטמצם: מההתחלה נשאר $\frac12\cdot1$.
+        misconception: MC-c7-telescoping-cancel-all
+    hints:
+      - 'חזרו לשיעור 7.1: טור טלסקופי.'
+
+  - id: Q-7-review-02
+    type: mc
+    objectives: [OBJ-7.3-3, OBJ-7.4-2]
+    level: basic
+    prompt: >-
+      מה נכון לגבי $\sum_{n=1}^{\infty}\frac{2n+3}{n^{5/2}+1}$?
+    choices:
+      - text: 'מתכנס: המנה עם $\frac{1}{n^{3/2}}$ שואפת ל-$2$, ו-$\frac32>1$'
+        correct: true
+        feedback: >-
+          נכון. $\frac{(2n+3)n^{3/2}}{n^{5/2}+1}=\frac{2+3/n}{1+n^{-5/2}}\to2$, גבול חיובי סופי, והטור של $p=\frac32$ מתכנס.
+      - text: 'מתכנס: האיבר קטן מ-$\frac1{n^2}$'
+        feedback: >-
+          לא: האיבר בערך $\frac{2}{n^{3/2}}$, וזה **גדול** מ-$\frac1{n^2}$. חסם מלרע בטור מתכנס לא אומר דבר; צריך את
+          ההשוואה הנכונה, ל-$\frac1{n^{3/2}}$.
+        misconception: MC-c7-comparison-wrong-direction
+      - text: 'מתבדר: המונה מסדר $n$, כמו בטור ההרמוני'
+        feedback: >-
+          קובע היחס בין המונה למכנה: $\frac{n}{n^{5/2}}=\frac1{n^{3/2}}$.
+        misconception: MC-c7-pseries-boundary
+    hints:
+      - 'חזרו לשיעורים 7.3 ו-7.4: מבחן ההשוואה הגבולי והטור של p.'
+
+  - id: Q-7-review-03
+    type: twotier
+    objectives: [OBJ-7.1-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: אם $\sum a_n$ ו-$\sum b_n$ מתבדרים, אז $\sum(a_n+b_n)$ מתבדר.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $a_n=1$, $b_n=-1$: שניהם מתבדרים, וסכומם $\sum0=0$.
+      - text: נכון
+        feedback: >-
+          ההתבדרויות יכולות לבטל זו את זו: $\sum1$ ו-$\sum(-1)$.
+        misconception: MC-c7-sum-converges-parts-converge
+    reasons:
+      - text: 'עם $a_n=1$, $b_n=-1$ הטור $\sum(a_n+b_n)$ מתכנס'
+        correct: true
+        feedback: >-
+          בדיוק. מה שכן נכון: מתכנס ועוד מתבדר מתבדר.
+      - text: 'לפי הלינאריות, אם $\sum(a_n+b_n)$ היה מתכנס, גם $\sum a_n$ היה מתכנס'
+        feedback: >-
+          הלינאריות דורשת ששני טורים יתכנסו כדי להסיק על השלישי. כאן ידוע רק אחד.
+        misconception: MC-c7-sum-converges-parts-converge
+    hints:
+      - 'חזרו לשיעור 7.1: לינאריות של טורים.'
+
+  - id: Q-7-review-04
+    type: mc
+    objectives: [OBJ-7.7-1, OBJ-7.6-1, OBJ-7.4-2]
+    level: basic
+    prompt: >-
+      סווגו את $\sum_{n=1}^{\infty}\frac{(-1)^n}{n^{2/3}}$.
+    choices:
+      - text: מתכנס בתנאי
+        correct: true
+        feedback: >-
+          נכון. $\frac1{n^{2/3}}$ יורדת לאפס (לייבניץ), ו-$\sum\frac1{n^{2/3}}$ מתבדר כי $\frac23\le1$.
+      - text: מתכנס בהחלט
+        feedback: >-
+          $\sum\left|\frac{(-1)^n}{n^{2/3}}\right|=\sum\frac1{n^{2/3}}$, טור של $p=\frac23\le1$: מתבדר.
+        misconception: MC-c7-pseries-boundary
+      - text: מתבדר
+        feedback: >-
+          הטור של הערכים המוחלטים מתבדר, אבל הטור עצמו מתכנס לפי לייבניץ.
+        misconception: MC-c7-convergent-implies-absolute
+    hints:
+      - 'חזרו לשיעורים 7.6 ו-7.7: לייבניץ, ואז התכנסות בהחלט מול בתנאי.'
+
+  - id: Q-7-review-05
+    type: numeric
+    objectives: [OBJ-7.5-1, OBJ-6.1-1]
+    level: mid
+    prompt: >-
+      עבור $a_n=\frac{n}{\left(3+(-1)^n\right)^n}$ חשבו את $\limsup_{n\to\infty}\sqrt[n]{a_n}$. תשובה מדויקת.
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\sqrt[n]{a_n}=\frac{\sqrt[n]n}{3+(-1)^n}$: ל-$n$ אי-זוגי $\frac{\sqrt[n]n}{2}\to\frac12$, ול-$n$ זוגי
+      $\frac{\sqrt[n]n}{4}\to\frac14$ ($\sqrt[n]n\to1$, שיעור 2.8). הגבול העליון $\frac12<1$, והטור מתכנס.
+    wrongFeedback: >-
+      חשבו את השורש בנפרד ל-$n$ זוגי ואי-זוגי, וקחו את הגבול החלקי הגדול.
+    commonWrong:
+      - value: 0.25
+        feedback: >-
+          $\frac14$ הוא הגבול התחתון. מבחן השורש בודק את הגבול העליון.
+        misconception: MC-c7-root-liminf-enough
+      - value: 1
+        feedback: >-
+          $\sqrt[n]{n}\to1$, אבל הוא מוכפל ב-$\frac1{3+(-1)^n}$, ששווה $\frac12$ או $\frac14$.
+    hints:
+      - 'חזרו לשיעור 7.5 (מבחן השורש בגרסת הגבול העליון) ולשיעור על הגבול העליון.'
+
+  - id: Q-7-review-06
+    type: twotier
+    objectives: [OBJ-7.5-2, OBJ-7.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $a_n>0$ ו-$\sum a_n$ מתכנס, אז $\lim\frac{a_{n+1}}{a_n}$ קיים וקטן מ-$1$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. מבחן המנה הוא תנאי מספיק, לא הכרחי.
+      - text: נכון
+        feedback: >-
+          $\sum\frac1{n^2}$ מתכנס, והמנה שואפת ל-$1$.
+        misconception: MC-c7-ratio-one-decides
+    reasons:
+      - text: 'ב-$\frac1{n^2}$ הטור מתכנס והמנה $\left(\frac{n}{n+1}\right)^2\to1$'
+        correct: true
+        feedback: >-
+          בדיוק. ויש גם טורים מתכנסים שבהם לגבול המנה אין גבול בכלל, כמו $2^{-n+(-1)^n}$.
+      - text: 'אם המנה הייתה שואפת ל-$1$, הטור היה מתבדר'
+        feedback: >-
+          גבול $1$ לא מכריע: $\frac1n$ מתבדר ו-$\frac1{n^2}$ מתכנס, ובשניהם המנה שואפת ל-$1$.
+        misconception: MC-c7-ratio-one-decides
+    hints:
+      - 'חזרו לשיעור 7.5: המקרה שבו המבחנים לא מכריעים.'
+
+  - id: Q-7-review-07
+    type: multi
+    objectives: [OBJ-7.7-1, OBJ-7.4-3]
+    level: mid
+    prompt: >-
+      אילו מהטורים הבאים (מ-$n=3$) מתכנסים **בתנאי**? סמנו את כולם.
+    choices:
+      - text: '$\sum\frac{(-1)^n}{n\ln n}$'
+        correct: true
+        feedback: >-
+          נכון: לייבניץ, ו-$\sum\frac1{n\ln n}$ מתבדר (מבחן העיבוי).
+      - text: '$\sum\frac{(-1)^n}{\ln n}$'
+        correct: true
+        feedback: >-
+          נכון: לייבניץ, ו-$\frac1{\ln n}\ge\frac1n$.
+      - text: '$\sum\frac{(-1)^n}{n(\ln n)^2}$'
+        feedback: >-
+          $\sum\frac1{n(\ln n)^2}$ מתכנס (מבחן העיבוי): זה מתכנס **בהחלט**.
+        misconception: MC-c7-faster-than-harmonic
+      - text: '$\sum(-1)^n\frac{n}{\ln n}$'
+        feedback: >-
+          $\frac{n}{\ln n}\to\infty$ (שיעור 2.8): האיברים לא שואפים ל-$0$, והטור מתבדר.
+        misconception: MC-c7-alternating-converges
+    hints:
+      - 'חזרו לשיעור 7.4 (טורים עם לוגריתמים) ולשיעור 7.7 (סיווג).'
+
+  - id: Q-7-review-08
+    type: numeric
+    objectives: [OBJ-7.6-2]
+    level: mid
+    prompt: >-
+      $S=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^3}$. מהו ה-$N$ הקטן ביותר שעבורו הערכת השגיאה של לייבניץ מבטיחה
+      $|S-S_N|<10^{-4}$?
+    answer: 21
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. צריך $\frac1{(N+1)^3}<10^{-4}$, כלומר $(N+1)^3>10000$: $21^3=9261$ ו-$22^3=10648$, ולכן $N+1=22$.
+    wrongFeedback: >-
+      החסם הוא האיבר הראשון שהושמט, $\frac1{(N+1)^3}$.
+    commonWrong:
+      - value: 22
+        feedback: >-
+          חסמתם ב-$\frac1{N^3}$, האיבר האחרון שנסכם. החסם הוא האיבר הבא.
+        misconception: MC-c7-leibniz-error-wrong-term
+    hints:
+      - 'חזרו לשיעור 7.6: הערכת השגיאה בטור לייבניץ.'
+
+  - id: Q-7-review-09
+    type: numeric
+    objectives: [OBJ-7.9-1, OBJ-7.9-2, OBJ-7.1-1]
+    level: mid
+    prompt: >-
+      חשבו את $\sum_{n=0}^{\infty}\frac{n+1}{3^n}$ בעזרת מכפלת קושי. תשובה מדויקת (אפשר שבר).
+    answer: 2.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac94$. $\frac{n+1}{3^n}=\sum_{k=0}^{n}\frac1{3^k}\cdot\frac1{3^{n-k}}$ הוא האיבר של מכפלת קושי של
+      $\sum\frac1{3^n}=\frac32$ עם עצמו, והטור מתכנס בהחלט, ולכן הסכום $\left(\frac32\right)^2$.
+    wrongFeedback: >-
+      זהו את $\frac{n+1}{3^n}$ כסכום של $n+1$ מכפלות שוות, ואז השתמשו במשפט מרטנס.
+    commonWrong:
+      - value: 1.125
+        feedback: >-
+          $\frac98=\sum\frac1{9^n}$ היא מכפלה איבר באיבר.
+        misconception: MC-c7-cauchy-product-termwise
+      - value: 1.5
+        feedback: >-
+          $\frac32$ הוא סכום של טור אחד; המכפלה מתכנסת לריבוע שלו.
+    hints:
+      - 'חזרו לשיעור 7.9: מכפלת קושי של טורים הנדסיים.'
+
+  - id: Q-7-review-10
+    type: twotier
+    objectives: [OBJ-7.8-2, OBJ-7.7-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם **כל** סידור מחדש של $\sum a_n$ מתכנס, אז $\sum a_n$ מתכנס בהחלט.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. זו השלילה הלוגית של משפט רימן.
+      - text: לא נכון
+        feedback: >-
+          אילו הטור התכנס בתנאי, לפי משפט רימן היה לו סידור שמתבדר (למשל ל-$\infty$), בסתירה להנחה.
+        misconception: MC-c7-riemann-misread
+    reasons:
+      - text: 'הסידור הטריוויאלי מתכנס, ולכן הטור מתכנס; אילו התכנס בתנאי, משפט רימן היה נותן סידור מתבדר'
+        correct: true
+        feedback: >-
+          בדיוק. כך ששני המשפטים יחד אומרים: הסכום לא תלוי בסדר אם ורק אם הטור מתכנס בהחלט.
+      - text: 'כל טור מתכנס מתכנס בהחלט'
+        feedback: >-
+          $\sum\frac{(-1)^{n+1}}{n}$ מתכנס ולא בהחלט. הטענה נכונה רק בגלל ההנחה על כל הסידורים.
+        misconception: MC-c7-convergent-implies-absolute
+    hints:
+      - 'חזרו לשיעור 7.8: משפט רימן.'
+
+  - id: Q-7-review-11
+    type: mc
+    objectives: [OBJ-7.7-3, OBJ-7.7-1]
+    level: mid
+    prompt: >-
+      סווגו את $\sum_{n=1}^{\infty}\frac{\cos n}{n}$.
+    choices:
+      - text: מתכנס בתנאי
+        correct: true
+        feedback: >-
+          נכון. דיריכלה: הסכומים החלקיים של $\sum\cos n$ חסומים ב-$\frac1{\sin(1/2)}$ ו-$\frac1n$ יורדת לאפס. ולא בהחלט:
+          $|\cos n|\ge\cos^2n=\frac{1+\cos2n}{2}$, ו-$\sum\frac{1+\cos2n}{2n}$ מתבדר (הרמוני ועוד מתכנס).
+      - text: מתכנס בהחלט
+        feedback: >-
+          $\frac{|\cos n|}{n}\ge\frac{\cos^2n}{n}=\frac{1}{2n}+\frac{\cos2n}{2n}$, וזה טור מתבדר.
+        misconception: MC-c7-convergent-implies-absolute
+      - text: מתבדר
+        feedback: >-
+          $\left|\frac{\cos n}{n}\right|\le\frac1n$ הוא חסם מלעיל מתבדר, ולא אומר דבר. דיריכלה מראה שהטור מתכנס.
+        misconception: MC-c7-convergent-implies-absolute
+    hints:
+      - 'חזרו לשיעור 7.7: מבחן דיריכלה ו-sin n חלקי n.'
+
+  - id: Q-7-review-12
+    type: twotier
+    objectives: [OBJ-7.3-2, OBJ-7.7-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $\sum a_n$ מתכנס, אז $\sum a_n^2$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. זה נכון כש-$a_n\ge0$ (או כשהטור מתכנס בהחלט), ונכשל לטור מתכנס בתנאי.
+      - text: נכון
+        feedback: >-
+          $a_n=\frac{(-1)^n}{\sqrt n}$: $\sum a_n$ מתכנס (לייבניץ) ו-$\sum a_n^2=\sum\frac1n$ מתבדר.
+        misconception: MC-c7-convergent-implies-absolute
+    reasons:
+      - text: 'עם $a_n=\frac{(-1)^n}{\sqrt n}$ מקבלים $a_n^2=\frac1n$'
+        correct: true
+        feedback: >-
+          בדיוק. בהוכחה לטורים חיוביים השתמשנו ב-$a_n^2\le a_n$, וזה דורש $a_n\ge0$.
+      - text: 'מאיזשהו מקום $|a_n|\le1$, ולכן $a_n^2\le|a_n|$, ומבחן ההשוואה'
+        feedback: >-
+          ההשוואה נותנת התכנסות רק אם $\sum|a_n|$ מתכנס, וזה לא נתון: הטור עשוי להתכנס רק בתנאי.
+        misconception: MC-c7-convergent-implies-absolute
+    hints:
+      - 'חזרו לשיעור 7.3 (מבחן ההשוואה) ולשיעור 7.7 (התכנסות בתנאי).'
+
+  - id: Q-7-review-13
+    type: numeric
+    objectives: [OBJ-7.5-1, OBJ-2.8-2]
+    level: exam
+    prompt: >-
+      לכל $x>0$ נתבונן בטור $\sum_{n=1}^{\infty}\frac{(n!)^2}{(2n)!}x^n$. מבחן המנה מראה שהוא מתכנס כש-$x<R$ ומתבדר
+      כש-$x>R$. מהו $R$?
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac{a_{n+1}}{a_n}=\frac{(n+1)^2}{(2n+1)(2n+2)}x\to\frac x4$, שקטן מ-$1$ בדיוק כש-$x<4$.
+    wrongFeedback: >-
+      $\frac{((n+1)!)^2}{(n!)^2}=(n+1)^2$ ו-$\frac{(2n)!}{(2n+2)!}=\frac{1}{(2n+1)(2n+2)}$. חברו וחשבו גבול.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          שכחתם את אחד הגורמים: $(2n+2)!=(2n+2)(2n+1)\cdot(2n)!$, שני גורמים, לא אחד.
+      - value: 0.25
+        feedback: >-
+          $\frac14$ הוא המקדם של $x$ בגבול המנה. התנאי $\frac x4<1$ נותן $x<4$.
+    hints:
+      - 'חזרו לשיעור 7.5 (מבחן המנה) ולשיעור 2.8 (מבחן המנה לסדרות).'
+
+  - id: Q-7-review-14
+    type: twotier
+    objectives: [OBJ-7.9-2, OBJ-7.7-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $\sum a_n$ ו-$\sum b_n$ מתכנסים בהחלט, גם מכפלת קושי שלהם מתכנסת בהחלט.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון, וסכומה $AB$ לפי מרטנס.
+      - text: לא נכון
+        feedback: >-
+          $|c_n|\le\sum_{k=0}^{n}|a_k||b_{n-k}|$, והטור של אגף ימין הוא מכפלת קושי של שני טורים חיוביים מתכנסים.
+        misconception: MC-c7-cauchy-product-always-converges
+    reasons:
+      - text: '$|c_n|\le\sum_{k=0}^{n}|a_k||b_{n-k}|$; לפי מרטנס לטורים $\sum|a_n|$, $\sum|b_n|$ הסכום של אגף ימין מתכנס, ומבחן ההשוואה'
+        correct: true
+        feedback: >-
+          בדיוק: אי-שוויון המשולש בכל $c_n$, ואז השוואה.
+      - text: 'מכפלת קושי של כל שני טורים מתכנסים מתכנסת'
+        feedback: >-
+          לא: $\frac{(-1)^n}{\sqrt{n+1}}$ בריבוע מתבדר. כאן המסקנה נכונה בזכות ההתכנסות בהחלט.
+        misconception: MC-c7-cauchy-product-always-converges
+    hints:
+      - 'חזרו לשיעור 7.9: משפט מרטנס.'
+
+  - id: Q-7-review-15
+    type: twotier
+    objectives: [OBJ-7.2-1, OBJ-7.1-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $(a_n)$ יורדת, $a_n\ge0$, ו-$\sum a_n$ מתכנס, אז $na_n\to0$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. (בלי מונוטוניות זה נכשל: $a_n=\frac1n$ בחזקות של $2$ ו-$0$ אחרת, שיעור 7.1.)
+      - text: לא נכון
+        feedback: >-
+          הדוגמה הנגדית משיעור 7.1 אינה יורדת. עם מונוטוניות קריטריון קושי נותן את הטענה.
+        misconception: MC-c7-terms-to-zero-enough
+    reasons:
+      - text: 'מקושי $a_{n+1}+\dots+a_{2n}\to0$, ומירידה זה לפחות $na_{2n}$; לכן $2na_{2n}\to0$, ו-$(2n+1)a_{2n+1}\le\frac{2n+1}{2n}\cdot2na_{2n}\to0$'
+        correct: true
+        feedback: >-
+          בדיוק: הזוגיים והאי-זוגיים של $na_n$ שואפים ל-$0$, ולכן כל הסדרה.
+      - text: 'התנאי ההכרחי נותן $a_n\to0$, ולכן $na_n\to0$'
+        feedback: >-
+          $a_n\to0$ לא אומר דבר על $na_n$: ב-$\frac1n$ המכפלה $1$. הקצב בא מקושי יחד עם המונוטוניות.
+        misconception: MC-c7-terms-to-zero-enough
+    hints:
+      - 'חזרו לשיעור 7.2: קריטריון קושי, ולשיעור 7.1: התנאי ההכרחי.'
+
+  - id: Q-7-review-16
+    type: mc
+    objectives: [OBJ-7.10-2, OBJ-7.4-2]
+    level: mid
+    prompt: >-
+      לאילו $p>0$ המכפלה $\prod_{n=1}^{\infty}\left(1+\frac1{n^p}\right)$ מתכנסת?
+    choices:
+      - text: '$p>1$'
+        correct: true
+        feedback: >-
+          נכון. לגורמים $1+a_n$ עם $a_n\ge0$ המכפלה מתכנסת בדיוק כשהטור $\sum a_n$ מתכנס, וכאן זה הטור של $p$.
+      - text: 'לכל $p>0$, כי הגורמים שואפים ל-$1$'
+        feedback: >-
+          גורמים ששואפים ל-$1$ הם תנאי הכרחי בלבד: ל-$p=1$ המכפלות החלקיות $N+1\to\infty$.
+        misconception: MC-c7-product-factors-to-one-enough
+      - text: '$p\ge1$'
+        feedback: >-
+          ב-$p=1$ המכפלה מתבדרת: $\prod_{n\le N}\left(1+\frac1n\right)=N+1$.
+        misconception: MC-c7-pseries-boundary
+    hints:
+      - 'חזרו לשיעור 7.10 (מכפלה וטור) ולשיעור 7.4 (הטור של p).'

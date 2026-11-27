@@ -1,0 +1,360 @@
+# Lesson 7.4 — the condensation test and the p-series.
+# Objectives (src/course.ts):
+#   OBJ-7.4-1  state and prove Cauchy's condensation test for non-negative non-increasing terms
+#   OBJ-7.4-2  deduce when the series of 1/n^p converges, and use it as a comparison series
+#   OBJ-7.4-3  decide series with logarithms, such as 1/(n (ln n)^p)
+# No integrals: the p-series is decided by condensation. ln is used as the school function (ln(2^k) = k ln 2,
+# monotone) and with the growth scale of lesson 2.8 (a power of ln n grows slower than any positive power of n).
+# Keys recomputed in screens/tools/recompute-ch7.py.
+chapter: 7
+questions:
+  - id: Q-7.4-condensed-form
+    type: mc
+    objectives: [OBJ-7.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $a_n\ge0$ ו-$(a_n)$ יורדת. לפי מבחן העיבוי, $\sum_{n=1}^{\infty}a_n$ מתכנס אם ורק אם מתכנס הטור:
+    choices:
+      - text: '$\sum_{k=0}^{\infty}2^ka_{2^k}$'
+        correct: true
+        feedback: >-
+          נכון. הבלוק $2^k\le n<2^{k+1}$ מכיל $2^k$ איברים, כולם בין $a_{2^{k+1}}$ ל-$a_{2^k}$, ולכן סכומו בין
+          $2^ka_{2^{k+1}}$ ל-$2^ka_{2^k}$.
+      - text: '$\sum_{k=0}^{\infty}a_{2^k}$'
+        feedback: >-
+          חסר המשקל $2^k$, מספר האיברים בבלוק. בלי המשקל, ל-$a_n=\frac1n$ מקבלים $\sum\frac1{2^k}$, שמתכנס, אבל הטור
+          ההרמוני מתבדר.
+        misconception: MC-c7-condensation-no-weight
+      - text: '$\sum_{k=1}^{\infty}2^ka_k$'
+        feedback: >-
+          כאן המשקל מוכפל באיבר הלא נכון: צריך את האיבר הראשון של הבלוק, $a_{2^k}$. ל-$a_k=\frac1{k^2}$ הטור
+          $\sum\frac{2^k}{k^2}$ מתבדר, בזמן ש-$\sum\frac1{n^2}$ מתכנס.
+        misconception: MC-c7-condensation-no-weight
+
+  - id: Q-7.4-condensed-value
+    type: numeric
+    objectives: [OBJ-7.4-1, OBJ-7.4-2]
+    level: basic
+    prompt: >-
+      חשבו את סכום הטור המעובה $\sum_{k=0}^{\infty}2^ka_{2^k}$ של $a_n=\frac1{n^2}$. תשובה מדויקת.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $2^k\cdot\frac{1}{4^k}=\frac1{2^k}$, והטור ההנדסי $\sum_{k=0}^{\infty}\frac1{2^k}=2$. ההוכחה של מבחן העיבוי
+      נותנת גם חסם: $\sum_{n=1}^{\infty}\frac1{n^2}\le2$.
+    wrongFeedback: >-
+      הציבו $n=2^k$ ב-$a_n$, הכפילו ב-$2^k$, וסכמו את הטור ההנדסי שמתקבל מ-$k=0$.
+    commonWrong:
+      - value: 1.333333333333
+        feedback: >-
+          $\sum\frac1{4^k}=\frac43$: שכחתם להכפיל ב-$2^k$, מספר האיברים בבלוק.
+        misconception: MC-c7-condensation-no-weight
+      - value: 1
+        feedback: >-
+          זה הסכום מ-$k=1$. הבלוק הראשון, $k=0$, הוא $n=1$, והוא חלק מהטור המעובה.
+        misconception: MC-c7-geometric-first-term
+
+  - id: Q-7.4-pseries
+    type: mc
+    objectives: [OBJ-7.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      לאילו ערכים של $p$ הטור $\sum_{n=1}^{\infty}\frac{1}{n^p}$ מתכנס?
+    choices:
+      - text: '$p>1$'
+        correct: true
+        feedback: >-
+          נכון. ל-$p>0$ הסדרה $\frac1{n^p}$ יורדת, והטור המעובה $\sum2^k\cdot2^{-kp}=\sum\left(2^{1-p}\right)^k$ הוא טור
+          הנדסי שמתכנס בדיוק כש-$2^{1-p}<1$, כלומר $p>1$. ל-$p\le0$ האיברים אינם שואפים ל-$0$.
+      - text: '$p\ge1$'
+        feedback: >-
+          ב-$p=1$ זה הטור ההרמוני, והטור המעובה הוא $\sum1$: מתבדר.
+        misconception: MC-c7-pseries-boundary
+      - text: '$p>0$'
+        feedback: >-
+          ל-$p>0$ האיברים שואפים ל-$0$, אבל זה התנאי ההכרחי בלבד. $p=\frac12$: $\frac{1}{\sqrt n}\ge\frac1n$, מתבדר.
+        misconception: MC-c7-terms-to-zero-enough
+      - text: '$p\ge2$'
+        feedback: >-
+          גם $1<p<2$ מתכנס: ל-$p=\frac32$ הטור המעובה הנדסי עם מנה $2^{-1/2}<1$. ההשוואה ל-$\frac1{n^2}$ (שיעור 7.3)
+          לא הכריעה את המקרים האלה; מבחן העיבוי כן.
+        misconception: MC-c7-pseries-boundary
+
+  - id: Q-7.4-condensed-ratio
+    type: numeric
+    objectives: [OBJ-7.4-2]
+    level: basic
+    prompt: >-
+      הטור המעובה של $\sum\frac{1}{n^{3/2}}$ הוא טור הנדסי. מהי המנה שלו? תשובה מדויקת (אפשר שורש).
+    answer: 0.707106781187
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac1{\sqrt2}$. $2^k\cdot\left(2^k\right)^{-3/2}=\left(2^{-1/2}\right)^k$, והמנה $2^{-1/2}<1$: הטור מתכנס.
+    wrongFeedback: >-
+      הציבו $n=2^k$: $2^k\cdot\frac{1}{(2^k)^{3/2}}=\left(2^{1-3/2}\right)^k$.
+    commonWrong:
+      - value: 0.353553390593
+        feedback: >-
+          $2^{-3/2}$ מתקבל בלי המשקל $2^k$. הטור המעובה הוא $\sum2^ka_{2^k}$.
+        misconception: MC-c7-condensation-no-weight
+      - value: 1.414213562373
+        feedback: >-
+          $\sqrt2=2^{1/2}$: הסימן של המעריך התהפך. $1-\frac32=-\frac12$.
+
+  - id: Q-7.4-log
+    type: mc
+    objectives: [OBJ-7.4-3]
+    level: basic
+    prompt: >-
+      מה נותן מבחן העיבוי לטור $\sum_{n=2}^{\infty}\frac{1}{n\ln n}$?
+    choices:
+      - text: 'הטור המעובה הוא $\sum\frac{1}{k\ln2}$, ולכן הטור מתבדר'
+        correct: true
+        feedback: >-
+          נכון. $n\ln n$ עולה, ולכן $\frac1{n\ln n}$ יורדת וחיובית. $2^k\cdot\frac{1}{2^k\ln(2^k)}=\frac{1}{k\ln2}$: כפולה של
+          הטור ההרמוני.
+      - text: 'הטור המעובה הוא $\sum\frac{1}{2^kk\ln2}$, ולכן הטור מתכנס'
+        feedback: >-
+          חסר המשקל $2^k$. אחרי ההכפלה בו מקבלים את הטור ההרמוני.
+        misconception: MC-c7-condensation-no-weight
+      - text: 'המבחן לא חל, כי האיברים אינם מהצורה $\frac1{n^p}$'
+        feedback: >-
+          מבחן העיבוי חל על כל סדרה חיובית יורדת. בדיוק בשביל טורים עם לוגריתמים הוא שימושי: $\ln(2^k)=k\ln2$.
+        misconception: MC-c7-condensation-no-monotone
+
+  - id: Q-7.4-monotone-needed
+    type: twotier
+    objectives: [OBJ-7.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: לכל טור עם $a_n>0$, $\sum a_n$ ו-$\sum2^ka_{2^k}$ מתכנסים או מתבדרים יחד.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. מבחן העיבוי דורש שהסדרה יורדת. הטור המעובה "דוגם" רק את האיברים במקומות $2^k$.
+      - text: נכון
+        feedback: >-
+          $a_n=\frac1n$ כש-$n$ חזקה של $2$ ו-$a_n=\frac1{n^2}$ אחרת: $\sum a_n$ מתכנס, והטור המעובה $\sum1$ מתבדר.
+        misconception: MC-c7-condensation-no-monotone
+    reasons:
+      - text: 'עם $a_n=\frac1n$ בחזקות של $2$ ו-$a_n=\frac1{n^2}$ אחרת, $\sum a_n\le\sum\frac1{n^2}+\sum\frac1{2^k}$ מתכנס, ו-$2^ka_{2^k}=1$'
+        correct: true
+        feedback: >-
+          בדיוק. הסכומים החלקיים של $\sum a_n$ חסומים בסכום של שני טורים מתכנסים, ולכן הוא מתכנס (שיעור 7.3). הסדרה
+          אינה יורדת: $a_4=\frac14>a_3=\frac19$.
+      - text: 'ההוכחה של מבחן העיבוי משתמשת רק ב-$a_n\ge0$'
+        feedback: >-
+          ההוכחה מחליפה כל איבר בבלוק באיבר הראשון או האחרון של הבלוק, וזה דורש שהסדרה יורדת.
+        misconception: MC-c7-condensation-no-monotone
+
+  - id: Q-7.4-variable-exponent
+    type: twotier
+    objectives: [OBJ-7.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: הטור $\sum_{n=1}^{\infty}\frac{1}{n^{1+1/n}}$ מתכנס, כי לכל $n$ המעריך $1+\frac1n$ גדול מ-$1$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. הטור מתבדר: המעריך שואף ל-$1$, והאיברים מתנהגים כמו $\frac1n$.
+      - text: נכון
+        feedback: >-
+          התוצאה על הטור של $p$ היא למעריך קבוע. כאן $\frac{1/n^{1+1/n}}{1/n}=\frac1{\sqrt[n]n}\to1$, ולכן הטור מתבדר
+          יחד עם הטור ההרמוני.
+        misconception: MC-c7-pseries-variable-exponent
+    reasons:
+      - text: '$\sqrt[n]{n}\to1$ (שיעור 2.8), ולכן $\frac{1/n^{1+1/n}}{1/n}=\frac{1}{\sqrt[n]n}\to1$; מבחן ההשוואה הגבולי עם $\sum\frac1n$'
+        correct: true
+        feedback: >-
+          בדיוק. גבול חיובי סופי, והטור ההרמוני מתבדר.
+      - text: 'לכל $n$ האיבר קטן מ-$\frac1n$, ולכן הטור מתכנס'
+        feedback: >-
+          חסם מלעיל מתבדר לא אומר דבר (שיעור 7.3); וכאן האיבר גם לא קטן מספיק: הוא לפחות $\frac1{2n}$, כי $\sqrt[n]n\le2$.
+        misconception: MC-c7-comparison-wrong-direction
+
+  - id: Q-7.4-compare-p
+    type: multi
+    objectives: [OBJ-7.4-2]
+    level: mid
+    prompt: >-
+      אילו מהטורים הבאים מתכנסים? סמנו את כולם.
+    choices:
+      - text: '$\sum\frac{\sqrt n}{n^2+1}$'
+        correct: true
+        feedback: >-
+          נכון. $\frac{\sqrt n/(n^2+1)}{1/n^{3/2}}=\frac{n^2}{n^2+1}\to1$, ו-$\frac32>1$.
+      - text: '$\sum\frac{1}{\sqrt{n^3+1}}$'
+        correct: true
+        feedback: >-
+          נכון. $\sqrt{n^3+1}>n^{3/2}$, ולכן האיבר קטן מ-$\frac1{n^{3/2}}$.
+      - text: '$\sum\frac{\sqrt{n+1}-\sqrt n}{n}$'
+        correct: true
+        feedback: >-
+          נכון. אחרי כפל בצמוד האיבר $\frac{1}{n(\sqrt{n+1}+\sqrt n)}\le\frac1{2n^{3/2}}$.
+      - text: '$\sum\left(\sqrt{n+1}-\sqrt n\right)$'
+        feedback: >-
+          $\sqrt{n+1}-\sqrt n=\frac{1}{\sqrt{n+1}+\sqrt n}\ge\frac{1}{2\sqrt{n+1}}$, מסדר $\frac1{\sqrt n}$: מתבדר. (וגם
+          ישירות: זה טור טלסקופי עם $S_N=\sqrt{N+1}-1\to\infty$.)
+        misconception: MC-c7-terms-to-zero-enough
+      - text: '$\sum\frac1{n^{0.99}}$'
+        feedback: >-
+          $p=0.99\le1$: מתבדר. אין הבדל "קטן" בין $0.99$ ל-$1$ מבחינת ההתכנסות; הגבול הוא $p>1$.
+        misconception: MC-c7-pseries-boundary
+
+  - id: Q-7.4-log-p
+    type: mc
+    objectives: [OBJ-7.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לאילו ערכים של $p>0$ הטור $\sum_{n=2}^{\infty}\frac{1}{n(\ln n)^p}$ מתכנס?
+    choices:
+      - text: '$p>1$'
+        correct: true
+        feedback: >-
+          נכון. הטור המעובה $\sum\frac{2^k}{2^k(k\ln2)^p}=\frac{1}{(\ln2)^p}\sum\frac1{k^p}$, טור של $p$.
+      - text: 'לכל $p>0$, כי $\frac{1}{n(\ln n)^p}$ קטן בהרבה מ-$\frac1n$'
+        feedback: >-
+          ב-$p=1$ (ולכל $0<p\le1$) הטור המעובה הוא כפולה של $\sum\frac1{k^p}$, שמתבדר. "קטן בהרבה מ-$\frac1n$" לא
+          מספיק.
+        misconception: MC-c7-faster-than-harmonic
+      - text: '$p\ge1$'
+        feedback: >-
+          ב-$p=1$ הטור המעובה הוא $\frac1{\ln2}\sum\frac1k$: מתבדר.
+        misconception: MC-c7-pseries-boundary
+
+  - id: Q-7.4-faster
+    type: twotier
+    objectives: [OBJ-7.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $a_n>0$ ו-$na_n\to0$ אז $\sum a_n$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. אין "גבול" בין טורים מתכנסים למתבדרים שעובר בדיוק ב-$\frac1n$.
+      - text: נכון
+        feedback: >-
+          $a_n=\frac1{n\ln n}$: $na_n=\frac1{\ln n}\to0$, והטור מתבדר לפי מבחן העיבוי.
+        misconception: MC-c7-faster-than-harmonic
+    reasons:
+      - text: 'עם $a_n=\frac1{n\ln n}$ ($n\ge2$) מתקיים $na_n=\frac{1}{\ln n}\to0$, והטור המעובה $\sum\frac1{k\ln2}$ מתבדר'
+        correct: true
+        feedback: >-
+          בדיוק. ($\ln n\to\infty$, ולכן $\frac1{\ln n}\to0$.)
+      - text: 'מאיזשהו מקום $a_n\le\frac1n$, ומבחן ההשוואה'
+        feedback: >-
+          זה נכון אבל לא מוכיח דבר: חסם מלעיל מתבדר לא נותן מסקנה.
+        misconception: MC-c7-comparison-wrong-direction
+
+  - id: Q-7.4-proof
+    type: rank
+    objectives: [OBJ-7.4-1]
+    level: exam
+    prompt: >-
+      הוכחת הכיוון: אם $a_n\ge0$, $(a_n)$ יורדת, והטור $\sum_{k=0}^{\infty}2^ka_{2^k}$ מתכנס לסכום $T$, אז
+      $\sum_{n=1}^{\infty}a_n$ מתכנס.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: block
+        label: 'לכל $j\ge0$: הבלוק $2^j\le n\le2^{j+1}-1$ מכיל $2^j$ איברים, וכל אחד מהם לכל היותר $a_{2^j}$, כי הסדרה יורדת.'
+      - id: sumblock
+        label: 'לכן $S_{2^{k+1}-1}=\sum_{j=0}^{k}\sum_{n=2^j}^{2^{j+1}-1}a_n\le\sum_{j=0}^{k}2^ja_{2^j}\le T$.'
+      - id: anyn
+        label: 'לכל $n$ יש $k$ עם $n\le2^{k+1}-1$, ו-$(S_n)$ עולה כי $a_n\ge0$; לכן $S_n\le S_{2^{k+1}-1}\le T$.'
+      - id: done
+        label: 'הסכומים החלקיים חסומים והאיברים אי-שליליים, ולכן הטור מתכנס (שיעור 7.3).'
+    order: [block, sumblock, anyn, done]
+    correctFeedback: >-
+      נכון. הכיוון השני בונה בלוקים $2^{j-1}<n\le2^j$ וחוסם כל איבר בהם מלמטה ב-$a_{2^j}$, ומקבל
+      $S_{2^k}\ge\frac12\sum_{j=1}^{k}2^ja_{2^j}$.
+    wrongFeedback: >-
+      מתחילים מחסם על בלוק אחד, סוכמים בלוקים, ורק אז עוברים מסכום חלקי של אורך מיוחד לסכום חלקי כלשהו.
+
+  - id: Q-7.4-ln-power
+    type: twotier
+    objectives: [OBJ-7.4-3, OBJ-7.4-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: הטור $\sum_{n=1}^{\infty}\frac{(\ln n)^{100}}{n^{1.01}}$ מתכנס.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. כל חזקה של $\ln n$ גדלה לאט יותר מכל חזקה חיובית של $n$, ולכן "מבזבזים" חלק קטן מהמעריך $0.01$ כדי
+          לבלוע את הלוגריתם.
+      - text: לא נכון
+        feedback: >-
+          המונה גדל, אבל לאט מאוד: $(\ln n)^{100}\le n^{0.005}$ מאיזשהו מקום, ואז האיבר קטן מ-$\frac{1}{n^{1.005}}$.
+        misconception: MC-c7-limit-comparison-zero
+    reasons:
+      - text: '$\frac{(\ln n)^{100}/n^{1.01}}{1/n^{1.005}}=\frac{(\ln n)^{100}}{n^{0.005}}\to0$ (שיעור 2.8), ו-$\sum\frac1{n^{1.005}}$ מתכנס'
+        correct: true
+        feedback: >-
+          בדיוק. גבול $0$ עם טור מתכנס במכנה: מאיזשהו מקום $a_n\le b_n$, ומבחן ההשוואה.
+      - text: 'השוואה גבולית ל-$\frac1{n^{1.01}}$ נותנת $(\ln n)^{100}\to\infty$, ולכן הטור מתבדר'
+        feedback: >-
+          גבול $\infty$ מול טור **מתכנס** לא אומר דבר: הוא אומר רק ש-$a_n$ גדול מ-$b_n$. בוחרים טור השוואה עם מעריך
+          קטן מעט יותר, $1.005$.
+        misconception: MC-c7-limit-comparison-zero
+
+  - id: Q-7.4-which
+    type: multi
+    objectives: [OBJ-7.4-3]
+    level: exam
+    prompt: >-
+      אילו מהטורים הבאים (מ-$n=3$) מתכנסים? סמנו את כולם.
+    choices:
+      - text: '$\sum\frac{1}{n(\ln n)^2}$'
+        correct: true
+        feedback: >-
+          נכון: הטור המעובה הוא $\frac1{(\ln2)^2}\sum\frac1{k^2}$.
+      - text: '$\sum\frac{1}{(\ln n)^{\ln n}}$'
+        correct: true
+        feedback: >-
+          נכון. $(\ln n)^{\ln n}=e^{\ln n\cdot\ln\ln n}=n^{\ln\ln n}$, ומאיזשהו מקום (כש-$\ln\ln n\ge2$, כלומר
+          $n\ge e^{e^2}\approx1618$) זה לפחות $n^2$: האיבר לכל היותר $\frac1{n^2}$.
+      - text: '$\sum\frac{1}{(\ln n)^2}$'
+        feedback: >-
+          $(\ln n)^2\le n$ מאיזשהו מקום (שיעור 2.8), ולכן האיבר לפחות $\frac1n$: מתבדר. לוגריתם בחזקה קבועה במכנה
+          לא מספיק.
+        misconception: MC-c7-terms-to-zero-enough
+      - text: '$\sum\frac{1}{\sqrt n\,\ln n}$'
+        feedback: >-
+          $\ln n\le\sqrt n$ מאיזשהו מקום, ולכן האיבר לפחות $\frac1n$: מתבדר.
+        misconception: MC-c7-faster-than-harmonic
+
+  - id: Q-7.4-cauchy-window
+    type: twotier
+    objectives: [OBJ-7.4-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $a_n\ge0$, $(a_n)$ יורדת, ו-$a_{n+1}+a_{n+2}+\dots+a_{2n}\to0$, אז $\sum a_n$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. (ההפך נכון: טור מתכנס מקיים את זה, לפי קריטריון קושי עם $m=2n$.)
+      - text: נכון
+        feedback: >-
+          $a_n=\frac1{n\ln n}$ יורדת, $a_{n+1}+\dots+a_{2n}\le\frac{n}{n\ln n}=\frac{1}{\ln n}\to0$, והטור מתבדר.
+        misconception: MC-cauchy-consecutive-terms
+    reasons:
+      - text: 'עם $a_n=\frac1{n\ln n}$ כל אחד מ-$n$ המחוברים לכל היותר $\frac{1}{n\ln n}$, והסכום לכל היותר $\frac1{\ln n}\to0$; והטור מתבדר לפי מבחן העיבוי'
+        correct: true
+        feedback: >-
+          בדיוק. קריטריון קושי דורש שליטה בכל זוג $m>n$, לא רק ב-$m=2n$. כאן הטור מתבדר, ולכן תנאי קושי נכשל בזוגות אחרים, ארוכים יותר.
+      - text: 'זה קריטריון קושי עם $m=2n$, ולכן הטור מתכנס'
+        feedback: >-
+          קריטריון קושי מדבר על **כל** $m>n>N$. זוג מיוחד אחד לכל $n$ הוא תנאי חלש יותר.
+        misconception: MC-cauchy-consecutive-terms

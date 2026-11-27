@@ -1,0 +1,308 @@
+# Lesson 7.2 — the Cauchy criterion for series, grouping terms.
+# Objectives (src/course.ts):
+#   OBJ-7.2-1  state the Cauchy criterion for series and use it to prove convergence or divergence
+#   OBJ-7.2-2  grouping a convergent series keeps the sum; grouping a divergent series can create convergence
+#   OBJ-7.2-3  tell apart: convergence of the series, terms tending to 0, bounded partial sums
+# Keys recomputed in screens/tools/recompute-ch7.py.
+chapter: 7
+questions:
+  - id: Q-7.2-statement
+    type: mc
+    objectives: [OBJ-7.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      איזה מהניסוחים הבאים הוא קריטריון קושי לטור $\sum a_n$ (התנאי ששקול להתכנסות)?
+    choices:
+      - text: 'לכל $\varepsilon>0$ קיים $N$ כך שלכל $m>n>N$ מתקיים $\left|a_{n+1}+\dots+a_m\right|<\varepsilon$'
+        correct: true
+        feedback: >-
+          נכון. זה תנאי קושי (שיעור 2.10) לסדרת הסכומים החלקיים, כי $S_m-S_n=a_{n+1}+\dots+a_m$.
+      - text: 'לכל $\varepsilon>0$ קיים $N$ כך שלכל $n>N$ מתקיים $|a_{n+1}|<\varepsilon$'
+        feedback: >-
+          זה רק $a_n\to0$, התנאי ההכרחי. הטור ההרמוני מקיים אותו ומתבדר: קושי שולט בסכומים של קטעים ארוכים, לא
+          באיבר בודד.
+        misconception: MC-c7-terms-to-zero-enough
+      - text: 'לכל $p\in\mathbb{N}$ קבוע, $a_{n+1}+\dots+a_{n+p}\to0$ כש-$n\to\infty$'
+        feedback: >-
+          כאן אורך הקטע קבוע. בטור ההרמוני $a_{n+1}+\dots+a_{n+p}\le\frac{p}{n+1}\to0$ לכל $p$, והטור מתבדר. קושי
+          דורש $N$ אחד שמתאים לכל האורכים יחד.
+        misconception: MC-cauchy-consecutive-terms
+      - text: 'קיים $\varepsilon>0$ כך שלכל $N$ יש $m>n>N$ עם $\left|a_{n+1}+\dots+a_m\right|<\varepsilon$'
+        feedback: >-
+          הכמתים הפוכים: זה מתקיים כמעט לכל טור (למשל לכל טור שאיבריו שואפים ל-$0$, עם $m=n+1$), ואינו מבטיח דבר.
+        misconception: MC-cauchy-consecutive-terms
+
+  - id: Q-7.2-grandi
+    type: mc
+    objectives: [OBJ-7.2-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $(1-1)+(1-1)+\dots=0$, ואילו $1+(-1+1)+(-1+1)+\dots=1$. מה נכון לגבי הטור $\sum_{n=1}^{\infty}(-1)^{n+1}$?
+    choices:
+      - text: 'הוא מתבדר; קיבוץ של טור מתבדר יכול לתת טורים מתכנסים עם סכומים שונים'
+        correct: true
+        feedback: >-
+          נכון. הסכומים החלקיים $1,0,1,0,\dots$ אינם מתכנסים, והאיברים אינם שואפים ל-$0$. כל קיבוץ בוחר תת-סדרה של
+          $S_n$, ולסדרה מתבדרת יכולות להיות תת-סדרות עם גבולות שונים.
+      - text: 'הסכום הוא $\frac12$, הממוצע של שתי התוצאות'
+        feedback: >-
+          לטור מתבדר אין סכום. $\frac12$ הוא הגבול של ממוצעי צ'זרו של $S_n$, וזה מושג אחר מהתכנסות.
+        misconception: MC-c7-divergent-has-sum
+      - text: 'הסכום הוא $0$: קיבוץ לא משנה את הסכום'
+        feedback: >-
+          קיבוץ לא משנה את הסכום של טור **מתכנס**. כאן הטור מתבדר, ושני קיבוצים שונים נותנים תוצאות שונות.
+        misconception: MC-c7-grouping-always-allowed
+      - text: 'הסכום הוא $1$, כי האיבר הראשון הוא $1$ וכל השאר מצטמצם'
+        feedback: >-
+          זה שוב קיבוץ מסוים, $1+(-1+1)+\dots$. קיבוץ אחר נותן $0$, ושום קיבוץ אינו "הנכון" כשהטור עצמו מתבדר.
+        misconception: MC-c7-grouping-always-allowed
+
+  - id: Q-7.2-three-notions
+    type: multi
+    objectives: [OBJ-7.2-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      אילו מהגרירות הבאות נכונות לכל טור $\sum a_n$? סמנו את כולן.
+    choices:
+      - text: 'הטור מתכנס $\Rightarrow$ $a_n\to0$'
+        correct: true
+        feedback: >-
+          נכון: התנאי ההכרחי, $a_n=S_n-S_{n-1}$.
+      - text: 'הטור מתכנס $\Rightarrow$ הסכומים החלקיים חסומים'
+        correct: true
+        feedback: >-
+          נכון: סדרה מתכנסת חסומה (שיעור 2.3).
+      - text: '$a_n\to0$ $\Rightarrow$ הטור מתכנס'
+        feedback: >-
+          הטור ההרמוני: $\frac1n\to0$ והטור מתבדר.
+        misconception: MC-c7-terms-to-zero-enough
+      - text: 'הסכומים החלקיים חסומים $\Rightarrow$ הטור מתכנס'
+        feedback: >-
+          $\sum(-1)^n$: הסכומים החלקיים $-1,0,-1,0,\dots$ חסומים, והטור מתבדר. זה נכון רק לטור חיובי (שיעור 7.3).
+        misconception: MC-c7-bounded-partial-sums-converge
+      - text: 'הסכומים החלקיים חסומים $\Rightarrow$ $a_n\to0$'
+        feedback: >-
+          שוב $\sum(-1)^n$: הסכומים החלקיים חסומים והאיברים $\pm1$.
+        misconception: MC-c7-bounded-partial-sums-converge
+
+  - id: Q-7.2-fixed-p
+    type: twotier
+    objectives: [OBJ-7.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם לכל $p\in\mathbb{N}$ קבוע מתקיים $S_{n+p}-S_n\to0$ כש-$n\to\infty$, אז הטור מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. בתנאי קושי אורך הקטע $m-n$ יכול לגדול עם $n$.
+      - text: נכון
+        feedback: >-
+          הטור ההרמוני: $S_{n+p}-S_n\le\frac{p}{n+1}\to0$ לכל $p$ קבוע, והטור מתבדר.
+        misconception: MC-cauchy-consecutive-terms
+    reasons:
+      - text: 'בטור ההרמוני $S_{n+p}-S_n\le\frac{p}{n+1}\to0$ לכל $p$, אבל $S_{2n}-S_n\ge\frac12$: הקטע באורך $n$ לא קטן'
+        correct: true
+        feedback: >-
+          בדיוק. לכל $N$ הזוג $m=2n$, $n>N$ מפר את תנאי קושי עם $\varepsilon=\frac12$.
+      - text: 'התנאי לכל $p$ הוא אותו דבר כמו התנאי לכל $m>n$, כי כל $m$ הוא $n+p$ עבור $p$ כלשהו'
+        feedback: >-
+          ההבדל בסדר הכמתים: "לכל $p$ קיים $N$" מאפשר ל-$N$ לגדול עם $p$; קושי דורש "קיים $N$ לכל $p$". בטור
+          ההרמוני אין $N$ אחד כזה.
+        misconception: MC-cauchy-consecutive-terms
+
+  - id: Q-7.2-harmonic-eps
+    type: numeric
+    objectives: [OBJ-7.2-1]
+    level: mid
+    prompt: >-
+      בטור ההרמוני נסמן $d_n=S_{2n}-S_n=\frac1{n+1}+\dots+\frac1{2n}$. ידוע ש-$d_{n+1}-d_n=\frac{1}{2(n+1)(2n+1)}>0$. מהו
+      המספר הגדול ביותר $\varepsilon_0$ כך ש-$d_n\ge\varepsilon_0$ לכל $n\in\mathbb{N}$? תשובה מדויקת.
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac12$. הסדרה $d_n$ עולה, ולכן הערך הקטן שלה הוא $d_1=\frac12$. עם $\varepsilon_0=\frac12$ הזוג
+      $m=2n$ מפר את תנאי קושי לכל $N$.
+    wrongFeedback: >-
+      סדרה עולה מקבלת את הערך הקטן ביותר שלה באיבר הראשון. חשבו את $d_1$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $1=a_1=S_1$. אבל $d_1=S_2-S_1=a_2=\frac12$: הקטע מתחיל אחרי $S_n$.
+
+  - id: Q-7.2-cauchy-proof
+    type: rank
+    objectives: [OBJ-7.2-1]
+    level: mid
+    prompt: >-
+      תהי $(\sigma_n)$ סדרה כלשהי של סימנים, $\sigma_n\in\{1,-1\}$. הוכחה בעזרת קריטריון קושי שהטור $\sum_{n=1}^{\infty}\frac{\sigma_n}{2^n}$ מתכנס.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: eps
+        label: 'יהי $\varepsilon>0$.'
+      - id: choose
+        label: 'נבחר $N$ כך ש-$\frac1{2^N}<\varepsilon$ (קיים, כי $\frac1{2^N}\to0$).'
+      - id: tri
+        label: 'לכל $m>n>N$, לפי אי-שוויון המשולש: $\left|\sum_{k=n+1}^{m}\frac{\sigma_k}{2^k}\right|\le\sum_{k=n+1}^{m}\frac1{2^k}$.'
+      - id: geo
+        label: '$\sum_{k=n+1}^{m}\frac1{2^k}=\frac1{2^n}-\frac1{2^m}<\frac1{2^n}<\frac1{2^N}<\varepsilon$.'
+      - id: done
+        label: 'הטור מקיים את קריטריון קושי, ולכן מתכנס.'
+    order: [eps, choose, tri, geo, done]
+    correctFeedback: >-
+      נכון. שימו לב שלא היינו צריכים לדעת מהו הסכום, והוא אכן תלוי בבחירת הסימנים: זה כל היתרון של קריטריון קושי.
+    wrongFeedback: >-
+      הוכחת תנאי קושי בנויה כמו הוכחת גבול: בוחרים $\varepsilon$, מוצאים $N$, ורק אז בודקים כל זוג $m>n>N$.
+
+  - id: Q-7.2-grouping-proof
+    type: rank
+    objectives: [OBJ-7.2-2]
+    level: mid
+    prompt: >-
+      הוכחה שקיבוץ איברים של טור מתכנס לא משנה את הסכום. הטור המקובץ הוא
+      $(a_1+\dots+a_{n_1})+(a_{n_1+1}+\dots+a_{n_2})+\dots$ עם $n_1<n_2<\dots$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: given
+        label: 'נניח ש-$S_n=a_1+\dots+a_n\to S$.'
+      - id: partial
+        label: 'הסכום החלקי ה-$k$-י של הטור המקובץ הוא $T_k=S_{n_k}$.'
+      - id: sub
+        label: '$(n_k)$ עולה ממש, ולכן $(S_{n_k})$ היא תת-סדרה של $(S_n)$.'
+      - id: limit
+        label: 'תת-סדרה של סדרה מתכנסת מתכנסת לאותו גבול (שיעור 2.9), ולכן $T_k\to S$.'
+    order: [given, partial, sub, limit]
+    correctFeedback: >-
+      נכון. ההוכחה גם מראה למה הכיוון ההפוך נכשל: מהתכנסות של תת-סדרה אחת אי אפשר להסיק את התכנסות כל הסדרה.
+    wrongFeedback: >-
+      מה הם הסכומים החלקיים של הטור המקובץ, במונחים של $S_n$? מכאן ההוכחה היא משפט על תת-סדרות.
+
+  - id: Q-7.2-ungroup
+    type: twotier
+    objectives: [OBJ-7.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ידוע שהטור המקובץ $\sum_{k=1}^{\infty}(a_{2k-1}+a_{2k})$ מתכנס ל-$S$, וש-$a_n\to0$. נכון או לא נכון: $\sum a_n$
+      מתכנס ל-$S$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. ההנחה $a_n\to0$ היא בדיוק מה שמאפשר לפתוח את הסוגריים כשבכל סוגריים שני איברים.
+      - text: לא נכון
+        feedback: >-
+          בלי $a_n\to0$ זה נכשל ($1-1+1-1\dots$), אבל כאן נתון ש-$a_n\to0$, והסכומים החלקיים האי-זוגיים לא יכולים
+          להתרחק מהזוגיים.
+        misconception: MC-c7-grouping-always-allowed
+    reasons:
+      - text: '$S_{2k}\to S$ נתון, ו-$S_{2k-1}=S_{2k}-a_{2k}\to S-0$; כששתי התת-סדרות (הזוגית והאי-זוגית) שואפות ל-$S$, גם $S_n\to S$'
+        correct: true
+        feedback: >-
+          בדיוק. אם הזוגיים והאי-זוגיים של סדרה שואפים לאותו גבול, כל הסדרה שואפת אליו: לכל $\varepsilon$ לוקחים
+          את המקסימום של שני ה-$N$-ים.
+      - text: 'קיבוץ ופתיחת סוגריים לא משנים אף פעם את הסכום'
+        feedback: >-
+          פתיחת סוגריים יכולה לשנות הכול: $(1-1)+(1-1)+\dots$ מתכנס, והטור בלי הסוגריים מתבדר. כאן זה עובד רק בזכות
+          $a_n\to0$.
+        misconception: MC-c7-grouping-always-allowed
+
+  - id: Q-7.2-group-value
+    type: numeric
+    objectives: [OBJ-7.2-2, OBJ-7.2-3]
+    level: mid
+    prompt: >-
+      חשבו את סכום הטור $1-\frac12+\frac12-\frac13+\frac13-\frac14+\dots$, כלומר $a_{2k-1}=\frac1k$ ו-$a_{2k}=-\frac1{k+1}$.
+      תשובה מדויקת.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $S_{2k}=1-\frac1{k+1}\to1$ ו-$S_{2k-1}=S_{2k}+\frac{1}{k+1}=1$, ולכן $S_n\to1$. כאן מותר לפתוח את
+      הסוגריים של הקיבוץ $\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\dots$ כי $a_n\to0$.
+    wrongFeedback: >-
+      חשבו את הסכומים החלקיים הזוגיים ואת האי-זוגיים בנפרד. אם שניהם שואפים לאותו מספר, זה הסכום.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          לא הכול מצטמצם: $\frac12-\frac12$ מצטמצמים, אבל האיבר הראשון $1$ נשאר, והאחרון, $-\frac1{k+1}$, שואף
+          ל-$0$.
+        misconception: MC-c7-telescoping-cancel-all
+
+  - id: Q-7.2-bounded-zero-diverge
+    type: mc
+    objectives: [OBJ-7.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      איזה מהטורים הבאים הוא דוגמה לטור שהסכומים החלקיים שלו חסומים, האיברים שלו שואפים ל-$0$, והוא מתבדר?
+    choices:
+      - text: '$1-1+\frac12+\frac12-\frac12-\frac12+\frac13+\frac13+\frac13-\frac13-\frac13-\frac13+\dots$'
+        correct: true
+        feedback: >-
+          נכון. בבלוק ה-$k$ יש $k$ איברים $\frac1k$ ואחריהם $k$ איברים $-\frac1k$: הסכומים החלקיים עולים ל-$1$ ויורדים
+          ל-$0$ בכל בלוק, ולכן חסומים ואינם מתכנסים, והאיברים $\pm\frac1k\to0$.
+      - text: '$\sum_{n=1}^{\infty}(-1)^n$'
+        feedback: >-
+          הסכומים החלקיים חסומים והטור מתבדר, אבל האיברים אינם שואפים ל-$0$.
+      - text: '$\sum_{n=1}^{\infty}\frac1n$'
+        feedback: >-
+          האיברים שואפים ל-$0$ והטור מתבדר, אבל הסכומים החלקיים אינם חסומים: $S_{2^k}\ge1+\frac k2$.
+      - text: 'אין טור כזה: סכומים חלקיים חסומים ואיברים ששואפים ל-$0$ מבטיחים התכנסות'
+        feedback: >-
+          הדוגמה עם הבלוקים מראה שלא. חסימות ו-$a_n\to0$ מונעים קפיצות גדולות, אבל לא תנודה איטית בין $0$ ל-$1$.
+        misconception: MC-c7-bounded-partial-sums-converge
+
+  - id: Q-7.2-long-block
+    type: twotier
+    objectives: [OBJ-7.2-1, OBJ-7.2-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $\sum a_n$ מתכנס, אז $a_{n+1}+a_{n+2}+\dots+a_{2n}\to0$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. זה מקרה פרטי של קריטריון קושי, עם $m=2n$.
+      - text: לא נכון
+        feedback: >-
+          אם הטור מתכנס, הוא מקיים את קריטריון קושי, וזה כולל כל זוג $m>n>N$, בפרט $m=2n$.
+        misconception: MC-cauchy-consecutive-terms
+    reasons:
+      - text: 'לכל $\varepsilon>0$ יש $N$ כך ש-$|S_m-S_n|<\varepsilon$ לכל $m>n>N$; עם $m=2n$ מקבלים $|a_{n+1}+\dots+a_{2n}|<\varepsilon$ לכל $n>N$'
+        correct: true
+        feedback: >-
+          בדיוק. (ההפך אינו נכון: יש טורים מתבדרים שבהם $S_{2n}-S_n\to0$. דוגמה כזו תופיע בשיעור 7.4.)
+      - text: 'כל אחד מ-$n$ המחוברים שואף ל-$0$, ולכן גם הסכום שלהם'
+        feedback: >-
+          מספר המחוברים גדל עם $n$, וחשבון הגבולות חל רק על מספר קבוע של מחוברים. בטור ההרמוני כל מחובר שואף ל-$0$
+          והסכום של $n$ מהם לפחות $\frac12$.
+        misconception: MC-c7-terms-to-zero-enough
+
+  - id: Q-7.2-cauchy-divergence
+    type: rank
+    objectives: [OBJ-7.2-1]
+    level: exam
+    prompt: >-
+      הוכחה בעזרת קריטריון קושי שהטור $\sum_{n=1}^{\infty}\frac{1}{n+\sqrt n}$ מתבדר.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: neg
+        label: 'מספיק להראות שתנאי קושי נכשל: יש $\varepsilon_0>0$ כך שלכל $N$ יש $m>n>N$ עם $|S_m-S_n|\ge\varepsilon_0$.'
+      - id: bound
+        label: 'לכל $k\le 2n$ מתקיים $k+\sqrt k\le 2n+\sqrt{2n}\le 4n$, ולכן $\frac1{k+\sqrt k}\ge\frac1{4n}$.'
+      - id: sum
+        label: 'מכאן $S_{2n}-S_n=\sum_{k=n+1}^{2n}\frac1{k+\sqrt k}\ge n\cdot\frac{1}{4n}=\frac14$.'
+      - id: any
+        label: 'יהי $N$ כלשהו; ניקח $n=N+1$ ו-$m=2n$, ונקבל $|S_m-S_n|\ge\frac14$.'
+      - id: done
+        label: 'עם $\varepsilon_0=\frac14$ תנאי קושי נכשל, ולכן הטור מתבדר.'
+    order: [neg, bound, sum, any, done]
+    correctFeedback: >-
+      נכון. החסם $\sqrt{2n}\le2n$ גס, אבל מספיק: כל מה שצריך הוא קבוע חיובי שאינו תלוי ב-$n$.
+    wrongFeedback: >-
+      התחילו בשלילת תנאי קושי, הוכיחו את החסם על כל מחובר, סכמו, ורק אז הראו שהזוג קיים לכל $N$.

@@ -1,0 +1,27 @@
+# Terms first defined in lesson 7.3 (positive series, the comparison tests).
+- id: positive-series
+  term: טור חיובי
+  en: series of non-negative terms
+  definition: >-
+    טור $\sum a_n$ שכל איבריו אי-שליליים, $a_n\ge0$. הסכומים החלקיים שלו עולים, ולכן הוא מתכנס אם ורק אם הם
+    חסומים, ואחרת $S_n\to\infty$.
+  reject: []
+  lesson: '7.3'
+
+- id: comparison-test
+  term: מבחן ההשוואה
+  en: comparison test
+  definition: >-
+    אם $0\le a_n\le b_n$ לכל $n$ (או מאיזשהו מקום), אז: $\sum b_n$ מתכנס גורר ש-$\sum a_n$ מתכנס, ו-$\sum a_n$
+    מתבדר גורר ש-$\sum b_n$ מתבדר. ההנחה $a_n\ge0$ הכרחית.
+  reject: []
+  lesson: '7.3'
+
+- id: limit-comparison-test
+  term: מבחן ההשוואה הגבולי
+  en: limit comparison test
+  definition: >-
+    אם $a_n,b_n>0$ ו-$\frac{a_n}{b_n}\to L$ עם $0<L<\infty$, אז $\sum a_n$ ו-$\sum b_n$ מתכנסים או מתבדרים יחד.
+    אם $L=0$ אז רק: $\sum b_n$ מתכנס גורר ש-$\sum a_n$ מתכנס.
+  reject: []
+  lesson: '7.3'

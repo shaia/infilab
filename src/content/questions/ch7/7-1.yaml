@@ -1,0 +1,394 @@
+# Lesson 7.1 — series and partial sums.
+# Objectives (src/course.ts):
+#   OBJ-7.1-1  convergence of a series = convergence of its partial sums; geometric and telescoping sums
+#   OBJ-7.1-2  a convergent series has terms tending to 0; the harmonic series shows the converse fails
+#   OBJ-7.1-3  linearity; dropping finitely many terms does not change convergence
+# Keys recomputed in screens/tools/recompute-ch7.py.
+chapter: 7
+questions:
+  - id: Q-7.1-def
+    type: mc
+    objectives: [OBJ-7.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מה פירוש המשפט "הטור $\sum_{n=1}^{\infty}a_n$ מתכנס ל-$S$"?
+    choices:
+      - text: 'סדרת הסכומים החלקיים $S_n=a_1+\dots+a_n$ מתכנסת ל-$S$'
+        correct: true
+        feedback: >-
+          נכון. טור הוא סדרת הסכומים החלקיים שלו, וכל שאלה על טור היא שאלה על הסדרה $(S_n)$: התכנסות, גבול, קושי.
+      - text: 'האיברים מקיימים $a_n\to S$'
+        feedback: >-
+          אם הטור מתכנס האיברים שואפים ל-$0$, לא לסכום. ב-$\sum_{n=1}^{\infty}\frac{1}{2^n}=1$ האיברים שואפים ל-$0$
+          והסכום $1$.
+        misconception: MC-c7-sum-vs-terms
+      - text: 'האיברים שואפים ל-$0$, ו-$S$ הוא סכום כל האיברים עד שהם נעשים זניחים'
+        feedback: >-
+          איברים ששואפים ל-$0$ אינם מבטיחים התכנסות: ב-$\sum\frac1n$ הם שואפים ל-$0$ והסכומים החלקיים גדלים בלי חסם.
+          ואין מקום שבו האיברים "נעשים זניחים": הזנב כולו נכנס לסכום.
+        misconception: MC-c7-terms-to-zero-enough
+      - text: 'קיים $N$ כך ש-$S_N=S$'
+        feedback: >-
+          הסכום הוא **גבול** של הסכומים החלקיים, ובדרך כלל אף סכום חלקי אינו שווה לו: ב-$\sum\frac1{2^n}$ כל
+          $S_N=1-\frac1{2^N}$ קטן מ-$1$.
+        misconception: MC-c7-sum-vs-terms
+
+  - id: Q-7.1-geometric
+    type: numeric
+    objectives: [OBJ-7.1-1]
+    level: basic
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\left(\frac23\right)^n$. תשובה מדויקת (אפשר שבר).
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. טור הנדסי עם מנה $q=\frac23$ שמתחיל באיבר $\frac23$: הסכום $\frac{2/3}{1-2/3}=2$.
+    wrongFeedback: >-
+      סכום של טור הנדסי עם $|q|<1$ הוא האיבר הראשון חלקי $1-q$. מהו האיבר הראשון כאן?
+    commonWrong:
+      - value: 3
+        feedback: >-
+          $\frac{1}{1-q}=3$ הוא הסכום של $\sum_{n=0}^{\infty}q^n$, שמתחיל באיבר $1$. כאן הטור מתחיל ב-$n=1$, ולכן
+          הסכום קטן ב-$1$.
+        misconception: MC-c7-geometric-first-term
+
+  - id: Q-7.1-telescoping
+    type: numeric
+    objectives: [OBJ-7.1-1]
+    level: basic
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\frac{1}{n(n+2)}$. תשובה מדויקת (אפשר שבר).
+    answer: 0.75
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac34$. $\frac{1}{n(n+2)}=\frac12\left(\frac1n-\frac1{n+2}\right)$, ולכן
+      $S_n=\frac12\left(1+\frac12-\frac1{n+1}-\frac1{n+2}\right)\to\frac12\cdot\frac32=\frac34$.
+    wrongFeedback: >-
+      פרקו לשברים חלקיים וכתבו את הסכום החלקי $S_n$ במפורש: אילו איברים לא מצטמצמים בהתחלה ובסוף?
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          נשארים **שני** איברים מההתחלה, $1$ ו-$\frac12$, כי כל איבר מצטמצם עם האיבר שרחוק ממנו שני מקומות. השארתם
+          רק את $\frac12\cdot1$.
+        misconception: MC-c7-telescoping-cancel-all
+      - value: 1.5
+        feedback: >-
+          שכחתם את הגורם $\frac12$ בפירוק: $\frac1n-\frac1{n+2}=\frac{2}{n(n+2)}$.
+
+  - id: Q-7.1-necessary
+    type: twotier
+    objectives: [OBJ-7.1-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: אם $a_n\to0$ אז הטור $\sum_{n=1}^{\infty}a_n$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $a_n\to0$ הוא תנאי הכרחי להתכנסות, לא תנאי מספיק.
+      - text: נכון
+        feedback: >-
+          הטור ההרמוני $\sum\frac1n$ הוא דוגמה נגדית: $\frac1n\to0$, והטור מתבדר.
+        misconception: MC-c7-terms-to-zero-enough
+    reasons:
+      - text: 'בטור ההרמוני $\frac1n\to0$, ו-$S_{2n}-S_n=\frac1{n+1}+\dots+\frac1{2n}\ge n\cdot\frac1{2n}=\frac12$ לכל $n$'
+        correct: true
+        feedback: >-
+          בדיוק. אילו $S_n\to S$, גם התת-סדרה $S_{2n}\to S$ (שיעור 2.9), ואז $S_{2n}-S_n\to0$, בסתירה לחסם
+          $\frac12$.
+      - text: 'אם הטור מתכנס אז $a_n=S_n-S_{n-1}\to0$, ולכן גם ההפך נכון'
+        feedback: >-
+          הטיעון מוכיח רק את הכיוון "מתכנס גורר $a_n\to0$". גרירה לא מתהפכת מעצמה: בטור ההרמוני הכיוון ההפוך נכשל.
+        misconception: MC-c7-terms-to-zero-enough
+      - text: 'כשהאיברים קטנים מאוד, הזנב של הטור זניח'
+        feedback: >-
+          הזנב $\frac1{n+1}+\dots+\frac1{2n}$ מורכב מאיברים קטנים, אבל יש בו $n$ איברים, וסכומו לפחות $\frac12$.
+        misconception: MC-c7-terms-to-zero-enough
+
+  - id: Q-7.1-linearity
+    type: twotier
+    objectives: [OBJ-7.1-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: אם $\sum(a_n+b_n)$ מתכנס, אז $\sum a_n$ ו-$\sum b_n$ מתכנסים.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. הלינאריות עובדת רק מהטורים אל הסכום.
+      - text: נכון
+        feedback: >-
+          $a_n=1$, $b_n=-1$: $\sum(a_n+b_n)=\sum0=0$ מתכנס, ושני הטורים מתבדרים.
+        misconception: MC-c7-sum-converges-parts-converge
+    reasons:
+      - text: 'עם $a_n=1$ ו-$b_n=-1$ הטור $\sum(a_n+b_n)$ מתכנס ל-$0$, ושני הטורים מתבדרים'
+        correct: true
+        feedback: >-
+          בדיוק. מה שכן נכון: אם שניים מבין $\sum a_n$, $\sum b_n$, $\sum(a_n+b_n)$ מתכנסים, גם השלישי מתכנס.
+      - text: 'הסכום החלקי של $\sum(a_n+b_n)$ הוא סכום הסכומים החלקיים, וגבול של סכום הוא סכום הגבולות'
+        feedback: >-
+          "גבול של סכום הוא סכום הגבולות" מניח ששני הגבולות קיימים. כאן זה בדיוק מה שצריך להוכיח, והוא לא נכון.
+        misconception: MC-c7-sum-converges-parts-converge
+
+  - id: Q-7.1-linear-compute
+    type: numeric
+    objectives: [OBJ-7.1-3, OBJ-7.1-1]
+    level: basic
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\left(\frac{3}{2^n}-\frac{2}{3^n}\right)$. תשובה מדויקת.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. שני הטורים מתכנסים, ולכן מותר לפצל: $3\cdot1-2\cdot\frac12=2$.
+    wrongFeedback: >-
+      פצלו לשני טורים הנדסיים שמתחילים ב-$n=1$ (מותר, כי שניהם מתכנסים) וחשבו כל אחד.
+    commonWrong:
+      - value: 3
+        feedback: >-
+          חישבתם כל טור הנדסי מ-$n=0$: $3\cdot2-2\cdot\frac32=3$. כאן הטורים מתחילים ב-$n=1$.
+        misconception: MC-c7-geometric-first-term
+
+  - id: Q-7.1-geometric-shift
+    type: numeric
+    objectives: [OBJ-7.1-1]
+    level: mid
+    prompt: >-
+      חשבו את $\sum_{n=2}^{\infty}\left(-\frac25\right)^n$. תשובה מדויקת (אפשר שבר).
+    answer: 0.114285714286
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac4{35}$. האיבר הראשון $\left(-\frac25\right)^2=\frac{4}{25}$ והמנה $q=-\frac25$, ולכן הסכום
+      $\frac{4/25}{1+2/5}=\frac{4}{35}$.
+    wrongFeedback: >-
+      זהו את האיבר הראשון (ב-$n=2$) ואת המנה, כולל הסימן שלה, ואז: האיבר הראשון חלקי $1-q$.
+    commonWrong:
+      - value: 0.714285714286
+        feedback: >-
+          $\frac57=\frac{1}{1+2/5}$ הוא הסכום מ-$n=0$. הטור מתחיל ב-$n=2$, והאיבר הראשון שלו $\frac4{25}$, לא $1$.
+        misconception: MC-c7-geometric-first-term
+      - value: -0.285714285714
+        feedback: >-
+          $-\frac27$ הוא הסכום מ-$n=1$. גם האיבר $n=1$ אינו בטור.
+        misconception: MC-c7-geometric-first-term
+      - value: 0.266666666667
+        feedback: >-
+          $\frac{4}{15}=\frac{4/25}{1-2/5}$: השתמשתם במנה $\frac25$ במקום $-\frac25$. המנה היא היחס בין איברים
+          עוקבים, כולל הסימן, ו-$1-q=1+\frac25$.
+
+  - id: Q-7.1-partial-sum
+    type: expr
+    objectives: [OBJ-7.1-1]
+    level: mid
+    prompt: >-
+      כתבו את הסכום החלקי $S_n=\sum_{k=1}^{n}\frac{1}{k(k+1)}$ כביטוי סגור במשתנה n.
+    answer: 'n/(n+1)'
+    answerTex: '$S_n=1-\frac{1}{n+1}=\frac{n}{n+1}$'
+    variables: [n]
+    domain: [1, 40]
+    correctFeedback: >-
+      נכון. $\frac{1}{k(k+1)}=\frac1k-\frac1{k+1}$, וכל האיברים באמצע מצטמצמים: $S_n=1-\frac1{n+1}$. מכאן
+      $S_n\to1$, וזה סכום הטור.
+    wrongFeedback: >-
+      פרקו $\frac{1}{k(k+1)}=\frac1k-\frac1{k+1}$, כתבו את $S_n$ לכמה ערכים קטנים של $n$ וראו מה נשאר.
+    commonWrong:
+      - expr: '1'
+        feedback: >-
+          $1$ הוא סכום הטור, הגבול של $S_n$. השאלה מבקשת את הסכום החלקי עצמו, שתלוי ב-$n$.
+        misconception: MC-c7-sum-vs-terms
+      - expr: '1-1/n'
+        feedback: >-
+          האיבר האחרון שנשאר הוא $-\frac{1}{n+1}$ (מהמחובר ה-$n$-י $\frac1n-\frac1{n+1}$), לא $-\frac1n$. בדקו
+          ב-$n=1$: $S_1=\frac12$.
+        misconception: MC-c7-telescoping-cancel-all
+
+  - id: Q-7.1-root-telescoping
+    type: numeric
+    objectives: [OBJ-7.1-1]
+    level: mid
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\frac{\sqrt{n+1}-\sqrt n}{\sqrt{n}\,\sqrt{n+1}}$. תשובה מדויקת.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. מחלקים כל מחובר במונה במכנה: $\frac{\sqrt{n+1}-\sqrt n}{\sqrt n\,\sqrt{n+1}}=\frac1{\sqrt n}-\frac1{\sqrt{n+1}}$,
+      טור טלסקופי. הסכום החלקי $S_N=1-\frac1{\sqrt{N+1}}$ שואף ל-$1$, כי $\frac{1}{\sqrt{N+1}}\to0$.
+    wrongFeedback: >-
+      פצלו את השבר לשני שברים, אחד עם המונה $\sqrt{n+1}$ ואחד עם המונה $\sqrt n$, וצמצמו. מה נשאר בסכום החלקי?
+    commonWrong:
+      - value: 0
+        feedback: >-
+          לא הכול מצטמצם: נשאר האיבר הראשון $\frac1{\sqrt1}=1$, ומהסוף $\frac1{\sqrt{N+1}}$, ששואף ל-$0$.
+        misconception: MC-c7-telescoping-cancel-all
+
+  - id: Q-7.1-term-test
+    type: multi
+    objectives: [OBJ-7.1-2]
+    level: mid
+    prompt: >-
+      לאילו מהטורים הבאים התנאי ההכרחי לבדו ($a_n\not\to0$) מוכיח התבדרות? סמנו את כולם.
+    choices:
+      - text: '$\sum_{n=1}^{\infty}\frac{n}{n+1}$'
+        correct: true
+        feedback: >-
+          נכון: $\frac{n}{n+1}\to1\ne0$.
+      - text: '$\sum_{n=1}^{\infty}(-1)^n$'
+        correct: true
+        feedback: >-
+          נכון: לסדרה $(-1)^n$ אין גבול, ובפרט היא אינה שואפת ל-$0$.
+      - text: '$\sum_{n=1}^{\infty}\left(1+\frac1n\right)^n$'
+        correct: true
+        feedback: >-
+          נכון: $\left(1+\frac1n\right)^n\to e\ne0$ (שיעור 2.7).
+      - text: '$\sum_{n=1}^{\infty}\frac1n$'
+        feedback: >-
+          הטור מתבדר, אבל לא בגלל התנאי ההכרחי: $\frac1n\to0$, והתנאי מתקיים. ההתבדרות באה מ-$S_{2n}-S_n\ge\frac12$.
+          כשהתנאי מתקיים הוא לא מכריע.
+        misconception: MC-c7-terms-to-zero-enough
+      - text: '$\sum_{n=1}^{\infty}\frac{1}{\sqrt n}$'
+        feedback: >-
+          $\frac1{\sqrt n}\to0$, ולכן התנאי ההכרחי לא אומר כלום. (הטור אכן מתבדר, כי $\frac1{\sqrt n}\ge\frac1n$, אבל
+          זה מבחן ההשוואה של שיעור 7.3.)
+        misconception: MC-c7-terms-to-zero-enough
+
+  - id: Q-7.1-necessary-proof
+    type: rank
+    objectives: [OBJ-7.1-2]
+    level: mid
+    prompt: >-
+      הוכחה שאם $\sum_{n=1}^{\infty}a_n$ מתכנס אז $a_n\to0$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: given
+        label: 'נניח ש-$S_n=a_1+\dots+a_n\to S$, כאשר $S$ מספר ממשי.'
+      - id: shift
+        label: 'גם הסדרה המוזזת $(S_{n-1})_{n\ge2}$ שואפת ל-$S$: יש לה אותם איברים, עם אינדקס מוזז באחד.'
+      - id: diff
+        label: 'לכל $n\ge2$ מתקיים $a_n=S_n-S_{n-1}$.'
+      - id: arith
+        label: 'לפי חשבון הגבולות (שיעור 2.4), $a_n=S_n-S_{n-1}\to S-S=0$.'
+    order: [given, shift, diff, arith]
+    correctFeedback: >-
+      נכון. שימו לב איפה נכנס ש-$S$ סופי: $S-S=0$ הוא חשבון של מספרים ממשיים. ובטור ההרמוני הסכומים החלקיים
+      שואפים ל-$\infty$, והטיעון לא חל.
+    wrongFeedback: >-
+      מתחילים מההנחה על הסכומים החלקיים, מבטאים את $a_n$ כהפרש של שניים מהם, ורק בסוף עוברים לגבול.
+
+  - id: Q-7.1-drop-terms
+    type: numeric
+    objectives: [OBJ-7.1-3]
+    level: mid
+    prompt: >-
+      ידוע ש-$\sum_{n=1}^{\infty}\frac{1}{n(n+1)}=1$. חשבו את $\sum_{n=4}^{\infty}\frac{1}{n(n+1)}$. תשובה מדויקת.
+    answer: 0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac14$. השמטנו את שלושת האיברים הראשונים, $\frac12+\frac16+\frac1{12}=\frac34$, והסכום קטן בדיוק
+      בהם. (או ישירות: הסכום החלקי מ-$4$ עד $N$ הוא $\frac14-\frac1{N+1}$.)
+    wrongFeedback: >-
+      השמטה של מספר סופי של איברים לא משנה את ההתכנסות, אבל משנה את הסכום. בכמה?
+    commonWrong:
+      - value: 1
+        feedback: >-
+          ההתכנסות לא משתנה, אבל הסכום משתנה בסכום האיברים שהושמטו.
+        misconception: MC-c7-drop-terms-keeps-sum
+      - value: 0.333333333333
+        feedback: >-
+          $\frac13$ הוא הסכום מ-$n=3$. הטור מתחיל ב-$n=4$, והאיבר הראשון שנשאר בטלסקופ הוא $\frac14$.
+        misconception: MC-c7-telescoping-cancel-all
+
+  - id: Q-7.1-converge-plus-diverge
+    type: mc
+    objectives: [OBJ-7.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $\sum a_n$ מתכנס ו-$\sum b_n$ מתבדר. מה אפשר לומר על $\sum(a_n+b_n)$?
+    choices:
+      - text: הוא מתבדר תמיד
+        correct: true
+        feedback: >-
+          נכון. אילו $\sum(a_n+b_n)$ התכנס, אז לפי הלינאריות גם $\sum\big((a_n+b_n)-a_n\big)=\sum b_n$ היה מתכנס.
+      - text: הוא יכול להתכנס או להתבדר, תלוי בטורים
+        feedback: >-
+          זה נכון כששני הטורים מתבדרים ($1$ ועוד $-1$), לא כשאחד מתכנס: אז $b_n=(a_n+b_n)-a_n$ היה טור מתכנס.
+        misconception: MC-c7-sum-converges-parts-converge
+      - text: הוא מתכנס, כי אחד המחוברים מתכנס
+        feedback: >-
+          $a_n=0$ ו-$b_n=1$: $\sum(a_n+b_n)=\sum1$ מתבדר.
+        misconception: MC-c7-sum-converges-parts-converge
+
+  - id: Q-7.1-drop-twotier
+    type: twotier
+    objectives: [OBJ-7.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      משנים את $1000$ האיברים הראשונים של טור מתכנס. נכון או לא נכון: הטור החדש מתכנס לאותו סכום.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. הטור החדש מתכנס, אבל הסכום שלו משתנה בהפרש בין הסכום של האיברים החדשים לסכום של הישנים.
+      - text: נכון
+        feedback: >-
+          ב-$\sum_{n=1}^{\infty}\frac1{2^n}=1$ נחליף את $a_1=\frac12$ ב-$0$: הטור החדש מתכנס ל-$\frac12$.
+        misconception: MC-c7-drop-terms-keeps-sum
+    reasons:
+      - text: 'לכל $n>1000$ הסכומים החלקיים החדשים שווים לישנים ועוד קבוע $c$ (ההפרש בבלוק הראשון), ולכן גבולם $S+c$'
+        correct: true
+        feedback: >-
+          בדיוק. ההתכנסות תלויה רק בזנב, והסכום תלוי בכל האיברים.
+      - text: 'התכנסות וסכום תלויים רק בזנב של הטור'
+        feedback: >-
+          רק ההתכנסות תלויה בזנב בלבד. הסכום הוא גבול של $S_n$, וכל $S_n$ עם $n>1000$ כולל את כל האיברים הראשונים.
+        misconception: MC-c7-drop-terms-keeps-sum
+
+  - id: Q-7.1-n-an
+    type: twotier
+    objectives: [OBJ-7.1-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $a_n\ge0$ והטור $\sum_{n=1}^{\infty}a_n$ מתכנס, אז $na_n\to0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. התנאי ההכרחי נותן רק $a_n\to0$, ולא קצב. בלי מונוטוניות אפשר לשים איברים גדולים במקומות דלילים.
+      - text: נכון
+        feedback: >-
+          $a_n=\frac1n$ כש-$n$ חזקה של $2$ ו-$a_n=0$ אחרת: הטור מתכנס ל-$2$, ו-$na_n=1$ בכל חזקה של $2$.
+        misconception: MC-c7-terms-to-zero-enough
+    reasons:
+      - text: 'עם $a_n=\frac1n$ כש-$n=2^k$ ו-$a_n=0$ אחרת, הסכומים החלקיים הם סכומים חלקיים של $\sum_{k\ge0}2^{-k}=2$, ובכל זאת $2^ka_{2^k}=1$'
+        correct: true
+        feedback: >-
+          בדיוק. $S_N=\sum_{k=0}^{K}2^{-k}$ עבור $K$ הגדול ביותר עם $2^K\le N$, ו-$K\to\infty$, ולכן $S_N\to2$. אבל
+          לתת-סדרה $2^ka_{2^k}=1$ אין גבול $0$. (אם $a_n$ יורדת הטענה נכונה: שאלת חזרה בפרק.)
+      - text: 'הטור מתכנס, ולכן $a_n\to0$ מהר יותר מ-$\frac1n$'
+        feedback: >-
+          "מתכנס" לא אומר דבר על הקצב של **כל** האיברים. הדוגמה עם חזקות של $2$ מתכנסת, ובכל זאת $a_n=\frac1n$
+          באינסוף מקומות.
+        misconception: MC-c7-terms-to-zero-enough
+
+  - id: Q-7.1-exam-telescoping
+    type: numeric
+    objectives: [OBJ-7.1-1]
+    level: exam
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\frac{2n+1}{n^2(n+1)^2}$. תשובה מדויקת.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $(n+1)^2-n^2=2n+1$, ולכן $\frac{2n+1}{n^2(n+1)^2}=\frac1{n^2}-\frac1{(n+1)^2}$. הסכום החלקי
+      $1-\frac1{(N+1)^2}\to1$.
+    wrongFeedback: >-
+      שימו לב שהמונה הוא הפרש של שני ריבועים: $(n+1)^2-n^2$. חלקו ופרקו לשני מחוברים.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          לא הכול מצטמצם: מהאיבר הראשון נשאר $\frac1{1^2}=1$, ומהסוף $-\frac1{(N+1)^2}\to0$.
+        misconception: MC-c7-telescoping-cancel-all

@@ -73,7 +73,7 @@ export default function TestRunner({ pool, objectives, lessons, misconceptions, 
 
   const submit = () => {
     const rs: Result[] = questions.map((q) => {
-      const a = toAnswer(drafts[q.id]);
+      const a = toAnswer(drafts[q.id], q);
       const ready = a !== null && !('error' in a);
       const verdict = ready ? grade(q, a) : null;
       const correct = verdict?.correct === true;
@@ -148,7 +148,7 @@ export default function TestRunner({ pool, objectives, lessons, misconceptions, 
 
   if (phase === 'running') {
     const answered = questions.filter((q) => {
-      const a = toAnswer(drafts[q.id]);
+      const a = toAnswer(drafts[q.id], q);
       return a !== null && !('error' in a);
     }).length;
     const left = deadline === null ? null : deadline - now;

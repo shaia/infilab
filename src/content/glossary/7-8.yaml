@@ -1,0 +1,18 @@
+# Terms first defined in lesson 7.8 (rearrangements).
+- id: rearrangement
+  term: סידור מחדש
+  en: rearrangement
+  definition: >-
+    סידור מחדש של הטור $\sum a_n$ הוא טור $\sum a_{\sigma(n)}$, כאשר $\sigma:\mathbb{N}\to\mathbb{N}$ חד-חד-ערכית
+    ועל: אותם איברים, כל אחד פעם אחת, בסדר אחר.
+  reject: []
+  lesson: '7.8'
+
+- id: riemann-rearrangement-theorem
+  term: משפט רימן על סידור מחדש
+  en: Riemann rearrangement theorem
+  definition: >-
+    אם $\sum a_n$ מתכנס בתנאי, אז לכל $L\in\mathbb{R}$ קיים סידור מחדש שמתכנס ל-$L$ (וגם סידורים ששואפים ל-$\pm\infty$).
+    לעומת זאת כל סידור מחדש של טור מתכנס בהחלט מתכנס לאותו סכום.
+  reject: []
+  lesson: '7.8'

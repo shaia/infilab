@@ -43,6 +43,15 @@ export function renderQuestion(q: Question): Question {
         wrongFeedback: t(q.wrongFeedback, 'wrongFeedback'),
         commonWrong: q.commonWrong.map((w, i) => ({ ...w, feedback: t(w.feedback, `commonWrong[${i}]`) })),
       } as Question;
+    case 'expr':
+      return {
+        ...base,
+        type: 'expr',
+        answerTex: t(q.answerTex, 'answerTex'),
+        correctFeedback: t(q.correctFeedback, 'correctFeedback'),
+        wrongFeedback: t(q.wrongFeedback, 'wrongFeedback'),
+        commonWrong: q.commonWrong.map((w, i) => ({ ...w, feedback: t(w.feedback, `commonWrong[${i}]`) })),
+      } as Question;
     case 'vector':
       return {
         ...base,

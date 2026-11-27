@@ -10,6 +10,7 @@ import { useState } from 'preact/hooks';
 import { recordAttempt, type AttemptKind } from '~/progress/store';
 import type { Simple } from './exam';
 import { grade, parseNumber, probesOf, type Answer, type Dir, type Verdict } from './check';
+import { compileExpr } from './expr';
 import './question.css';
 
 type Question = Simple;
@@ -36,6 +37,7 @@ export type Draft =
   | { type: 'mc'; choice: number | null }
   | { type: 'multi'; choices: number[] }
   | { type: 'numeric'; text: string }
+  | { type: 'expr'; text: string }
   | { type: 'vector'; dir: Dir | null }
   | { type: 'rank'; order: string[]; tied: boolean[] }
   | { type: 'twotier'; choice: number | null; reason: number | null };
@@ -48,6 +50,8 @@ export function emptyDraft(q: Question): Draft {
       return { type: 'multi', choices: [] };
     case 'numeric':
       return { type: 'numeric', text: '' };
+    case 'expr':
+      return { type: 'expr', text: '' };
     case 'vector':
       return { type: 'vector', dir: null };
     case 'rank':
@@ -58,7 +62,7 @@ export function emptyDraft(q: Question): Draft {
 }
 
 /** The draft as a gradable answer, or a reason it is not ready yet. */
-export function toAnswer(d: Draft): Answer | { error: string } | null {
+export function toAnswer(d: Draft, q?: Question): Answer | { error: string } | null {
   switch (d.type) {
     case 'mc':
       return d.choice === null ? null : { type: 'mc', choice: d.choice };
@@ -68,6 +72,14 @@ export function toAnswer(d: Draft): Answer | { error: string } | null {
       if (d.text.trim() === '') return null;
       const v = parseNumber(d.text);
       return v === null ? { error: 'לא הצלחנו לקרוא את המספר. כתבו למשל 3.6e4 או 3.6*10^4.' } : { type: 'numeric', value: v };
+    }
+    case 'expr': {
+      if (d.text.trim() === '') return null;
+      if (q?.type === 'expr') {
+        const c = compileExpr(d.text, q.variables, q.upToConstant);
+        if (!c.ok) return { error: c.error };
+      }
+      return { type: 'expr', text: d.text };
     }
     case 'vector':
       return d.dir === null ? null : { type: 'vector', dir: d.dir };
@@ -82,6 +94,7 @@ const TYPE_LABEL: Record<Question['type'], string> = {
   mc: 'בחירה',
   multi: 'כמה תשובות נכונות',
   numeric: 'חישוב',
+  expr: 'נוסחה',
   vector: 'כיוון',
   rank: 'דירוג',
   twotier: 'תשובה ונימוק',
@@ -95,12 +108,12 @@ export default function QuestionCard({ q, lesson = null, kind = 'check', label, 
   const [showSolution, setShowSolution] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const answer = toAnswer(draft);
+  const answer = toAnswer(draft, q);
   const locked = verdict !== null;
   const solved = verdict?.correct === true;
 
   const check = (confident: boolean | null) => {
-    const a = toAnswer(draft);
+    const a = toAnswer(draft, q);
     if (!a) return;
     if ('error' in a) {
       setError(a.error);
@@ -126,7 +139,7 @@ export default function QuestionCard({ q, lesson = null, kind = 'check', label, 
 
   const retry = () => {
     setVerdict(null);
-    if (draft.type === 'numeric') return; // keep the typed number for editing
+    if (draft.type === 'numeric' || draft.type === 'expr') return; // keep the typed answer for editing
     setDraft(emptyDraft(q));
   };
 
@@ -292,7 +305,34 @@ export function AnswerArea({ q, draft, setDraft, locked, verdict }: AreaProps) {
             />
           </label>
           <span class="q-unit q">{q.unit}</span>
-          <p class="q-numeric-help">אפשר לכתוב שבר כך: <bdi dir="ltr">3/4</bdi>, ומספר עשרוני כך: <bdi dir="ltr">0.75</bdi></p>
+          <p class="q-numeric-help">
+            אפשר לכתוב שבר (<bdi dir="ltr">3/4</bdi>), ערך מדויק (<bdi dir="ltr">2π/3</bdi>, <bdi dir="ltr">√2</bdi>,{' '}
+            <bdi dir="ltr">ln 3</bdi>) או מספר עשרוני עם 4 ספרות משמעותיות לפחות (<bdi dir="ltr">0.6667</bdi>)
+          </p>
+        </div>
+      );
+    }
+    case 'expr': {
+      const d = draft as Extract<Draft, { type: 'expr' }>;
+      return (
+        <div class={`q-numeric q-expr ${verdict ? (verdict.correct ? 'right' : 'wrong') : ''}`}>
+          <label>
+            <span class="sr-only">הנוסחה, במשתנים {q.variables.join(', ')}</span>
+            <input
+              type="text"
+              dir="ltr"
+              autoComplete="off"
+              autoCapitalize="off"
+              spellcheck={false}
+              value={d.text}
+              disabled={locked}
+              onInput={(e) => setDraft({ type: 'expr', text: (e.target as HTMLInputElement).value })}
+            />
+          </label>
+          <p class="q-numeric-help">
+            כותבים כמו במחשבון: <bdi dir="ltr">x^2*exp(x)</bdi>, <bdi dir="ltr">sin(2x)/2</bdi>, <bdi dir="ltr">ln|x|</bdi>, <bdi dir="ltr">sqrt(x)</bdi>, <bdi dir="ltr">pi</bdi>
+            {q.upToConstant ? <>. את הקבוע <bdi dir="ltr">+ C</bdi> אפשר לכתוב או להשמיט.</> : '.'}
+          </p>
         </div>
       );
     }

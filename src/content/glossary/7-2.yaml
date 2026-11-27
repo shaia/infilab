@@ -1,0 +1,10 @@
+# Terms first defined in lesson 7.2 (the Cauchy criterion for series, grouping).
+- id: cauchy-criterion-series
+  term: קריטריון קושי לטורים
+  en: Cauchy criterion for series
+  definition: >-
+    הטור $\sum a_n$ מתכנס אם ורק אם לכל $\varepsilon>0$ קיים $N$ כך שלכל $m>n>N$ מתקיים
+    $\left|a_{n+1}+a_{n+2}+\dots+a_m\right|<\varepsilon$. זה קריטריון קושי (שיעור 2.10) לסדרת הסכומים החלקיים,
+    כי $S_m-S_n=a_{n+1}+\dots+a_m$.
+  reject: []
+  lesson: '7.2'
