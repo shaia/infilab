@@ -35,6 +35,31 @@ questions:
           בכל נקודה $a$.
         misconception: MC-limit-implication-reversed
 
+  - id: Q-3.4-candidate
+    type: mc
+    objectives: [OBJ-3.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f$ מוגדרת לכל $x\neq0$, וידוע ש-$f\left(\frac1n\right)\to2$. מה נכון בהכרח?
+    choices:
+      - text: 'אם הגבול $\lim_{x\to0}f(x)$ קיים, הוא שווה ל-2'
+        correct: true
+        feedback: >-
+          נכון. אם $\lim_{x\to0}f(x)=L$, לפי משפט 3.4.2 $f(x_n)\to L$ לכל סדרה מותרת, ובפרט
+          $f\left(\frac1n\right)\to L$; לפי יחידות הגבול של סדרה $L=2$. אבל ייתכן שהגבול אינו קיים:
+          $2+\sin\frac{\pi}{x}$ מקיימת את ההנחה, ואין לה גבול ב-0.
+      - text: 'הגבול $\lim_{x\to0}f(x)$ קיים ושווה ל-2'
+        feedback: >-
+          סדרה אחת לא מוכיחה קיום. $f(x)=2+\sin\frac{\pi}{x}$ מקיימת $f\left(\frac1n\right)=2$, אבל
+          $f\left(\frac{2}{4n+1}\right)=3$, ולכן אין לה גבול ב-0.
+        misconception: MC-heine-some-sequences
+      - text: 'הגבול יכול להיות קיים ושווה למספר אחר, למשל 0'
+        feedback: >-
+          לא. אילו $\lim_{x\to0}f(x)=0$, אז לפי הגדרת היינה גם $f\left(\frac1n\right)\to0$, וגבול של סדרה
+          יחיד. סדרה אחת כן קובעת מה הגבול **אם** הוא קיים.
+        misconception: MC-heine-one-sequence-says-nothing
+
   - id: Q-3.4-one-sequence
     type: twotier
     objectives: [OBJ-3.4-1]

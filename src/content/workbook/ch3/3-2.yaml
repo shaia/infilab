@@ -1,0 +1,432 @@
+# Workbook of lesson 3.2 — the elementary functions.
+# Objectives (src/course.ts):
+#   OBJ-3.2-1  polynomials, rational functions, the trigonometric functions and their inverses, and their properties
+#   OBJ-3.2-2  trigonometric identities and the inequality sin x < x for x > 0
+#   OBJ-3.2-3  the "pathological" functions: Dirichlet's, Riemann's, and sin(1/x)
+# Every number below was recomputed (npx tsx with src/math/zoo.ts, 2026-11-27): cos(π/12) ≈ 0.96593, sin 0.1 ≈ 0.099833,
+# 21 points of [0, 2] with R ≥ 1/5, sin 3x − (3 sin x − 4 sin³x) = 0 to rounding, arctan x + arctan(1/x) = π/2.
+lesson: '3.2'
+practice:
+  - id: W-3.2-01
+    level: basic
+    objectives: [OBJ-3.2-1]
+    prompt: >-
+      נתון $p(x)=x^3-3x+2$. מצאו את כל השורשים של $p$, הוכיחו שאין אחרים, וכתבו את $p$ כמכפלה של גורמים ליניאריים.
+      כמה שורשים שונים יש ל-$p$, ומדוע זה לא סותר את מסקנה 3.2.3?
+    answer: >-
+      $p(x)=(x-1)^2(x+2)$; השורשים הם $1$ ו-$(-2)$ בלבד. שני שורשים שונים לפולינום ממעלה 3: מסקנה 3.2.3 אומרת "לכל
+      היותר 3", לא "בדיוק 3".
+    solution:
+      - kind: idea
+        text: >-
+          מנחשים שורש בין המחלקים של המקדם החופשי $2$, מוציאים גורם ליניארי לפי טענה 3.2.2, וממשיכים עם הפולינום
+          הריבועי שנשאר.
+      - kind: computation
+        text: >-
+          $p(1)=1-3+2=0$. לפי טענה 3.2.2, $p(x)=(x-1)q(x)$ עם $q$ ממעלה 2 ומקדם מוביל 1. בדיקה בפתיחת סוגריים:
+          $(x-1)\left(x^2+x-2\right)=x^3+x^2-2x-x^2-x+2=x^3-3x+2$, ולכן $q(x)=x^2+x-2$.
+      - kind: computation
+        text: >-
+          $q(1)=1+1-2=0$, ושוב לפי טענה 3.2.2: $x^2+x-2=(x-1)(x+2)$. לכן $p(x)=(x-1)^2(x+2)$.
+      - kind: step
+        text: >-
+          מכפלה מתאפסת רק כשאחד הגורמים מתאפס (טענה 1.1.9), ולכן $p(x)=0$ אם ורק אם $x=1$ או $x=-2$. אין שורש
+          אחר.
+      - kind: check
+        text: >-
+          $p(-2)=-8+6+2=0$. השורש $1$ מופיע פעמיים בפירוק, אבל כ**מספר** הוא שורש אחד. לכן יש שני שורשים שונים,
+          ושניים לכל היותר שלושה.
+      - kind: result
+        text: '$p(x)=(x-1)^2(x+2)$, השורשים $1$ ו-$(-2)$.'
+
+  - id: W-3.2-02
+    level: basic
+    objectives: [OBJ-3.2-2]
+    prompt: >-
+      חשבו בדיוק את $\cos\frac{\pi}{12}$ ואת $\sin\frac{\pi}{12}$, בעזרת $\frac{\pi}{12}=\frac{\pi}{3}-\frac{\pi}{4}$ ונוסחאות
+      החיבור. ציינו את העובדות (ט) שבהן השתמשתם.
+    answer: '$\cos\frac{\pi}{12}=\frac{\sqrt6+\sqrt2}{4}$, $\sin\frac{\pi}{12}=\frac{\sqrt6-\sqrt2}{4}$.'
+    solution:
+      - kind: idea
+        text: >-
+          את $\frac{\pi}{12}$ כותבים כהפרש של שתי זוויות מטבלת הערכים (ט5), ומפעילים את נוסחאות החיבור (ט4) בצורה עם
+          מינוס.
+      - kind: computation
+        text: >-
+          לפי (ט4) ו-(ט5):
+
+          $$\cos\frac{\pi}{12}=\cos\frac\pi3\cos\frac\pi4+\sin\frac\pi3\sin\frac\pi4=\frac12\cdot\frac{\sqrt2}2+\frac{\sqrt3}2\cdot\frac{\sqrt2}2=\frac{\sqrt2+\sqrt6}4 .$$
+      - kind: computation
+        text: >-
+          $$\sin\frac{\pi}{12}=\sin\frac\pi3\cos\frac\pi4-\cos\frac\pi3\sin\frac\pi4=\frac{\sqrt3}2\cdot\frac{\sqrt2}2-\frac12\cdot\frac{\sqrt2}2=\frac{\sqrt6-\sqrt2}4 .$$
+
+          כאן $\sqrt3\cdot\sqrt2=\sqrt6$ לפי כללי השורשים (טענה 1.7.5).
+      - kind: check
+        text: >-
+          לפי (ט1) סכום הריבועים צריך להיות 1:
+          $\frac{(\sqrt6+\sqrt2)^2+(\sqrt6-\sqrt2)^2}{16}=\frac{2\cdot(6+2)}{16}=1$. ובמספרים
+          $\cos\frac{\pi}{12}\approx0.96593$ ו-$\sin\frac{\pi}{12}\approx0.25882$; שניהם חיוביים, כמו ש-(ט7) דורשת.
+      - kind: result
+        text: '$\cos\frac{\pi}{12}=\frac{\sqrt6+\sqrt2}{4}\approx0.9659$, $\sin\frac{\pi}{12}=\frac{\sqrt6-\sqrt2}{4}\approx0.2588$.'
+
+  - id: W-3.2-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.2-3]
+    prompt: >-
+      $D$ היא פונקציית דיריכלה. הוכיחו או הפריכו, לכל $x,y\in\mathbb R$:
+
+      (א) $D(D(x))=1$.
+
+      (ב) $D(x+y)=D(x)+D(y)$.
+
+      (ג) $D(xy)=D(x)D(y)$.
+
+      (ד) $D(x)+D(-x)=2D(x)$.
+    answer: >-
+      (א) נכון. (ב) לא נכון ($x=y=1$). (ג) לא נכון ($x=y=\sqrt2$). (ד) נכון ($D$ זוגית).
+    solution:
+      - kind: definition
+        text: '$D(x)=1$ אם $x\in\mathbb{Q}$ ו-$D(x)=0$ אחרת (הגדרה 3.2.12). בפרט $D(x)\in\{0,1\}$ לכל $x$.'
+      - kind: step
+        text: >-
+          (א) $D(x)$ הוא $0$ או $1$, ושניהם רציונליים, ולכן $D(D(x))=1$ לכל $x$.
+      - kind: step
+        text: >-
+          (ב) הפרכה: $x=y=1$ נותנים $D(2)=1$, ואילו $D(1)+D(1)=2$.
+      - kind: step
+        text: >-
+          (ג) הפרכה: $x=y=\sqrt2$. $\sqrt2$ אי-רציונלי (משפט 1.3.15), ולכן $D(\sqrt2)D(\sqrt2)=0$; אבל
+          $\sqrt2\cdot\sqrt2=2$ רציונלי ו-$D(2)=1$.
+      - kind: step
+        text: >-
+          (ד) לפי טענה 3.2.13 (ג), $D$ זוגית: $D(-x)=D(x)$, ולכן $D(x)+D(-x)=2D(x)$.
+      - kind: check
+        text: >-
+          ב-(ג) מכפלה של שני אי-רציונליים יכולה להיות רציונלית, ולכן $D$ אינה כפלית. אבל אם $x$ רציונלי ו-$y$ רציונלי,
+          השוויון כן מתקיים: הדוגמה הנגדית חייבת להשתמש באי-רציונליים.
+      - kind: result
+        text: '(א) ו-(ד) נכונים; (ב) ו-(ג) לא נכונים.'
+
+  - id: W-3.2-04
+    level: mid
+    objectives: [OBJ-3.2-2]
+    prompt: >-
+      (א) הוכיחו ש-$\sin3x=3\sin x-4\sin^3x$ לכל $x\in\mathbb R$.
+
+      (ב) מצאו את כל ה-$x\in[0,2\pi)$ שמקיימים $\sin3x=3\sin x$.
+    answer: '(ב) $x=0$ ו-$x=\pi$.'
+    solution:
+      - kind: idea
+        text: '$3x=2x+x$: נוסחת החיבור, ואחר כך זהויות הזווית הכפולה ו-(ט1) כדי שיישאר רק $\sin x$.'
+      - kind: computation
+        text: >-
+          (א) לפי (ט4) וטענה 3.2.5 (א), (ב):
+
+          $$\sin3x=\sin2x\cos x+\cos2x\sin x=2\sin x\cos^2x+\left(1-2\sin^2x\right)\sin x .$$
+      - kind: computation
+        text: >-
+          לפי (ט1), $\cos^2x=1-\sin^2x$, ולכן
+          $\sin3x=2\sin x-2\sin^3x+\sin x-2\sin^3x=3\sin x-4\sin^3x$.
+      - kind: step
+        text: >-
+          (ב) לפי (א), $\sin3x=3\sin x$ אם ורק אם $4\sin^3x=0$, כלומר $\sin x=0$ (טענה 1.1.9). לפי (ט6) זה
+          $x=k\pi$ עם $k\in\mathbb Z$.
+      - kind: step
+        text: >-
+          $0\le k\pi<2\pi$ אם ורק אם $0\le k<2$ (חילוק ב-$\pi>0$), כלומר $k=0$ או $k=1$.
+      - kind: check
+        text: >-
+          $x=\frac\pi2$ אינו פתרון: $\sin\frac{3\pi}2=-1$ ואילו $3\sin\frac\pi2=3$. ובדיקת הזהות במספר: $x=\frac\pi6$
+          נותן $\sin\frac\pi2=1$ ו-$3\cdot\frac12-4\cdot\frac18=1$.
+      - kind: result
+        text: '(א) הזהות נכונה. (ב) $x\in\{0,\pi\}$.'
+
+  - id: W-3.2-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.2-1]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) המחזור החיובי הקטן ביותר של $f(x)=\sin^2x$ הוא $\pi$.
+
+      (ב) אם המחזור החיובי הקטן ביותר של $f$ הוא $2\pi$ ושל $g$ הוא $\pi$, אז המחזור החיובי הקטן ביותר של $f+g$ הוא
+      $\pi$. (רמז: $\sin x$ ו-$\sin2x$.)
+    answer: '(א) נכון. (ב) לא נכון: $\pi$ אינו מחזור של $\sin x+\sin2x$.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) $\pi$ מחזור לפי טענה 3.2.5 (ו), ומחזור קטן יותר היה מעביר את האפס שב-$0$ לאפס שבין $0$ ל-$\pi$, ואין כזה.
+          (ב) מחפשים נקודה שבה ההזזה ב-$\pi$ משנה את הסכום.
+      - kind: step
+        text: >-
+          (א) לפי טענה 3.2.5 (ו), $\sin(x+\pi)=-\sin x$, ולכן $\sin^2(x+\pi)=\sin^2x$: $\pi$ מחזור.
+      - kind: step
+        text: >-
+          נניח ש-$0<T<\pi$ מחזור. אז $\sin^2T=\sin^20=0$, כלומר $\sin T=0$, ולפי (ט6) $T=k\pi$ עם $k$ שלם. אין שלם
+          ממש בין $0$ ל-$1$ (טענה 1.3.8 (ג)): סתירה.
+      - kind: step
+        text: >-
+          (ב) $f=\sin x$ (מחזור קטן ביותר $2\pi$) ו-$g=\sin2x$ (מחזור קטן ביותר $\pi$, טענה 3.2.6). ב-$x=\frac\pi2$:
+          $f+g=\sin\frac\pi2+\sin\pi=1$, ואילו ב-$x=\frac\pi2+\pi$: $\sin\frac{3\pi}2+\sin3\pi=-1+0=-1$. לכן $\pi$ אינו
+          מחזור של $f+g$.
+      - kind: check
+        text: >-
+          $2\pi$ כן מחזור של $f+g$, כי הוא מחזור של שתיהן (טענה 3.1.13 (א) עבור $g$). הטעות ב-(ב) היא לחשוב שהמחזור
+          של הסכום נקבע לפי הקטן מבין השניים.
+      - kind: result
+        text: '(א) נכון. (ב) לא נכון.'
+
+  - id: W-3.2-06
+    level: mid
+    objectives: [OBJ-3.2-2]
+    prompt: >-
+      הוכיחו ש-$0.0995<\sin0.1<0.1$, בלי מחשבון, רק בעזרת מסקנה 3.2.8.
+    answer: '$0.0995<\sin0.1<0.1$ (בפועל $\sin0.1\approx0.099833$).'
+    solution:
+      - kind: idea
+        text: >-
+          החסם העליון הוא $\sin x<x$. לחסם התחתון: $\frac{\sin x}x>\cos x$, ואת $\cos x$ חוסמים מלמטה ב-$1-\frac{x^2}2$.
+      - kind: step
+        text: 'לפי מסקנה 3.2.8 (א), $\sin0.1<0.1$.'
+      - kind: step
+        text: >-
+          $0<0.1<1<\frac\pi2$ (מסקנה 3.2.7א), ולפי מסקנה 3.2.8 (ב) $\frac{\sin0.1}{0.1}>\cos0.1$.
+      - kind: computation
+        text: >-
+          לפי מסקנה 3.2.8 (ג), $1-\cos0.1\le\frac{0.01}2=0.005$, כלומר $\cos0.1\ge0.995$.
+      - kind: step
+        text: >-
+          לכן $\frac{\sin0.1}{0.1}>0.995$, ובכפל ב-$0.1>0$: $\sin0.1>0.0995$.
+      - kind: check
+        text: 'במחשבון $\sin0.1\approx0.0998334$ ו-$\cos0.1\approx0.9950042$: שני החסמים נכונים, והתחתון הדוק מאוד.'
+      - kind: result
+        text: '$0.0995<\sin0.1<0.1$.'
+
+  - id: W-3.2-07
+    level: mid
+    objectives: [OBJ-3.2-3]
+    prompt: >-
+      $R$ היא פונקציית רימן.
+
+      (א) חשבו את $R(0.125)$, $R(1.2)$ ו-$R(-0.6)$.
+
+      (ב) כמה נקודות $x\in[0,2]$ מקיימות $R(x)\ge\frac15$?
+    answer: '(א) $\frac18$, $\frac15$, $\frac15$. (ב) 21.'
+    solution:
+      - kind: theorem
+        text: >-
+          לפי למה 3.2.14א (ב), אם $x=\frac ab$ שבר מצומצם עם $b\in\mathbb N$, אז $R(x)=\frac1b$.
+      - kind: computation
+        text: >-
+          (א) $0.125=\frac18$, מצומצם (1 ו-8 אין להם מחלק משותף גדול מ-1): $R=\frac18$. $1.2=\frac65$, מצומצם:
+          $R=\frac15$. $-0.6=\frac{-3}5$, מצומצם: $R=\frac15$ (או: $R$ זוגית, טענה 3.2.15 (א), ו-$R(0.6)=R\left(\frac35\right)$).
+      - kind: step
+        text: >-
+          (ב) $R(x)\ge\frac15$ אם ורק אם $x$ רציונלי עם מכנה קטן ביותר $b\le5$. סופרים את השברים המצומצמים $\frac ab$
+          ב-$[0,2]$ לכל $b$: $0\le a\le2b$, ו-$a$ בלי מחלק משותף עם $b$.
+      - kind: computation
+        text: >-
+          $b=1$: $0,1,2$ (3). $b=2$: $\frac12,\frac32$ (2). $b=3$: $\frac13,\frac23,\frac43,\frac53$ (4). $b=4$:
+          $\frac14,\frac34,\frac54,\frac74$ (4). $b=5$: $\frac a5$ עם $a\in\{1,2,3,4,6,7,8,9\}$ (8). סך הכול
+          $3+2+4+4+8=21$.
+      - kind: check
+        text: >-
+          לפי טענה 3.2.15 (א), $R$ מחזורית עם מחזור 1, ולכן ב-$[0,1]$ וב-$[1,2]$ אותה תמונה: ב-$[0,1]$ יש $11$ נקודות
+          (2, 1, 2, 2, 4), והנקודה $1$ משותפת לשני הקטעים: $11+11-1=21$.
+      - kind: result
+        text: '(א) $\frac18$, $\frac15$, $\frac15$. (ב) 21 נקודות.'
+
+  - id: W-3.2-08
+    level: exam
+    objectives: [OBJ-3.2-1]
+    prompt: >-
+      הוכיחו שלכל $x>0$: $\arctan x+\arctan\frac1x=\frac\pi2$. מה הסכום כש-$x<0$?
+    answer: '$\frac\pi2$ כש-$x>0$, ו-$\left(-\frac\pi2\right)$ כש-$x<0$.'
+    solution:
+      - kind: idea
+        text: >-
+          אם $t=\arctan x$, אז $\frac\pi2-t$ הוא זווית בקטע $\left(-\frac\pi2,\frac\pi2\right)$ שהטנגנס שלה $\frac1x$; לפי
+          ההגדרה של $\arctan$ זה $\arctan\frac1x$.
+      - kind: step
+        text: >-
+          יהי $x>0$ ו-$t=\arctan x$: $t\in\left(-\frac\pi2,\frac\pi2\right)$ ו-$\tan t=x$ (הגדרה 3.2.10). $\tan0=0<x$,
+          ו-$\tan$ עולה ממש על הקטע (טענה 3.2.9א), ולכן $t>0$: אילו $t\le0$, היה $\tan t\le\tan0=0$.
+      - kind: computation
+        text: >-
+          לפי (ט4) ו-(ט5): $\sin\left(\frac\pi2-t\right)=\sin\frac\pi2\cos t-\cos\frac\pi2\sin t=\cos t$, ו-
+          $\cos\left(\frac\pi2-t\right)=\cos\frac\pi2\cos t+\sin\frac\pi2\sin t=\sin t$. כיוון ש-$0<t<\frac\pi2$, לפי (ט7)
+          $\sin t>0$ ו-$\cos t>0$, ולכן $\tan\left(\frac\pi2-t\right)=\frac{\cos t}{\sin t}=\frac1{\tan t}=\frac1x$.
+      - kind: step
+        text: >-
+          $\frac\pi2-t\in\left(0,\frac\pi2\right)\subseteq\left(-\frac\pi2,\frac\pi2\right)$, והטנגנס שלו $\frac1x$. לפי
+          הגדרה 3.2.10, $\arctan\frac1x$ הוא המספר **היחיד** בקטע עם טנגנס $\frac1x$, ולכן $\arctan\frac1x=\frac\pi2-t$.
+      - kind: step
+        text: >-
+          כש-$x<0$: קודם, $\arctan$ אי-זוגית. יהי $y\in\mathbb R$ ו-$s=\arctan y$. אז $(-s)\in\left(-\frac\pi2,\frac\pi2\right)$,
+          ולפי (ט2) $\tan(-s)=\frac{-\sin s}{\cos s}=-y$, ולכן $\arctan(-y)=-s$ (היחידות שבהגדרה 3.2.10). עכשיו $-x>0$,
+          ולפי מה שהוכחנו $\arctan x+\arctan\frac1x=-\left(\arctan(-x)+\arctan\frac1{-x}\right)=-\frac\pi2$.
+      - kind: check
+        text: >-
+          $x=1$: $\arctan1=\frac\pi4$ (כי $\tan\frac\pi4=1$ לפי (ט5)), והסכום $\frac\pi4+\frac\pi4=\frac\pi2$. במחשבון גם
+          $\arctan2+\arctan\frac12\approx1.1071+0.4636=1.5708\approx\frac\pi2$.
+      - kind: result
+        text: '$\arctan x+\arctan\frac1x=\frac\pi2$ לכל $x>0$, ו-$\left(-\frac\pi2\right)$ לכל $x<0$.'
+
+  - id: W-3.2-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.2-3]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) לכל $\delta>0$ יש $x\in(0,\delta)$ עם $\sin\frac1x=\frac12$.
+
+      (ב) יש $\delta>0$ כך ש-$g(x)=x\sin\frac1x$ מונוטונית על $(0,\delta)$.
+    answer: '(א) נכון. (ב) לא נכון.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) כמו בטענה 3.2.16: בוחרים $\frac1x=\frac\pi6+2\pi n$ עם $n$ גדול. (ב) בכל $(0,\delta)$ יש שלוש נקודות
+          $a<b<c$ עם $g(a)=0$, $g(b)>0$, $g(c)=0$: הפונקציה עולה ואז יורדת.
+      - kind: step
+        text: >-
+          (א) יהי $\delta>0$. לפי תכונת ארכימדס יש $n\in\mathbb N$ עם $n>\frac1{2\pi\delta}$. נגדיר
+          $x=\frac1{\frac\pi6+2\pi n}$. אז $0<x<\frac1{2\pi n}<\delta$, ולפי טענה 3.2.6 (א) ו-(ט5),
+          $\sin\frac1x=\sin\left(\frac\pi6+2\pi n\right)=\sin\frac\pi6=\frac12$.
+      - kind: step
+        text: >-
+          (ב) יהי $\delta>0$, ויהי $n\in\mathbb N$ עם $n>\frac1{2\pi\delta}$. נגדיר $c=\frac1{2n\pi}$,
+          $b=\frac1{\frac\pi2+2n\pi}$ ו-$a=\frac1{(2n+1)\pi}$. מ-$2n\pi<\frac\pi2+2n\pi<(2n+1)\pi$ נובע $a<b<c$, ו-$c<\delta$.
+      - kind: computation
+        text: >-
+          לפי (ט6), $g(a)=a\sin\big((2n+1)\pi\big)=0$ ו-$g(c)=c\sin(2n\pi)=0$; לפי טענה 3.2.16 (ב), $g(b)=b>0$.
+      - kind: step
+        text: >-
+          $g$ אינה עולה על $(0,\delta)$, כי $b<c$ ו-$g(b)>g(c)$; ואינה יורדת, כי $a<b$ ו-$g(a)<g(b)$. לכן אינה מונוטונית.
+          זה נכון לכל $\delta>0$.
+      - kind: check
+        text: >-
+          עם $n=1$: $a=\frac1{3\pi}\approx0.106$, $b=\frac1{2.5\pi}\approx0.127$, $c=\frac1{2\pi}\approx0.159$, ו-$g(b)\approx0.127$.
+      - kind: result
+        text: '(א) נכון. (ב) לא נכון: בכל $(0,\delta)$ יש עלייה וירידה.'
+
+  - id: W-3.2-10
+    level: exam
+    objectives: [OBJ-3.2-1, OBJ-3.2-2]
+    prompt: >-
+      (א) הוכיחו שאין פולינום $p$ עם $p(x)=\sin x$ לכל $x\in\mathbb R$.
+
+      (ב) הוכיחו שאין פולינומים $p,q$, עם $q$ שאינו פולינום האפס, כך ש-$\sin x=\frac{p(x)}{q(x)}$ לכל $x$ שבו $q(x)\ne0$.
+    answer: '(א) ו-(ב) נכונים: לסינוס יש אינסוף אפסים, ולפולינום שאינו אפס יש מספר סופי.'
+    solution:
+      - kind: idea
+        text: >-
+          לסינוס אינסוף אפסים $k\pi$ (ט6). פולינום שמתאפס ביותר מדי נקודות הוא פולינום האפס (מסקנה 3.2.3), אבל הסינוס
+          אינו אפס זהותית.
+      - kind: step
+        text: >-
+          (א) נניח בשלילה ש-$p=\sin$, ויהי $n$ מספר המקדמים פחות 1 בכתיבה של $p$. $p$ מתאפס ב-$n+1$ הנקודות השונות
+          $\pi,2\pi,\dots,(n+1)\pi$ (ט6), כמו פולינום האפס, ולפי מסקנה 3.2.3 (ב) כל המקדמים של $p$ הם אפס. אבל
+          $p\left(\frac\pi2\right)=\sin\frac\pi2=1\ne0$: סתירה.
+      - kind: step
+        text: >-
+          (ב) נניח בשלילה שיש $p,q$ כאלה. יהי $m$ המעלה של $q$, ו-$n$ מספר המקדמים של $p$ פחות 1. מבין $m+n+1$ הנקודות
+          $k\pi$, $k=1,\dots,m+n+1$, לכל היותר $m$ הן שורשים של $q$ (מסקנה 3.2.3 (א)), ולכן ב-$n+1$ לפחות מהן
+          $q(k\pi)\ne0$, ושם $p(k\pi)=q(k\pi)\sin(k\pi)=0$.
+      - kind: step
+        text: >-
+          לפי מסקנה 3.2.3 (ב), כל המקדמים של $p$ הם אפס, ולכן $\sin x=0$ בכל נקודה שבה $q(x)\ne0$.
+      - kind: step
+        text: >-
+          מבין $m+1$ הנקודות $\frac\pi2+2\pi j$, $j=1,\dots,m+1$, לפחות באחת $q\ne0$ (שוב מסקנה 3.2.3 (א)), ושם
+          $\sin=1$ (ט6). סתירה.
+      - kind: check
+        text: >-
+          בשני הסעיפים השתמשנו באותו עיקרון: פולינום שאינו פולינום האפס מתאפס רק במספר סופי של נקודות, ואילו $\sin$
+          מתאפסת באינסוף נקודות ואינה אפס. (גם $\cos$ אינה פולינום, באותה הוכחה עם $\frac\pi2+k\pi$.)
+      - kind: result
+        text: 'אין פולינום, ואין פונקציה רציונלית, ששווים לסינוס.'
+
+challenge:
+  - id: W-3.2-c1
+    stars: 2
+    objectives: [OBJ-3.2-1]
+    prompt: >-
+      מצאו את כל הפולינומים $f$ (עם מקדמים ממשיים) שמקיימים $f(0)=0$ ו-$f\left(x^2+1\right)=f(x)^2+1$ לכל
+      $x\in\mathbb R$.
+    answer: '$f(x)=x$ בלבד.'
+    solution:
+      - kind: idea
+        text: >-
+          המשוואה מעבירה נקודה קבועה של $f$, כלומר $a$ עם $f(a)=a$, לנקודה קבועה חדשה $a^2+1$. מ-$0$ מקבלים סדרה
+          עולה ממש של נקודות שבהן $f(x)=x$; פולינום שמתלכד עם $x$ ביותר מדי נקודות הוא $x$ (מסקנה 3.2.3 (ב)).
+      - kind: definition
+        text: 'נגדיר $a_1=0$ ו-$a_{k+1}=a_k^2+1$: $0,1,2,5,26,\dots$'
+      - kind: step
+        text: >-
+          באינדוקציה, $f(a_k)=a_k$ לכל $k$: $f(a_1)=f(0)=0$; ואם $f(a_k)=a_k$, אז
+          $f(a_{k+1})=f\left(a_k^2+1\right)=f(a_k)^2+1=a_k^2+1=a_{k+1}$.
+      - kind: step
+        text: >-
+          הסדרה עולה ממש: $a_{k+1}-a_k=a_k^2-a_k+1=\left(a_k-\frac12\right)^2+\frac34>0$. לכן כל האיברים שונים זה מזה.
+      - kind: step
+        text: >-
+          יהי $n\ge1$ כך ש-$f$ נכתב עם המקדמים $c_0,\dots,c_n$ (אפשר תמיד להוסיף אפסים, כך ש-$n\ge1$). גם $x$ נכתב עם
+          $n+1$ מקדמים ($0,1,0,\dots,0$). שני הפולינומים שווים ב-$n+1$ הנקודות השונות $a_1,\dots,a_{n+1}$, ולפי
+          מסקנה 3.2.3 (ב) המקדמים שווים: $f(x)=x$.
+      - kind: check
+        text: '$f(x)=x$ אכן מקיים: $f(0)=0$ ו-$f\left(x^2+1\right)=x^2+1=f(x)^2+1$.'
+      - kind: result
+        text: '$f(x)=x$ הוא הפולינום היחיד.'
+    source:
+      name: '32nd William Lowell Putnam Competition (Kalva archive)'
+      year: 1971
+      problem: 'Problem A2'
+      url: 'https://prase.cz/kalva/putnam/psoln/psol712.html'
+      verified: '2026-11-27'
+      adapted: true
+
+  - id: W-3.2-c2
+    stars: 2
+    objectives: [OBJ-3.2-1, OBJ-3.2-2]
+    prompt: >-
+      האם הפונקציה $f(x)=\sin\left(x^2\right)$ מחזורית? הוכיחו.
+    answer: 'לא. מחזור $T$ היה נותן $\sqrt2\in\mathbb Q$.'
+    solution:
+      - kind: idea
+        text: >-
+          מחזור $T$ מעביר כל אפס של $f$ לאפס של $f$. האפסים הם $x$ עם $x^2\in\pi\mathbb Z$ (ט6). מציבים שלושה אפסים,
+          $0$, $\sqrt\pi$ ו-$\sqrt{2\pi}$, ומקבלים שני תנאים על $T$ שיחד אומרים ש-$\sqrt2$ רציונלי.
+      - kind: step
+        text: >-
+          נניח בשלילה ש-$T>0$ מחזור. לפי (ט6), $f(x)=0$ אם ורק אם $x^2=k\pi$ עם $k\in\mathbb Z$. $f(T)=f(0)=\sin0=0$,
+          ולכן $T^2=k\pi$ עם $k$ שלם.
+      - kind: step
+        text: >-
+          $f(\sqrt\pi)=\sin\pi=0$ (השורשים קיימים לפי משפט 1.7.2), ולכן גם $f(\sqrt\pi+T)=0$: $(\sqrt\pi+T)^2=j\pi$ עם
+          $j$ שלם. פותחים: $\pi+2\sqrt\pi\,T+k\pi=j\pi$, כלומר $T=c\sqrt\pi$ עם $c=\frac{j-1-k}2$. כיוון ש-$T>0$,
+          $2c=j-1-k$ שלם חיובי.
+      - kind: step
+        text: >-
+          $f\left(\sqrt{2\pi}\right)=\sin2\pi=0$, ולכן $\left(\sqrt{2\pi}+T\right)^2=i\pi$ עם $i$ שלם:
+          $2\pi+2\sqrt{2\pi}\,c\sqrt\pi+k\pi=i\pi$. לפי כללי השורשים (טענה 1.7.5) $\sqrt{2\pi}\sqrt\pi=\sqrt2\,\pi$, ובחילוק
+          ב-$\pi>0$: $2\sqrt2\,c=i-2-k$.
+      - kind: step
+        text: >-
+          לכן $\sqrt2=\frac{i-2-k}{2c}$, מנה של שלם בשלם חיובי, כלומר רציונלי. זה סותר את משפט 1.3.15. לכן ל-$f$ אין
+          מחזור.
+      - kind: check
+        text: >-
+          הניסיון "השוויון $(x+T)^2-x^2\in2\pi\mathbb Z$ לכל $x$" אינו הוכחה: מ-$\sin A=\sin B$ לא נובע $A-B\in2\pi\mathbb Z$
+          (למשל $\sin\frac\pi6=\sin\frac{5\pi}6$). לכן ההוכחה כאן משתמשת רק באפסים, שבהם (ט6) נותנת "אם ורק אם".
+      - kind: result
+        text: '$\sin\left(x^2\right)$ אינה מחזורית.'
+    source:
+      name: '7th Canadian Mathematical Olympiad (Kalva archive)'
+      year: 1975
+      problem: 'Problem 7'
+      url: 'https://webee.technion.ac.il/people/aditya/www.kalva.demon.co.uk/canada/can75.html'
+      verified: '2026-11-27'
+      adapted: true

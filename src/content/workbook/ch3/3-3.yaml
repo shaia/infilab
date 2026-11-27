@@ -1,0 +1,509 @@
+# Workbook of lesson 3.3 — the limit of a function: Cauchy's ε-δ definition.
+# Objectives (src/course.ts):
+#   OBJ-3.3-1  state the ε-δ definition and explain it with a rectangle around the point
+#   OBJ-3.3-2  prove limits of simple functions from the definition, with δ depending on ε
+#   OBJ-3.3-3  explain why the value at the point does not affect the limit, and negate the definition
+# Every number below was recomputed with npx tsx (largest δ values also against largestDelta of src/math/epsdelta.ts).
+lesson: '3.3'
+practice:
+  - id: W-3.3-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.3-1]
+    prompt: >-
+      נתון ש-$\lim_{x\to4}f(x)=-1$, כאשר $f$ מוגדרת בסביבה מנוקבת של 4.
+
+      (א) כתבו במלואה, עם כל הכמתים, את הטענה $\lim_{x\to4}f(x)=-1$.
+
+      (ב) מה אומרת הטענה עבור $\varepsilon=0.2$? תארו זאת בעזרת שני קטעים, אחד על ציר ה-$x$ ואחד על ציר ה-$y$.
+
+      (ג) נתון גם ש-$\delta=0.03$ מתאים ל-$\varepsilon=0.2$. הוכיחו ש-$\delta=0.01$ מתאים ל-$\varepsilon=0.5$, והפריכו
+      בדוגמה את הטענה ש-$\delta=0.03$ חייב להתאים ל-$\varepsilon=0.1$.
+    answer: >-
+      (א) $\forall\varepsilon>0\ \exists\delta>0\ \forall x:\ 0<|x-4|<\delta\Rightarrow|f(x)+1|<\varepsilon$.
+
+      (ב) יש $\delta>0$ כך שלכל $x\in(4-\delta,\ 4+\delta)$, $x\neq4$, הערך $f(x)$ בקטע $(-1.2,\ -0.8)$.
+
+      (ג) לפי טענה 3.3.3 (א) ו-(ב). דוגמה נגדית: $f(x)=5x-21$ ו-$x=4.025$.
+    solution:
+      - kind: definition
+        text: >-
+          לפי הגדרה 3.3.2, $\lim_{x\to a}f(x)=L$ פירושו: לכל $\varepsilon>0$ קיים $\delta>0$ כך שלכל $x$ בתחום
+          עם $0<|x-a|<\delta$ מתקיים $|f(x)-L|<\varepsilon$. כאן $a=4$ ו-$L=-1$, ולכן $|f(x)-L|=|f(x)+1|$.
+      - kind: step
+        text: >-
+          (א) $$\forall\varepsilon>0\ \ \exists\delta>0\ \ \forall x:\quad 0<|x-4|<\delta\ \Longrightarrow\ |f(x)+1|<\varepsilon$$
+
+          (כאן $x$ עובר על תחום ההגדרה של $f$; לפי טענה 3.3.3 (ד) מותר לבחור $\delta$ קטן מרדיוס הסביבה המנוקבת שבה
+          $f$ מוגדרת.)
+      - kind: computation
+        text: >-
+          (ב) לפי מסקנה 0.9.6, $|f(x)+1|<0.2$ פירושו $f(x)\in(-1.2,\ -0.8)$, ו-$0<|x-4|<\delta$ פירושו
+          $x\in(4-\delta,\ 4+\delta)$ ו-$x\neq4$. במילים: יש סביבה מנוקבת של 4 שהגרף מעליה כולו בתוך הפס
+          האופקי $(-1.2,\ -0.8)$, כלומר בתוך המלבן שצלעותיו שני הקטעים.
+      - kind: theorem
+        text: >-
+          (ג) $0.01\le0.03$, ולפי טענה 3.3.3 (א) $\delta=0.01$ מתאים ל-$0.2$. $0.5\ge0.2$, ולפי טענה 3.3.3 (ב) הוא
+          מתאים גם ל-$0.5$. ישירות: אם $0<|x-4|<0.01$ אז גם $0<|x-4|<0.03$, ולכן $|f(x)+1|<0.2<0.5$.
+      - kind: check
+        text: >-
+          הדוגמה הנגדית: $f(x)=5x-21$, שמקיימת $f(4)=-1$ ו-$|f(x)+1|=5|x-4|$, ולפי טענה 3.3.4 (ג) $f(x)\to-1$.
+          $\delta=0.03$ מתאים ל-$0.2$, כי $5\cdot0.03=0.15<0.2$. אבל $x=4.025$ מקיים $0<|x-4|<0.03$ ו-$|f(x)+1|=0.125$,
+          שאינו קטן מ-$0.1$.
+      - kind: result
+        text: >-
+          $\delta$ שמתאים ל-$\varepsilon$ מתאים לכל $\varepsilon$ גדול יותר, וכל $\delta$ קטן ממנו מתאים גם הוא;
+          לסביבה צרה יותר של $L$ לא בהכרח.
+
+  - id: W-3.3-02
+    level: basic
+    objectives: [OBJ-3.3-2]
+    prompt: >-
+      (א) הוכיחו מהגדרת קושי ש-$\lim_{x\to3}(4x-5)=7$.
+
+      (ב) מצאו את ה-$\delta$ הגדול ביותר שמתאים ל-$\varepsilon=0.02$, והוכיחו שאף $\delta$ גדול ממנו אינו מתאים.
+    answer: '(א) $\delta=\frac{\varepsilon}{4}$. (ב) $\delta=0.005$.'
+    solution:
+      - kind: computation
+        text: '$|(4x-5)-7|=|4x-12|=4|x-3|$.'
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$, ונבחר $\delta=\frac\varepsilon4>0$. יהי $x$ עם $0<|x-3|<\delta$. אז
+          $|(4x-5)-7|=4|x-3|<4\cdot\frac\varepsilon4=\varepsilon$. (זו טענה 3.3.4 (ג) עם $m=4$, $b=-5$.)
+      - kind: step
+        text: >-
+          (ב) $\delta=\frac{0.02}4=0.005$ מתאים לפי (א). יהי $\delta>0.005$. הנקודה $x=3.005$ מקיימת
+          $0<|x-3|=0.005<\delta$, ו-$|(4x-5)-7|=4\cdot0.005=0.02$, שאינו קטן ממש מ-$0.02$. לכן $\delta$ אינו מתאים.
+      - kind: check
+        text: '$4\cdot3.005-5=7.02$, בדיוק על שפת הסביבה $(6.98,\ 7.02)$.'
+      - kind: result
+        text: 'ה-$\delta$ הגדול ביותר ל-$\varepsilon=0.02$ הוא $0.005$.'
+
+  - id: W-3.3-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.3-3]
+    prompt: >-
+      נגדיר $f(x)=\frac{x^2-9}{x-3}$ לכל $x\neq3$.
+
+      (א) הוכיחו מהגדרת קושי ש-$\lim_{x\to3}f(x)=6$.
+
+      (ב) נגדיר $g(x)=f(x)$ לכל $x\neq3$ ו-$g(3)=0$. האם $\lim_{x\to3}g(x)=6$? נמקו.
+    answer: '(א) $|f(x)-6|=|x-3|$, ו-$\delta=\varepsilon$. (ב) כן, לפי טענה 3.3.6: $g=f$ לכל $x\neq3$.'
+    solution:
+      - kind: idea
+        text: >-
+          לכל $x\neq3$ מותר לצמצם ב-$x-3\neq0$, ולכן $f(x)=x+3$. הנקודה 3 עצמה לא נבדקת בהגדרה.
+      - kind: computation
+        text: '$x^2-9=(x-3)(x+3)$, ולכן לכל $x\neq3$: $f(x)=x+3$ ו-$|f(x)-6|=|x-3|$.'
+      - kind: step
+        text: >-
+          (א) $f$ מוגדרת על $\mathbb{R}\setminus\{3\}$, ובפרט בכל סביבה מנוקבת של 3. יהי $\varepsilon>0$ ו-$\delta=\varepsilon$.
+          לכל $x$ עם $0<|x-3|<\delta$: $x\neq3$, ולכן $|f(x)-6|=|x-3|<\varepsilon$.
+      - kind: theorem
+        text: >-
+          (ב) $g(x)=f(x)$ לכל $x$ עם $0<|x-3|<r$, לכל $r>0$. לפי טענה 3.3.6, $\lim_{x\to3}g(x)=6$ אם ורק אם
+          $\lim_{x\to3}f(x)=6$, וזה נכון לפי (א).
+      - kind: check
+        text: >-
+          ההוכחה של (א) עובדת מילה במילה עבור $g$: היא לא משתמשת אף פעם בערך ב-3. הערך $g(3)=0$ רחוק מ-6, ובכל זאת
+          הגבול 6.
+      - kind: result
+        text: '(א) $\delta=\varepsilon$. (ב) כן: $\lim_{x\to3}g(x)=6\neq g(3)$.'
+
+  - id: W-3.3-04
+    level: mid
+    objectives: [OBJ-3.3-2]
+    prompt: >-
+      (א) הוכיחו מהגדרת קושי ש-$\lim_{x\to1}(x^2+3x)=4$.
+
+      (ב) איזה $\delta$ נותנת ההוכחה שלכם עבור $\varepsilon=0.01$? הוכיחו שגם כל $\delta$ חיובי קטן ממנו מתאים.
+    answer: >-
+      (א) $\delta=\min\left(1,\ \frac\varepsilon6\right)$, כי $|x+4|<6$ כש-$|x-1|<1$. (ב) $\delta=\frac{1}{600}$; לפי טענה
+      3.3.3 (א).
+    solution:
+      - kind: computation
+        text: '$x^2+3x-4=(x-1)(x+4)$, ולכן $|x^2+3x-4|=|x-1|\cdot|x+4|$.'
+      - kind: idea
+        text: >-
+          הגורם $|x+4|$ תלוי ב-$x$, ולכן לא מחלקים בו. חוסמים אותו בסביבה ברדיוס 1 של 1, ובוחרים $\delta$ שמבטיח
+          גם את הסביבה הזו: מינימום.
+      - kind: step
+        text: 'אם $|x-1|<1$, אז $0<x<2$, ולכן $4<x+4<6$ ו-$|x+4|<6$.'
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$, ונבחר $\delta=\min\left(1,\ \frac\varepsilon6\right)>0$. יהי $x$ עם $0<|x-1|<\delta$.
+          כיוון ש-$\delta\le1$, לפי הצעד הקודם $|x+4|<6$. כיוון ש-$\delta\le\frac\varepsilon6$, $|x-1|<\frac\varepsilon6$.
+          לכן $|x^2+3x-4|=|x-1|\cdot|x+4|<\frac\varepsilon6\cdot6=\varepsilon$.
+      - kind: computation
+        text: '(ב) $\min\left(1,\ \frac{0.01}6\right)=\frac{1}{600}\approx0.00167$.'
+      - kind: theorem
+        text: >-
+          יהי $0<\delta'\le\frac1{600}$, ויהי $x$ עם $0<|x-1|<\delta'$. אז גם $0<|x-1|<\frac1{600}$, ולכן
+          $|x^2+3x-4|<0.01$. זו טענה 3.3.3 (א).
+      - kind: check
+        text: >-
+          למה לא $\delta=\frac\varepsilon5$ ("ליד 1, $|x+4|\approx5$")? עם $\varepsilon=50$ הוא נותן $\delta=10$, ו-$x=10$
+          מקיים $|x-1|=9<10$ אבל $|100+30-4|=126>50$.
+      - kind: result
+        text: '(א) $\delta=\min\left(1,\ \frac\varepsilon6\right)$. (ב) $\frac1{600}$, וכל $\delta$ קטן ממנו.'
+
+  - id: W-3.3-05
+    level: mid
+    objectives: [OBJ-3.3-2]
+    prompt: >-
+      נתונה $f(x)=\frac{2}{x-1}$, המוגדרת לכל $x\neq1$.
+
+      (א) הוכיחו מהגדרת קושי ש-$\lim_{x\to3}f(x)=1$.
+
+      (ב) מצאו את ה-$\delta$ הגדול ביותר שמתאים ל-$\varepsilon=0.25$, והוכיחו שאף $\delta$ גדול ממנו אינו מתאים.
+    answer: '(א) $\delta=\min(1,\ \varepsilon)$. (ב) $\delta=0.4$.'
+    solution:
+      - kind: computation
+        text: >-
+          $f(x)-1=\frac{2-(x-1)}{x-1}=\frac{3-x}{x-1}$, ולכן $|f(x)-1|=\frac{|x-3|}{|x-1|}$.
+      - kind: idea
+        text: >-
+          הגורם $\frac1{|x-1|}$ גדל ליד 1, שם $f$ אינה מוגדרת. החסם המקומי $|x-3|<1$ מרחיק את $x$ מ-1, ונותן
+          $|x-1|>1$.
+      - kind: step
+        text: >-
+          (א) אם $|x-3|<1$, אז $2<x<4$, ולכן $x-1>1$ ו-$|f(x)-1|<|x-3|$. הסביבה המנוקבת ברדיוס 1 של 3 מוכלת בתחום.
+          יהי $\varepsilon>0$ ו-$\delta=\min(1,\ \varepsilon)$; לכל $x$ עם $0<|x-3|<\delta$: $|f(x)-1|<|x-3|<\varepsilon$.
+      - kind: computation
+        text: >-
+          (ב) ליד 3, $x-1>0$, ולכן $|f(x)-1|<0.25$ שקול ל-$0.75<\frac{2}{x-1}<1.25$, כלומר (הופכים מספרים חיוביים)
+          $1.6<x-1<\frac83$, כלומר $2.6<x<\frac{11}3$. המרחקים מ-3 לקצוות: $0.4$ משמאל ו-$\frac23$ מימין.
+      - kind: step
+        text: >-
+          $\delta=0.4$ מתאים: אם $0<|x-3|<0.4$, אז $2.6<x<3.4<\frac{11}3$, ולפי החישוב $|f(x)-1|<0.25$. $\delta>0.4$
+          אינו מתאים: $x=2.6$ מקיים $0<|x-3|=0.4<\delta$ ו-$f(2.6)=\frac2{1.6}=1.25$, במרחק $0.25$ בדיוק מ-1.
+      - kind: check
+        text: >-
+          הנוסחה מ-(א) נותנת $\min(1,\ 0.25)=0.25\le0.4$, ולכן מתאימה גם היא. הקצה הקרוב בצד שמאל, הקרוב לנקודה 1 שבה
+          $f$ מתפוצצת.
+      - kind: result
+        text: '(א) $\delta=\min(1,\ \varepsilon)$. (ב) ה-$\delta$ הגדול ביותר הוא $0.4$.'
+
+  - id: W-3.3-06
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.3-2]
+    prompt: >-
+      סטודנט כתב: "$|x^3-1|=|x-1|\cdot(x^2+x+1)$, וליד 1 הגורם $x^2+x+1$ שווה בערך 3. לכן $\delta=\frac\varepsilon3$
+      מתאים לכל $\varepsilon>0$, ו-$\lim_{x\to1}x^3=1$."
+
+      (א) הפריכו את הטענה ש-$\delta=\frac\varepsilon3$ מתאים עבור $\varepsilon=3$.
+
+      (ב) הוכיחו ש-$\delta=\frac\varepsilon3$ אינו מתאים לאף $\varepsilon>0$.
+
+      (ג) תקנו את ההוכחה: הוכיחו מהגדרת קושי ש-$\lim_{x\to1}x^3=1$.
+    answer: >-
+      (א) $x=1.9$ נותן $|x^3-1|=5.859\ge3$. (ב) $x=1+t$ עם $t^2+t=\frac\varepsilon3$ נותן $|x^3-1|>\varepsilon$.
+      (ג) $\delta=\min\left(1,\ \frac\varepsilon7\right)$.
+    solution:
+      - kind: idea
+        text: >-
+          מימין ל-1 הגורם $x^2+x+1$ גדול מ-3, ולכן הקירוב "$\approx3$" מקטין את המרחק במקום לחסום אותו מלמעלה. נקודה
+          קצת מימין ל-1, בתוך הפס, תפיל את $\delta=\frac\varepsilon3$.
+      - kind: computation
+        text: >-
+          (א) $\varepsilon=3$ נותן $\delta=1$. $x=1.9$ מקיים $0<|x-1|=0.9<1$, ו-$x^3-1=6.859-1=5.859\ge3$.
+      - kind: step
+        text: >-
+          (ב) יהי $\varepsilon>0$ ו-$\delta=\frac\varepsilon3$. נגדיר $t=\frac{-1+\sqrt{1+4\delta}}{2}$, הפתרון החיובי של
+          $t^2+t=\delta$ (שיעור 1.7). $t>0$ כי $\sqrt{1+4\delta}>1$, ו-$t<\delta$ כי $t=\delta-t^2<\delta$.
+      - kind: step
+        text: >-
+          נבחר $x=1+t$. אז $0<|x-1|=t<\delta$, ו-$x^3-1=3t+3t^2+t^3=3(t+t^2)+t^3=3\delta+t^3=\varepsilon+t^3>\varepsilon$.
+          לכן $|x^3-1|\ge\varepsilon$, ו-$\delta=\frac\varepsilon3$ אינו מתאים.
+      - kind: step
+        text: >-
+          (ג) אם $|x-1|<1$, אז $0<x<2$, ולכן $x^2<4$, $x<2$ ו-$x^2+x+1<7$; והגורם חיובי, כי
+          $x^2+x+1=\left(x+\frac12\right)^2+\frac34$. יהי $\varepsilon>0$ ו-$\delta=\min\left(1,\ \frac\varepsilon7\right)$.
+          לכל $x$ עם $0<|x-1|<\delta$: $|x^3-1|=|x-1|(x^2+x+1)<\frac\varepsilon7\cdot7=\varepsilon$.
+      - kind: check
+        text: >-
+          במספרים: עבור $\varepsilon=0.3$, $\delta=0.1$, $t\approx0.0916$ ו-$(1+t)^3-1\approx0.3008>0.3$. עבור
+          $\varepsilon=0.03$, $t\approx0.0099$ ו-$(1+t)^3-1\approx0.030001>0.03$: הכישלון קטן, אבל הוא שם לכל
+          $\varepsilon$.
+      - kind: result
+        text: >-
+          קירוב של הגורם שתלוי ב-$x$ אינו חסם. ההוכחה הנכונה: $\delta=\min\left(1,\ \frac\varepsilon7\right)$.
+
+  - id: W-3.3-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.3-3]
+    prompt: >-
+      תהי $f(x)=0$ לכל $x\in\mathbb{R}$. הוכיחו או הפריכו:
+
+      (א) אם $g(x)=f(x)$ לכל $x$ מהצורה $\frac1n$ ($n\in\mathbb{N}$), אז $\lim_{x\to0}g(x)=0$.
+
+      (ב) אם $g(x)=f(x)$ לכל $x$ עם $0<|x|<0.001$, אז $\lim_{x\to0}g(x)=0$.
+    answer: >-
+      (א) לא נכון: $g(x)=0$ בנקודות $\frac1n$ ו-$g(x)=1$ בכל נקודה אחרת. (ב) נכון, לפי טענה 3.3.6.
+    solution:
+      - kind: idea
+        text: >-
+          טענה 3.3.6 דורשת שוויון בסביבה מנוקבת שלמה. הנקודות $\frac1n$ מתקרבות ל-0, אבל בין כל שתיים מהן יש
+          אינסוף נקודות אחרות, ושם $g$ חופשית.
+      - kind: step
+        text: >-
+          (א) נגדיר $g(x)=0$ כש-$x=\frac1n$ עם $n\in\mathbb{N}$, ו-$g(x)=1$ אחרת. נראה לפי משפט 3.3.8 (ב) שאין ל-$g$
+          גבול ב-0. יהי $L\in\mathbb{R}$, $\varepsilon=\frac12$ ו-$\delta>0$. לפי תכונת ארכימדס יש $n\in\mathbb{N}$ עם
+          $n>\frac1\delta$, ולכן $x_1=\frac1n$ מקיים $0<x_1<\delta$ ו-$g(x_1)=0$.
+      - kind: step
+        text: >-
+          נגדיר $x_2=\frac{2}{2n+1}$. אז $0<x_2<\frac{2}{2n}=x_1<\delta$. $x_2$ אינו מהצורה $\frac1m$: אילו
+          $\frac2{2n+1}=\frac1m$, היה $2m=2n+1$, זוגי שווה לאי-זוגי. לכן $g(x_2)=1$.
+      - kind: step
+        text: >-
+          אילו $|0-L|<\frac12$ וגם $|1-L|<\frac12$, היה $1\le|1-L|+|L-0|<1$ (מסקנה 0.9.8), סתירה. לכן אחת הנקודות
+          מקיימת $0<|x|<\delta$ ו-$|g(x)-L|\ge\frac12$. לכל $L$ ולכל $\delta$, ולכן ל-$g$ אין גבול ב-0, ובפרט
+          $\lim_{x\to0}g(x)=0$ אינו מתקיים.
+      - kind: theorem
+        text: >-
+          (ב) לפי טענה 3.3.6 עם $r=0.001$: $\lim_{x\to0}g(x)=0$ אם ורק אם $\lim_{x\to0}f(x)=0$, וזה נכון לפי טענה
+          3.3.4 (א). מה ש-$g$ עושה מחוץ ל-$(-0.001,\ 0.001)$, וגם ב-0 עצמה, לא משנה.
+      - kind: check
+        text: >-
+          ב-(א), $g$ שווה ל-$f$ באינסוף נקודות שמתקרבות ל-0, ועדיין אין לה גבול שם. בשיעור 3.4 נראה שגבול לאורך
+          סדרה אחת, כמו $\frac1n$, לא מספיק.
+      - kind: result
+        text: '(א) לא נכון. (ב) נכון: רק סביבה מנוקבת שלמה קובעת.'
+
+  - id: W-3.3-08
+    level: mid
+    objectives: [OBJ-3.3-3, OBJ-3.3-2]
+    prompt: >-
+      תהי $f(x)=\lfloor x\rfloor$, הערך השלם (הגדרה 1.6.5).
+
+      (א) הוכיחו מהגדרת קושי ש-$\lim_{x\to2.5}f(x)=2$, ותנו $\delta$ שמתאים לכל $\varepsilon$ בבת אחת.
+
+      (ב) הוכיחו שלפונקציה $f$ אין גבול ב-2.
+    answer: >-
+      (א) $\delta=\frac12$ מתאים לכל $\varepsilon>0$. (ב) לכל $L$, עם $\varepsilon=\frac12$: $x_1=2-\frac{\delta'}2$ ו-$x_2=2+\frac{\delta'}2$,
+      $\delta'=\min(\delta,1)$, נותנים ערכים 1 ו-2.
+    solution:
+      - kind: step
+        text: >-
+          (א) אם $|x-2.5|<\frac12$, אז $2<x<3$, ולפי הגדרה 1.6.5 $\lfloor x\rfloor=2$ (השלם היחיד $m$ עם $m\le x<m+1$).
+          לכן לכל $\varepsilon>0$, $\delta=\frac12$ מתאים: $|f(x)-2|=0<\varepsilon$.
+      - kind: check
+        text: >-
+          זה לא סותר את "$\delta$ תלוי ב-$\varepsilon$": ההגדרה מתירה לו להיות תלוי, לא מחייבת. כאן $f$ קבועה בסביבה של
+          $2.5$, כמו בטענה 3.3.4 (א).
+      - kind: definition
+        text: >-
+          (ב) לפי משפט 3.3.8 (ב) צריך: לכל $L\in\mathbb{R}$ יש $\varepsilon>0$ כך שלכל $\delta>0$ יש $x$ עם
+          $0<|x-2|<\delta$ ו-$|f(x)-L|\ge\varepsilon$.
+      - kind: step
+        text: >-
+          יהי $L\in\mathbb{R}$, $\varepsilon=\frac12$ ו-$\delta>0$. נגדיר $\delta'=\min(\delta,1)$, $x_1=2-\frac{\delta'}2$,
+          $x_2=2+\frac{\delta'}2$. שתיהן מקיימות $0<|x_i-2|<\delta$. $1.5\le x_1<2$, ולכן $f(x_1)=1$; $2<x_2\le2.5$, ולכן
+          $f(x_2)=2$.
+      - kind: step
+        text: >-
+          אילו שתיהן מקיימות $|f(x_i)-L|<\frac12$, היה $1=|2-1|\le|2-L|+|L-1|<1$, סתירה. לכן אחת מהן היא ה-$x$
+          הדרוש, ול-$f$ אין גבול ב-2.
+      - kind: result
+        text: >-
+          (א) $\lim_{x\to2.5}\lfloor x\rfloor=2$, עם $\delta=\frac12$. (ב) אין גבול ב-2: משמאל הערך 1, מימין 2.
+          הערך $f(2)=2$ לא משנה דבר.
+
+  - id: W-3.3-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.3-1, OBJ-3.3-3]
+    prompt: >-
+      תהי $f$ מוגדרת בסביבה מנוקבת של $a$, ו-$L\in\mathbb{R}$. לפניכם שלושה ניסוחים. הוכיחו או הפריכו, עבור כל
+      אחד, שהוא שקול ל-$\lim_{x\to a}f(x)=L$.
+
+      (א) $\forall\delta>0\ \exists\varepsilon>0\ \forall x:\ 0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$
+
+      (ב) $\forall\varepsilon>0\ \exists\delta>0\ \forall x:\ |f(x)-L|<\varepsilon\Rightarrow0<|x-a|<\delta$
+
+      (ג) $\forall\varepsilon>0\ \exists\delta>0\ \forall x:\ 0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon^2$
+    answer: >-
+      (א) אינו שקול: $H$ של הגדרה 3.1.4, עם $a=0$ ו-$L=0$. (ב) אינו שקול: $f\equiv L$ על $\mathbb{R}$. (ג) שקול.
+    solution:
+      - kind: idea
+        text: >-
+          שקילות היא שני כיוונים, והפרכה היא פונקציה אחת שמקיימת צד אחד ולא את השני. ב-(ג) מפעילים את הנתון עם
+          $\varepsilon$ אחר, כמו בטענה 3.3.3 (ד).
+      - kind: step
+        text: >-
+          (א) כאן $\varepsilon$ נבחר אחרי $\delta$, ולכן מותר לבחור אותו ענק. $H$ של הגדרה 3.1.4, $a=0$, $L=0$: לכל
+          $\delta>0$ ניקח $\varepsilon=2$, ואז $|H(x)-0|\le1<2$ לכל $x$. הניסוח מתקיים. אבל ל-$H$ אין גבול ב-0 (הוכח
+          בשיעור 3.3, אחרי משפט 3.3.8), ובפרט $\lim_{x\to0}H(x)=0$ אינו נכון.
+      - kind: step
+        text: >-
+          (ב) כאן הגרירה הפוכה. $f(x)=L$ לכל $x\in\mathbb{R}$: לפי טענה 3.3.4 (א) $f\to L$ בכל נקודה. אבל עבור
+          $\varepsilon=1$ ו-$\delta>0$ כלשהו, $x=a+\delta$ מקיים $|f(x)-L|=0<1$ ולא $|x-a|<\delta$. לכן (ב) נכשל,
+          אף שההגדרה מתקיימת.
+      - kind: step
+        text: >-
+          (ג) מההגדרה לניסוח: יהי $\varepsilon>0$; $\varepsilon^2>0$, וההגדרה עם $\varepsilon^2$ נותנת $\delta$. מהניסוח
+          להגדרה: יהי $\varepsilon>0$; $\sqrt\varepsilon>0$ (שיעור 1.7), ו-(ג) עם $\sqrt\varepsilon$ נותן $\delta$ כך ש-
+          $|f(x)-L|<\left(\sqrt\varepsilon\right)^2=\varepsilon$ לכל $x$ עם $0<|x-a|<\delta$.
+      - kind: check
+        text: >-
+          מה (א) אומר באמת? רק ש-$f$ חסומה בכל סביבה מנוקבת **סופית** של $a$; לכן כל פונקציה חסומה מקיימת אותו לכל
+          $L$. ומה (ב) אומר? ש-$f(x)$ קרוב ל-$L$ רק כש-$x$ קרוב ל-$a$: כמעט ההפך מהגבול.
+      - kind: result
+        text: '(א) ו-(ב) אינם שקולים להגדרה; (ג) שקול לה.'
+
+  - id: W-3.3-10
+    level: exam
+    objectives: [OBJ-3.3-2]
+    prompt: >-
+      נתונה $f(x)=\frac1{\sqrt x}$ על $(0,\infty)$.
+
+      (א) הוכיחו מהגדרת קושי ש-$\lim_{x\to4}f(x)=\frac12$.
+
+      (ב) מצאו את ה-$\delta$ הגדול ביותר שמתאים ל-$\varepsilon=0.1$, והוכיחו שאף $\delta$ גדול ממנו אינו מתאים.
+    answer: '(א) למשל $\delta=\min(3,\ 6\varepsilon)$. (ב) $\delta=\frac{11}9$.'
+    solution:
+      - kind: computation
+        text: >-
+          מכנה משותף, ואחר כך כפל בצמוד ($(2-\sqrt x)(2+\sqrt x)=4-x$):
+          $$\left|\frac1{\sqrt x}-\frac12\right|=\frac{|2-\sqrt x|}{2\sqrt x}=\frac{|x-4|}{2\sqrt x\,(2+\sqrt x)}$$
+      - kind: idea
+        text: >-
+          המכנה קטן כש-$x$ מתקרב ל-0, ולכן מרחיקים את $x$ מ-0: $|x-4|<3$ נותן $x>1$, ואז המכנה גדול מקבוע. החסם
+          הזה גם שומר את $x$ בתחום.
+      - kind: step
+        text: >-
+          (א) אם $|x-4|<3$, אז $1<x<7$, ולכן $\sqrt x>1$ (השורש עולה ממש, שיעור 1.7) ו-$2\sqrt x\,(2+\sqrt x)>2\cdot1\cdot3=6$.
+          יהי $\varepsilon>0$ ו-$\delta=\min(3,\ 6\varepsilon)$. לכל $x$ עם $0<|x-4|<\delta$: $x>1>0$, ו-
+          $\left|\frac1{\sqrt x}-\frac12\right|<\frac{|x-4|}6<\frac{6\varepsilon}6=\varepsilon$.
+      - kind: computation
+        text: >-
+          (ב) $\left|\frac1{\sqrt x}-\frac12\right|<0.1$ שקול ל-$0.4<\frac1{\sqrt x}<0.6$, כלומר (הופכים מספרים
+          חיוביים) $\frac53<\sqrt x<\frac52$, כלומר (מעלים בריבוע מספרים חיוביים, למה 0.9.3) $\frac{25}9<x<\frac{25}4$. המרחקים
+          מ-4: $4-\frac{25}9=\frac{11}9\approx1.222$ ו-$\frac{25}4-4=2.25$.
+      - kind: step
+        text: >-
+          $\delta=\frac{11}9$ מתאים: אם $0<|x-4|<\frac{11}9$, אז $\frac{25}9<x<\frac{47}9<\frac{25}4$, ולפי החישוב
+          $\left|\frac1{\sqrt x}-\frac12\right|<0.1$. $\delta>\frac{11}9$ אינו מתאים: $x=\frac{25}9$ מקיים
+          $0<|x-4|=\frac{11}9<\delta$ ו-$\frac1{\sqrt{25/9}}=\frac35=0.6$, במרחק $0.1$ בדיוק מ-$\frac12$.
+      - kind: check
+        text: >-
+          $\frac{47}9\approx5.22<6.25$. הנוסחה מ-(א) נותנת $\min(3,\ 0.6)=0.6\le\frac{11}9$, ולכן מתאימה גם היא.
+      - kind: result
+        text: '(א) $\delta=\min(3,\ 6\varepsilon)$. (ב) ה-$\delta$ הגדול ביותר הוא $\frac{11}9$.'
+challenge:
+  - id: W-3.3-c1
+    stars: 1
+    objectives: [OBJ-3.3-1]
+    prompt: >-
+      בהגדרה 3.3.2 דרשנו ש-$f$ תהיה מוגדרת בסביבה מנוקבת של $a$. נוותר על הדרישה, ונאמר ש-$L$ הוא "גבול" של
+      $f:A\to\mathbb{R}$ ב-$a$ אם לכל $\varepsilon>0$ יש $\delta>0$ כך ש-$|f(x)-L|<\varepsilon$ לכל $x\in A$ עם
+      $0<|x-a|<\delta$.
+
+      (א) תהי $A=[0,1]$ ו-$f(x)=x$. הוכיחו שכל $L\in\mathbb{R}$ הוא "גבול" של $f$ ב-$a=3$.
+
+      (ב) הוכיחו: אם בכל סביבה מנוקבת של $a$ יש לפחות נקודה אחת של $A$, אז ל-$f$ יש לכל היותר "גבול" אחד ב-$a$.
+      (למשל $A=\left\{\frac1n:\ n\in\mathbb{N}\right\}$ ו-$a=0$.)
+    answer: >-
+      (א) $\delta=1$ מתאים לכל $\varepsilon$ ולכל $L$: אין $x\in[0,1]$ עם $|x-3|<1$. (ב) ההוכחה של משפט 3.3.5,
+      כשבשלב 3 לוקחים נקודה של $A$ בסביבה המנוקבת ברדיוס $\min(\delta_1,\delta_2)$.
+    solution:
+      - kind: idea
+        text: >-
+          גרירה שההנחה שלה אף פעם לא מתקיימת היא אמיתית באופן ריק. בלי נקודות של $A$ ליד $a$, תנאי ההגדרה לא בודק
+          כלום. ההוכחה של היחידות צריכה בדיוק נקודה אחת כזו בכל סביבה.
+      - kind: step
+        text: >-
+          (א) יהי $L\in\mathbb{R}$ ו-$\varepsilon>0$, ונבחר $\delta=1$. אם $x\in[0,1]$, אז $x\le1$, ולכן $3-x\ge2$ ו-
+          $|x-3|\ge2>1$. לכן אין $x\in A$ עם $0<|x-3|<1$, והתנאי "$|f(x)-L|<\varepsilon$ לכל $x\in A$ עם
+          $0<|x-3|<1$" מתקיים באופן ריק. כך לכל $\varepsilon$ ולכל $L$: גם $0$ וגם $100$ "גבולות".
+      - kind: step
+        text: >-
+          (ב) נניח ש-$L$ ו-$M$ הם "גבולות", ונניח בשלילה ש-$L\neq M$. נגדיר $\varepsilon=\frac{|L-M|}2>0$, ו-$\delta_1$,
+          $\delta_2$ שמתאימים לו עבור $L$ ועבור $M$. לפי ההנחה יש $x_0\in A$ עם $0<|x_0-a|<\min(\delta_1,\delta_2)$.
+      - kind: step
+        text: >-
+          אז $|f(x_0)-L|<\varepsilon$ וגם $|f(x_0)-M|<\varepsilon$, ולפי מסקנה 0.9.8 (א)
+          $|L-M|\le|L-f(x_0)|+|f(x_0)-M|<2\varepsilon=|L-M|$, סתירה. לכן $L=M$.
+      - kind: check
+        text: >-
+          הדוגמה: ב-$A=\left\{\frac1n\right\}$, לכל $\delta>0$ יש $n>\frac1\delta$ (תכונת ארכימדס), ו-$\frac1n\in A$ עם
+          $0<\frac1n<\delta$. לכן (ב) חל, אף ש-$A$ אינה מכילה אף סביבה מנוקבת של 0. ואילו ב-(א), 3 רחוק מ-$A$, ולכן
+          ההנחה של (ב) נכשלת. לכן הגדרה 3.3.2 דורשת סביבה מנוקבת: היא מבטיחה את ההנחה של (ב).
+      - kind: result
+        text: >-
+          בלי נקודות של התחום קרובות ל-$a$, כל מספר הוא "גבול"; עם נקודה כזו בכל סביבה מנוקבת, הגבול יחיד.
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (HTML edition), Section 3.1'
+      year: 2026
+      problem: 'Exercise 3.1.15'
+      url: 'https://www.jirka.org/ra/html/sec_limoffunc.html'
+      verified: '2026-11-27'
+      adapted: true
+
+  - id: W-3.3-c2
+    stars: 1
+    objectives: [OBJ-3.3-2]
+    prompt: >-
+      נתונה $f(x)=\frac1x$ על $\mathbb{R}\setminus\{0\}$, עם $a=1$ ו-$L=1$.
+
+      (א) מצאו, לכל $\varepsilon>0$, את ה-$\delta$ הגדול ביותר שמתאים ל-$\varepsilon$, והוכיחו שהוא מתאים ושאף $\delta$
+      גדול ממנו אינו מתאים.
+
+      (ב) בפתרון שפורסם לתרגיל הזה נבחר $\delta=\frac{\varepsilon}{1-\varepsilon}$ (עבור $0<\varepsilon<1$). הוכיחו
+      שהבחירה הזו אינה מתאימה לאף $\varepsilon\in(0,1)$.
+
+      (ג) תנו $\delta$ פשוט, כנוסחה ב-$\varepsilon$, והוכיחו שהוא מתאים לכל $\varepsilon>0$.
+    answer: >-
+      (א) $\delta=\frac{\varepsilon}{1+\varepsilon}$, לכל $\varepsilon>0$. (ב) $\frac{\varepsilon}{1-\varepsilon}>\frac{\varepsilon}{1+\varepsilon}$,
+      והנקודה $x=\frac1{1+\varepsilon}$ מפילה אותו. (ג) למשל $\delta=\min\left(\frac12,\ \frac\varepsilon2\right)$.
+    solution:
+      - kind: idea
+        text: >-
+          $\left|\frac1x-1\right|=\frac{|x-1|}{|x|}$. משמאל ל-1 המכנה קטן מ-1, והפונקציה תלולה יותר, ולכן הצד השמאלי
+          קובע את ה-$\delta$. הקצה השמאלי הוא הנקודה שבה $\frac1x-1=\varepsilon$, כלומר $x=\frac1{1+\varepsilon}$.
+      - kind: step
+        text: >-
+          (א) נסמן $\delta^*=\frac{\varepsilon}{1+\varepsilon}$; $0<\delta^*<1$. נראה ש-$\delta^*$ מתאים. יהי $x$ עם
+          $0<|x-1|<\delta^*$. אז $x>1-\delta^*=\frac1{1+\varepsilon}>0$, ובפרט $x$ בתחום.
+      - kind: step
+        text: >-
+          אם $x<1$: $\left|\frac1x-1\right|=\frac{1-x}x$, ו-$\frac{1-x}{x}<\varepsilon$ שקול (כפל ב-$x>0$) ל-$1-x<\varepsilon x$,
+          כלומר ל-$x>\frac1{1+\varepsilon}$, וזה מתקיים.
+      - kind: step
+        text: >-
+          אם $x>1$: $\left|\frac1x-1\right|=1-\frac1x<1$. אם $\varepsilon\ge1$ סיימנו. אם $\varepsilon<1$: התנאי
+          $1-\frac1x<\varepsilon$ שקול ל-$x<\frac1{1-\varepsilon}$, ו-$x<1+\delta^*\le1+\frac{\varepsilon}{1-\varepsilon}=\frac1{1-\varepsilon}$,
+          כי $1+\varepsilon\ge1-\varepsilon>0$.
+      - kind: step
+        text: >-
+          אף $\delta>\delta^*$ אינו מתאים: $x=\frac1{1+\varepsilon}$ מקיים $0<1-x=\delta^*<\delta$, $x$ בתחום, ו-
+          $\left|\frac1x-1\right|=(1+\varepsilon)-1=\varepsilon$, שאינו קטן ממש מ-$\varepsilon$.
+      - kind: step
+        text: >-
+          (ב) יהי $0<\varepsilon<1$. אז $1-\varepsilon<1+\varepsilon$, ולכן $\frac{\varepsilon}{1-\varepsilon}>\frac{\varepsilon}{1+\varepsilon}=\delta^*$,
+          ולפי (א) הנקודה $x=\frac1{1+\varepsilon}$ נמצאת בסביבה המנוקבת ברדיוס $\frac{\varepsilon}{1-\varepsilon}$ ונותנת
+          $\left|\frac1x-1\right|=\varepsilon$. בפתרון שפורסם יש טעות סימן בפתרון אי-השוויון, והתוצאה
+          $\frac{\varepsilon}{1-\varepsilon}$ היא המרחק לקצה הימני בלבד; הקצה השמאלי קרוב יותר.
+      - kind: step
+        text: >-
+          (ג) אם $|x-1|<\frac12$, אז $x>\frac12$, ולכן $\left|\frac1x-1\right|=\frac{|x-1|}{x}<2|x-1|$. יהי $\varepsilon>0$ ו-$\delta=\min\left(\frac12,\ \frac\varepsilon2\right)$.
+          לכל $x$ עם $0<|x-1|<\delta$: $\left|\frac1x-1\right|<2\cdot\frac\varepsilon2=\varepsilon$.
+      - kind: check
+        text: >-
+          במספרים, $\varepsilon=0.1$: $\delta^*=\frac1{11}\approx0.0909$, ו-$\frac{0.1}{0.9}=\frac19\approx0.111$. הנקודה
+          $x=\frac1{1.1}\approx0.90909$ נמצאת במרחק $0.0909<0.111$ מ-1, ו-$\frac1x=1.1$, במרחק $0.1$ בדיוק מ-1. ו-(ג) נותן
+          $\min(0.5,\ 0.05)=0.05\le\frac1{11}$, כמו שצריך לפי טענה 3.3.3 (א).
+      - kind: result
+        text: >-
+          (א) $\delta^*=\frac{\varepsilon}{1+\varepsilon}$. (ב) $\frac{\varepsilon}{1-\varepsilon}$ גדול ממנו ולכן נכשל, לכל
+          $\varepsilon\in(0,1)$. (ג) $\delta=\min\left(\frac12,\ \frac\varepsilon2\right)$.
+    source:
+      name: 'Michael Spivak, Calculus, Chapter 5 (as set and solved in University of Toronto MAT157 Analysis I, 2002-03, homework solutions 4)'
+      year: 2002
+      problem: 'Chapter 5, Problem 3(ii)'
+      url: 'https://www.math.utoronto.ca/drorbn/classes/0203/157AnalysisI/HWSolutions/Sol04-Ying.pdf'
+      verified: '2026-11-27'
+      adapted: true

@@ -1,0 +1,7 @@
+---
+/** Lesson 3.1: <Spread figure={FunctionGraph} figureProps={{…}}>. The API (props, modes, presets, tasks) is in the header of FunctionGraph.tsx. */
+import FunctionGraph, { type FunctionGraphProps } from './FunctionGraph';
+type Props = FunctionGraphProps;
+---
+
+<FunctionGraph client:visible {...Astro.props} />

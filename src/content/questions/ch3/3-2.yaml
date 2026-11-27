@@ -113,7 +113,7 @@ questions:
           $x<0$ מציבים $-x$ ומשתמשים באי-הזוגיות.
       - text: 'הגרף של $\sin$ נמצא כולו מתחת לישר $y=x$'
         feedback: >-
-          רק מימין לראשית. משמאל לראשית הישר $y=x$ יורד למטה מהר, והסינוס, שתמיד בין $-1$ ל-1, נשאר מעליו.
+          רק מימין לראשית. משמאל לראשית הגרף של הסינוס מעל הישר: לכל $x<0$, $|\sin x|<|x|=-x$, ולכן $\sin x>x$.
         misconception: MC-sinx-le-x-everywhere
       - text: 'כי $|\sin x|\le|x|$, ומזה אפשר להשמיט את הערך המוחלט'
         feedback: >-
@@ -134,9 +134,9 @@ questions:
       - id: triangle
         label: 'למשולש $OAB$ יש בסיס $OA=1$ וגובה $\sin x$, ולכן שטחו $\frac12\sin x$.'
       - id: sector
-        label: 'לגזרה $OAB$ של המעגל יש שטח $\frac{x}{2}$.'
+        label: 'המשולש הזה מוכל בגזרה $OAB$ של המעגל, ושטח הגזרה $\frac{x}{2}$.'
       - id: compare
-        label: 'המשולש מוכל בגזרה ושטחו קטן ממש משטחה, ולכן $\frac12\sin x<\frac{x}{2}$, כלומר $\sin x<x$.'
+        label: 'שטח המשולש קטן ממש משטח הגזרה שמכילה אותו, ולכן $\frac12\sin x<\frac{x}{2}$, כלומר $\sin x<x$.'
       - id: large
         label: 'עבור $x\ge\frac{\pi}{2}$: $\sin x\le1<\frac{\pi}{2}\le x$. לכן $\sin x<x$ לכל $x>0$.'
     order: [setup, triangle, sector, compare, large]

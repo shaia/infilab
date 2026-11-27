@@ -128,18 +128,18 @@ questions:
         feedback: נכון. התנאי מדבר רק על הנקודות השלמות.
       - text: כן
         feedback: >-
-          עולה פירושו $x<y \Rightarrow f(x)<f(y)$ (או $\le$) לכל $x,y$ בתחום, לא רק לשלמים. בין שני שלמים
+          עולה פירושו $x<y \Rightarrow f(x)\le f(y)$ לכל $x,y$ בתחום, לא רק לשלמים. בין שני שלמים
           הפונקציה יכולה לרדת.
         misconception: MC-monotone-from-samples
     reasons:
-      - text: 'עבור $f(x)=x+\sin(2\pi x)$: $f(n)=n$, אבל $f(1.25)=2.25>0.75=f(1.75)$'
+      - text: 'עבור $f(x)=2\lfloor x\rfloor-x$: $f(n)=n$, אבל $f(1)=1>0.5=f(1.5)$'
         correct: true
         feedback: >-
-          בדיוק: $\sin(2\pi n)=0$, ולכן בשלמים $f(n)=n$ עולה; אבל $\sin(2.5\pi)=1$ ו-$\sin(3.5\pi)=-1$, כך
-          ש-$1.25<1.75$ ובכל זאת $f(1.25)>f(1.75)$.
+          בדיוק: $\lfloor n\rfloor=n$, ולכן בשלמים $f(n)=2n-n=n$ עולה; אבל $\lfloor1.5\rfloor=1$ ו-$f(1.5)=2-1.5=0.5$,
+          כך ש-$1<1.5$ ובכל זאת $f(1)>f(1.5)$.
       - text: 'הסדרה $f(n)$ עולה, ופונקציה מתנהגת כמו הסדרה שלה'
         feedback: >-
-          הסדרה $f(n)$ רואה רק את הערכים בשלמים. הדוגמה $x+\sin(2\pi x)$ מראה שבין השלמים יכול לקרות כל דבר.
+          הסדרה $f(n)$ רואה רק את הערכים בשלמים. הדוגמה $2\lfloor x\rfloor-x$ מראה שבין השלמים יכול לקרות כל דבר.
         misconception: MC-monotone-from-samples
       - text: 'בדקנו אינסוף נקודות, וזה מספיק כדי להוכיח טענה על הפונקציה'
         feedback: >-
@@ -210,7 +210,7 @@ questions:
         feedback: נכון. הדוגמה הפשוטה ביותר היא פונקציה קבועה.
       - text: כן
         feedback: >-
-          לפונקציות כמו $\sin$ יש מחזור קטן ביותר ($2\pi$), אבל זה לא נכון תמיד. לפונקציה קבועה כל $T>0$ הוא
+          לפונקציות כמו $x-\lfloor x\rfloor$ יש מחזור קטן ביותר ($1$), אבל זה לא נכון תמיד. לפונקציה קבועה כל $T>0$ הוא
           מחזור, ואין $T$ חיובי קטן מכולם.
         misconception: MC-periodic-has-least-period
     reasons:
@@ -337,3 +337,36 @@ questions:
         feedback: >-
           הנחתם שהסדר לא משנה. בדרך כלל $f\circ g\neq g\circ f$: כאן $f(g(2))=5$ ו-$g(f(2))=9$.
         misconception: MC-composition-order-swapped
+
+  - id: Q-3.1-union-monotone
+    type: twotier
+    objectives: [OBJ-3.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f(x)=\frac1x$ יורדת ממש על $(-\infty,0)$ ויורדת ממש על $(0,\infty)$. האם $f$ יורדת על כל התחום שלה,
+      $\mathbb{R}\setminus\{0\}$?
+    choices:
+      - text: לא
+        correct: true
+        feedback: נכון. צריך לבדוק גם זוגות שנקודה אחת שלהם בכל חלק.
+      - text: כן
+        feedback: >-
+          יורדת פירושו $f(x)\ge f(y)$ לכל $x<y$ בתחום, כולל $x=-1$ ו-$y=1$. שם $f(-1)=-1<1=f(1)$.
+        misconception: MC-monotone-union
+    reasons:
+      - text: '$-1<1$ ו-$f(-1)=-1<1=f(1)$: זוג אחד שמפר את ההגדרה מספיק'
+        correct: true
+        feedback: >-
+          בדיוק. השלילה של "יורדת" היא זוג $x<y$ עם $f(x)<f(y)$, והזוג הזה מערב את שני החלקים של התחום.
+      - text: 'אם $f$ יורדת על כל חלק, היא יורדת על האיחוד שלהם'
+        feedback: >-
+          ההגדרה מדברת על כל זוג נקודות בתחום. זוגות שבתוך חלק אחד לא אומרים דבר על זוג שנקודה אחת שלו בכל חלק.
+        misconception: MC-monotone-union
+      - text: '$f$ אינה חד-חד-ערכית, ולכן אינה מונוטונית'
+        feedback: >-
+          $\frac1x$ דווקא חד-חד-ערכית: $\frac1{x_1}=\frac1{x_2}$ גורר $x_1=x_2$. חד-חד-ערכיות אינה גוררת מונוטוניות,
+          וזו בדיוק הדוגמה לכך.
+        misconception: MC-injective-monotone-link
+    explanation: >-
+      מונוטונית ממש גוררת חד-חד-ערכית (טענה 3.1.8), וההפך לא נכון: $\frac1x$ חד-חד-ערכית ואינה מונוטונית.

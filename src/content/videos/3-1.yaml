@@ -1,0 +1,28 @@
+# Both ids verified by oEmbed (HTTP 200, title and channel as below) on 2026-11-27; length, captions and the chapter
+# list read from the watch page the same day.
+- id: v-3-1-graph
+  youtubeId: XP-SwmSlTUc
+  title: ארז שיינר מציג - מבוא לפונקציות
+  channel: Erez Sheiner
+  lang: he
+  captions: [he]
+  start: 0
+  end: 372
+  minutes: 6
+  why: >-
+    לפי פרקי הסרטון: הגדרת פונקציה באמצעות יחס (0:00), דוגמאות לפונקציות בין קבוצות (1:50), והקשר בין פונקציה לגרף
+    שלה (4:35). הקטע עד 6:12 מתאים להגדרה 3.1.1 ולמבחן הקו האנכי, טענה 3.1.2; ההמשך עוסק בקבוצות חזקה, שאינן
+    חלק מהשיעור.
+  verified: 2026-11-27
+- id: v-3-1-inverse-mirror
+  youtubeId: WTvl832gkDo
+  title: גרף של פונקציה הפוכה - שיקוף הגרף של הפונקציה המקורית
+  channel: הטכניון מלמדים - TECHNION TEACHES
+  lang: he
+  captions: []
+  start: 0
+  minutes: 6
+  why: >-
+    לפי הכותרת והתיאור: סרטון מפרק המבוא לפונקציות של קורס ההכנה במתמטיקה של הטכניון (ד"ר אביב צנזור), על הגרף של
+    פונקציה הפוכה כשיקוף של הגרף המקורי. זו טענה 3.1.17 בשיעור.
+  verified: 2026-11-27

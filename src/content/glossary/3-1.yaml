@@ -1,4 +1,19 @@
-# Terms first defined in lesson 3.1 (function, domain, composition and inverse come from lesson 0.8).
+# Terms first defined in lesson 3.1 (function, domain, codomain, image, graph, composition, preimage, restriction and
+# inverse come from lesson 0.8).
+- id: real-function
+  term: פונקציה ממשית
+  en: real function
+  definition: >-
+    פונקציה $f:A\to\mathbb{R}$ שהתחום שלה $A$ הוא תת-קבוצה של $\mathbb{R}$. בקורס הטווח הוא תמיד $\mathbb{R}$, ולכן
+    פונקציה ממשית נקבעת על ידי תחום ההגדרה והכלל.
+  lesson: '3.1'
+- id: vertical-line-test
+  term: מבחן הקו האנכי
+  en: vertical line test
+  definition: >-
+    קבוצה $G\subseteq\mathbb{R}^2$ היא הגרף של פונקציה על $A$ אם ורק אם כל קו אנכי $x=c$ עם $c\in A$ פוגש את $G$
+    בנקודה אחת בדיוק, וכל קו אנכי $x=c$ עם $c\notin A$ אינו פוגש אותה.
+  lesson: '3.1'
 - id: natural-domain
   term: תחום הגדרה טבעי
   en: natural domain
@@ -14,12 +29,34 @@
     הנוסחה של התחום שמכיל אותה.
   reject: [פונקציה מוגדרת בחלקים]
   lesson: '3.1'
+- id: sign-function
+  term: פונקציית הסימן
+  en: sign function
+  symbol: '\operatorname{sgn}'
+  definition: >-
+    $\operatorname{sgn}x=1$ כש-$x>0$, $\operatorname{sgn}0=0$, ו-$\operatorname{sgn}x=-1$ כש-$x<0$. לכל $x$
+    מתקיים $x=|x|\operatorname{sgn}x$.
+  lesson: '3.1'
+- id: heaviside-function
+  term: פונקציית הביסייד
+  en: Heaviside function
+  symbol: 'H'
+  definition: >-
+    $H(x)=1$ כש-$x>0$, ו-$H(x)=0$ כש-$x\le0$: פונקציית מדרגה שקופצת ב-$0$.
+  lesson: '3.1'
+- id: fractional-part
+  term: החלק השברי
+  en: fractional part
+  definition: >-
+    $x-\lfloor x\rfloor$, המרחק של $x$ מהשלם הגדול ביותר שאינו גדול ממנו. הוא תמיד בקטע $[0,1)$, ושווה ל-$0$ בדיוק
+    כש-$x$ שלם.
+  lesson: '3.1'
 - id: monotone-function
   term: פונקציה מונוטונית
   en: monotone function
   definition: >-
-    $f$ עולה בקבוצה $A$ אם לכל $x,y\in A$ עם $x<y$ מתקיים $f(x)\le f(y)$, ועולה ממש אם $f(x)<f(y)$; יורדת
-    ויורדת ממש באופן דומה. מונוטונית פירושו עולה או יורדת.
+    $f$ עולה בקבוצה $B$ אם לכל $x,y\in B$ עם $x<y$ מתקיים $f(x)\le f(y)$, ועולה ממש אם $f(x)<f(y)$; יורדת אם
+    $f(x)\ge f(y)$, ויורדת ממש אם $f(x)>f(y)$. מונוטונית פירושו עולה או יורדת. "עולה" מרשה שוויון.
   lesson: '3.1'
 - id: bounded-function
   term: פונקציה חסומה
@@ -27,6 +64,13 @@
   definition: >-
     $f$ חסומה מלעיל בקבוצה $A$ אם יש $M$ כך ש-$f(x)\le M$ לכל $x\in A$, חסומה מלרע אם יש $m$ עם $f(x)\ge m$,
     וחסומה אם שני הדברים נכונים, כלומר יש $M$ עם $|f(x)|\le M$. החסם אינו חייב להתקבל.
+  lesson: '3.1'
+- id: symmetric-set
+  term: קבוצה סימטרית
+  en: symmetric set
+  definition: >-
+    קבוצה $A\subseteq\mathbb{R}$ שבה $x\in A$ גורר $-x\in A$, כמו $\mathbb{R}$, $[-2,2]$ או $\mathbb{R}\setminus\{0\}$.
+    הקטע $[0,1]$ אינו סימטרי.
   lesson: '3.1'
 - id: even-function
   term: פונקציה זוגית
@@ -42,10 +86,17 @@
     פונקציה על תחום סימטרי שמקיימת $f(-x)=-f(x)$ לכל $x$. הגרף שלה סימטרי לראשית, ואם $0$ בתחום אז $f(0)=0$.
   reject: [פונקציה אי זוגית]
   lesson: '3.1'
+- id: period
+  term: מחזור
+  en: period
+  definition: >-
+    מספר $T>0$ הוא מחזור של $f:A\to\mathbb{R}$ אם לכל $x\in\mathbb{R}$, $x\in A$ אם ורק אם $x+T\in A$, ו-$f(x+T)=f(x)$
+    לכל $x\in A$. אם $T$ מחזור, גם $2T$, $3T$ וכן הלאה מחזורים.
+  lesson: '3.1'
 - id: periodic-function
   term: פונקציה מחזורית
   en: periodic function
   definition: >-
-    $f$ מחזורית אם יש $T>0$, שנקרא מחזור, כך ש-$f(x+T)=f(x)$ לכל $x$ בתחום. אם $T$ מחזור, גם $2T$, $3T$ וכן
-    הלאה; מחזור חיובי קטן ביותר לא תמיד קיים.
+    פונקציה שיש לה מחזור, כלומר $T>0$ כך ש-$f(x+T)=f(x)$ לכל $x$ בתחום (והתחום עובר לעצמו בהזזה ב-$T$). מחזור
+    חיובי קטן ביותר לא תמיד קיים: לפונקציה קבועה כל $T>0$ הוא מחזור.
   lesson: '3.1'

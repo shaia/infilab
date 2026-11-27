@@ -1,0 +1,24 @@
+---
+/**
+ * Lessons 3.3, 3.5, 3.6: <Spread figure={EpsDeltaBox} figureProps={{…}}>. The API (props, modes, presets, tasks) is in
+ * the header of EpsDeltaBox.tsx. Renders the TeX formula of every preset the figure can show (fn, fns, and each mode's
+ * default) with KaTeX at build time (a TeX error fails the build) and hands the HTML to the island.
+ */
+import { tex } from '~/lib/tex';
+import { PRESETS, TRIPLES, isPresetId, isTripleId } from '~/math/epsdelta';
+import EpsDeltaBox, { type EpsDeltaBoxProps } from './EpsDeltaBox';
+
+type Props = Omit<EpsDeltaBoxProps, 'formulas'>;
+const props = Astro.props;
+const ids = [...new Set([...(props.fns ?? []), ...(props.fn ? [props.fn] : []), 'sq3', 'sinc-squeeze', 'floor2', 'ratinf', 'invsq'])];
+for (const id of props.fns ?? []) if (!isPresetId(id) && !isTripleId(id)) throw new Error(`EpsDeltaBox: unknown preset "${id}" (src/math/epsdelta.ts)`);
+if (props.fn && !isPresetId(props.fn) && !isTripleId(props.fn)) throw new Error(`EpsDeltaBox: unknown preset "${props.fn}" (src/math/epsdelta.ts)`);
+
+const formulas: Record<string, string> = {};
+for (const id of ids) {
+  const p = isPresetId(id) ? PRESETS[id] : isTripleId(id) ? TRIPLES[id] : null;
+  if (p) formulas[id] = tex(`$${p.tex}$`, `EpsDeltaBox ${id}`);
+}
+---
+
+<EpsDeltaBox client:visible {...props} formulas={formulas} />

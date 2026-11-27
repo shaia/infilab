@@ -14,7 +14,8 @@
   en: limit at infinity
   symbol: '\lim_{x\to\infty} f(x) = L'
   definition: >-
-    לכל $\varepsilon>0$ קיים $K$ כך שלכל $x>K$ מתקיים $|f(x)-L|<\varepsilon$. באופן דומה ב-$-\infty$, עם $x<K$.
+    $\lim_{x\to\infty}f(x)=L$ פירושו שלכל $\varepsilon>0$ קיים $K$ כך שלכל $x>K$ מתקיים $|f(x)-L|<\varepsilon$.
+    הגבול ב-$-\infty$ מוגדר עם $x<K$ במקום $x>K$.
   lesson: '3.6'
 - id: infinite-limit
   term: גבול אינסופי

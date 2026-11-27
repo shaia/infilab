@@ -1,0 +1,24 @@
+- id: v-3-5-sinx-he
+  youtubeId: zPrDnTcLFcU
+  title: סינוס איקס חלקי איקס
+  channel: ILan Ramati
+  lang: he
+  captions: []
+  start: 0
+  minutes: 15
+  why: >-
+    לפי תיאור הסרטון: הוכחה שהגבול של סינוס איקס חלקי איקס, כש-$x$ שואף ל-$0$, הוא אחד, עם המחשה של אופן מציאת
+    הגבול. בזמן הצפייה זהו את אי-השוויון שכולא את המנה (מסקנה 3.2.8) ואת המקום שבו נכנס כלל הסנדוויץ' (משפט 3.5.9).
+  verified: 2026-11-27
+- id: v-3-5-sinx-squeeze
+  youtubeId: T36uC2pxwR4
+  title: 'Proof: Limit of sinx/x as x approaches 0 with Squeeze Theorem | Calculus 1'
+  channel: Wrath of Math
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 10
+  why: >-
+    לפי תיאור הסרטון: הגבול מוכח בכלל הסנדוויץ' ובטיעון גאומטרי של גזרות ומשולשים במעגל היחידה. השוו את שלושת
+    השטחים למשפט 3.2.7, ואת שני החסמים לשלישייה $\cos x\le\frac{\sin x}{x}\le1$ שבאיור 3.5א.
+  verified: 2026-11-27

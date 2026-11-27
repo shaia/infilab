@@ -1,0 +1,521 @@
+# Workbook of lesson 3.6 — one-sided limits, limits at ±∞, infinite limits, monotone functions.
+# Objectives (src/course.ts):
+#   OBJ-3.6-1  define one-sided limits; prove the limit exists iff both one-sided limits exist and are equal
+#   OBJ-3.6-2  define limits at infinity and infinite limits, and compute them
+#   OBJ-3.6-3  prove that a monotone function has one-sided limits at every point
+# Every number below was recomputed with npx tsx (scratchpad n36.ts / wb36.ts).
+lesson: '3.6'
+practice:
+  - id: W-3.6-01
+    level: basic
+    objectives: [OBJ-3.6-1]
+    prompt: >-
+      נגדיר $f(x)=\frac{|x-1|}{x-1}+x$ לכל $x\neq1$.
+
+      (א) חשבו את $\lim_{x\to1^-}f(x)$ ואת $\lim_{x\to1^+}f(x)$.
+
+      (ב) הוכיחו מההגדרה את התשובה שלכם לגבול מימין: לכל $\varepsilon>0$ תנו $\delta$ מפורש.
+
+      (ג) האם $\lim_{x\to1}f(x)$ קיים? נמקו.
+    answer: >-
+      (א) משמאל $0$, מימין $2$. (ב) $\delta=\varepsilon$. (ג) לא, לפי משפט 3.6.3, כי הגבולות החד-צדדיים שונים.
+    solution:
+      - kind: idea
+        text: >-
+          הערך המוחלט נפתח אחרת בכל צד של $1$, ולכן $f$ היא בכל צד פונקציה ליניארית פשוטה. אחרי שפותחים אותו, כל
+          צד הוא הגבול של פונקציה ליניארית.
+      - kind: computation
+        text: >-
+          אם $x>1$, אז $|x-1|=x-1$ ו-$f(x)=1+x$. אם $x<1$, אז $|x-1|=-(x-1)$ ו-$f(x)=-1+x$.
+      - kind: step
+        text: >-
+          (א) מימין $1+x$ מתקרב ל-$2$, ומשמאל $x-1$ מתקרב ל-$0$. נוכיח את שניהם מההגדרה.
+      - kind: step
+        text: >-
+          (ב) יהי $\varepsilon>0$ ונבחר $\delta=\varepsilon$. לכל $1<x<1+\delta$: $|f(x)-2|=|1+x-2|=x-1<\delta=\varepsilon$.
+          לפי הגדרה 3.6.1 (א), $\lim_{x\to1^+}f(x)=2$.
+      - kind: step
+        text: >-
+          משמאל, עם אותו $\delta=\varepsilon$: לכל $1-\delta<x<1$, $|f(x)-0|=|x-1|=1-x<\delta=\varepsilon$. לכן
+          $\lim_{x\to1^-}f(x)=0$.
+      - kind: theorem
+        text: >-
+          (ג) לפי משפט 3.6.3, אילו $\lim_{x\to1}f(x)=L$, שני הגבולות החד-צדדיים היו $L$, ולפי היחידות (טענה 3.6.2
+          (ג)) $L=0$ וגם $L=2$. סתירה, ולכן הגבול אינו קיים.
+      - kind: check
+        text: '$f(1.001)=2.001$ ו-$f(0.999)=-0.001$: שני הצדדים קרובים לגבולות שלהם, והם רחוקים זה מזה.'
+      - kind: result
+        text: 'משמאל $0$, מימין $2$, ואין גבול ב-$1$.'
+
+  - id: W-3.6-02
+    level: basic
+    objectives: [OBJ-3.6-2]
+    prompt: >-
+      נתונה $f(x)=\frac{4x-3}{2x+5}$.
+
+      (א) הוכיחו מההגדרה ש-$\lim_{x\to\infty}f(x)=2$: לכל $\varepsilon>0$ תנו $K$ מפורש.
+
+      (ב) מצאו את ה-$K$ הקטן ביותר שמתאים ל-$\varepsilon=0.1$.
+    answer: >-
+      (א) $K=\frac{13}{2\varepsilon}-\frac52$. (ב) $K=62.5$: כל $K\ge62.5$ מתאים, וכל $K$ קטן ממנו לא.
+    solution:
+      - kind: given
+        text: '$f$ מוגדרת לכל $x\neq-\frac52$, ובפרט על הקרן $\left(-\frac52,\infty\right)$.'
+      - kind: computation
+        text: >-
+          לכל $x>-\frac52$ המכנה חיובי, ו-
+
+          $$f(x)-2=\frac{4x-3-2(2x+5)}{2x+5}=\frac{-13}{2x+5},\qquad |f(x)-2|=\frac{13}{2x+5}.$$
+      - kind: step
+        text: >-
+          לכל $x>-\frac52$: $\frac{13}{2x+5}<\varepsilon$ אם ורק אם $2x+5>\frac{13}{\varepsilon}$ (כפל בשני מספרים
+          חיוביים), כלומר $x>\frac{13}{2\varepsilon}-\frac52$.
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$, ונבחר $K=\frac{13}{2\varepsilon}-\frac52$, שגדול מ-$-\frac52$. לכל $x>K$, לפי
+          השלב הקודם, $|f(x)-2|<\varepsilon$.
+      - kind: computation
+        text: >-
+          (ב) עם $\varepsilon=0.1$: $K=65-2.5=62.5$. אם $K\ge62.5$, כל $x>K$ מקיים $x>62.5$ ולכן בפנים. אם
+          $-\frac52\le K<62.5$, הנקודה $x=62.5$ נבדקת, ושם $|f(x)-2|=\frac{13}{130}=0.1$, שאינו קטן ממש
+          מ-$0.1$.
+      - kind: check
+        text: '$f(62.5)=\frac{247}{130}=1.9$, במרחק $0.1$ בדיוק; ב-$x=100$ המרחק $\frac{13}{205}\approx0.063$.'
+      - kind: result
+        text: '(א) $K=\frac{13}{2\varepsilon}-\frac52$. (ב) $62.5$.'
+
+  - id: W-3.6-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.6-2]
+    prompt: >-
+      (א) כתבו בכמתים את הטענה $\lim_{x\to\infty}f(x)=\infty$, ואת השלילה שלה.
+
+      (ב) תהי $f(x)=x\left(1+\cos(\pi x)\right)$. הוכיחו ש-$f$ אינה חסומה מלעיל על אף קרן $(c,\infty)$, ובכל זאת
+      אינה שואפת לאינסוף כש-$x\to\infty$.
+    answer: >-
+      (א) $\forall M\ \exists K\ \forall x>K:\ f(x)>M$; השלילה: $\exists M\ \forall K\ \exists x>K:\ f(x)\le M$.
+      (ב) $f(2k)=4k$ גדול כרצוננו, ו-$f(2k+1)=0$ מעבר לכל $K$; השלילה מתקיימת עם $M=0$.
+    solution:
+      - kind: definition
+        text: >-
+          (א) לפי הגדרה 3.6.7 (ג):
+
+          $$\forall M\in\mathbb{R}\ \ \exists K\ \ \forall x>K:\quad f(x)>M .$$
+
+          שלילה, כמת אחר כמת (משפט 0.3.10), ובסוף חוק השלישייה:
+
+          $$\exists M\in\mathbb{R}\ \ \forall K\ \ \exists x>K:\quad f(x)\le M .$$
+      - kind: idea
+        text: >-
+          $\cos(\pi x)$ שווה ל-$1$ בשלמים זוגיים ול-$-1$ באי-זוגיים (הגדרה 3.2.4:
+          $\cos0=1$ ו-$\cos\pi=-1$ לפי (ט5), ומחזור $2\pi$ לפי (ט3)). לכן בזוגיים $f(x)=2x$, ובאי-זוגיים $f(x)=0$.
+      - kind: step
+        text: >-
+          לא חסומה מלעיל על $(c,\infty)$: יהי $B\in\mathbb{R}$. לפי תכונת ארכימדס יש $k\in\mathbb{N}$ עם
+          $k>\max\left(\frac c2,\frac B4\right)$. אז $2k>c$, ו-$f(2k)=2k(1+1)=4k>B$. לכן $B$ אינו חסם מלעיל.
+      - kind: step
+        text: >-
+          אינה שואפת לאינסוף: נבחר $M=0$. יהי $K$. לפי תכונת ארכימדס יש $k\in\mathbb{N}$ עם $2k+1>K$, ו-$f(2k+1)=(2k+1)(1-1)=0\le0$.
+          זו השלילה מ-(א).
+      - kind: check
+        text: '$f(1)=f(3)=f(5)=0$ ו-$f(2)=4$, $f(4)=8$, $f(6)=12$.'
+      - kind: result
+        text: >-
+          לא חסומה מלעיל אינו שואפת לאינסוף: שאיפה לאינסוף דורשת שמ-$K$ והלאה **כל** הערכים יהיו מעל $M$.
+
+  - id: W-3.6-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.6-1]
+    prompt: >-
+      נגדיר $f(x)=\lfloor x\rfloor+\lfloor -x\rfloor$.
+
+      (א) הוכיחו ש-$f(x)=0$ כש-$x$ שלם, ו-$f(x)=-1$ כש-$x$ אינו שלם.
+
+      (ב) הוכיחו ש-$\lim_{x\to2}f(x)$ קיים, ומצאו אותו. האם הוא שווה ל-$f(2)$?
+
+      (ג) הוכיחו או הפריכו: אם $\lim_{x\to a}f(x)\neq f(a)$, אז ל-$f$ אין גבול ב-$a$.
+    answer: >-
+      (ב) הגבול $-1$, ואילו $f(2)=0$. (ג) לא נכון: ב-(ב) יש גבול, והוא שונה מהערך.
+    solution:
+      - kind: step
+        text: >-
+          (א) אם $x=n\in\mathbb{Z}$, אז $\lfloor n\rfloor=n$ ו-$\lfloor -n\rfloor=-n$ (הגדרה 1.6.5), והסכום $0$.
+      - kind: step
+        text: >-
+          אם $x\notin\mathbb{Z}$, נסמן $m=\lfloor x\rfloor$. אז $m\le x<m+1$, ו-$x\ne m$, ולכן $m<x<m+1$. כפל ב-$-1$:
+          $-m-1<-x<-m$, ולכן $-m-1\le-x<-m$, ולפי הגדרה 1.6.5 $\lfloor -x\rfloor=-m-1$. הסכום $m+(-m-1)=-1$.
+      - kind: step
+        text: >-
+          (ב) בקטעים $(1,2)$ ו-$(2,3)$ אין שלמים, ולכן $f=-1$ בשניהם. פונקציה קבועה בקטע שואפת לקבוע: לכל
+          $\varepsilon>0$, $\delta=1$ נותן $|f(x)-(-1)|=0<\varepsilon$ לכל $1<x<2$ ולכל $2<x<3$. שני הגבולות
+          החד-צדדיים הם $-1$.
+      - kind: theorem
+        text: 'לפי משפט 3.6.3, $\lim_{x\to2}f(x)=-1$. ואילו $f(2)=0$ לפי (א).'
+      - kind: step
+        text: >-
+          (ג) הפרכה: $f$ של (ב), ב-$a=2$. הגבול קיים ושווה ל-$-1$, והוא שונה מ-$f(2)=0$. הגבול לא מסתכל על הנקודה
+          עצמה (טענה 3.3.6), ולכן הערך שם לא יכול למנוע ממנו להתקיים.
+      - kind: check
+        text: '$f(1.9)=1+(-2)=-1$, $f(2.1)=2+(-3)=-1$, ו-$f(2)=2+(-2)=0$.'
+      - kind: result
+        text: '(ב) $\lim_{x\to2}f(x)=-1\neq f(2)=0$. (ג) הטענה שגויה.'
+
+  - id: W-3.6-05
+    level: mid
+    objectives: [OBJ-3.6-2]
+    prompt: >-
+      חשבו את $\displaystyle\lim_{x\to-\infty}\left(\sqrt{4x^2-x}+2x\right)$, ונמקו כל מעבר.
+    answer: '$\frac14$'
+    solution:
+      - kind: given
+        text: >-
+          $4x^2-x=x(4x-1)\ge0$ לכל $x\le0$, ולכן הפונקציה מוגדרת על הקרן $(-\infty,0)$.
+      - kind: idea
+        text: >-
+          "אינסוף פחות אינסוף" אינו קובע דבר. כופלים בצמוד, ומוציאים את $x^2$ מהשורש בזהירות: כש-$x<0$,
+          $\sqrt{x^2}=|x|=-x$.
+      - kind: computation
+        text: >-
+          לכל $x<0$ הצמוד $\sqrt{4x^2-x}-2x$ חיובי, ו-
+
+          $$\sqrt{4x^2-x}+2x=\frac{(4x^2-x)-4x^2}{\sqrt{4x^2-x}-2x}=\frac{-x}{\sqrt{4x^2-x}-2x}.$$
+      - kind: computation
+        text: >-
+          $\sqrt{4x^2-x}=\sqrt{x^2}\sqrt{4-\frac1x}=-x\sqrt{4-\frac1x}$ (טענה 1.7.5 (ב)), ולכן המכנה
+          $-x\left(\sqrt{4-\frac1x}+2\right)$, והביטוי שווה ל-$\frac{1}{\sqrt{4-\frac1x}+2}$.
+      - kind: theorem
+        text: >-
+          לפי טענה 3.6.6 (ב), הגבול במינוס אינסוף שווה ל-$\lim_{s\to0^-}\frac{1}{\sqrt{4-s}+2}$, אם האחרון קיים.
+      - kind: step
+        text: >-
+          $\sqrt{4-s}=2\sqrt{1-\frac s4}$, ולפי טענה 3.5.3 (ג) עם $t=-\frac s4$: $\left|\sqrt{1-\frac s4}-1\right|\le\frac{|s|}4$,
+          ולכן $\sqrt{1-\frac s4}\to1$ ו-$\sqrt{4-s}\to2$ כש-$s\to0$ (לפי משפט 3.6.3 גם משמאל).
+      - kind: step
+        text: >-
+          לפי טענה 3.6.2 (ג) עם משפט 3.5.1 (סכום ומנה, המכנה שואף ל-$4\neq0$), הביטוי שואף ל-$\frac1{2+2}=\frac14$.
+      - kind: check
+        text: >-
+          ב-$x=-10^6$ הערך בערך $0.2499999844$. מי שכותב $\sqrt{4x^2}=2x$ מקבל $2x\left(\sqrt{1-\frac1{4x}}+1\right)$,
+          ששואף למינוס אינסוף: הסימן של $x$ הוא כל ההבדל.
+      - kind: result
+        text: '$\frac14$.'
+
+  - id: W-3.6-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.6-2]
+    prompt: >-
+      תהי $f$ מוגדרת על $(0,\infty)$ עם $\lim_{x\to\infty}f(x)=L$.
+
+      (א) הוכיחו: אם $L>0$, יש $K$ כך ש-$f(x)>\frac L2$ לכל $x>K$.
+
+      (ב) הוכיחו או הפריכו: אם $f(x)>0$ לכל $x>0$, אז $L>0$.
+
+      (ג) הוכיחו: אם $f(x)\ge0$ לכל $x>0$, אז $L\ge0$.
+    answer: >-
+      (א) $\varepsilon=\frac L2$. (ב) לא נכון: $\frac1x\to0$. (ג) לפי טענה 3.6.5 (ג), שימור אי-שוויון חלש.
+    solution:
+      - kind: step
+        text: >-
+          (א) $\varepsilon=\frac L2>0$. לפי הגדרה 3.6.4 יש $K$ כך שלכל $x>K$, $|f(x)-L|<\frac L2$, ולפי מסקנה 0.9.6
+          $f(x)>L-\frac L2=\frac L2$.
+      - kind: step
+        text: >-
+          (ב) הפרכה: $f(x)=\frac1x$ חיובית על $(0,\infty)$, ו-$\frac1x\to0$ באינסוף (הדוגמה שאחרי הגדרה 3.6.4).
+          $L=0$ אינו חיובי.
+      - kind: step
+        text: >-
+          (ג) הפונקציה הקבועה $0$ שואפת ל-$0$, ו-$0\le f(x)$ לכל $x>0$. לפי טענה 3.6.5 (ג) (אם $g\le f$ על קרן אז
+          הגבולות באותו סדר), $0\le L$.
+      - kind: check
+        text: >-
+          הדרך הישירה ל-(ג), בלי הכלל: אילו $L<0$, ההגדרה עם $\varepsilon=-L>0$ נותנת $x$ עם $f(x)<L+(-L)=0$, בסתירה.
+          ב-(ב) אי-שוויון חזק נהיה חלש בגבול, כמו בסדרות (משפט 2.5.1).
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון; (ג) נכון: $L\ge0$.'
+
+  - id: W-3.6-07
+    level: mid
+    objectives: [OBJ-3.6-3]
+    prompt: >-
+      תהי $f$ עולה על $(0,1)$.
+
+      (א) הוכיחו: אם $f$ חסומה מלרע על $(0,1)$, אז $\lim_{x\to0^+}f(x)=\inf\{f(x):\ 0<x<1\}$.
+
+      (ב) הוכיחו: אם $f$ אינה חסומה מלרע על $(0,1)$, אז $\lim_{x\to0^+}f(x)=-\infty$.
+
+      (ג) תנו דוגמה לכל אחד מהמקרים, ובדוגמה של (א) קבעו אם האינפימום מתקבל.
+    answer: >-
+      (א), (ב) כמו במשפט 3.6.9, עם נקודה $x_1$ שהאינפימום (או חוסר החסם) נותן ו-$\delta=x_1$. (ג) $x^2+1$:
+      האינפימום $1$ ואינו מתקבל; $-\frac1x$: מינוס אינסוף.
+    solution:
+      - kind: idea
+        text: >-
+          זה משפט 3.6.9 (ב) בקצה של הקטע: כש-$x$ יורד אל $0$, הערכים של פונקציה עולה יורדים, ולכן מתקרבים
+          לאינפימום. בקצה אין ערך $f(0)$ שחוסם, ולכן החסימות היא הנחה.
+      - kind: step
+        text: >-
+          (א) $A=\{f(x):\ 0<x<1\}$ אינה ריקה וחסומה מלרע, ולכן לפי אקסיומת השלמות וטענה 1.4.10 יש לה אינפימום $m$.
+          יהי $\varepsilon>0$. לפי משפט 1.4.8 (ב) יש $x_1\in(0,1)$ עם $f(x_1)<m+\varepsilon$. נבחר $\delta=x_1$.
+      - kind: step
+        text: >-
+          לכל $0<x<\delta$: $x<x_1$, ולכן $f(x)\le f(x_1)<m+\varepsilon$; ו-$f(x)\ge m$, כי $m$ חסם מלרע. לכן
+          $|f(x)-m|<\varepsilon$, ולפי הגדרה 3.6.1 $\lim_{x\to0^+}f(x)=m$.
+      - kind: step
+        text: >-
+          (ב) יהי $M\in\mathbb{R}$. $f$ אינה חסומה מלרע, ולכן $M$ אינו חסם מלרע: יש $x_1\in(0,1)$ עם $f(x_1)<M$. נבחר
+          $\delta=x_1$. לכל $0<x<\delta$: $f(x)\le f(x_1)<M$. זו הגדרה 3.6.7 (ג) לגבול מינוס אינסוף מימין.
+      - kind: step
+        text: >-
+          (ג) $f(x)=x^2+1$ עולה על $(0,1)$ (טענה 3.1.9: $x^2$ עולה על מספרים חיוביים) וחסומה מלרע ב-$1$. האינפימום
+          הוא $1$: לכל $\varepsilon\in(0,1)$, $x=\sqrt{\varepsilon/2}\in(0,1)$ נותן $1+\frac\varepsilon2<1+\varepsilon$.
+          הוא אינו מתקבל, כי $x^2+1>1$ לכל $x>0$. ו-$f(x)=-\frac1x$ עולה ואינה חסומה מלרע.
+      - kind: check
+        text: >-
+          (א) בלי מונוטוניות נכשל: $\sin\frac1x$ חסומה על $(0,1)$ ואין לה גבול מימין ב-$0$ (אחרי טענה 3.6.2).
+      - kind: result
+        text: >-
+          (א) $\lim_{x\to0^+}f(x)=\inf f\big((0,1)\big)$; (ב) מינוס אינסוף; (ג) $x^2+1$ (אינפימום $1$, לא מתקבל) ו-$-\frac1x$.
+
+  - id: W-3.6-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.6-2]
+    prompt: >-
+      תהי $f$ מוגדרת על $(0,\infty)$.
+
+      (א) הוכיחו: אם $\lim_{x\to\infty}f(x)=L\in\mathbb{R}$, אז $\lim_{x\to\infty}\big(f(x+1)-f(x)\big)=0$.
+
+      (ב) הפריכו את ההפך: מצאו $f$ עם $f(x+1)-f(x)\to0$ באינסוף, שאין לה גבול סופי באינסוף.
+
+      (ג) הפריכו: אם $f(x+1)-f(x)\to0$ באינסוף, אז ל-$f$ יש באינסוף גבול, סופי או אינסופי.
+    answer: >-
+      (א) $\varepsilon/2$ לכל אחד מהמחוברים, עם אותו $K$. (ב) $\sqrt x$. (ג) $\sin(2\pi x)$.
+    solution:
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$, ו-$K$ שמתאים ל-$\frac\varepsilon2$ עבור $f$. לכל $x>K$ גם $x+1>K$, ולכן, לפי
+          אי-שוויון המשולש,
+
+          $$|f(x+1)-f(x)|\le|f(x+1)-L|+|L-f(x)|<\frac\varepsilon2+\frac\varepsilon2=\varepsilon .$$
+      - kind: step
+        text: >-
+          (ב) $f(x)=\sqrt x$. לכל $x>0$, בכפל בצמוד: $\sqrt{x+1}-\sqrt x=\frac{1}{\sqrt{x+1}+\sqrt x}\le\frac1{\sqrt x}$.
+          יהי $\varepsilon>0$ ו-$K=\frac1{\varepsilon^2}$: לכל $x>K$, $\sqrt x>\frac1\varepsilon$ (טענה 1.7.5), ולכן
+          ההפרש קטן מ-$\varepsilon$.
+      - kind: step
+        text: >-
+          אין ל-$\sqrt x$ גבול סופי: אילו $\sqrt x\to L$, לפי טענה 3.6.5 (א) עם $x_n=n^2\to\infty$ היה
+          $\sqrt{n^2}=n\to L$, אבל $n\to\infty$, ולפי טענה 2.6.2 (ב) $n$ אינה מתכנסת. (למעשה $\sqrt x\to\infty$.)
+      - kind: step
+        text: >-
+          (ג) $f(x)=\sin(2\pi x)$: לפי המחזוריות ((ט3) בהגדרה 3.2.4) $f(x+1)=\sin(2\pi x+2\pi)=f(x)$, וההפרש
+          $0$ לכל $x$. אבל $x_n=n$ נותנת $f(x_n)=0$ ו-$y_n=n+\frac14$ נותנת $\sin\left(2n\pi+\frac\pi2\right)=1$ ((ט6) בהגדרה 3.2.4): לפי
+          טענה 3.6.5 (א) אין גבול סופי.
+      - kind: step
+        text: >-
+          ואין גבול אינסופי: לפי למה 3.6.7א (ב) (באינסוף), אילו $f\to\infty$ היה $f(n)\to\infty$, אבל $f(n)=0$ לכל
+          $n$; ואותו דבר עם מינוס אינסוף.
+      - kind: check
+        text: >-
+          ב-(א) אותו $K$ משמש לשתי הנקודות $x$ ו-$x+1$; זה עובד כי $x+1>x>K$. ב-(ב), ב-$x=10^4$ ההפרש
+          $\sqrt{10001}-100\approx0.005$.
+      - kind: result
+        text: '(א) נכון; ההפך לא נכון ($\sqrt x$); וגם גבול אינסופי לא מובטח ($\sin(2\pi x)$).'
+
+  - id: W-3.6-09
+    level: exam
+    objectives: [OBJ-3.6-3]
+    prompt: >-
+      תהי $f$ עולה על $\mathbb{R}$, ולכל $a$ נסמן $L^-(a)=\lim_{x\to a^-}f(x)$ ו-$L^+(a)=\lim_{x\to a^+}f(x)$ (הם
+      קיימים לפי משפט 3.6.9).
+
+      (א) הוכיחו: אם $a<b$, אז $L^+(a)\le L^-(b)$.
+
+      (ב) יהיו $0<a_1<a_2<\dots<a_k<1$. הוכיחו:
+      $\sum_{i=1}^{k}\big(L^+(a_i)-L^-(a_i)\big)\le f(1)-f(0)$.
+
+      (ג) הסיקו: לכל $n\in\mathbb{N}$, מספר הנקודות בקטע $(0,1)$ שבהן הקפיצה $L^+(a)-L^-(a)$ לפחות $\frac1n$ הוא
+      לכל היותר $n\big(f(1)-f(0)\big)$.
+    answer: >-
+      (א) דרך נקודה $t$ בין $a$ ל-$b$. (ב) סכום טלסקופי שכל הפרש בו אי-שלילי לפי (א). (ג) $k$ קפיצות של לפחות
+      $\frac1n$ נותנות $\frac kn\le f(1)-f(0)$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי משפט 3.6.9, $L^+(a)=\inf\{f(x):\ x>a\}$ ו-$L^-(b)=\sup\{f(x):\ x<b\}$. ערך אחד $f(t)$ באמצע חוסם את
+          הראשון מלעיל ואת השני מלרע.
+      - kind: step
+        text: >-
+          (א) $t=\frac{a+b}2$, כך ש-$a<t<b$. $f(t)$ שייך ל-$\{f(x):\ x>a\}$, ולכן $L^+(a)\le f(t)$ (אינפימום הוא חסם
+          מלרע). $f(t)$ שייך ל-$\{f(x):\ x<b\}$, ולכן $f(t)\le L^-(b)$. יחד: $L^+(a)\le L^-(b)$.
+      - kind: step
+        text: >-
+          (ב) הקצוות: $0<a_1$, ולכן $f(0)\in\{f(x):\ x<a_1\}$ ו-$f(0)\le L^-(a_1)$. $a_k<1$, ולכן $L^+(a_k)\le f(1)$.
+      - kind: computation
+        text: >-
+          מסדרים את הסכום מחדש:
+
+          $$\sum_{i=1}^{k}\big(L^+(a_i)-L^-(a_i)\big)=L^+(a_k)-L^-(a_1)-\sum_{i=1}^{k-1}\big(L^-(a_{i+1})-L^+(a_i)\big).$$
+
+          (בשני הצדדים מופיע כל $L^+(a_i)$ בסימן פלוס וכל $L^-(a_i)$ בסימן מינוס.)
+      - kind: step
+        text: >-
+          לפי (א) עם $a_i<a_{i+1}$, כל מחובר בסכום האחרון אי-שלילי, ולכן הסכום כולו לכל היותר
+          $L^+(a_k)-L^-(a_1)\le f(1)-f(0)$.
+      - kind: step
+        text: >-
+          (ג) אם יש $k$ נקודות שונות בקטע עם קפיצה לפחות $\frac1n$, נסדר אותן בסדר עולה. לפי (ב),
+          $k\cdot\frac1n\le f(1)-f(0)$, כלומר $k\le n\big(f(1)-f(0)\big)$.
+      - kind: check
+        text: >-
+          $f(x)=\lfloor3x\rfloor$: בקטע $(0,1)$ הקפיצות ב-$\frac13$ וב-$\frac23$, כל אחת $1$, והסכום $2\le f(1)-f(0)=3$.
+          (הקפיצה השלישית היא ב-$1$, מחוץ לקטע.)
+      - kind: result
+        text: >-
+          (א) $L^+(a)\le L^-(b)$; (ב) סכום הקפיצות בקטע לכל היותר $f(1)-f(0)$; (ג) רק מספר סופי של קפיצות גדולות
+          מ-$\frac1n$.
+
+  - id: W-3.6-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.6-2]
+    prompt: >-
+      $f$ ו-$g$ מוגדרות בסביבה מנוקבת של $a$.
+
+      (א) הוכיחו מההגדרה: אם $\lim_{x\to a}f(x)=\infty$ ו-$g(x)\ge m$ לכל $0<|x-a|<\rho$, אז
+      $\lim_{x\to a}\big(f(x)+g(x)\big)=\infty$.
+
+      (ב) הפריכו: אם $f\to\infty$ ו-$g\to-\infty$ ב-$a$, אז ל-$f+g$ יש גבול ב-$a$, סופי או אינסופי.
+
+      (ג) מצאו $f\to\infty$ ו-$g\to-\infty$ ב-$0$ עם $f+g\to5$, ועוד זוג עם $f+g\to\infty$.
+    answer: >-
+      (א) $\delta=\min(\delta_1,\rho)$ עם $\delta_1$ של הגובה $M-m$. (ב) $\frac1{x^2}+\sin\frac1x$ ו-$-\frac1{x^2}$.
+      (ג) $\frac1{x^2}+5$ ו-$-\frac1{x^2}$; $\frac2{x^2}$ ו-$-\frac1{x^2}$.
+    solution:
+      - kind: step
+        text: >-
+          (א) יהי $M\in\mathbb{R}$. לפי הגדרה 3.6.7 עם הגובה $M-m$ יש $\delta_1>0$ כך ש-$f(x)>M-m$ לכל
+          $0<|x-a|<\delta_1$. נבחר $\delta=\min(\delta_1,\rho)$. לכל $0<|x-a|<\delta$: $f(x)>M-m$ ו-$g(x)\ge m$, ולכן
+          $f(x)+g(x)>M$.
+      - kind: step
+        text: >-
+          (ב) $a=0$, $f(x)=\frac1{x^2}+\sin\frac1x$, $g(x)=-\frac1{x^2}$. $\frac1{x^2}\to\infty$ (הדוגמה שאחרי הגדרה
+          3.6.7) ו-$\sin\frac1x\ge-1$, ולכן לפי (א) $f\to\infty$. $g\to-\infty$: לכל $M$, אותו $\delta$ שנותן
+          $\frac1{x^2}>-M$ נותן $g(x)<M$.
+      - kind: step
+        text: >-
+          $f+g=\sin\frac1x$. אין לה גבול סופי ב-$0$ (מסקנה 3.4.3). אין לה גבול אינסופי: $\sin\frac1x\le1$ לכל
+          $x\ne0$, ולכן עם $M=1$ אף $\delta$ לא מתאים (לכל $\delta$, כל $x$ בסביבה נותן $\sin\frac1x\le1$); ו-$\ge-1$
+          מונע את מינוס אינסוף באותו אופן עם $M=-1$.
+      - kind: step
+        text: >-
+          (ג) $f=\frac1{x^2}+5\to\infty$ לפי (א), $g=-\frac1{x^2}\to-\infty$, ו-$f+g=5\to5$. ו-$f=\frac2{x^2}$,
+          $g=-\frac1{x^2}$: $f+g=\frac1{x^2}\to\infty$, ו-$f=2\cdot\frac1{x^2}\to\infty$ (טענה 3.6.8 (ב)).
+      - kind: check
+        text: >-
+          (ב) ו-(ג) יחד אומרים ש"אינסוף פחות אינסוף" היא צורה לא מוגדרת גם לפונקציות, כמו בטענה 2.6.5 לסדרות.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון; (ג) $5$ ואינסוף, מאותה צורה.'
+challenge:
+  - id: W-3.6-c1
+    stars: 1
+    objectives: [OBJ-3.6-3, OBJ-3.6-1]
+    prompt: >-
+      הוכיחו שאת פונקציית דיריכלה על $[0,1]$ ($D(x)=1$ כש-$x$ רציונלי, $D(x)=0$ אחרת) אי אפשר לכתוב כהפרש של
+      שתי פונקציות עולות: אין $g,h:[0,1]\to\mathbb{R}$ עולות עם $D(x)=g(x)-h(x)$ לכל $x\in[0,1]$.
+    answer: >-
+      להפרש של פונקציות עולות יש גבול מימין בכל נקודה פנימית (משפט 3.6.9 וכלל ההפרש), ול-$D$ אין גבול מימין באף
+      נקודה (צפיפות).
+    solution:
+      - kind: idea
+        text: >-
+          לפונקציה עולה יש גבולות חד-צדדיים בכל נקודה פנימית, ולכן גם להפרש של שתיים כאלה. ל-$D$ אין אפילו גבול
+          מימין, כי מימין לכל נקודה, קרוב כרצוננו, יש רציונליים ואי-רציונליים.
+      - kind: step
+        text: 'נניח בשלילה ש-$D=g-h$ עם $g,h$ עולות על $[0,1]$, ונתבונן בנקודה $a=\frac12$.'
+      - kind: theorem
+        text: >-
+          $g$ ו-$h$ עולות על הקטע הפתוח $(0,1)$, ו-$a$ בתוכו. לפי משפט 3.6.9 (ב) $\lim_{x\to a^+}g(x)$ ו-$\lim_{x\to a^+}h(x)$
+          קיימים, ולפי טענה 3.6.2 (ג) (כלל ההפרש של משפט 3.5.1, מימין) גם $\lim_{x\to a^+}D(x)$ קיים. נסמן אותו $L$.
+      - kind: step
+        text: >-
+          לכל $n\in\mathbb{N}$ יש לפי משפט 1.6.7 רציונלי $q_n$ ולפי משפט 1.6.9 אי-רציונלי $r_n$ בקטע
+          $\left(a,a+\frac1{2n}\right)\subseteq(a,1)$. שתי הסדרות גדולות מ-$a$ ושואפות ל-$a$ (טענה 2.2.13).
+      - kind: step
+        text: >-
+          לפי טענה 3.6.2 (א), $D(q_n)\to L$ ו-$D(r_n)\to L$. אבל $D(q_n)=1$ ו-$D(r_n)=0$ לכל $n$, ולכן $L=1$ וגם
+          $L=0$ (משפט 2.3.1). סתירה.
+      - kind: check
+        text: >-
+          ההוכחה מראה יותר: להפרש של שתי פונקציות עולות יש גבולות חד-צדדיים בכל נקודה פנימית, ולכן כל פונקציה בלי
+          גבול חד-צדדי באיזו נקודה (כמו $\sin\frac1x$ ב-$0$) אינה הפרש כזה בשום קטע שמכיל את הנקודה בפנים.
+      - kind: result
+        text: '$D$ אינה הפרש של שתי פונקציות עולות.'
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (HTML edition), Section 3.6'
+      year: 2026
+      problem: 'Exercise 3.6.14'
+      url: 'https://jirka.org/ra/html/sec_monotonefunc.html#sec_monotonefunc-5-14'
+      verified: '2026-11-27'
+      adapted: true
+
+  - id: W-3.6-c2
+    stars: 1
+    objectives: [OBJ-3.6-3]
+    prompt: >-
+      תהי $S\subseteq\mathbb{R}$ לא ריקה, ותהי $f:S\to\mathbb{R}$ עולה וחסומה.
+
+      (א) הוכיחו שיש $F:\mathbb{R}\to\mathbb{R}$ עולה עם $F(x)=f(x)$ לכל $x\in S$.
+
+      (ב) מצאו $S$ ו-$f:S\to\mathbb{R}$ עולה ממש וחסומה, כך שאף הרחבה עולה $F:\mathbb{R}\to\mathbb{R}$ שלה אינה
+      עולה ממש.
+    answer: >-
+      (א) $F(x)=\sup\{f(s):\ s\in S,\ s\le x\}$ כשהקבוצה לא ריקה, ו-$F(x)=-B$ אחרת, כאשר $|f|\le B$. (ב)
+      $S=[0,1)\cup(2,3]$, $f(x)=x$ על $[0,1)$ ו-$f(x)=x-1$ על $(2,3]$: כל הרחבה עולה שווה ל-$1$ על כל $[1,2]$.
+    solution:
+      - kind: idea
+        text: >-
+          כמו במשפט 3.6.9: הערך המתבקש בנקודה $x$ הוא הסופרמום של כל הערכים משמאלה. ב-(ב) "חור" בתחום שבו
+          הסופרמום משמאל שווה לאינפימום מימין כולא את ההרחבה בין שניהם.
+      - kind: step
+        text: >-
+          (א) יהי $B\ge0$ עם $|f(s)|\le B$ לכל $s\in S$. לכל $x$ נסמן $A_x=\{f(s):\ s\in S,\ s\le x\}$. אם $A_x$ לא
+          ריקה, היא חסומה מלעיל ב-$B$, ולפי אקסיומת השלמות נגדיר $F(x)=\sup A_x$; אחרת $F(x)=-B$. בשני המקרים
+          $F(x)\ge-B$ (כל איבר של $A_x$ לפחות $-B$).
+      - kind: step
+        text: >-
+          $F$ מרחיבה את $f$: אם $x\in S$, אז $f(x)\in A_x$, ולכל $s\in S$ עם $s\le x$, $f(s)\le f(x)$ ($f$ עולה). לכן
+          $f(x)$ הוא המקסימום של $A_x$, ולפי טענה 1.4.7 $F(x)=f(x)$.
+      - kind: step
+        text: >-
+          $F$ עולה: יהיו $x<y$. אז $A_x\subseteq A_y$. אם $A_x$ ריקה, $F(x)=-B\le F(y)$. אחרת גם $A_y$ לא ריקה, וכל
+          איבר של $A_x$ הוא איבר של $A_y$ ולכן לכל היותר $\sup A_y$; $\sup A_y$ חסם מלעיל של $A_x$, ולפי הגדרה
+          1.4.5 $F(x)\le F(y)$.
+      - kind: step
+        text: >-
+          (ב) $S=[0,1)\cup(2,3]$, $f(x)=x$ על $[0,1)$ ו-$f(x)=x-1$ על $(2,3]$. $f$ עולה ממש בכל חלק, ובין החלקים:
+          אם $x<1$ ו-$y>2$ אז $f(x)<1<f(y)$. היא חסומה, $0\le f\le2$.
+      - kind: step
+        text: >-
+          תהי $F$ הרחבה עולה, ויהי $x\in[1,2]$. לכל $s\in[0,1)$, $s<x$, ולכן $s=f(s)=F(s)\le F(x)$: $F(x)$ חסם מלעיל
+          של $[0,1)$, ולכן $F(x)\ge\sup[0,1)=1$. לכל $t\in(2,3]$, $t>x$, ולכן $F(x)\le F(t)=t-1$: $F(x)$ חסם מלרע של
+          $(1,2]$, ולכן $F(x)\le\inf(1,2]=1$.
+      - kind: step
+        text: 'לכן $F(x)=1$ לכל $x\in[1,2]$, ובפרט $F(1)=F(2)$: $F$ אינה עולה ממש.'
+      - kind: check
+        text: >-
+          בשפת משפט 3.6.9: ל-$F$ עולה, $\lim_{x\to1^-}F(x)\ge\sup f\big([0,1)\big)=1$ ו-$\lim_{x\to2^+}F(x)\le1$, ולכן
+          אין לה מקום לעלות בין $1$ ל-$2$. ההנחה "חסומה" ב-(א) נחוצה להגדרה: $f(x)=-\frac1x$ על $(0,1)$ אינה חסומה
+          מלרע, ו-$F(0)$ היה צריך להיות קטן מכל ערך של $f$.
+      - kind: result
+        text: '(א) $F(x)=\sup\{f(s):\ s\le x\}$ (או $-B$); (ב) $S=[0,1)\cup(2,3]$, וכל הרחבה עולה קבועה על $[1,2]$.'
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (HTML edition), Section 3.6'
+      year: 2026
+      problem: 'Exercise 3.6.10'
+      url: 'https://jirka.org/ra/html/sec_monotonefunc.html#sec_monotonefunc-5-10'
+      verified: '2026-11-27'
+      adapted: true

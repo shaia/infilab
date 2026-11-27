@@ -1,0 +1,9 @@
+# Terms first defined in lesson 3.5.
+- id: composition-limit
+  term: גבול של הרכבה
+  en: limit of a composition
+  definition: >-
+    אם $\lim_{x\to a}g(x)=b$ ו-$\lim_{y\to b}f(y)=L$, ומתקיים אחד משני תנאים: $g(x)\neq b$ בסביבה מנוקבת של $a$, או
+    ש-$f$ מוגדרת ב-$b$ ו-$f(b)=L$, אז $\lim_{x\to a}f(g(x))=L$. בלי אחד התנאים הטענה נכשלת. זו ההצדקה של "הצבה"
+    בחישוב גבולות, למשל $\frac{\sin 3x}{3x}\to1$ עם $y=3x$.
+  lesson: '3.5'

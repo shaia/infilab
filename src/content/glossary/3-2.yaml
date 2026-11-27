@@ -39,3 +39,55 @@
     אי-רציונלי. בספרים באנגלית היא נקראת גם על שם תומה.
   reject: [רימאן]
   lesson: '3.2'
+- id: polynomial-root
+  term: שורש של פולינום
+  en: root (zero) of a polynomial
+  definition: >-
+    מספר $a$ שמקיים $p(a)=0$. זה מושג אחר מהשורש $\sqrt[n]{x}$ של שיעור 1.7: למשל $\sqrt2$ הוא שורש של הפולינום
+    $x^2-2$, אבל ל-$x^2+1$ אין שורש ממשי. לפולינום ממעלה $n$ יש לכל היותר $n$ שורשים.
+  lesson: '3.2'
+- id: unit-circle
+  term: מעגל היחידה
+  en: unit circle
+  definition: >-
+    המעגל שמרכזו בראשית ורדיוסו 1: כל הנקודות $(a,b)$ במישור עם $a^2+b^2=1$. אורך חצי ממנו הוא $\pi$.
+  lesson: '3.2'
+- id: radian
+  term: רדיאן
+  en: radian
+  definition: >-
+    מידת זווית לפי אורך הקשת שהיא חותכת ממעגל היחידה: זווית ישרה היא $\frac{\pi}{2}$, וסיבוב שלם $2\pi$. בקורס
+    הזוויות תמיד ברדיאנים.
+  lesson: '3.2'
+- id: sine
+  term: סינוס
+  en: sine
+  symbol: '\sin x'
+  definition: >-
+    הקואורדינטה השנייה של הנקודה במעגל היחידה שמגיעים אליה מ-$(1,0)$ בקשת באורך $|x|$, נגד כיוון השעון כש-$x>0$
+    ועם כיוון השעון כש-$x<0$. הקואורדינטה הראשונה היא הקוסינוס.
+  lesson: '3.2'
+- id: cosine
+  term: קוסינוס
+  en: cosine
+  symbol: '\cos x'
+  definition: >-
+    הקואורדינטה הראשונה של הנקודה במעגל היחידה שמגיעים אליה מ-$(1,0)$ בקשת באורך $|x|$; הקואורדינטה השנייה היא
+    הסינוס.
+  lesson: '3.2'
+- id: tangent-function
+  term: טנגנס
+  en: tangent
+  symbol: '\tan x'
+  definition: >-
+    $\tan x=\frac{\sin x}{\cos x}$, מוגדר בכל נקודה שבה $\cos x\neq0$, כלומר פרט ל-$x=\frac{\pi}{2}+k\pi$ עם $k$ שלם.
+    באותו אופן $\cot x=\frac{\cos x}{\sin x}$ כש-$\sin x\neq0$.
+  reject: [טנג'נס]
+  lesson: '3.2'
+- id: circular-sector
+  term: גזרה
+  en: circular sector
+  definition: >-
+    החלק של עיגול שבין שני רדיוסים לבין הקשת שביניהם. בעיגול היחידה, שטח הגזרה של זווית $x$ (ברדיאנים) הוא
+    $\frac{x}{2}$.
+  lesson: '3.2'
