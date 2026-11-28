@@ -3,8 +3,9 @@
 #   OBJ-3.11-1  define convergence of an infinite product; telescoping products
 #   OBJ-3.11-2  for a_n >= 0, the product of (1 + a_n) converges iff the series of a_n converges
 #   OBJ-3.11-3  relate an infinite product to the series of logarithms
-# The theorem of OBJ-3.11-2 is proved with elementary inequalities (expanding the product; 1 + a <= 1/(1 - a) and
-# the product of (1 - a_k) >= 1 - sum a_k, by induction), without exp. Keys recomputed in screens/tools/recompute-ch3.py.
+# The lesson proves OBJ-3.11-2 without exp (theorem 3.11.4: 1 + S_N <= P_N by expanding, P_N < e^M by AM-GM, Bernoulli
+# and e_N < e); Q-3.11-proof ranks the second route the lesson gives after theorem 3.11.5 (1 + a <= 1/(1 - a) and the
+# product of (1 - a_k) >= 1 - sum a_k). Q-3.11-log-* use only lemma 3.11.6a (sequences) and the school facts on ln. Keys recomputed in screens/tools/recompute-ch3.py.
 chapter: 3
 questions:
   - id: Q-3.11-def
@@ -154,8 +155,6 @@ questions:
       הוכחה: אם $a_n\ge0$ ו-$\sum a_n$ מתכנס, אז $\prod(1+a_n)$ מתכנסת.
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
-      - id: mono
-        label: '$P_{n+1}=P_n(1+a_{n+1})\ge P_n$, ו-$P_n\ge1$: המכפלות החלקיות עולות.'
       - id: tail
         label: 'נבחר $N$ כך ש-$\sum_{k>N}a_k\le\frac12$; בפרט $0\le a_k\le\frac12$ לכל $k>N$.'
       - id: ineq
@@ -163,12 +162,12 @@ questions:
       - id: bound
         label: 'לכן לכל $n>N$: $P_n\le P_N\prod_{k=N+1}^{n}\frac{1}{1-a_k}\le2P_N$.'
       - id: done
-        label: 'סדרה עולה וחסומה מתכנסת (שיעור 2.7), והגבול לפחות $1$, כלומר שונה מ-$0$.'
-    order: [mono, tail, ineq, bound, done]
+        label: '$P_{n+1}=P_n(1+a_{n+1})\ge P_n\ge1$: הסדרה עולה, וחסומה לפי השלב הקודם; סדרה עולה וחסומה מתכנסת (שיעור 2.7), והגבול לפחות $1$, כלומר שונה מ-$0$.'
+    order: [tail, ineq, bound, done]
     correctFeedback: >-
       נכון. החסם $\prod(1-a_k)\ge1-\sum a_k$ מוכח באינדוקציה: $(1-s)(1-a)\ge1-s-a$ כש-$s,a\ge0$.
     wrongFeedback: >-
-      קודם מונוטוניות, אחר כך בוחרים זנב קטן, מוכיחים את אי-השוויונות על הזנב, ורק בסוף משפט הסדרה המונוטונית.
+      קודם בוחרים זנב קטן, אחר כך מוכיחים את אי-השוויונות על הזנב ומקבלים חסם, ורק בסוף מונוטוניות ומשפט הסדרה המונוטונית.
 
   - id: Q-3.11-apply
     type: multi
@@ -194,7 +193,6 @@ questions:
           הגורמים שואפים ל-$1$, אבל $\sum\frac1{\sqrt n}$ מתבדר, ולכן גם המכפלה ($P_N\ge1+\sum_{n\le N}\frac1{\sqrt n}$).
         misconception: MC-c3-product-factors-to-one-enough
 
-  # DEPENDS: 4.6 (continuity of exp and ln: P_N -> P > 0 iff ln P_N -> ln P)
   - id: Q-3.11-log-twotier
     type: twotier
     objectives: [OBJ-3.11-3]
@@ -206,47 +204,50 @@ questions:
       - text: נכון
         correct: true
         feedback: >-
-          נכון, ואז $\prod p_n=e^{\sum\ln p_n}$.
+          נכון, ואז $\ln\prod p_n=\sum\ln p_n$ (טענה 3.11.6).
       - text: לא נכון
         feedback: >-
-          $\ln P_N=\sum_{n\le N}\ln p_n$, ו-$P_N\to P>0$ בדיוק כש-$\ln P_N\to\ln P$. המקרה $P_N\to0$ מתאים ל-$\sum\ln p_n\to-\infty$,
-          וזו התבדרות בשני הצדדים.
+          $\ln P_N=\sum_{n\le N}\ln p_n$, ולפי למה 3.11.6א, $\frac{P_N}{P}\to1$ בדיוק כש-$\ln P_N-\ln P\to0$. המקרה
+          $P_N\to0$ מתאים ל-$\sum\ln p_n=-\infty$, וזו התבדרות בשני הצדדים.
         misconception: MC-c3-product-zero-converges
     reasons:
-      - text: '$\ln P_N$ הוא הסכום החלקי של $\sum\ln p_n$, ו-$\ln$ ו-$\exp$ רציפות ($P_N\to P>0$ אם ורק אם $\ln P_N\to\ln P$)'
+      - text: '$\ln P_N$ הוא הסכום החלקי של $\sum\ln p_n$; ו-$\frac{P_N}{P}\to1$ אם ורק אם $\ln\frac{P_N}{P}\to0$ (למה 3.11.6א), כש-$P>0$ הוא הגבול של המכפלה, או המספר עם $\ln P=\sum\ln p_n$'
         correct: true
         feedback: >-
-          בדיוק. ההגדרה "גבול שונה מ-$0$" נבחרה כדי שהשקילות הזו תתקיים.
+          בדיוק. בכיוון מהטור למכפלה צריך גם את העובדה ש-$\ln$ מקבלת כל ערך ממשי, כדי שיהיה מועמד $P$. וההגדרה
+          "גבול שונה מ-$0$" נבחרה כדי שהשקילות הזו תתקיים.
       - text: '$\ln$ של מכפלה הוא סכום של $\ln$, ולכן כל מכפלה שווה לסכום'
         feedback: >-
-          הזהות היא על מכפלות **סופיות**. המעבר לגבול דורש רציפות, ואת ההבחנה בין $P=0$ ל-$P>0$.
+          הזהות היא על מכפלות **סופיות**. המעבר לגבול דורש את למה 3.11.6א, ואת ההבחנה בין $P=0$ ל-$P>0$.
         misconception: MC-c3-product-zero-converges
 
-  # DEPENDS: 6.4 (Taylor polynomial of ln(1+x) with remainder) and 5.6 (continuity of ln)
   - id: Q-3.11-log-signed
     type: twotier
     objectives: [OBJ-3.11-3, OBJ-3.11-2]
     qualitative: true
     level: exam
     prompt: >-
-      נכון או לא נכון: $\prod_{n=2}^{\infty}\left(1+\frac{(-1)^n}{\sqrt n}\right)$ מתכנסת, כי $\sum\frac{(-1)^n}{\sqrt n}$ מתכנס.
+      נכון או לא נכון: $\prod_{n=2}^{\infty}\left(1+\frac{(-1)^n}{\sqrt n}\right)$ מתכנסת, כי $\sum_{n=2}^{\infty}\frac{(-1)^n}{\sqrt n}$ מתכנס.
     choices:
       - text: לא נכון
         correct: true
         feedback: >-
-          נכון. המשפט "מכפלה מתכנסת אם ורק אם הטור מתכנס" הוא לאיברים אי-שליליים. כאן המכפלה מתבדרת ל-$0$.
+          נכון. משפט 3.11.4 ("מכפלה מתכנסת אם ורק אם הטור מתכנס") הוא לאיברים אי-שליליים. כאן הטור מתכנס (לייבניץ),
+          אבל המכפלה מתבדרת לאפס, ולפי טענה 3.11.6 (ב) $\sum\ln\left(1+\frac{(-1)^n}{\sqrt n}\right)=-\infty$.
       - text: נכון
         feedback: >-
-          עם סימנים מתחלפים המשפט לא חל: $\ln\left(1+\frac{(-1)^n}{\sqrt n}\right)=\frac{(-1)^n}{\sqrt n}-\frac1{2n}+O\left(n^{-3/2}\right)$,
-          וסכום הלוגריתמים מתבדר ל-$-\infty$.
+          עם סימנים מתחלפים המשפט לא חל. צמד הגורמים במקומות $2k$ ו-$2k+1$ מקיים
+          $\left(1+\frac1{\sqrt{2k}}\right)\left(1-\frac1{\sqrt{2k+1}}\right)\le1-\frac1{2(2k+1)}$, והטור של
+          $\frac1{2(2k+1)}$ מתבדר; לפי משפט 3.11.5 המכפלות החלקיות שואפות ל-$0$.
         misconception: MC-c3-product-like-series-signed
     reasons:
-      - text: '$\ln(1+x)=x-\frac{x^2}2+O(x^3)$: $\sum\ln(1+a_n)=\sum\frac{(-1)^n}{\sqrt n}-\sum\frac1{2n}+\sum O\left(n^{-3/2}\right)$, והמחובר האמצעי מתבדר ל-$-\infty$'
+      - text: 'כל צמד גורמים עוקבים $\left(1+\frac1{\sqrt{2k}}\right)\left(1-\frac1{\sqrt{2k+1}}\right)$ קטן או שווה ל-$1-\frac1{2(2k+1)}$, ו-$\sum\frac1{2(2k+1)}=\infty$, ולכן לפי משפט 3.11.5 המכפלה של הצמדים שואפת ל-$0$'
         correct: true
         feedback: >-
-          בדיוק: מתכנס ועוד מתבדר מתבדר, ולכן $\ln P_N\to-\infty$ ו-$P_N\to0$. האיבר הריבועי, שבטור $\sum a_n$ לא מופיע,
-          הוא שמכריע.
-      - text: 'לפי המשפט, $\prod(1+a_n)$ ו-$\sum a_n$ מתכנסים יחד'
+          בדיוק. בטור, האיבר החיובי והשלילי כמעט מבטלים זה את זה; במכפלה $(1+x)(1-y)$ נשאר חיסור של בערך $xy$,
+          בסדר גודל של $\frac1{2k}$, והמספרים האלה הם טור מתבדר. זו דוגמה 5 בשיעור.
+      - text: 'לפי משפט 3.11.4, $\prod(1+a_n)$ ו-$\sum a_n$ מתכנסים יחד'
         feedback: >-
-          המשפט מניח $a_n\ge0$. כאן האיברים מחליפים סימן, והאיבר $\frac{a_n^2}{2}$ בפיתוח של הלוגריתם לא מצטמצם.
+          המשפט מניח $a_n\ge0$. כאן האיברים מחליפים סימן, ובלי ההנחה המשפט נכשל בשני הכיוונים (ראו בשיעור, אחרי
+          משפט 3.11.4).
         misconception: MC-c3-product-like-series-signed

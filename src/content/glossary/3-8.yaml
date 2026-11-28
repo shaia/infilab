@@ -1,10 +1,12 @@
 # Terms first defined in lesson 3.8 (absolute and conditional convergence, Dirichlet and Abel).
+# Notation as in the lesson: (a_n) is the monotone factor, (b_n) the factor whose partial sums B_n = b_1 + ... + b_n
+# are bounded or converge.
 - id: absolute-convergence
   term: התכנסות בהחלט
   en: absolute convergence
   definition: >-
-    הטור $\sum a_n$ מתכנס בהחלט אם $\sum|a_n|$ מתכנס. טור מתכנס בהחלט מתכנס, לפי קריטריון קושי לטורים ואי-שוויון
-    המשולש: $\left|a_{n+1}+\dots+a_m\right|\le|a_{n+1}|+\dots+|a_m|$.
+    הטור $\sum a_n$ מתכנס בהחלט אם $\sum|a_n|$ מתכנס (הגדרה 3.8.1). טור מתכנס בהחלט מתכנס (משפט 3.8.2), לפי
+    קריטריון קושי לטורים ואי-שוויון המשולש: $\left|a_{n+1}+\dots+a_m\right|\le|a_{n+1}|+\dots+|a_m|$.
   reject: []
   lesson: '3.8'
 
@@ -12,7 +14,27 @@
   term: התכנסות בתנאי
   en: conditional convergence
   definition: >-
-    הטור $\sum a_n$ מתכנס בתנאי אם הוא מתכנס ו-$\sum|a_n|$ מתבדר. דוגמה: $\sum\frac{(-1)^{n+1}}{n}$.
+    הטור $\sum a_n$ מתכנס בתנאי אם הוא מתכנס ו-$\sum|a_n|$ מתבדר (הגדרה 3.8.1). דוגמאות: $\sum\frac{(-1)^{n+1}}{n}$
+    ו-$\sum\frac{\sin n}{n}$.
+  reject: []
+  lesson: '3.8'
+
+- id: positive-part
+  term: החלק החיובי
+  en: positive part
+  symbol: 'a_n^+'
+  definition: >-
+    החלק החיובי של מספר $a$ הוא $a^+=\max(a,0)$. לסדרה $(a_n)$: $a_n^+=\max(a_n,0)=\frac{|a_n|+a_n}{2}$ (טענה 3.8.3).
+  reject: []
+  lesson: '3.8'
+
+- id: negative-part
+  term: החלק השלילי
+  en: negative part
+  symbol: 'a_n^-'
+  definition: >-
+    החלק השלילי של מספר $a$ הוא $a^-=\max(-a,0)\ge0$. לסדרה $(a_n)$: $a_n^-=\frac{|a_n|-a_n}{2}$, ולכן
+    $a_n=a_n^+-a_n^-$ ו-$|a_n|=a_n^++a_n^-$ (טענה 3.8.3).
   reject: []
   lesson: '3.8'
 
@@ -20,8 +42,8 @@
   term: סכימה בחלקים
   en: summation by parts (Abel)
   definition: >-
-    נוסחת הסכימה בחלקים של אבל: עם $A_k=a_1+\dots+a_k$ ו-$A_0=0$, לכל $m>n\ge0$
-    $$\sum_{k=n+1}^{m}a_kb_k=A_mb_m-A_nb_{n+1}+\sum_{k=n+1}^{m-1}A_k\left(b_k-b_{k+1}\right).$$
+    נוסחת הסכימה בחלקים של אבל (למה 3.8.4): עם $B_0=0$ ו-$B_k=b_1+\dots+b_k$, לכל $m>n\ge0$
+    $$\sum_{k=n+1}^{m}a_kb_k=a_mB_m-a_{n+1}B_n-\sum_{k=n+1}^{m-1}\left(a_{k+1}-a_k\right)B_k.$$
   reject: []
   lesson: '3.8'
 
@@ -29,8 +51,8 @@
   term: מבחן דיריכלה
   en: Dirichlet test
   definition: >-
-    אם הסכומים החלקיים של $\sum a_n$ חסומים, ו-$(b_n)$ מונוטונית ושואפת ל-$0$, אז $\sum a_nb_n$ מתכנס. דוגמה:
-    $\sum\frac{\sin n}{n}$.
+    אם הסכומים החלקיים $B_n=b_1+\dots+b_n$ חסומים, ו-$(a_n)$ מונוטונית ושואפת ל-$0$, אז $\sum a_nb_n$ מתכנס
+    (משפט 3.8.5). דוגמה: $\sum\frac{\sin n}{n}$.
   reject: []
   lesson: '3.8'
 
@@ -38,7 +60,7 @@
   term: מבחן אבל
   en: Abel test
   definition: >-
-    אם $\sum a_n$ מתכנס, ו-$(b_n)$ מונוטונית וחסומה, אז $\sum a_nb_n$ מתכנס. נובע ממבחן דיריכלה: $b_n\to b$,
-    ו-$a_nb_n=a_n(b_n-b)+ba_n$.
+    אם $\sum b_n$ מתכנס, ו-$(a_n)$ מונוטונית וחסומה, אז $\sum a_nb_n$ מתכנס (משפט 3.8.6). נובע ממבחן דיריכלה:
+    $a_n\to a$, ו-$a_nb_n=(a_n-a)b_n+ab_n$.
   reject: []
   lesson: '3.8'

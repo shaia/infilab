@@ -3,7 +3,8 @@
 #   OBJ-3.6-1  state and prove d'Alembert's ratio test and Cauchy's root test, limit and lim sup versions
 #   OBJ-3.6-2  recognise the inconclusive case; both p-series give the same limit there
 #   OBJ-3.6-3  compare the tests; a series the root test decides and the ratio test does not
-# lim sup / lim inf come from the lesson on upper and lower limits; (1+1/n)^n -> e from 2.7; nth root of n from 2.8.
+# lim sup / lim inf come from lesson 3.1; (1+1/n)^n -> e from 2.7; nth root of n from 2.8. Results cited by number
+# are those of lesson 3.6 as written (3.6.1 ratio, 3.6.2 root, 3.6.3 L = 1, 3.6.4 the chain, 3.6.4א limit form).
 # Keys recomputed in screens/tools/recompute-ch3.py.
 chapter: 3
 questions:
@@ -156,13 +157,13 @@ questions:
       - id: q
         label: 'נבחר $q$ עם $L<q<1$.'
       - id: n0
-        label: 'לפי אפיון הגבול העליון, רק מספר סופי של מנות גדולות מ-$q$: קיים $N$ כך ש-$\frac{a_{n+1}}{a_n}\le q$ לכל $n\ge N$.'
+        label: 'לפי אפיון הגבול העליון (משפט 3.1.6), רק מספר סופי של מנות גדולות מ-$q$: קיים $N$ כך ש-$\frac{a_{n+1}}{a_n}\le q$ לכל $n\ge N$.'
       - id: ind
         label: 'באינדוקציה, $a_n\le a_Nq^{n-N}$ לכל $n\ge N$.'
       - id: geo
         label: '$\sum_{n\ge N}a_Nq^{n-N}$ הוא טור הנדסי עם $0<q<1$, ולכן מתכנס.'
       - id: cmp
-        label: 'לפי מבחן ההשוואה $\sum_{n\ge N}a_n$ מתכנס, ולכן גם $\sum a_n$ (שיעור 3.2).'
+        label: 'לפי מבחן ההשוואה (משפט 3.4.2) $\sum_{n\ge N}a_n$ מתכנס, ולכן גם $\sum a_n$ (טענה 3.2.7).'
     order: [q, n0, ind, geo, cmp]
     correctFeedback: >-
       נכון. ה-$q$ שבין $L$ ל-$1$ הוא כל הסוד: הוא החסם האחיד שחסר כשהמנות רק קטנות מ-$1$.
@@ -180,7 +181,7 @@ questions:
         correct: true
         feedback: >-
           נכון. ל-$n\ge2$: $\left(1-\frac1n\right)^n=\frac{1}{\left(1+\frac1{n-1}\right)^{n-1}\left(1+\frac1{n-1}\right)}\to\frac1e$
-          (שיעור 2.7 וחשבון גבולות).
+          (הגדרה 2.7.5 ומשפט 2.4.4; זו גם מסקנה 2.7.7 (ב)).
       - text: 'מבחן השורש לא מכריע: $\sqrt[n]{a_n}=\left(1-\frac1n\right)^n\to1$, כי הבסיס שואף ל-$1$'
         feedback: >-
           זו צורה מהסוג אחת בחזקת אינסוף. הגבול $\frac1e$, לא $1$.
@@ -244,7 +245,7 @@ questions:
         feedback: >-
           מנה גדולה מ-$1$ באינסוף מקומות לא מספיקה להתבדרות: צריך שהגבול **התחתון** של המנות יהיה גדול מ-$1$. והטור
           מתכנס: $a_n\le2^{-n+1}$.
-        misconception: MC-c3-root-liminf-enough
+        misconception: MC-c3-ratio-wrong-limit
 
   - id: Q-3.6-limsup-ratio
     type: numeric
@@ -262,7 +263,7 @@ questions:
       - value: 0.125
         feedback: >-
           $\frac18$ הוא הגבול **התחתון** של המנות.
-        misconception: MC-c3-root-liminf-enough
+        misconception: MC-c3-ratio-wrong-limit
       - value: 0.5
         feedback: >-
           $\frac12$ הוא הגבול של $\sqrt[n]{a_n}$, לא של המנות. כאן בדיוק שני המבחנים נבדלים.
@@ -279,7 +280,7 @@ questions:
       - text: נכון
         correct: true
         feedback: >-
-          נכון. מבחן השורש חזק יותר: הוא מכריע כל טור שמבחן המנה מכריע, ועוד.
+          נכון. מבחן השורש חזק יותר: כל טור שמבחן המנה מוכיח שהוא מתכנס, גם מבחן השורש מוכיח שהוא מתכנס, ויש עוד טורים שרק השורש מכריע.
       - text: לא נכון
         feedback: >-
           הדוגמה $2^{-n+(-1)^n}$ מראה את הכיוון ההפוך (השורש מכריע, המנה לא). בכיוון הזה אין דוגמה נגדית, בגלל
@@ -290,7 +291,7 @@ questions:
         correct: true
         feedback: >-
           בדיוק. זה נותן $\limsup\sqrt[n]{a_n}\le\limsup\frac{a_{n+1}}{a_n}$, ולכן אם הצד הימני קטן מ-$1$ גם השמאלי.
-          ($\sqrt[n]{C}\to1$, שיעור 2.8.)
+          ($\sqrt[n]{C}\to1$, טענה 2.8.2; זה משפט 3.6.4.)
       - text: 'שני המבחנים שקולים: הם מכריעים בדיוק את אותם טורים'
         feedback: >-
           לא שקולים: ב-$2^{-n+(-1)^n}$ השורש מכריע והמנה לא.
@@ -306,8 +307,9 @@ questions:
     answer: 2.718281828459
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $A=e$. המנה היא $a\left(\frac{n}{n+1}\right)^n\to\frac ae$, שקטן מ-$1$ בדיוק כש-$a<e$. (ב-$a=e$ המבחן לא
-      מכריע; אפשר להראות שהטור מתבדר שם, כי $e\left(\frac{n}{n+1}\right)^n=\frac{e}{(1+1/n)^n}>1$, כלומר האיברים עולים.)
+      נכון, $A=e$. המנה היא $a\left(\frac{n}{n+1}\right)^n\to\frac ae$, שקטן מ-$1$ בדיוק כש-$a<e$. (ב-$a=e$ גרסת הגבול לא
+      מכריעה, אבל צורת אי-השוויון כן: $e\left(\frac{n}{n+1}\right)^n=\frac{e}{(1+1/n)^n}>1$ לכל $n$ (טענה 2.7.6), האיברים
+      עולים, ולפי משפט 3.6.1 (א) הטור מתבדר.)
     wrongFeedback: >-
       חשבו את $\frac{a_{n+1}}{a_n}$ כמו ב-$\frac{n!}{n^n}$, עם הגורם הנוסף $a$, ומצאו מתי הגבול קטן מ-$1$.
     commonWrong:
@@ -318,3 +320,30 @@ questions:
         feedback: >-
           $\left(\frac{n}{n+1}\right)^n$ אינו שואף ל-$1$ אלא ל-$\frac1e$, ולכן הסף אינו $a=1$.
         misconception: MC-one-power-infinity-is-one
+
+  - id: Q-3.6-root-from-ratio
+    type: numeric
+    objectives: [OBJ-3.6-3]
+    level: mid
+    prompt: >-
+      חשבו את $\lim_{n\to\infty}\sqrt[n]{\frac{(3n)!}{(n!)^3}}$. רמז: מסקנה 3.6.4א.
+    answer: 27
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. עם $a_n=\frac{(3n)!}{(n!)^3}$ המנה היא
+      $\frac{(3n+1)(3n+2)(3n+3)}{(n+1)^3}=\frac{3(3n+1)(3n+2)}{(n+1)^2}\to27$, ולפי מסקנה 3.6.4א גם
+      $\sqrt[n]{a_n}\to27$. לחשב את השורש ישירות היה קשה בהרבה.
+    wrongFeedback: >-
+      חשבו את המנה $\frac{a_{n+1}}{a_n}$: $(3n+3)!=(3n+3)(3n+2)(3n+1)\cdot(3n)!$ ו-$((n+1)!)^3=(n+1)^3(n!)^3$. אם למנה יש
+      גבול, לשורש יש אותו גבול.
+    commonWrong:
+      - value: 3
+        feedback: >-
+          לקחתם רק את אחד משלושת הגורמים $3n+1$, $3n+2$, $3n+3$. כל אחד מהם, חלקי $n+1$, שואף ל-$3$, והמכפלה ל-$27$.
+      - value: 9
+        feedback: >-
+          $(3n+3)!$ חלקי $(3n)!$ הוא מכפלה של **שלושה** גורמים, לא שניים: $3\cdot3\cdot3=27$.
+      - value: 1
+        feedback: >-
+          השורש ה-$n$-י לא "מוחץ" כל סדרה ל-$1$, רק סדרות שגדלות לכל היותר כמו חזקה של $n$. כאן האיברים גדלים בערך
+          כמו $27^n$.

@@ -1,0 +1,483 @@
+# Workbook of lesson 3.5 — Cauchy's condensation test, the p-series, series with logarithms.
+# Objectives (src/course.ts):
+#   OBJ-3.5-1  state and prove Cauchy's condensation test for non-negative decreasing terms
+#   OBJ-3.5-2  deduce when the p-series converges, and use it as a comparison series
+#   OBJ-3.5-3  decide series with logarithms, such as 1/(n (ln n)^p)
+# Only chapters 0–2, 3.1–3.4 and the school facts of ln (as in 3.5.3) are used; real-exponent laws are not (lesson 5.6).
+# Every number below was recomputed with a command (src/math/condensation.ts: rangeSum, Kahan).
+lesson: '3.5'
+practice:
+  - id: W-3.5-01
+    level: basic
+    objectives: [OBJ-3.5-1]
+    prompt: >-
+      הוכיחו בעזרת מבחן העיבוי שהטור $\sum_{n=1}^{\infty}\frac{1}{n(n+1)}$ מתכנס, ומצאו את החסם העליון לסכומו
+      שהמבחן נותן. השוו לסכום המדויק, $1$ (טענה 3.2.3).
+    answer: >-
+      הטור המעובה הוא $\sum_{k\ge0}\frac{1}{2^k+1}$, שמתכנס בהשוואה ל-$\sum\frac1{2^k}$; החסם הוא
+      $\sum_{k\ge0}\frac{1}{2^k+1}\approx1.2645$, והוא גדול מ-$1$, כמו שצריך.
+    solution:
+      - kind: given
+        text: '$a_n=\frac{1}{n(n+1)}>0$.'
+      - kind: idea
+        text: >-
+          מבחן העיבוי דורש סדרה אי-שלילית ויורדת. אחר כך מחשבים את $2^ka_{2^k}$, ומשווים את הטור המעובה לטור
+          הנדסי. משפט 3.5.1 (ב) נותן גם חסם: סכום הטור לכל היותר סכום הטור המעובה.
+      - kind: step
+        text: >-
+          הסדרה יורדת: $n(n+1)<(n+1)(n+2)$, כי כופלים את $n<n+2$ ב-$n+1>0$, ולכן $a_{n+1}<a_n$.
+      - kind: computation
+        text: >-
+          $2^ka_{2^k}=\frac{2^k}{2^k\left(2^k+1\right)}=\frac{1}{2^k+1}$, וזה קטן מ-$\frac{1}{2^k}$.
+      - kind: theorem
+        text: >-
+          $\sum_{k\ge0}\frac1{2^k}=2$ (טענה 3.2.2), ולפי מבחן ההשוואה (משפט 3.4.2) הטור המעובה מתכנס. לפי משפט
+          3.5.1 (ב) גם $\sum\frac{1}{n(n+1)}$ מתכנס, וסכומו לכל היותר $\sum_{k\ge0}\frac{1}{2^k+1}$.
+      - kind: check
+        text: >-
+          בחישוב (סכום סופי של 200 איברים, והשארית קטנה מ-$2^{-199}$): $\sum_{k\ge0}\frac{1}{2^k+1}\approx1.2645$. הסכום
+          המדויק הוא $1$ (טלסקופי), ואכן $1\le1.2645$. החסם מההשוואה הגסה $\frac{1}{2^k+1}<\frac1{2^k}$ הוא $2$.
+      - kind: result
+        text: 'הטור מתכנס, וסכומו לכל היותר $\sum_{k\ge0}\frac{1}{2^k+1}\approx1.2645$ (בפועל $1$).'
+
+  - id: W-3.5-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.5-2]
+    prompt: >-
+      יהי $p\in\mathbb{R}$, ונניח ש-$\sum_{n=1}^{\infty}\frac1{n^p}$ מתבדר. הוכיחו או הפריכו:
+
+      (א) $\sum_{n=1}^{\infty}\frac{1}{n^{p/2}}$ מתבדר.
+
+      (ב) $\sum_{n=1}^{\infty}\frac{1}{n^{2p}}$ מתבדר.
+    answer: >-
+      (א) נכון: $p\le1$ גורר $\frac p2\le1$. (ב) לא נכון: $p=\frac34$ נותן $2p=\frac32>1$.
+    solution:
+      - kind: theorem
+        text: >-
+          לפי מסקנה 3.5.2, $\sum\frac1{n^p}$ מתכנס אם ורק אם $p>1$. לכן ההנחה אומרת בדיוק ש-$p\le1$.
+      - kind: idea
+        text: >-
+          כל השאלה עוברת לאי-שוויונות על המעריך: האם המעריך החדש גדול מ-$1$?
+      - kind: step
+        text: >-
+          (א) אם $p\le1$ ו-$p\ge0$, אז $\frac p2\le\frac12\le1$; ואם $p<0$, אז $\frac p2<0\le1$. בכל מקרה
+          $\frac p2\le1$, ולפי מסקנה 3.5.2 הטור $\sum\frac1{n^{p/2}}$ מתבדר.
+      - kind: step
+        text: >-
+          (ב) דוגמה נגדית: $p=\frac34\le1$, ולכן $\sum\frac{1}{n^{3/4}}$ מתבדר; אבל $2p=\frac32>1$, ו-$\sum\frac1{n^{3/2}}$
+          מתכנס.
+      - kind: check
+        text: >-
+          ב-(ב) הטענה כן נכונה כש-$p\le\frac12$: אז $2p\le1$. הדוגמה הנגדית חייבת לבוא מהקטע $\frac12<p\le1$.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון, למשל $p=\frac34$.'
+
+  - id: W-3.5-03
+    level: basic
+    objectives: [OBJ-3.5-3]
+    prompt: >-
+      הוכיחו שהטור $\sum_{n=2}^{\infty}\frac{1}{n(\ln n)^3}$ מתכנס, והוכיחו שסכומו קטן מ-$11$.
+    answer: >-
+      הטור המעובה מ-$k=1$ הוא $\frac{1}{(\ln2)^3}\sum\frac1{k^3}$, ומכאן התכנסות; הסכום לכל היותר
+      $\frac{1}{(\ln2)^3}\cdot\frac43<8\cdot\frac43=\frac{32}3<11$.
+    solution:
+      - kind: given
+        text: '$a_n=\frac{1}{n(\ln n)^3}$ לכל $n\ge2$; לפי מסקנה 3.5.3 (א) $\ln n>0$ לכל $n\ge2$, ולכן $a_n>0$.'
+      - kind: idea
+        text: >-
+          מבחן העיבוי הופך את $\ln\left(2^k\right)$ ל-$k\ln2$. בשביל החסם חוסמים כל בלוק דיאדי באיבר הראשון שלו, כמו
+          בשלב 1 של משפט 3.5.1, ומשתמשים בחסם $\sum\frac1{k^3}\le\frac43$ (דוגמה 1 בשיעור).
+      - kind: step
+        text: >-
+          הסדרה יורדת: $n$ גדל, ו-$\ln n$ חיובי וגדל, ולכן $(\ln n)^3$ גדל, וגם המכפלה $n(\ln n)^3$.
+      - kind: computation
+        text: >-
+          לכל $k\ge1$, לפי $\ln\left(2^k\right)=k\ln2$:
+          $2^ka_{2^k}=\frac{2^k}{2^k(k\ln2)^3}=\frac{1}{(\ln2)^3}\cdot\frac{1}{k^3}$.
+      - kind: theorem
+        text: >-
+          $\sum\frac1{k^3}$ מתכנס (מסקנה 3.5.2), ולפי לינאריות גם הטור המעובה. לפי משפט 3.5.1 (ג) עם $n_0=2$, $k_0=1$
+          הטור מתכנס.
+      - kind: step
+        text: >-
+          החסם: הבלוקים $k=1,\dots,K$ מחלקים את $\{2,\dots,2^{K+1}-1\}$, ובבלוק $k$ כל איבר לכל היותר $a_{2^k}$. לכן
+          $\sum_{n=2}^{2^{K+1}-1}a_n\le\sum_{k=1}^{K}2^ka_{2^k}\le\frac{1}{(\ln2)^3}\cdot\frac43$, כי $\sum_{k\ge1}\frac1{k^3}\le\frac43$
+          (דוגמה 1). הסכומים החלקיים עולים, ולכן גם הסכום כולו לכל היותר $\frac{4}{3(\ln2)^3}$ (משפט 2.5.1).
+      - kind: computation
+        text: >-
+          לפי מסקנה 3.5.3 (א) $\ln2>\frac12$, ולכן $(\ln2)^3>\frac18$ ו-$\frac{4}{3(\ln2)^3}<\frac{32}{3}<11$.
+      - kind: check
+        text: >-
+          בחישוב: $\frac{4}{3(\ln2)^3}\approx4.004$, והסכום החלקי עד $n=2\cdot10^6$ הוא בערך $2.064$. החסם $11$ גס, אבל
+          הוכחנו אותו רק מעובדות מותרות.
+      - kind: result
+        text: 'הטור מתכנס, וסכומו לכל היותר $\frac{4}{3(\ln2)^3}<\frac{32}3<11$.'
+
+  - id: W-3.5-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.5-1]
+    prompt: >-
+      תהי $(a_n)$ סדרה עם $a_n\ge0$ לכל $n$, ונניח ש-$\sum_{n=1}^{\infty}a_n$ מתכנס. הוכיחו או הפריכו:
+
+      (א) $\sum_{k=0}^{\infty}a_{2^k}$ מתכנס.
+
+      (ב) $\sum_{k=0}^{\infty}2^ka_{2^k}$ מתכנס.
+
+      (ג) אם בנוסף $(a_n)$ יורדת, $\sum_{k=0}^{\infty}2^ka_{2^k}$ מתכנס.
+    answer: >-
+      (א) נכון, בלי מונוטוניות: תת-טור של טור אי-שלילי מתכנס. (ב) לא נכון: $a_{2^k}=\frac{1}{2^k(k+1)}$ ו-$a_n=\frac1{n^2}$
+      אחרת. (ג) נכון, לפי משפט 3.5.1.
+    solution:
+      - kind: idea
+        text: >-
+          (א) דורש רק שהאיברים אי-שליליים: הסכומים החלקיים של תת-הטור חסומים בסכום הטור. (ב) מכפיל כל איבר ב-$2^k$,
+          ובלי מונוטוניות אין שום קשר בין $a_{2^k}$ לשאר הבלוק, ולכן אפשר להגדיל את $2^ka_{2^k}$ בלי לקלקל את
+          $\sum a_n$.
+      - kind: step
+        text: >-
+          (א) נסמן $S=\sum a_n$. לכל $K$, המקומות $1,2,4,\dots,2^K$ שונים זה מזה, ולכן
+          $\sum_{k=0}^{K}a_{2^k}\le S_{2^K}\le S$ (האיברים אי-שליליים, והסכומים החלקיים עולים). הסכומים החלקיים של
+          $\sum a_{2^k}$ חסומים, ולפי משפט 3.4.1 הוא מתכנס.
+      - kind: step
+        text: >-
+          (ב) נגדיר $a_{2^k}=\frac{1}{2^k(k+1)}$ לכל $k\ge0$, ו-$a_n=\frac1{n^2}$ בשאר המקומות. אז
+          $2^ka_{2^k}=\frac1{k+1}$, ו-$\sum_{k\ge0}\frac1{k+1}=\sum_{m\ge1}\frac1m$ מתבדר (טענה 3.2.5).
+      - kind: step
+        text: >-
+          ובכל זאת $\sum a_n$ מתכנס: לכל $N$, האיברים במקומות שאינם חזקות של $2$ מסתכמים לכל היותר ב-$\sum_{n\le N}\frac1{n^2}$,
+          שחסום (טענה 3.4.4), והאיברים במקומות $2^k$ לכל היותר ב-$\sum_{k\ge0}\frac{1}{2^k}=2$, כי
+          $\frac{1}{2^k(k+1)}\le\frac1{2^k}$. הסכומים החלקיים חסומים, ולפי משפט 3.4.1 הטור מתכנס.
+      - kind: check
+        text: >-
+          הסדרה של (ב) אינה יורדת, כמו שחייב להיות לפי (ג): $a_8=\frac{1}{8\cdot4}=\frac1{32}>a_7=\frac1{49}$.
+      - kind: theorem
+        text: >-
+          (ג) זה הכיוון "$\Rightarrow$" של משפט 3.5.1 (ב): $T_K\le2S_{2^K}\le2S$.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון; (ג) נכון. המשקל $2^k$ הוא מה שדורש מונוטוניות.'
+
+  - id: W-3.5-05
+    level: mid
+    objectives: [OBJ-3.5-2]
+    prompt: >-
+      הוכיחו שהטור $\sum_{n=1}^{\infty}\frac{\sqrt{n+1}-\sqrt{n-1}}{n}$ מתכנס.
+    answer: 'האיבר שווה ל-$\frac{2}{n\left(\sqrt{n+1}+\sqrt{n-1}\right)}\le\frac{2}{n^{3/2}}$, ו-$\sum\frac1{n^{3/2}}$ מתכנס.'
+    solution:
+      - kind: idea
+        text: >-
+          הפרש של שורשים קטן: כופלים בצמוד, מקבלים מכנה מסדר $\sqrt n$, והאיבר כולו מסדר $\frac{1}{n^{3/2}}$, טור של
+          $p=\frac32>1$.
+      - kind: computation
+        text: >-
+          לכל $n\ge1$, $\sqrt{n+1}+\sqrt{n-1}>0$, ו-$\left(\sqrt{n+1}-\sqrt{n-1}\right)\left(\sqrt{n+1}+\sqrt{n-1}\right)=(n+1)-(n-1)=2$.
+          לכן האיבר הוא $\frac{2}{n\left(\sqrt{n+1}+\sqrt{n-1}\right)}>0$.
+      - kind: step
+        text: >-
+          $\sqrt{n-1}\ge0$ ו-$\sqrt{n+1}>\sqrt n$ (השורש עולה, טענה 1.7.5 (ג)), ולכן המכנה גדול מ-$n\sqrt n=n^{3/2}$
+          (משפט 1.7.8 (א)). מכאן האיבר קטן מ-$\frac{2}{n^{3/2}}$.
+      - kind: theorem
+        text: >-
+          $\sum\frac{1}{n^{3/2}}$ מתכנס לפי מסקנה 3.5.2 ($\frac32>1$), ולפי לינאריות גם $\sum\frac2{n^{3/2}}$. לפי מבחן
+          ההשוואה (משפט 3.4.2) הטור מתכנס.
+      - kind: check
+        text: >-
+          בחישוב: עבור $n=1$ האיבר $\sqrt2\approx1.414<2$; עבור $n=100$ האיבר $\approx0.0010000$ מול החסם $0.002$. היחס
+          לחסם שואף ל-$\frac12$, כי המכנה בערך $2n^{3/2}$.
+      - kind: result
+        text: 'הטור מתכנס (השוואה ל-$\frac{2}{n^{3/2}}$).'
+
+
+  - id: W-3.5-06
+    level: mid
+    objectives: [OBJ-3.5-3]
+    prompt: >-
+      הוכיחו:
+
+      (א) $\sum_{n=2}^{\infty}\frac{1}{n\ln\left(n^2+1\right)}$ מתבדר.
+
+      (ב) $\sum_{n=2}^{\infty}\frac{1}{n\left(\ln\left(n^2+1\right)\right)^2}$ מתכנס.
+    answer: >-
+      לכל $n\ge2$: $2\ln n<\ln\left(n^2+1\right)\le3\ln n$. (א) האיבר לפחות $\frac{1}{3n\ln n}$; (ב) האיבר לכל
+      היותר $\frac{1}{4n(\ln n)^2}$; ומסקנה 3.5.3.
+    solution:
+      - kind: idea
+        text: >-
+          $\ln\left(n^2+1\right)$ קרוב ל-$\ln\left(n^2\right)=2\ln n$. נכלא אותו בין שתי כפולות של $\ln n$, ונעבור לטורים
+          של מסקנה 3.5.3 במבחן ההשוואה.
+      - kind: step
+        text: >-
+          חסם תחתון: $n^2<n^2+1$ ו-$\ln$ עולה ממש, ולכן $\ln\left(n^2+1\right)>\ln\left(n^2\right)=2\ln n$ (מסקנה 3.5.3 (א)).
+      - kind: step
+        text: >-
+          חסם עליון: $n^2+1\le2n^2$ (כי $n\ge1$), ולכן $\ln\left(n^2+1\right)\le\ln\left(2n^2\right)=\ln2+2\ln n$. לכל $n\ge2$,
+          $\ln2\le\ln n$, ולכן $\ln\left(n^2+1\right)\le3\ln n$.
+      - kind: step
+        text: >-
+          (א) לכל $n\ge2$: $0<\frac{1}{3n\ln n}\le\frac{1}{n\ln\left(n^2+1\right)}$. הטור $\sum_{n\ge2}\frac1{n\ln n}$
+          מתבדר (מסקנה 3.5.3 עם $p=1$), ולכן גם שליש ממנו (טענה 3.2.6); לפי מבחן ההשוואה (משפט 3.4.2) הטור מתבדר.
+      - kind: step
+        text: >-
+          (ב) לכל $n\ge2$, $\left(\ln\left(n^2+1\right)\right)^2>(2\ln n)^2=4(\ln n)^2>0$, ולכן
+          $0<\frac{1}{n\left(\ln\left(n^2+1\right)\right)^2}<\frac{1}{4n(\ln n)^2}$. $\sum\frac{1}{n(\ln n)^2}$ מתכנס
+          (מסקנה 3.5.3 עם $p=2$), ומבחן ההשוואה.
+      - kind: check
+        text: >-
+          המקדמים $\frac13$ ו-$\frac14$ לא משנים דבר: קובעת רק החזקה של $\ln n$, $1$ מול $2$. בפקודה, עבור $n=2$:
+          $\ln5\approx1.609$, בין $2\ln2\approx1.386$ ל-$3\ln2\approx2.079$.
+      - kind: result
+        text: '(א) מתבדר; (ב) מתכנס.'
+
+  - id: W-3.5-07
+    level: mid
+    objectives: [OBJ-3.5-1]
+    prompt: >-
+      נגדיר $a_n=\frac{n}{n^2+4}$.
+
+      (א) הוכיחו שהסדרה אינה יורדת, אבל יורדת החל מ-$n=2$.
+
+      (ב) הוכיחו בעזרת מבחן העיבוי, בגרסה של משפט 3.5.1 (ג), ש-$\sum_{n=1}^{\infty}a_n$ מתבדר.
+    answer: >-
+      (א) $a_1=\frac15<a_2=\frac14$, ו-$a_{n+1}\le a_n$ שקול ל-$n^2+n\ge4$, שמתקיים בדיוק כש-$n\ge2$. (ב) האיבר
+      המעובה $\frac{4^k}{4^k+4}\to1$, ולכן הטור המעובה מתבדר.
+    solution:
+      - kind: computation
+        text: >-
+          (א) $a_1=\frac15$ ו-$a_2=\frac28=\frac14>\frac15$: הסדרה אינה יורדת.
+      - kind: computation
+        text: >-
+          המכנים חיוביים, ולכן $a_{n+1}\le a_n$ שקול ל-$(n+1)\left(n^2+4\right)\le n\left((n+1)^2+4\right)$, כלומר
+          $n^3+n^2+4n+4\le n^3+2n^2+5n$, כלומר $4\le n^2+n$. עבור $n=1$: $2<4$, לא מתקיים; עבור $n\ge2$: $n^2+n\ge6\ge4$.
+      - kind: idea
+        text: >-
+          (ב) מבחן העיבוי דורש מונוטוניות רק מאיזה מקום (משפט 3.5.1 (ג)). עם $n_0=2$ ו-$k_0=1$ מספיק לבדוק את הטור
+          $\sum_{k\ge1}2^ka_{2^k}$.
+      - kind: computation
+        text: >-
+          $2^ka_{2^k}=\frac{2^k\cdot2^k}{4^k+4}=\frac{4^k}{4^k+4}=1-\frac{4}{4^k+4}$. כיוון ש-$4^k\to\infty$ (טענה 2.8.1),
+          $\frac{4}{4^k+4}\to0$, והאיבר המעובה שואף ל-$1\ne0$.
+      - kind: theorem
+        text: >-
+          לפי התנאי ההכרחי (משפט 3.2.4) הטור המעובה מתבדר, ולפי משפט 3.5.1 (ג) גם $\sum_{n\ge2}a_n$ מתבדר; הוספת
+          $a_1$ לא משנה (טענה 3.2.7).
+      - kind: check
+        text: >-
+          דרך שנייה: $\frac{a_n}{1/n}=\frac{n^2}{n^2+4}\to1$, ומבחן ההשוואה הגבולי עם הטור ההרמוני. בפקודה:
+          $a_3=\frac{3}{13}\approx0.231<a_2=0.25$ ו-$a_4=0.2$; האיברים המעובים $0.2,\ 0.5,\ 0.8,\ 0.941,\dots$
+      - kind: result
+        text: '(א) יורדת מ-$n=2$ בלבד; (ב) הטור מתבדר.'
+
+  - id: W-3.5-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.5-3]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) $\sum_{n=2}^{\infty}\frac{1}{(\ln n)^{10}}$ מתכנס.
+
+      (ב) $\sum_{n=2}^{\infty}\frac{1}{\ln(n!)}$ מתכנס.
+
+      (ג) $\sum_{n=2}^{\infty}\frac{(\ln n)^{10}}{n^2}$ מתכנס.
+    answer: >-
+      (א) לא נכון: $(\ln n)^{10}<n$ מאיזה מקום. (ב) לא נכון: $\ln(n!)\le n\ln n$. (ג) נכון: מסקנה 3.5.4 (ב), או
+      $(\ln n)^{10}<\sqrt n$ מאיזה מקום.
+    solution:
+      - kind: idea
+        text: >-
+          לוגריתם בכל חזקה קבועה קטן מכל חזקה חיובית של $n$ (מסקנה 3.5.4 (א)). לכן ב-(א) המכנה קטן מ-$n$, וב-(ג) המונה
+          "בולע" רק חלק מהמעריך $2$. ב-(ב) צריך חסם עליון על $\ln(n!)$, מהעובדה שלוגריתם של מכפלה הוא סכום.
+      - kind: step
+        text: >-
+          (א) לפי מסקנה 3.5.4 (א) עם $q=10$, $s=1$: $\frac{(\ln n)^{10}}{n}\to0$, ולכן מאיזה $N$ הוא קטן מ-$1$
+          (טענה 2.2.15 (ב)), כלומר $\frac{1}{(\ln n)^{10}}>\frac1n$ לכל $n>N$. הטור ההרמוני מתבדר, ולפי מבחן ההשוואה
+          (משפט 3.4.2) גם (א). (זו גם מסקנה 3.5.4 (ג) עם $p=0$, $q=-10$.)
+      - kind: step
+        text: >-
+          (ב) לכל $n\ge2$, באינדוקציה מ-$\ln(xy)=\ln x+\ln y$: $\ln(n!)=\sum_{k=1}^{n}\ln k$. כל $\ln k\le\ln n$ ($\ln$
+          עולה), ולכן $0<\ln(n!)\le n\ln n$ (החיוביות: $\ln2>0$ וכל $\ln k\ge0$). לכן $\frac{1}{\ln(n!)}\ge\frac{1}{n\ln n}$,
+          ו-$\sum\frac1{n\ln n}$ מתבדר (מסקנה 3.5.3); מבחן ההשוואה.
+      - kind: step
+        text: >-
+          (ג) לפי מסקנה 3.5.4 (ב) עם $p=2$, $q=10$ הטור מתכנס. ישירות: החסם $(\ln n)^{10}<n$ של (א) נותן רק
+          $\frac{(\ln n)^{10}}{n^2}<\frac1n$, וזה לא מספיק. לכן משאירים חלק מהמעריך: לפי מסקנה 3.5.4 (א) עם $s=\frac12$,
+          $\frac{(\ln n)^{10}}{\sqrt n}\to0$, ולכן מאיזה מקום $(\ln n)^{10}<\sqrt n$, והאיבר קטן מ-$\frac{\sqrt n}{n^2}=\frac{1}{n^{3/2}}$
+          (משפט 1.7.8), שהטור שלו מתכנס (מסקנה 3.5.2).
+      - kind: check
+        text: >-
+          ב-(ג) רואים למה מסקנה 3.5.4 (א) מנוסחת לכל $s>0$: הבחירה $s=1$ "מבזבזת" את כל העודף מעל $1$. וב-(א), בפקודה,
+          $(\ln n)^{10}<n$ מתקיים ב-$n=2,3$, נכשל מ-$n=4$ ($(\ln4)^{10}\approx26.2$) ועד בערך $3.4\cdot10^{15}$, ומשם
+          והלאה מתקיים: "מאיזה מקום" יכול להיות רחוק מאוד, וזה לא משנה.
+      - kind: result
+        text: '(א) לא נכון (מתבדר); (ב) לא נכון (מתבדר); (ג) נכון (מתכנס).'
+
+  - id: W-3.5-09
+    level: exam
+    objectives: [OBJ-3.5-1, OBJ-3.5-2]
+    prompt: >-
+      תהי $(a_n)$ סדרה יורדת עם $a_n\ge0$.
+
+      (א) הוכיחו: $\sum_{n=1}^{\infty}a_n$ מתכנס אם ורק אם $\sum_{k=1}^{\infty}k\,a_{k^2}$ מתכנס.
+
+      (ב) מה נותן (א) עבור $a_n=\frac{1}{n^p}$ עם $p>0$ רציונלי? השוו למסקנה 3.5.2.
+    answer: >-
+      (א) בלוקים $k^2\le n<(k+1)^2$, עם $2k+1$ איברים: $S_{(K+1)^2-1}\le3\sum_{k\le K}ka_{k^2}$, ו-$\sum_{k\le K}ka_{k^2}\le S_{K^2}$.
+      (ב) $ka_{k^2}=\frac{1}{k^{2p-1}}$, מתכנס בדיוק כש-$2p-1>1$, כלומר $p>1$: אותה תשובה.
+    solution:
+      - kind: idea
+        text: >-
+          אותה הוכחה כמו במשפט 3.5.1, עם בלוקים בין ריבועים במקום בין חזקות של $2$. בבלוק $k^2\le n\le(k+1)^2-1$ יש
+          $2k+1$ איברים, כולם לכל היותר $a_{k^2}$; ובקבוצה $(k-1)^2<n\le k^2$ יש $2k-1\ge k$ איברים, כולם לפחות $a_{k^2}$.
+      - kind: step
+        text: >-
+          חסם עליון: הבלוקים $k=1,\dots,K$ מחלקים את $\{1,\dots,(K+1)^2-1\}$, ולכן
+          $S_{(K+1)^2-1}\le\sum_{k=1}^{K}(2k+1)a_{k^2}\le3\sum_{k=1}^{K}ka_{k^2}$, כי $2k+1\le3k$ ו-$a_{k^2}\ge0$.
+      - kind: step
+        text: >-
+          חסם תחתון: הקבוצות $\{(k-1)^2+1,\dots,k^2\}$, $k=1,\dots,K$, מחלקות את $\{1,\dots,K^2\}$; בקבוצה $k$ יש
+          $k^2-(k-1)^2=2k-1$ איברים, כל אחד לפחות $a_{k^2}$ (הסדרה יורדת). לכן $S_{K^2}\ge\sum_{k=1}^{K}(2k-1)a_{k^2}\ge\sum_{k=1}^{K}ka_{k^2}$.
+      - kind: theorem
+        text: >-
+          אם $\sum ka_{k^2}=U$, אז לכל $N$, $S_N\le S_{(N+1)^2-1}\le3U$ (כי $(N+1)^2-1\ge N$). אם $\sum a_n=S$, אז
+          $\sum_{k\le K}ka_{k^2}\le S_{K^2}\le S$. בשני הכיוונים הסכומים החלקיים חסומים, ולפי משפט 3.4.1 הטור מתכנס.
+      - kind: computation
+        text: >-
+          (ב) לפי משפט 1.7.8 (ב), $\left(k^2\right)^p=k^{2p}$, ולכן $ka_{k^2}=\frac{k}{k^{2p}}=\frac{1}{k^{2p-1}}$ (משפט
+          1.7.8 (א),(ד)). $\frac1{n^p}$ יורדת (למה 3.5.1א). לפי מסקנה 3.5.2, $\sum\frac{1}{k^{2p-1}}$ מתכנס אם ורק אם
+          $2p-1>1$, כלומר $p>1$.
+      - kind: check
+        text: >-
+          (ב) מתיישב עם מסקנה 3.5.2, אבל אינו הוכחה חדשה שלה: הוא משתמש בה. עבור $p=1$: $ka_{k^2}=\frac1k$, הטור
+          ההרמוני, כמו שצריך.
+      - kind: result
+        text: '(א) נכון; (ב) $\sum\frac{1}{k^{2p-1}}$, מתכנס אם ורק אם $p>1$.'
+
+  - id: W-3.5-10
+    level: exam
+    objectives: [OBJ-3.5-2, OBJ-3.5-3]
+    prompt: >-
+      יהיו $a,b$ מספרים רציונליים. לאילו זוגות $(a,b)$ הטור $\sum_{n=2}^{\infty}\frac{1}{n^a(\ln n)^b}$ מתכנס? הוכיחו.
+    answer: 'בדיוק כש-$a>1$, או כש-$a=1$ ו-$b>1$.'
+    solution:
+      - kind: idea
+        text: >-
+          כותבים את האיבר בצורה של מסקנה 3.5.4, $\frac{(\ln n)^q}{n^p}$ עם $p=a$ ו-$q=-b$, ומפעילים את שלושת המקרים.
+          ההנחה ש-$b$ רציונלי מאפשרת את המעבר $\frac{1}{(\ln n)^b}=(\ln n)^{-b}$ לפי משפט 1.7.8 (ד); למעריך ממשי החוק הזה
+          מוכח רק בשיעור 5.6.
+      - kind: step
+        text: >-
+          לכל $n\ge2$, $\ln n>0$, ולפי משפט 1.7.8 (ד) $\frac{1}{(\ln n)^b}=(\ln n)^{-b}$. לכן האיבר הוא
+          $\frac{(\ln n)^{-b}}{n^a}$.
+      - kind: theorem
+        text: >-
+          אם $a>1$: מתכנס לכל $b$ (מסקנה 3.5.4 (ב)). אם $a<1$: מתבדר לכל $b$ (מסקנה 3.5.4 (ג)).
+      - kind: theorem
+        text: >-
+          אם $a=1$: לפי מסקנה 3.5.4 (ד) הטור מתכנס אם ורק אם $-b<-1$, כלומר $b>1$. (זו גם מסקנה 3.5.3 עם $p=b$.)
+      - kind: check
+        text: >-
+          מקרים מוכרים: $(a,b)=(1,1)$ נותן $\frac1{n\ln n}$, מתבדר; $(1,2)$ מתכנס; $\left(\frac12,-5\right)$ נותן
+          $\frac{(\ln n)^5}{\sqrt n}$, מתבדר; $(1.01,-100)$ נותן $\frac{(\ln n)^{100}}{n^{1.01}}$, מתכנס. רק על הקו
+          $a=1$ הלוגריתם מכריע.
+      - kind: result
+        text: 'מתכנס אם ורק אם $a>1$, או $a=1$ ו-$b>1$.'
+
+challenge:
+  - id: W-3.5-c1
+    stars: 1
+    objectives: [OBJ-3.5-1]
+    prompt: >-
+      תהי $(x_n)$ סדרה יורדת, ונניח ש-$\sum_{n=1}^{\infty}x_n$ מתכנס. הוכיחו ש-$nx_n\to0$.
+
+      (רמז: קריטריון קושי לטורים, על הבלוק $x_{n+1}+\dots+x_{2n}$.)
+    answer: >-
+      $x_n\ge0$; לפי קושי $nx_{2n}\le x_{n+1}+\dots+x_{2n}<\varepsilon$ לכל $n>N$; לכן $2nx_{2n}<2\varepsilon$
+      ו-$(2n+1)x_{2n+1}<3\varepsilon$.
+    solution:
+      - kind: idea
+        text: >-
+          בטור מתכנס, כל בלוק של איברים עוקבים בזנב קטן (קריטריון קושי). בבלוק $x_{n+1},\dots,x_{2n}$ יש $n$ איברים,
+          והסדרה יורדת, ולכן כולם לפחות $x_{2n}$: הסכום לפחות $nx_{2n}$. זה החסם התחתון של מבחן העיבוי, בבלוק אחד.
+      - kind: step
+        text: >-
+          $x_n\ge0$ לכל $n$: לפי משפט 3.2.4, $x_n\to0$; סדרה יורדת ששואפת ל-$0$ מקיימת $x_n\ge0$ (מסקנה 2.7.2).
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$. לפי קריטריון קושי לטורים (משפט 3.3.1) יש $N\in\mathbb{N}$ כך שלכל $m>n>N$,
+          $\left|x_{n+1}+\dots+x_m\right|<\varepsilon$. יהי $n>N$, וניקח $m=2n>n$: כל אחד מ-$n$ האיברים לפחות
+          $x_{2n}\ge0$, ולכן $nx_{2n}\le x_{n+1}+\dots+x_{2n}<\varepsilon$.
+      - kind: step
+        text: >-
+          מקומות זוגיים: $0\le2nx_{2n}<2\varepsilon$. מקומות אי-זוגיים: $x_{2n+1}\le x_{2n}$ ו-$2n+1\le3n$, ולכן
+          $0\le(2n+1)x_{2n+1}\le3nx_{2n}<3\varepsilon$.
+      - kind: theorem
+        text: >-
+          לכן לכל $m>2N+2$ מתקיים $0\le mx_m<3\varepsilon$ ($m$ הוא $2n$ או $2n+1$ עם $n>N$). לפי טענה
+          2.2.5 (ד) עם $c=3$, $mx_m\to0$.
+      - kind: check
+        text: >-
+          ההפך לא נכון: $x_n=\frac1{n\ln n}$ יורדת ו-$nx_n=\frac1{\ln n}\to0$, והטור מתבדר (דוגמה 3 בשיעור). והמונוטוניות
+          נחוצה: עם $x_n=\frac1n$ במקומות שהם ריבועים ו-$x_n=\frac1{n^2}$ אחרת, הטור מתכנס (הריבועים תורמים
+          $\sum\frac1{k^2}$) ו-$nx_n=1$ בכל ריבוע.
+      - kind: result
+        text: 'אם $(x_n)$ יורדת ו-$\sum x_n$ מתכנס, אז $nx_n\to0$.'
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (HTML edition), Section 2.5 (Series)'
+      year: 2026
+      problem: 'Exercise 2.5.7'
+      url: 'https://jirka.org/ra/html/sec_series.html'
+      verified: '2026-11-28'
+      adapted: true
+
+  - id: W-3.5-c2
+    stars: 1
+    objectives: [OBJ-3.5-3, OBJ-3.5-1]
+    prompt: >-
+      הוכיחו שהטור $\sum_{n=3}^{\infty}\frac{1}{n\ln n\left(\ln\ln n\right)^2}$ מתכנס.
+
+      (שימו לב: ב-$n=2$ האיבר מוגדר, אבל הסדרה אינה יורדת שם. הסבירו למה מספיק שזנב שלה יורד.)
+    answer: >-
+      יורדת מ-$n=3$; האיבר המעובה הוא $\frac{1}{k\ln2\left(\ln(k\ln2)\right)^2}$, ולכל $k\ge4$ הוא קטן
+      מ-$\frac{4}{\ln2\cdot k(\ln k)^2}$; ומסקנה 3.5.3 עם $p=2$.
+    solution:
+      - kind: idea
+        text: >-
+          מבחן העיבוי, בגרסה שמתחילה ממקום אחר (משפט 3.5.1 (ג)), הופך את הטור לטור במשתנה $k$ עם $\ln(k\ln2)$, שמתנהג
+          כמו $\ln k$. צריך רק חסם תחתון מפורש: $\ln(k\ln2)\ge\frac12\ln k$ לכל $k\ge4$. אז הטור המעובה נשלט על ידי
+          $\frac{1}{k(\ln k)^2}$, שמתכנס.
+      - kind: step
+        text: >-
+          לכל $n\ge3$, $\ln n>1$ (מסקנה 3.5.3 (א)), ולכן $\ln\ln n>0$. שלושת הגורמים במכנה חיוביים ועולים ב-$n$ ($\ln$
+          עולה), ולכן האיברים יורדים מ-$n_0=3$. (ב-$n=2$, בחישוב, $\ln\ln2\approx-0.367$, והאיבר $\approx5.37$ קטן
+          מהאיבר ב-$n=3$, $\approx34.3$: הסדרה אינה יורדת שם. איבר אחד לא משנה התכנסות, טענה 3.2.7.)
+      - kind: computation
+        text: >-
+          לפי משפט 3.5.1 (ג) עם $n_0=3$, $k_0=2$, מספיק לבדוק את $\sum_{k\ge2}c_k$, כאשר
+          $c_k=2^ka_{2^k}=\frac{1}{k\ln2\cdot\left(\ln(k\ln2)\right)^2}$.
+      - kind: step
+        text: >-
+          חסם על $\ln(k\ln2)$: $\ln2>\frac12$ (מסקנה 3.5.3 (א)), ולכן $k\ln2>\frac k2$ ו-$\ln(k\ln2)>\ln\frac k2$. לכל
+          $k\ge4$, $\frac k2\ge\sqrt k$ (כי $k\ge4$ שקול ל-$\sqrt k\ge2$), ולכן $\ln\frac k2\ge\ln\sqrt k=\frac12\ln k>0$
+          (לפי $\ln\left(y^2\right)=2\ln y$ עם $y=\sqrt k$).
+      - kind: step
+        text: >-
+          לכן לכל $k\ge4$: $\left(\ln(k\ln2)\right)^2>\frac14(\ln k)^2$, ו-$0<c_k<\frac{4}{\ln2}\cdot\frac{1}{k(\ln k)^2}$.
+      - kind: theorem
+        text: >-
+          $\sum_{k\ge2}\frac{1}{k(\ln k)^2}$ מתכנס (מסקנה 3.5.3 עם $p=2$). לפי לינאריות ומבחן ההשוואה (מ-$k=4$)
+          $\sum c_k$ מתכנס, ולפי משפט 3.5.1 (ג) גם הטור שלנו.
+      - kind: check
+        text: >-
+          בפקודה: אי-השוויון $c_k<\frac{4}{\ln2\cdot k(\ln k)^2}$ מתקיים לכל $4\le k\le10^5$ שנבדקו; ב-$k=2$ הוא נכשל
+          ($6.76$ מול $6.01$), ולכן ההגבלה $k\ge4$ נחוצה בהוכחה הזו. לעומת דוגמה 5 בשיעור, הריבוע של $\ln\ln n$ הופך
+          טור מתבדר למתכנס, בדיוק כמו הריבוע של $\ln n$ במסקנה 3.5.3.
+      - kind: result
+        text: 'הטור מתכנס.'
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (HTML edition), Section 2.5 (Series)'
+      year: 2026
+      problem: 'Exercise 2.5.16, part (d)'
+      url: 'https://jirka.org/ra/html/sec_series.html'
+      verified: '2026-11-28'
+      adapted: true

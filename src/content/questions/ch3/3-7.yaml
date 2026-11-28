@@ -69,7 +69,8 @@ questions:
         misconception: MC-c3-leibniz-error-wrong-term
       - value: 1000
         feedback: >-
-          זה ה-$N$ לטור $\sum\frac{(-1)^{n+1}}{n}$. כאן האיברים $\frac1{n^2}$, והם קטנים מהר יותר.
+          כך עובדים בטור $\sum\frac{(-1)^{n+1}}{n}$, שבו צריך $N+1>1000$. כאן האיבר שהושמט הוא $\frac1{(N+1)^2}$, והוא
+          קטן הרבה יותר מהר.
 
   - id: Q-3.7-monotone-needed
     type: twotier
@@ -109,7 +110,7 @@ questions:
       - id: even
         label: '$S_{2k+2}-S_{2k}=b_{2k+1}-b_{2k+2}\ge0$, ולכן $(S_{2k})$ עולה.'
       - id: bounded
-        label: '$S_{2k}=b_1-(b_2-b_3)-\dots-(b_{2k-2}-b_{2k-1})-b_{2k}\le b_1$, כי כל סוגריים אי-שליליים וגם $b_{2k}\ge0$.'
+        label: '$S_{2k}=b_1-(b_2-b_3)-\dots-(b_{2k-2}-b_{2k-1})-b_{2k}\le b_1$, כי כל סוגריים אי-שליליים וגם $b_{2k}\ge0$; לכן הסדרה העולה $(S_{2k})$ חסומה מלעיל.'
       - id: limit
         label: 'סדרה עולה וחסומה מתכנסת (שיעור 2.7): $S_{2k}\to S$.'
       - id: odd
@@ -140,7 +141,9 @@ questions:
       - text: '$\sum_{n=1}^{\infty}(-1)^n\sin\frac1n$'
         correct: true
         feedback: >-
-          נכון: $\sin$ עולה ב-$[0,1]$, ולכן $\sin\frac1n$ יורדת, ו-$0<\sin\frac1n\le\frac1n\to0$.
+          נכון. לפי העובדות מבית הספר על סינוס (מוכח בשיעור 4.2): $\sin$ עולה ממש על $\left[0,\frac\pi2\right]$, ו-$1<\frac\pi2$,
+          ולכן $\sin\frac1n$ יורדת; ו-$0<\sin\frac1n\le\frac1n\to0$ (כי $0<\sin x\le x$ ל-$0<x\le\frac\pi2$). הסימן $(-1)^n$
+          במקום $(-1)^{n+1}$ רק כופל את הטור ב-$(-1)$.
       - text: '$\sum_{n=1}^{\infty}(-1)^n\sqrt[n]{n}$'
         feedback: >-
           $\sqrt[n]n\to1$ (שיעור 2.8), לא ל-$0$: הטור מתבדר לפי התנאי ההכרחי. סימנים מתחלפים לא מצילים טור שאיבריו
@@ -241,7 +244,8 @@ questions:
         misconception: MC-c3-alternating-converges
       - text: '$b_n=\frac{2+(-1)^n}{n^2}$'
         feedback: >-
-          $b_n$ אינה יורדת, אבל $0<b_n\le\frac3{n^2}$, ולכן הטור מתכנס בהחלט. אי-מונוטוניות לבדה לא גורמת להתבדרות.
+          $b_n$ אינה יורדת, אבל הטור מתכנס: $(-1)^{n+1}b_n=\frac{2(-1)^{n+1}}{n^2}-\frac1{n^2}$, הטור הראשון מתכנס לפי
+          לייבניץ והשני לפי טענה 3.4.4, ולכן גם ההפרש (שיעור 3.2, לינאריות). אי-מונוטוניות לבדה לא גורמת להתבדרות.
         misconception: MC-c3-alternating-converges
 
   - id: Q-3.7-counter-proof
@@ -255,7 +259,7 @@ questions:
       - id: pair
         label: '$S_{2K}=\sum_{k=1}^{K}\left(\frac1k-\frac1{k^2}\right)$.'
       - id: contra
-        label: 'נניח בשלילה ש-$S_{2K}$ מתכנסת.'
+        label: 'נניח בשלילה שהסדרה $S_{2K}=\sum_{k\le K}\left(\frac1k-\frac1{k^2}\right)$ שבשלב הקודם מתכנסת.'
       - id: lin
         label: 'גם $\sum\frac1{k^2}$ מתכנס (שיעור 3.4), ולכן לפי הלינאריות $\sum\frac1k=\sum\left(\frac1k-\frac1{k^2}\right)+\sum\frac1{k^2}$ מתכנס.'
       - id: harm

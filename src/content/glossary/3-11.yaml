@@ -2,9 +2,21 @@
 - id: infinite-product
   term: מכפלה אינסופית
   en: infinite product
-  symbol: '\prod_{n=1}^{\infty}(1+a_n)'
+  symbol: '\prod_{n=1}^{\infty}p_n'
   definition: >-
     הביטוי $\prod_{n=1}^{\infty}p_n$ עם המכפלות החלקיות $P_N=p_1p_2\cdots p_N$. כשאף גורם אינו $0$, המכפלה
-    **מתכנסת** אם $P_N\to P$ עם $P\ne0$; שאיפה ל-$0$ נחשבת התבדרות. כש-$p_n>0$ זה שקול להתכנסות של $\sum\ln p_n$.
+    **מתכנסת** אם $P_N\to P$ עם $P\ne0$, ואז $P$ הוא ערך המכפלה; אם $P_N\to0$ היא **מתבדרת לאפס**, ואם
+    $P_N\to\infty$ היא מתבדרת לאינסוף. כש-$p_n>0$ ההתכנסות שקולה להתכנסות של $\sum\ln p_n$ (טענה 3.11.6).
+  reject: []
+  lesson: '3.11'
+
+- id: partial-product
+  term: מכפלה חלקית
+  en: partial product
+  symbol: 'P_N'
+  definition: >-
+    המכפלה של $N$ הגורמים הראשונים של מכפלה אינסופית: $P_N=p_1p_2\cdots p_N$. כשהמכפלה מתחילה ב-$n=m$,
+    $P_N=p_mp_{m+1}\cdots p_N$ לכל $N\ge m$. ההתכנסות של המכפלה מוגדרת דרך הסדרה $(P_N)$, כמו שההתכנסות של טור
+    מוגדרת דרך הסכומים החלקיים.
   reject: []
   lesson: '3.11'

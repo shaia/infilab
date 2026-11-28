@@ -1,0 +1,469 @@
+# Workbook of lesson 3.11 — infinite products (enrichment).
+# Objectives (src/course.ts):
+#   OBJ-3.11-1  define convergence of an infinite product; telescoping products
+#   OBJ-3.11-2  for a_n >= 0, the product of (1 + a_n) converges iff the series of a_n converges
+#   OBJ-3.11-3  relate an infinite product to the series of logarithms
+# Every number below was recomputed by a command (partial products in double precision, npx tsx) on 2026-11-27, and again on 2026-11-28.
+lesson: '3.11'
+practice:
+  - id: W-3.11-01
+    level: basic
+    objectives: [OBJ-3.11-1]
+    prompt: >-
+      הוכיחו שהמכפלה $\prod_{n=1}^{\infty}\left(1+\frac1{n(n+2)}\right)$ מתכנסת, ומצאו את ערכה.
+    answer: '$P_N=\frac{2(N+1)}{N+2}$, והמכפלה מתכנסת ל-$2$.'
+    solution:
+      - kind: idea
+        text: >-
+          לכתוב את הגורם כשבר אחד, לפרק מונה ומכנה, ולזהות שתי מכפלות טלסקופיות, כמו בטענה 3.11.2.
+      - kind: computation
+        text: >-
+          $1+\frac1{n(n+2)}=\frac{n^2+2n+1}{n(n+2)}=\frac{(n+1)^2}{n(n+2)}=\frac{n+1}{n}\cdot\frac{n+1}{n+2}$.
+          כל הגורמים חיוביים.
+      - kind: step
+        text: >-
+          לפי הצמצום של טענה 3.11.2 (שלב 1 בהוכחה): $\prod_{n=1}^{N}\frac{n+1}{n}=\frac{N+1}{1}$ (עם $b_n=n$), ו-$\prod_{n=1}^{N}\frac{n+1}{n+2}=\frac{2}{N+2}$
+          (עם $b_n=\frac1{n+1}$, שעבורה $\frac{b_{n+1}}{b_n}=\frac{n+1}{n+2}$, ו-$\frac{b_{N+1}}{b_1}=\frac{1/(N+2)}{1/2}$).
+      - kind: computation
+        text: >-
+          לכן $P_N=(N+1)\cdot\frac2{N+2}=\frac{2(N+1)}{N+2}$, ולפי מסקנה 2.4.7 $P_N\to2$.
+      - kind: check
+        text: >-
+          $P_1=1+\frac13=\frac43$, והנוסחה נותנת $\frac{2\cdot2}{3}=\frac43$. $P_2=\frac43\cdot\frac98=\frac32$, והנוסחה
+          נותנת $\frac{2\cdot3}{4}=\frac32$. בחישוב, $P_{10}=\frac{22}{12}\approx1.8333$.
+      - kind: result
+        text: >-
+          $2\ne0$, ולכן לפי הגדרה 3.11.1 המכפלה מתכנסת, וערכה $2$.
+
+  - id: W-3.11-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.11-1]
+    prompt: >-
+      תהי $(p_n)$ סדרה עם $p_n\ne0$ לכל $n$, והמכפלות החלקיות $P_N$. הוכיחו או הפריכו:
+
+      (א) אם הסדרה $(P_N)$ חסומה, המכפלה מתכנסת.
+
+      (ב) אם $\prod p_n$ מתכנסת לערך $P$, אז $\prod p_n^2$ מתכנסת לערך $P^2$.
+
+      (ג) אם $p_n\to1$ ו-$(P_N)$ מונוטונית וחסומה, המכפלה מתכנסת.
+    answer: >-
+      (א) לא נכון: $p_n=-1$ נותן $P_N=(-1)^N$. (ב) נכון. (ג) לא נכון: $\prod_{n\ge2}\left(1-\frac1n\right)$, עם
+      $P_N=\frac1N$, יורדת וחסומה ומתבדרת לאפס.
+    solution:
+      - kind: idea
+        text: >-
+          "מתכנסת" דורש שני דברים: ש-$(P_N)$ תתכנס, ושהגבול לא יהיה $0$. בכל סעיף בודקים את שניהם.
+      - kind: step
+        text: >-
+          (א) $p_n=-1$ לכל $n$: $P_N=(-1)^N$, חסומה ב-$1$, אבל אין לה גבול (מסקנה 2.3.5), ולכן המכפלה מתבדרת. (הגורמים
+          לא שואפים ל-$1$, כמו שטענה 3.11.3 מחייבת.)
+      - kind: step
+        text: >-
+          (ב) $p_n^2\ne0$, והמכפלה החלקית של $\prod p_n^2$ היא $P_N^2$ (חוקי החילוף והקיבוץ, באינדוקציה). לפי משפט 2.4.2,
+          $P_N^2\to P^2$, ו-$P^2\ne0$ כי $P\ne0$.
+      - kind: step
+        text: >-
+          (ג) $1-\frac1n\to1$, ו-$P_N=\frac1N$ (טענה 3.11.2 (ג)) יורדת וחסומה בין $0$ ל-$1$. היא מתכנסת, אבל ל-$0$, ולכן
+          המכפלה מתבדרת לאפס.
+      - kind: check
+        text: >-
+          ב-(ג) משפט ההתכנסות המונוטונית (2.7.1) מבטיח רק ש-$(P_N)$ מתכנסת; הדרישה $P\ne0$ היא שמבדילה בין מכפלה לסדרה.
+      - kind: result
+        text: >-
+          (א) לא נכון; (ב) נכון; (ג) לא נכון.
+
+  - id: W-3.11-03
+    level: basic
+    objectives: [OBJ-3.11-2]
+    prompt: >-
+      קבעו אילו מהמכפלות הבאות מתכנסות, ונמקו בעזרת משפט 3.11.4:
+
+      (א) $\prod_{n=1}^{\infty}\left(1+\frac1{n^2+1}\right)$
+
+      (ב) $\prod_{n=1}^{\infty}\left(1+\frac1{2n+1}\right)$
+
+      (ג) $\prod_{n=1}^{\infty}\left(1+\frac{n}{n^3+1}\right)$
+    answer: '(א) מתכנסת; (ב) $=\infty$; (ג) מתכנסת.'
+    solution:
+      - kind: theorem
+        text: >-
+          משפט 3.11.4: עבור $a_n\ge0$, $\prod(1+a_n)$ מתכנסת אם ורק אם $\sum a_n$ מתכנס, ואם $\sum a_n=\infty$ אז
+          $\prod(1+a_n)=\infty$. בכל הסעיפים $a_n>0$, ולכן נשאר לבדוק את הטור.
+      - kind: step
+        text: >-
+          (א) $0<\frac1{n^2+1}\le\frac1{n^2}$, ו-$\sum\frac1{n^2}$ מתכנס (טענה 3.4.4). לפי מבחן ההשוואה (משפט 3.4.2) הטור
+          מתכנס, והמכפלה מתכנסת.
+      - kind: step
+        text: >-
+          (ב) $2n+1\le3n$, ולכן $\frac1{2n+1}\ge\frac1{3n}$. $\sum\frac1{3n}=\infty$ (טענה 3.2.5 ומשפט 2.6.4 (ב) על הסכומים
+          החלקיים), ולפי מבחן ההשוואה $\sum\frac1{2n+1}=\infty$. לפי משפט 3.11.4 (ב) המכפלה שווה ל-$\infty$.
+      - kind: step
+        text: >-
+          (ג) $\frac{n}{n^3+1}<\frac{n}{n^3}=\frac1{n^2}$, והטור מתכנס כמו ב-(א).
+      - kind: check
+        text: >-
+          ב-(ב) הגורמים שואפים ל-$1$, ובכל זאת המכפלה מתבדרת: התנאי ההכרחי (טענה 3.11.3) אינו מספיק. בחישוב, המכפלה
+          החלקית של (א) עד $N=10^6$ היא בערך $2.6024$, ומתייצבת.
+      - kind: result
+        text: >-
+          (א) ו-(ג) מתכנסות; (ב) מתבדרת לאינסוף.
+
+  - id: W-3.11-04
+    level: mid
+    objectives: [OBJ-3.11-2]
+    prompt: >-
+      הוכיחו שהמכפלה $P=\prod_{n=1}^{\infty}\left(1+\frac1{n^2}\right)$ מתכנסת, ושערכה מקיים $\frac52\le P\le e^2$.
+      השתמשו רק בכלים של שיעור 3.11 ובחסם $\sum_{n=1}^{\infty}\frac1{n^2}\le2$, שאותו הוכיחו בעזרת טור טלסקופי.
+    answer: '$\sum\frac1{n^2}\le2$, ולפי משפט 3.11.4 (ג) עם $M=2$: $\frac52=P_2\le P\le e^2$.'
+    solution:
+      - kind: goal
+        text: >-
+          (1) $\sum\frac1{n^2}\le2$; (2) המכפלה מתכנסת ו-$P\le e^2$; (3) $P\ge\frac52$.
+      - kind: step
+        text: >-
+          (1) לכל $n\ge2$: $n^2\ge n(n-1)>0$, ולכן $\frac1{n^2}\le\frac1{n(n-1)}=\frac1{n-1}-\frac1n$. הסכום החלקי של
+          $\sum_{n\ge2}\left(\frac1{n-1}-\frac1n\right)$ עד $N$ הוא $1-\frac1N\le1$ (טענה 3.2.3). לכן $S_N\le1+1=2$ לכל
+          $N$, ולפי מסקנה 2.5.2 (ב) $\sum\frac1{n^2}\le2$.
+      - kind: theorem
+        text: >-
+          משפט 3.11.4 (ג): אם $a_n\ge0$, $\sum a_n$ מתכנס ו-$\sum a_n\le M\in\mathbb{N}$, אז
+          $1+\sum a_n\le\prod(1+a_n)\le e^M$.
+      - kind: step
+        text: >-
+          (2) עם $a_n=\frac1{n^2}$ ו-$M=2$, המכפלה מתכנסת ו-$P\le e^2$. מאחורי החסם: $P_N\le\left(1+\frac{S_N}{N}\right)^N\le\left(1+\frac2N\right)^N\le\left(\left(1+\frac1N\right)^N\right)^2<e^2$
+          (ממוצעים, ברנולי, ו-$e_N<e$).
+      - kind: step
+        text: >-
+          (3) המכפלות החלקיות עולות (כל גורם גדול מ-$1$), ולכן $P\ge P_2=2\cdot\frac54=\frac52$ (מסקנה 2.7.2 (א)). החסם
+          $1+\sum\frac1{n^2}\ge1+S_2=\frac94$ מהמשפט חלש יותר כאן.
+      - kind: check
+        text: >-
+          בחישוב, $P_{10^6}\approx3.676$, בין $2.5$ ל-$e^2\approx7.389$. (הערך המדויק ידוע, אבל לא מוכח בקורס.)
+      - kind: result
+        text: >-
+          המכפלה מתכנסת, ו-$\frac52\le P\le e^2$.
+
+  - id: W-3.11-05
+    level: mid
+    objectives: [OBJ-3.11-2]
+    prompt: >-
+      לאילו $\alpha>0$ ממשיים המכפלה $\prod_{n=2}^{\infty}\left(1-\frac1{n^\alpha}\right)$ מתכנסת? הוכיחו.
+    answer: 'בדיוק כש-$\alpha>1$. כש-$0<\alpha\le1$ המכפלה מתבדרת לאפס.'
+    solution:
+      - kind: idea
+        text: >-
+          הגורמים הם $1-a_n$ עם $a_n=\frac1{n^\alpha}$. אם $0\le a_n<1$, משפט 3.11.5 מעביר את השאלה לטור $\sum\frac1{n^\alpha}$,
+          שהוא הטור של $p$.
+      - kind: step
+        text: >-
+          לכל $n\ge2$ ו-$\alpha>0$: $n>1$, ולכן $n^\alpha>n^0=1$ (מונוטוניות במעריך ממשי, טענה 1.7.13). לכן
+          $0<a_n<1$, והנחות משפט 3.11.5 מתקיימות.
+      - kind: theorem
+        text: >-
+          משפט 3.11.5: עבור $0\le a_n<1$, $\prod(1-a_n)$ מתכנסת אם ורק אם $\sum a_n$ מתכנס, ואם $\sum a_n=\infty$ היא
+          מתבדרת לאפס. מסקנה 3.5.2: $\sum\frac1{n^\alpha}$ מתכנס אם ורק אם $\alpha>1$.
+      - kind: step
+        text: >-
+          אם $\alpha>1$, הטור מתכנס, והמכפלה מתכנסת. אם $0<\alpha\le1$, הטור מתבדר (ואי-שלילי, ולכן שווה ל-$\infty$),
+          והמכפלה מתבדרת לאפס.
+      - kind: check
+        text: >-
+          $\alpha=2$ היא טענה 3.11.2 (א), ערך $\frac12$; $\alpha=1$ היא טענה 3.11.2 (ג), $P_N=\frac1N\to0$. שני המקרים
+          מתאימים לתשובה.
+      - kind: result
+        text: >-
+          המכפלה מתכנסת אם ורק אם $\alpha>1$.
+
+  - id: W-3.11-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.11-3]
+    prompt: >-
+      תהי $(p_n)$ סדרה עם $p_n>0$ לכל $n$. הוכיחו או הפריכו:
+
+      (א) אם $\prod p_n$ מתכנסת לערך $P$, אז $\prod\sqrt{p_n}$ מתכנסת לערך $\sqrt P$.
+
+      (ב) אם $\sum\ln p_n=-\infty$, אז $P_N\to0$.
+
+      (ג) אם הטור $\sum\ln p_n$ מתבדר, אז $P_N\to0$ או $P_N\to\infty$.
+    answer: >-
+      (א) נכון; (ב) נכון (טענה 3.11.6 (ב)); (ג) לא נכון: $p_n=2$ במקומות האי-זוגיים ו-$\frac12$ בזוגיים.
+    solution:
+      - kind: step
+        text: >-
+          (א) $\sqrt{p_n}>0$, והמכפלה החלקית של $\prod\sqrt{p_n}$ היא $\sqrt{P_N}$ (כללי השורשים, טענה 1.7.5, באינדוקציה).
+          $P>0$ (גבול של חיוביים, שונה מאפס), ולפי טענה 2.4.6 $\sqrt{P_N}\to\sqrt P\ne0$.
+      - kind: step
+        text: >-
+          (ב) זו טענה 3.11.6 (ב): $\ln P_N=\sum_{n\le N}\ln p_n\to-\infty$; לכל $\varepsilon>0$, מאיזה מקום
+          $\ln P_N<\ln\varepsilon$, ולפי העלייה הממש של $\ln$, $0<P_N<\varepsilon$.
+      - kind: step
+        text: >-
+          (ג) $p_n=2$ ל-$n$ אי-זוגי ו-$p_n=\frac12$ ל-$n$ זוגי. אז $P_N=2$ ל-$N$ אי-זוגי ו-$P_N=1$ ל-$N$ זוגי: הסדרה
+          מתבדרת, ואינה שואפת ל-$0$ או לאינסוף. גם $\sum\ln p_n$ מתבדר: הסכומים החלקיים הם $\ln2$ ו-$0$ לסירוגין.
+      - kind: check
+        text: >-
+          ב-(ג) הגורמים לא שואפים ל-$1$, ולכן לפי טענה 3.11.3 המכפלה מתבדרת; השאלה הייתה רק **איך** היא מתבדרת. טענה
+          3.11.6 מחלקת את ההתבדרות לשלושה סוגים, כמו טורים: לאפס, לאינסוף, ובלי גבול.
+      - kind: result
+        text: >-
+          (א) נכון; (ב) נכון; (ג) לא נכון.
+
+  - id: W-3.11-07
+    level: mid
+    objectives: [OBJ-3.11-1, OBJ-3.11-3]
+    prompt: >-
+      חשבו את $\prod_{n=1}^{\infty}2^{\frac{1}{n(n+1)}}$ בשתי דרכים:
+
+      (א) ישירות מהמכפלות החלקיות, בעזרת חוקי החזקות עם מעריך רציונלי.
+
+      (ב) בעזרת טענה 3.11.6.
+    answer: '$2$.'
+    solution:
+      - kind: step
+        text: >-
+          (א) לפי משפט 1.7.8 (חוקי החזקות, מעריך רציונלי) $P_N=2^{s_N}$ עם $s_N=\sum_{n=1}^{N}\frac1{n(n+1)}=1-\frac1{N+1}$
+          (טענה 3.2.3). לכן $P_N=\frac{2}{2^{1/(N+1)}}$.
+      - kind: step
+        text: >-
+          $2^{1/(N+1)}=\sqrt[N+1]{2}$, ולפי טענה 2.8.2 $\sqrt[n]2\to1$; הסדרה $\sqrt[N+1]2$ היא הזזה שלה (טענה 2.2.11). לפי
+          משפט 2.4.4, $P_N\to\frac21=2$.
+      - kind: step
+        text: >-
+          (ב) הגורמים חיוביים, ו-$\ln2^{1/(n(n+1))}=\frac{\ln2}{n(n+1)}$: לפי $\ln(y^m)=m\ln y$ עם $y=2^{1/(n(n+1))}$ ו-$m=n(n+1)$,
+          $\ln2=n(n+1)\ln y$. הטור $\sum\frac{\ln2}{n(n+1)}$ מתכנס לערך $\ln2\cdot1=\ln2$ (טענות 3.2.3 ו-3.2.6).
+      - kind: step
+        text: >-
+          לפי טענה 3.11.6 (א) המכפלה מתכנסת, וערכה $P$ מקיים $\ln P=\ln2$. $\ln$ עולה ממש, ולכן חד-חד-ערכית, ו-$P=2$.
+      - kind: check
+        text: >-
+          בחישוב, $P_{10}=2^{10/11}\approx1.8779$. דרך (ב) לא דרשה לדעת שהמעריכים מצטמצמים: מספיק לדעת את סכום טור
+          הלוגריתמים.
+      - kind: result
+        text: >-
+          $\prod_{n=1}^{\infty}2^{1/(n(n+1))}=2$.
+
+  - id: W-3.11-08
+    level: exam
+    objectives: [OBJ-3.11-2]
+    prompt: >-
+      תהי $(a_n)$ סדרה עם $a_n\ge0$, ונניח ש-$S=\sum_{n=1}^{\infty}a_n<1$.
+
+      (א) הוכיחו: $1+S\le\prod_{n=1}^{\infty}(1+a_n)\le\frac1{1-S}$.
+
+      (ב) הסיקו חסמים למכפלה $\prod_{n=1}^{\infty}\left(1+\frac1{2^{n+1}}\right)$.
+    answer: '(א) כמו בהוכחת משפטים 3.11.4 ו-3.11.5. (ב) $S=\frac12$, ולכן $\frac32\le P\le2$.'
+    solution:
+      - kind: idea
+        text: >-
+          החסם התחתון הוא שלב 2 בהוכחת משפט 3.11.4. לחסם העליון: $1+a\le\frac1{1-a}$, והמכפלה של $1-a_n$ גדולה
+          מ-$1-S$ (שלב 2 בהוכחת משפט 3.11.5).
+      - kind: step
+        text: >-
+          (א) המכפלה מתכנסת לפי משפט 3.11.4, כי הטור מתכנס. לכל $N$, $P_N\ge1+S_N$; לפי משפט 2.5.1 (א), $P\ge1+S$.
+      - kind: step
+        text: >-
+          $a_n\le S<1$ לכל $n$ (כל איבר קטן או שווה לסכום של טור אי-שלילי). לכן $1+a_n\le\frac1{1-a_n}$, כי
+          $(1+a_n)(1-a_n)=1-a_n^2\le1$ ו-$1-a_n>0$.
+      - kind: step
+        text: >-
+          לפי שלב 2 בהוכחת משפט 3.11.5, $\prod_{n=1}^{N}(1-a_n)\ge1-S_N\ge1-S>0$. כופלים את אי-השוויונות בין חיוביים:
+          $P_N\le\frac1{\prod_{n\le N}(1-a_n)}\le\frac1{1-S}$. לפי מסקנה 2.5.2 (ב), $P\le\frac1{1-S}$.
+      - kind: computation
+        text: >-
+          (ב) $\sum_{n=1}^{\infty}\frac1{2^{n+1}}=\frac{1/4}{1-1/2}=\frac12$ (טענה 3.2.2). לכן $\frac32\le P\le\frac1{1-1/2}=2$.
+      - kind: check
+        text: >-
+          בחישוב, $P\approx1.5895$, בתוך $[1.5,\ 2]$. משפט 3.11.4 (ג) עם $M=1$ היה נותן רק $P\le e\approx2.718$.
+      - kind: result
+        text: >-
+          (א) $1+S\le P\le\frac1{1-S}$. (ב) $\frac32\le\prod\left(1+\frac1{2^{n+1}}\right)\le2$.
+
+  - id: W-3.11-09
+    level: exam
+    objectives: [OBJ-3.11-2, OBJ-3.11-3]
+    prompt: >-
+      (א) הוכיחו שהמכפלה $\prod_{n=2}^{\infty}\left(1+\frac{(-1)^n}{n}\right)$ מתכנסת, ומצאו את ערכה.
+
+      (ב) הסיקו את סכום הטור $\sum_{n=2}^{\infty}\ln\left(1+\frac{(-1)^n}{n}\right)$.
+
+      (ג) האם אפשר היה להסיק את (א) ממשפט 3.11.4? נמקו.
+    answer: '(א) $P_{2K+1}=1$, $P_{2K}=1+\frac1{2K}$, והערך $1$. (ב) $0$. (ג) לא: האיברים מחליפים סימן.'
+    solution:
+      - kind: idea
+        text: >-
+          להצמיד את הגורם במקום הזוגי $2k$ לגורם שאחריו, במקום $2k+1$: $\left(1+\frac1{2k}\right)\left(1-\frac1{2k+1}\right)=\frac{2k+1}{2k}\cdot\frac{2k}{2k+1}=1$.
+      - kind: computation
+        text: >-
+          (א) המכפלה מתחילה ב-$n=2$, וכל הגורמים חיוביים. באינדוקציה, $P_{2K+1}=\prod_{k=1}^{K}\left(1+\frac1{2k}\right)\left(1-\frac1{2k+1}\right)=1$
+          לכל $K\ge1$, ו-$P_{2K}=P_{2K-1}\left(1+\frac1{2K}\right)=1+\frac1{2K}$ לכל $K\ge2$ (וגם $P_2=\frac32$).
+      - kind: step
+        text: >-
+          $P_{2K+1}\to1$ ו-$P_{2K}\to1$, ולפי דוגמה 6 (ב) של שיעור 2.2 $P_N\to1\ne0$. המכפלה מתכנסת, וערכה $1$.
+      - kind: step
+        text: >-
+          (ב) לפי טענה 3.11.6 (א) הטור מתכנס, וסכומו $\ln1=0$.
+      - kind: step
+        text: >-
+          (ג) משפט 3.11.4 דורש $a_n\ge0$, וכאן $a_n=\frac{(-1)^n}n$ שלילי בכל מקום אי-זוגי. לכן אי אפשר להפעיל אותו. (הטור
+          $\sum\frac{(-1)^n}n$ אכן מתכנס, לפי לייבניץ, אבל זה לא מוכיח את (א): בדוגמה 5 של השיעור טור כזה מתכנס
+          והמכפלה מתבדרת.)
+      - kind: check
+        text: >-
+          בחישוב, $P_{10}=1.1=1+\frac1{10}$ ו-$P_{11}=1$.
+      - kind: result
+        text: >-
+          (א) הערך $1$. (ב) $0$. (ג) לא.
+
+  - id: W-3.11-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.11-2]
+    prompt: >-
+      תהי $(a_n)$ סדרה עם $a_n>-1$ לכל $n$. הוכיחו או הפריכו:
+
+      (א) אם $\sum|a_n|$ מתכנס, אז $\prod(1+a_n)$ מתכנסת.
+
+      (ב) אם $\sum a_n^2$ מתכנס, אז $\prod(1+a_n)$ מתכנסת.
+    answer: >-
+      (א) נכון: מפרידים את הגורמים עם $a_n\ge0$ ואת אלה עם $a_n<0$. (ב) לא נכון: $a_n=\frac1n$.
+    solution:
+      - kind: idea
+        text: >-
+          (א) המכפלה החלקית היא מכפלה של שני חלקים: הגורמים $1+a_n\ge1$ והגורמים $1-|a_n|<1$. הראשונים חסומים בעזרת
+          משפט 3.11.4, והאחרונים בעזרת משפט 3.11.5.
+      - kind: step
+        text: >-
+          (א) נסמן $A_N=\prod_{n\le N,\ a_n\ge0}(1+a_n)$ ו-$B_N=\prod_{n\le N,\ a_n<0}(1-|a_n|)$ (מכפלה ריקה היא $1$). אז
+          $P_N=A_NB_N$. $(A_N)$ עולה, ו-$1\le A_N\le\prod_{n\le N}(1+|a_n|)\le e^M$ לכל $N$, כאשר $M\in\mathbb{N}$ עם
+          $\sum|a_n|\le M$ (משפט 3.11.4, שלבים 4–6). לכן $A_N\to A\ge1$.
+      - kind: step
+        text: >-
+          $0<1-|a_n|\le1$ כש-$a_n<0$ (כי $a_n>-1$), ולכן $(B_N)$ חיובית ויורדת, ומתכנסת ל-$B\ge0$. לפי טענה 3.2.7 יש $m$ עם
+          $\sum_{n\ge m}|a_n|\le\frac12$; לפי שלב 2 בהוכחת משפט 3.11.5, לכל $N\ge m$ המכפלה של הגורמים $1-|a_n|$ עם
+          $m\le n\le N$ ו-$a_n<0$ היא לפחות $1-\frac12=\frac12$. לכן $B_N\ge\frac12B_{m-1}$ לכל $N\ge m$, ו-$B\ge\frac12B_{m-1}>0$.
+      - kind: step
+        text: >-
+          לפי משפט 2.4.2, $P_N=A_NB_N\to AB$, ו-$AB>0$: המכפלה מתכנסת.
+      - kind: step
+        text: >-
+          (ב) $a_n=\frac1n>-1$, ו-$\sum\frac1{n^2}$ מתכנס (טענה 3.4.4), אבל $\prod\left(1+\frac1n\right)=\infty$ (טענה 3.11.2 (ב)).
+      - kind: check
+        text: >-
+          ב-(א) אין סתירה לדוגמה הנגדית שבשיעור (אחרי משפט 3.11.4): שם $\sum|a_n|=\sum\frac2{\sqrt{k+1}}$ (בזוגות) מתבדר,
+          ולכן ההנחה של (א) לא מתקיימת. ב-(ב) חסר דווקא $\sum a_n$.
+      - kind: result
+        text: >-
+          (א) נכון; (ב) לא נכון.
+
+challenge:
+  - id: W-3.11-c1
+    stars: 1
+    objectives: [OBJ-3.11-1, OBJ-3.11-2]
+    prompt: >-
+      נתבונן במכפלה $\frac12\cdot\frac34\cdot\frac56\cdot\frac78\cdots=\prod_{k=1}^{\infty}\frac{2k-1}{2k}$, עם המכפלות
+      החלקיות $P_N$.
+
+      (א) הסבירו למה לסדרה $(P_N)$ יש גבול. האם המכפלה מתכנסת?
+
+      (ב) הוכיחו שלכל $N\in\mathbb{N}$: $\frac1{2\sqrt N}\le P_N<\frac1{\sqrt{2N+1}}$.
+
+      (ג) הסיקו שהטור $\sum_{N=1}^{\infty}P_N$ מתבדר.
+    answer: >-
+      (א) $(P_N)$ יורדת וחיובית, ולכן מתכנסת, אבל לגבול $0$: המכפלה מתבדרת לאפס. (ב) משווים את $P_N^2$ לשתי מכפלות
+      טלסקופיות. (ג) $P_N\ge\frac1{2\sqrt N}\ge\frac1{2N}$.
+    solution:
+      - kind: step
+        text: >-
+          (א) כל גורם בקטע $(0,1)$, ולכן $(P_N)$ חיובית ויורדת, ולפי משפט 2.7.1 (ב) מתכנסת. הגורמים הם $1-a_k$ עם
+          $a_k=\frac1{2k}\in[0,1)$, ו-$\sum\frac1{2k}=\infty$; לפי משפט 3.11.5 (ב) $P_N\to0$, והמכפלה מתבדרת לאפס.
+      - kind: step
+        text: >-
+          (ב), החסם העליון. לכל $k$: $\frac{2k-1}{2k}<\frac{2k}{2k+1}$, כי $(2k-1)(2k+1)=4k^2-1<4k^2$. כופלים את שני
+          האגפים ב-$\frac{2k-1}{2k}>0$, ומקבלים $\left(\frac{2k-1}{2k}\right)^2<\frac{2k-1}{2k+1}$.
+      - kind: computation
+        text: >-
+          כופלים עבור $k=1,\dots,N$ (מכפלה של אי-שוויונות בין חיוביים): $P_N^2<\prod_{k=1}^{N}\frac{2k-1}{2k+1}=\frac1{2N+1}$,
+          לפי הצמצום של טענה 3.11.2 עם $b_k=\frac1{2k-1}$. אילו היה $P_N\ge\frac1{\sqrt{2N+1}}$, אז לפי למה 1.7.1 (א)
+          (העלאה בריבוע של שני מספרים אי-שליליים) היה $P_N^2\ge\frac1{2N+1}$, בסתירה. לכן $P_N<\frac1{\sqrt{2N+1}}$.
+      - kind: step
+        text: >-
+          (ב), החסם התחתון. עבור $N=1$: $P_1=\frac12=\frac1{2\sqrt1}$. לכל $k\ge2$: $\frac{2k-1}{2k}>\frac{2k-2}{2k-1}$, כי
+          $(2k-1)^2=4k^2-4k+1>4k^2-4k=2k(2k-2)$. כופלים ב-$\frac{2k-1}{2k}>0$:
+          $\left(\frac{2k-1}{2k}\right)^2>\frac{2k-2}{2k}=\frac{k-1}{k}$.
+      - kind: computation
+        text: >-
+          לכל $N\ge2$: $P_N^2=\frac14\prod_{k=2}^{N}\left(\frac{2k-1}{2k}\right)^2>\frac14\prod_{k=2}^{N}\frac{k-1}{k}=\frac14\cdot\frac1N$,
+          ולכן $P_N>\frac1{2\sqrt N}$: אילו היה $0<P_N\le\frac1{2\sqrt N}$, לפי למה 1.7.1 (א) היה $P_N^2\le\frac1{4N}$.
+      - kind: step
+        text: >-
+          (ג) $\sqrt N\le N$ לכל $N\in\mathbb{N}$, ולכן $P_N\ge\frac1{2\sqrt N}\ge\frac1{2N}$. $\sum\frac1{2N}=\infty$, ולפי
+          מבחן ההשוואה (משפט 3.4.2) $\sum P_N=\infty$.
+      - kind: check
+        text: >-
+          בחישוב, $P_{10}\approx0.17620$, בין $\frac1{2\sqrt{10}}\approx0.15811$ ל-$\frac1{\sqrt{21}}\approx0.21822$;
+          $P_{10^4}\approx0.0056418$, בין $0.005$ ל-$0.0070709$. $P_N$ שואפת לאפס בערך כמו $\frac1{\sqrt N}$: לאט מכדי
+          שהטור של המכפלות החלקיות יתכנס.
+      - kind: result
+        text: >-
+          (א) $P_N\to0$: המכפלה מתבדרת לאפס. (ב) $\frac1{2\sqrt N}\le P_N<\frac1{\sqrt{2N+1}}$. (ג) $\sum P_N=\infty$.
+    source:
+      name: 'Rutgers 640:311 (Introduction to Real Analysis), Assignment 5, assigning Abbott, Understanding Analysis'
+      year: 2016
+      problem: 'Exercise 2.7.10(b), in the corrected version stated on the assignment sheet'
+      url: 'https://ow3.math.rutgers.edu/~speer/311s17/311ass05.pdf'
+      verified: '2026-11-28'
+      adapted: true
+
+  - id: W-3.11-c2
+    stars: 2
+    objectives: [OBJ-3.11-1]
+    prompt: >-
+      נגדיר $a_0=\frac52$ ו-$a_k=a_{k-1}^2-2$ לכל $k\ge1$. חשבו את $\prod_{k=0}^{\infty}\left(1-\frac1{a_k}\right)$
+      (המכפלה מתחילה ב-$k=0$), והוכיחו שהיא מתכנסת.
+
+      רמז: הוכיחו באינדוקציה ש-$a_k=x_k+\frac1{x_k}$ עם $x_k=2^{2^k}$.
+    answer: '$\frac37$.'
+    solution:
+      - kind: step
+        text: >-
+          באינדוקציה: $a_0=2+\frac12=x_0+\frac1{x_0}$. אם $a_k=x_k+\frac1{x_k}$, אז
+          $a_{k+1}=a_k^2-2=x_k^2+\frac1{x_k^2}=x_{k+1}+\frac1{x_{k+1}}$, כי $x_{k+1}=2^{2^{k+1}}=\left(2^{2^k}\right)^2=x_k^2$.
+          בפרט $a_k>2$, ולכן כל גורם $1-\frac1{a_k}$ חיובי.
+      - kind: step
+        text: >-
+          זהות לגורם: $1-\frac1{a_k}=\frac{a_k-1}{a_k}$, ו-$(a_k-1)(a_k+1)=a_k^2-1=a_{k+1}+1$. לכן
+          $1-\frac1{a_k}=\frac{a_{k+1}+1}{a_k+1}\cdot\frac1{a_k}$.
+      - kind: computation
+        text: >-
+          המכפלה החלקית: לפי הצמצום של טענה 3.11.2,
+          $P_K=\prod_{k=0}^{K}\left(1-\frac1{a_k}\right)=\frac{a_{K+1}+1}{a_0+1}\cdot\frac1{a_0a_1\cdots a_K}=\frac27\cdot\frac{a_{K+1}+1}{a_0\cdots a_K}$.
+      - kind: computation
+        text: >-
+          המכפלה $a_0\cdots a_K$: $\left(x_k-\frac1{x_k}\right)\left(x_k+\frac1{x_k}\right)=x_{k+1}-\frac1{x_{k+1}}$, ולכן,
+          שוב בצמצום, $\left(x_0-\frac1{x_0}\right)a_0\cdots a_K=x_{K+1}-\frac1{x_{K+1}}$. עם $x_0-\frac1{x_0}=\frac32$:
+          $a_0\cdots a_K=\frac23\left(x_{K+1}-\frac1{x_{K+1}}\right)$.
+      - kind: computation
+        text: >-
+          נסמן $y=x_{K+1}$. אז
+          $P_K=\frac27\cdot\frac32\cdot\frac{y+1+\frac1y}{y-\frac1y}=\frac37\cdot\frac{1+\frac1y+\frac1{y^2}}{1-\frac1{y^2}}$.
+      - kind: step
+        text: >-
+          $y=x_{K+1}=2^{2^{K+1}}\ge2^{K+1}\to\infty$, ולכן $\frac1y\to0$ (טענה 2.6.3), ולפי חשבון הגבולות
+          $P_K\to\frac37\cdot\frac{1}{1}=\frac37\ne0$. המכפלה מתכנסת, וערכה $\frac37$.
+      - kind: check
+        text: >-
+          בחישוב: $P_0=1-\frac25=\frac35=0.6$, $P_1=0.6\cdot\left(1-\frac4{17}\right)\approx0.45882$, $P_2\approx0.43026$,
+          $P_3\approx0.428578$, ו-$\frac37\approx0.428571$. הנוסחה עבור $K=0$: $y=x_1=4$, ו-$\frac37\cdot\frac{1+\frac14+\frac1{16}}{1-\frac1{16}}=\frac37\cdot\frac{21}{15}=\frac35=0.6$;
+          עבור $K=1$: $y=x_2=16$, ו-$\frac37\cdot\frac{273}{255}=\frac{39}{85}\approx0.45882$.
+      - kind: result
+        text: >-
+          $\prod_{k=0}^{\infty}\left(1-\frac1{a_k}\right)=\frac37$.
+    source:
+      name: 'The 75th William Lowell Putnam Mathematical Competition (problem sheet, Kiran Kedlaya''s Putnam archive)'
+      year: 2014
+      problem: 'A3'
+      url: 'https://kskedlaya.org/putnam-archive/2014.pdf'
+      verified: '2026-11-28'
+      adapted: true

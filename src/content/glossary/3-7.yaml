@@ -16,3 +16,23 @@
     כל שני סכומים חלקיים עוקבים, ו-$|S-S_N|\le b_{N+1}$.
   reject: [לייבניז]
   lesson: '3.7'
+
+- id: harmonic-number
+  term: מספר הרמוני
+  en: harmonic number
+  symbol: 'H_N=\sum_{n=1}^{N}\frac1n'
+  definition: >-
+    הסכום החלקי ה-$N$-י של הטור ההרמוני, $H_N=1+\frac12+\dots+\frac1N$. לפי למה 3.7.4 ההפרש $H_N-\ln N$ יורד
+    ומתכנס, ולכן $H_N$ שואף לאינסוף "בקצב של" $\ln N$.
+  reject: []
+  lesson: '3.7'
+
+- id: euler-constant
+  term: קבוע אוילר
+  en: Euler's constant (Euler–Mascheroni constant)
+  symbol: '\gamma=\lim_{N\to\infty}\left(H_N-\ln N\right)'
+  definition: >-
+    הגבול $\gamma=\lim_{N\to\infty}(H_N-\ln N)$. לפי למה 3.7.4 הסדרה $\gamma_N=H_N-\ln N$ יורדת ממש וחסומה מלרע
+    על ידי $0$, ולכן הגבול קיים, ו-$0\le\gamma<1$. ערכו המספרי $0.5772\ldots$ (הלמה אינה נותנת אותו).
+  reject: [קבוע אויילר]
+  lesson: '3.7'

@@ -1,0 +1,25 @@
+- id: v-3-9-paradox
+  youtubeId: -EtHF5ND3_s
+  title: 'Riemann''s paradox:     pi = infinity minus infinity'
+  channel: Mathologer
+  lang: en
+  captions: []
+  start: 0
+  minutes: 12
+  why: >-
+    לפי הכותרת והתיאור: מתמולוגר מראה, "בעזרת מתמטיקאי מפורסם מאוד", איך אפשר לחסר אינסוף מאינסוף ולקבל בדיוק
+    $\pi$. זה הפרדוקס של רימן, כלומר משפט רימן על סידור מחדש בפעולה. השוו לבנייה של רימן בשיעור: מתי לוקחים איבר
+    חיובי ומתי שלילי, ולמה המלאי של כל סוג אינו נגמר.
+  verified: 2026-11-28
+- id: v-3-9-riemann
+  youtubeId: LFez_mErpjA
+  title: 'Riemann series rearrangement theorem: statement and proof idea (part 1)'
+  channel: Vipul's Classroom
+  lang: en
+  captions: []
+  start: 0
+  minutes: 16
+  why: >-
+    לפי הכותרת: הניסוח של משפט רימן על סידור מחדש ורעיון ההוכחה (חלק ראשון); לפי התיאור, הסרטון מבוסס על הערך
+    על המשפט באתר calculus.subwiki.org. השוו את רעיון ההוכחה לשלבים של הוכחת משפט 3.9.4.
+  verified: 2026-11-28

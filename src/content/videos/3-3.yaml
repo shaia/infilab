@@ -1,0 +1,25 @@
+- id: v-3-3-cauchy
+  youtubeId: aG1BCipqDIo
+  title: Divergence Test Proof
+  channel: Dr Peyam
+  lang: en
+  captions: []
+  start: 0
+  minutes: 17
+  why: >-
+    לפי תיאור הסרטון (באנגלית): הוכחה של התנאי ההכרחי להתכנסות טור, כולל קריטריון קושי לטורים. השוו את הניסוח
+    שלו למשפט 3.3.1, ואת ההוכחה של התנאי ההכרחי למסקנה 3.3.2 (א): איבר בודד הוא קטע באורך אחד.
+  verified: 2026-11-28
+- id: v-3-3-grandi
+  youtubeId: PCu_BNNI5x4
+  title: One minus one plus one minus one - Numberphile
+  channel: Numberphile
+  lang: en
+  captions: []
+  start: 0
+  minutes: 11
+  why: >-
+    לפי תיאור הסרטון (באנגלית): הטור של גרנדי, $1-1+1-1+\dots$, ומנורת תומסון, עם ג'יימס גריים. בזמן הצפייה
+    זכרו את טענה 3.3.4 (א): הטור מתבדר, ולכן אין לו סכום במובן של הגדרה 3.2.1; כל "סכום" אחר שמייחסים לו הוא
+    מושג אחר, כמו הגבול של ממוצעי צ'זארו של הסכומים החלקיים.
+  verified: 2026-11-28

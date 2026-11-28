@@ -1,0 +1,7 @@
+---
+/** Lesson-3.9 figure: <Spread figure={Rearrange} figureProps={{…}}>. The API is in the header of Rearrange.tsx. */
+import Rearrange, { type RearrangeProps } from './Rearrange';
+type Props = RearrangeProps;
+---
+
+<Rearrange client:visible {...Astro.props} />

@@ -1,0 +1,7 @@
+---
+/** Lesson-3.5 figure: <Spread figure={Condensation} figureProps={{…}}>. The API is in the header of Condensation.tsx. */
+import Condensation, { type CondensationProps } from './Condensation';
+type Props = CondensationProps;
+---
+
+<Condensation client:visible {...Astro.props} />

@@ -1,0 +1,490 @@
+# Workbook of lesson 3.2 — series and partial sums.
+# Objectives (src/course.ts):
+#   OBJ-3.2-1  convergence of a series = convergence of its partial sums; geometric and telescoping sums
+#   OBJ-3.2-2  a convergent series has terms tending to 0; the harmonic series shows the converse fails
+#   OBJ-3.2-3  linearity; dropping finitely many terms does not change convergence
+# Every number below was recomputed with npx tsx (partial sums in double precision against the closed forms).
+lesson: '3.2'
+practice:
+  - id: W-3.2-01
+    level: basic
+    objectives: [OBJ-3.2-1]
+    prompt: >-
+      הסכומים החלקיים של הטור $\sum_{n=1}^{\infty}a_n$ הם $S_N=\frac{3N+1}{N+2}$ לכל $N\in\mathbb{N}$.
+
+      (א) מצאו את $a_1$, ואת $a_n$ לכל $n\ge2$.
+
+      (ב) הוכיחו שהטור מתכנס, ומצאו את סכומו.
+    answer: >-
+      (א) $a_1=\frac43$, ו-$a_n=\frac{5}{(n+1)(n+2)}$ לכל $n\ge2$. (ב) הטור מתכנס, וסכומו $3$.
+    solution:
+      - kind: idea
+        text: >-
+          הסכומים החלקיים קובעים את האיברים: $a_1=S_1$, ו-$a_n=S_n-S_{n-1}$ לכל $n\ge2$. וההתכנסות של הטור היא, לפי
+          ההגדרה, ההתכנסות של $(S_N)$.
+      - kind: computation
+        text: '(א) $a_1=S_1=\frac{3+1}{1+2}=\frac43$.'
+      - kind: computation
+        text: >-
+          לכל $n\ge2$, עם מכנה משותף $(n+1)(n+2)$:
+
+          $$a_n=\frac{3n+1}{n+2}-\frac{3n-2}{n+1}=\frac{(3n+1)(n+1)-(3n-2)(n+2)}{(n+1)(n+2)}=\frac{(3n^2+4n+1)-(3n^2+4n-4)}{(n+1)(n+2)}=\frac{5}{(n+1)(n+2)}.$$
+      - kind: check
+        text: >-
+          הנוסחה של $n\ge2$ אינה נכונה ב-$n=1$: היא נותנת $\frac56$, ולא $\frac43$. הסיבה: היא משתמשת ב-$S_0=\frac12$, ואילו
+          הסכום הריק הוא $0$. בדיקה ב-$n=2$: $S_2-S_1=\frac74-\frac43=\frac5{12}$, ו-$\frac{5}{3\cdot4}=\frac5{12}$.
+      - kind: theorem
+        text: >-
+          (ב) לפי הגדרה 3.2.1 הטור מתכנס אם $(S_N)$ מתכנסת. $\frac{3N+1}{N+2}$ היא מנה של פולינומים מאותה מעלה, ולפי מסקנה
+          2.4.7 היא שואפת למנת המקדמים המובילים, $\frac31=3$.
+      - kind: result
+        text: '(א) $a_1=\frac43$ ו-$a_n=\frac5{(n+1)(n+2)}$ ל-$n\ge2$. (ב) $\sum_{n=1}^{\infty}a_n=3$.'
+
+  - id: W-3.2-02
+    level: basic
+    objectives: [OBJ-3.2-1, OBJ-3.2-3]
+    prompt: >-
+      (א) חשבו את $\sum_{n=1}^{\infty}\frac{(-3)^n}{4^{n+1}}$.
+
+      (ב) לאילו $x\in\mathbb{R}$ הטור $\sum_{n=0}^{\infty}(x-1)^n$ מתכנס? מהו סכומו עבור $x$ כזה?
+    answer: >-
+      (א) $-\frac3{28}$. (ב) בדיוק עבור $0<x<2$, וסכומו $\frac1{2-x}$.
+    solution:
+      - kind: idea
+        text: >-
+          שני הטורים הנדסיים. מזהים את המנה (עם הסימן שלה) ואת האיבר הראשון, ומפעילים את טענה 3.2.2.
+      - kind: computation
+        text: >-
+          (א) $\frac{(-3)^n}{4^{n+1}}=\frac14\left(-\frac34\right)^n$. המנה $q=-\frac34$, ו-$|q|<1$. לפי טענה 3.2.2 (ב) עם
+          $k=1$: $\sum_{n=1}^{\infty}\left(-\frac34\right)^n=\frac{-3/4}{1+3/4}=-\frac37$.
+      - kind: theorem
+        text: >-
+          לפי טענה 3.2.6 (א) (כפל בקבוע $\frac14$) הטור מתכנס, וסכומו $\frac14\cdot\left(-\frac37\right)=-\frac3{28}$.
+      - kind: step
+        text: >-
+          (ב) זה הטור ההנדסי עם $q=x-1$, שמתחיל ב-$n=0$. לפי טענה 3.2.2 (א) הוא מתכנס אם ורק אם $|x-1|<1$, כלומר
+          $-1<x-1<1$ (מסקנה 0.9.6), כלומר $0<x<2$; ואז סכומו $\frac{1}{1-(x-1)}=\frac1{2-x}$.
+      - kind: check
+        text: >-
+          (א): סכום של $400$ האיברים הראשונים נותן $-0.107142\ldots$, ו-$-\frac3{28}\approx-0.107143$. (ב): ב-$x=0$ האיברים
+          $(-1)^n$, ובקצה $x=2$ האיברים $1$; בשניהם $a_n$ אינה שואפת לאפס, והטור מתבדר (משפט 3.2.4), כמו שהתשובה אומרת.
+      - kind: result
+        text: '(א) $-\frac3{28}$. (ב) $0<x<2$, עם הסכום $\frac1{2-x}$.'
+
+  - id: W-3.2-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.2-2]
+    prompt: >-
+      (א) הוכיחו: אם $a_n>0$ לכל $n$ והטור $\sum_{n=1}^{\infty}a_n$ מתכנס, אז הטור $\sum_{n=1}^{\infty}\frac1{a_n}$ מתבדר.
+
+      (ב) הפריכו: אם $a_n>0$ לכל $n$ והטור $\sum_{n=1}^{\infty}a_n$ מתבדר, אז $\sum_{n=1}^{\infty}\frac1{a_n}$ מתכנס.
+    answer: >-
+      (א) $a_n\to0$, ולכן $\frac1{a_n}\to\infty$, ובפרט אינה שואפת לאפס. (ב) דוגמה נגדית: $a_n=1$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי התנאי ההכרחי, האיברים של טור מתכנס שואפים לאפס. ההופכיים שלהם אז גדלים, ולכן הם עצמם אינם יכולים להיות
+          איברים של טור מתכנס.
+      - kind: theorem
+        text: '(א) לפי משפט 3.2.4, $a_n\to0$.'
+      - kind: step
+        text: >-
+          $a_n>0$ לכל $n$ ו-$a_n\to0$, ולכן לפי טענה 2.6.3 (ב) $\frac1{a_n}\to\infty$. סדרה ששואפת לאינסוף אינה שואפת
+          לאפס (היא אינה חסומה, טענה 2.6.2, ואילו סדרה מתכנסת חסומה, משפט 2.3.3).
+      - kind: theorem
+        text: 'לפי משפט 3.2.4 (בניסוח של השלילה ההפוכה) הטור $\sum\frac1{a_n}$ מתבדר.'
+      - kind: step
+        text: >-
+          (ב) $a_n=1$ לכל $n$. הטור $\sum1$ מתבדר ($S_N=N\to\infty$), וגם $\sum\frac1{a_n}=\sum1$ מתבדר.
+      - kind: check
+        text: >-
+          (א) עם $a_n=\frac1{2^n}$: $\frac1{a_n}=2^n\to\infty$, והטור $\sum2^n$ מתבדר. ב-(ב) גם דוגמה עם שני טורים שונים
+          עובדת: $a_n=n$, ו-$\sum\frac1n=\infty$ לפי טענה 3.2.5.
+      - kind: result
+        text: '(א) נכון: $\sum\frac1{a_n}$ מתבדר. (ב) לא נכון: $a_n=1$.'
+
+  - id: W-3.2-04
+    level: mid
+    objectives: [OBJ-3.2-1, OBJ-3.2-2]
+    prompt: >-
+      בשאלה הזו מותר להשתמש בעובדות מבית הספר על $\ln$ (כמו בשיעור 2.8; מוכחות בשיעור 5.6): $\ln$ עולה ממש על
+      $(0,\infty)$, $\ln(xy)=\ln x+\ln y$, $\ln1=0$ ו-$\ln e=1$.
+
+      (א) הוכיחו ש-$0<\ln\left(1+\frac1n\right)<\frac1n$ לכל $n\in\mathbb{N}$, ולכן $\ln\left(1+\frac1n\right)\to0$.
+
+      (ב) הוכיחו ש-$\sum_{n=1}^{\infty}\ln\left(1+\frac1n\right)=\infty$.
+    answer: >-
+      (א) מ-$e_n<e$ (טענה 2.7.6) ומונוטוניות של $\ln$. (ב) $S_N=\ln(N+1)$, ו-$\ln(2^k)=k\ln2\to\infty$.
+    solution:
+      - kind: idea
+        text: >-
+          $\ln\left(1+\frac1n\right)=\ln(n+1)-\ln n$: טור טלסקופי עם $b_n=-\ln n$. הסכום החלקי הוא $\ln(N+1)$, וצריך להראות
+          שהוא גדל בלי חסם. בדרך מתקבלת עוד דוגמה נגדית להפך של משפט 3.2.4.
+      - kind: step
+        text: >-
+          (א) $1+\frac1n>1$, ו-$\ln$ עולה ממש, ולכן $\ln\left(1+\frac1n\right)>\ln1=0$.
+      - kind: step
+        text: >-
+          לפי טענה 2.7.6, $\left(1+\frac1n\right)^n<e$. מ-$\ln(xy)=\ln x+\ln y$ באינדוקציה, $\ln\left(\left(1+\frac1n\right)^n\right)=n\ln\left(1+\frac1n\right)$,
+          ו-$\ln$ עולה ממש, ולכן $n\ln\left(1+\frac1n\right)<\ln e=1$, כלומר $\ln\left(1+\frac1n\right)<\frac1n$.
+      - kind: step
+        text: >-
+          $0<\ln\left(1+\frac1n\right)<\frac1n$, ו-$\frac1n\to0$; לפי כלל הסנדוויץ' (משפט 2.5.3) $\ln\left(1+\frac1n\right)\to0$.
+      - kind: computation
+        text: >-
+          (ב) $\ln\left(1+\frac1n\right)=\ln\frac{n+1}n=\ln(n+1)-\ln n$ (כי $\ln(n+1)=\ln\left(\frac{n+1}n\cdot n\right)=\ln\frac{n+1}n+\ln n$).
+          לפי טענה 3.2.3 (א) עם $b_n=-\ln n$: $S_N=-\ln1+\ln(N+1)=\ln(N+1)$.
+      - kind: step
+        text: >-
+          $(S_N)$ עולה, כי כל מחובר חיובי לפי (א). היא אינה חסומה מלעיל: $\ln2>\ln1=0$, ו-$\ln(2^k)=k\ln2$. לכל $M$ יש
+          $k\in\mathbb{N}$ עם $k\ln2>M$ (תכונת ארכימדס), ואז $S_{2^k-1}=\ln(2^k)>M$. לפי טענה 2.6.7 (א) $S_N\to\infty$.
+      - kind: check
+        text: >-
+          $S_9=\ln10\approx2.3026$, וסכום ישיר של תשעת המחוברים נותן אותו מספר. ב-(א), עם $n=1$: $\ln2\approx0.693<1$.
+          האיברים שואפים לאפס, והטור בכל זאת מתבדר: עוד דוגמה, כמו הטור ההרמוני, שההפך של משפט 3.2.4 אינו נכון.
+      - kind: result
+        text: '(א) $0<\ln\left(1+\frac1n\right)<\frac1n$, ולכן האיברים שואפים לאפס. (ב) $\sum\ln\left(1+\frac1n\right)=\infty$.'
+
+  - id: W-3.2-05
+    level: mid
+    objectives: [OBJ-3.2-1, OBJ-3.2-3]
+    prompt: >-
+      (א) חשבו את $\sum_{n=2}^{\infty}\frac{1}{n^2-1}$. תשובה מדויקת.
+
+      (ב) חשבו את $\sum_{n=5}^{\infty}\frac{1}{n^2-1}$ בשתי דרכים: מ-(א) ומטענה 3.2.7, וישירות מהסכום החלקי.
+    answer: '(א) $\frac34$. (ב) $\frac9{40}$.'
+    solution:
+      - kind: idea
+        text: >-
+          $n^2-1=(n-1)(n+1)$, ושני הגורמים רחוקים זה מזה **שני** מקומות. לכן זה טור טלסקופי עם $p=2$, ונשארים שני איברים
+          מההתחלה. הטור מתחיל ב-$n=2$, וכדאי לעבור לאינדקס שמתחיל ב-$1$.
+      - kind: computation
+        text: >-
+          (א) $\frac1{n-1}-\frac1{n+1}=\frac{2}{n^2-1}$, ולכן $\frac{1}{n^2-1}=\frac12\left(\frac1{n-1}-\frac1{n+1}\right)$. נציב
+          $j=n-1$ (הגדרה 0.5.5 (ג)): הטור הוא $\sum_{j=1}^{\infty}\frac12\left(\frac1j-\frac1{j+2}\right)$.
+      - kind: theorem
+        text: >-
+          לפי טענה 3.2.3 (ב) עם $p=2$ ו-$b_j=\frac1j\to0$, $\sum_{j=1}^{\infty}\left(\frac1j-\frac1{j+2}\right)=1+\frac12-2\cdot0=\frac32$,
+          ולפי טענה 3.2.6 (א) הסכום המבוקש הוא $\frac12\cdot\frac32=\frac34$.
+      - kind: computation
+        text: >-
+          (ב) לפי טענה 3.2.7 (א), הסכום מ-$n=5$ הוא הסכום מ-$n=2$ פחות שלושת האיברים $n=2,3,4$:
+          $\frac34-\left(\frac13+\frac18+\frac1{15}\right)=\frac{90}{120}-\frac{63}{120}=\frac{27}{120}=\frac9{40}$.
+      - kind: computation
+        text: >-
+          ישירות: מ-$n=5$, כלומר מ-$j=4$, הסכום החלקי הטלסקופי משאיר את $\frac12\left(\frac14+\frac15\right)=\frac12\cdot\frac9{20}=\frac9{40}$
+          מההתחלה, ומהסוף שני איברים ששואפים ל-$0$.
+      - kind: check
+        text: >-
+          סכום של האיברים מ-$n=2$ עד $10^6$ נותן $0.749999$, ומ-$n=5$ נותן $0.224999$: בשניהם חסר בערך $10^{-6}$, הזנב.
+          מי שמשאיר רק איבר אחד מההתחלה מקבל ב-(א) $\frac12$: הטעות של הצמצום.
+      - kind: result
+        text: '(א) $\frac34$. (ב) $\frac9{40}$.'
+
+  - id: W-3.2-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.2-3]
+    prompt: >-
+      ידוע ש-$\sum_{n=1}^{\infty}a_n=5$, $a_1=2$ ו-$a_2=-1$.
+
+      (א) חשבו את $\sum_{n=3}^{\infty}a_n$ ואת $\sum_{n=1}^{\infty}a_{n+2}$.
+
+      (ב) חשבו את $\sum_{n=1}^{\infty}\left(3a_n-\frac1{2^n}\right)$.
+
+      (ג) הוכיחו או הפריכו: $\sum_{n=1}^{\infty}a_{n+2}=\sum_{n=1}^{\infty}a_n$, כי "מחיקה של מספר סופי של איברים לא משנה את הטור".
+    answer: '(א) $4$ ו-$4$. (ב) $14$. (ג) לא נכון: הסכומים $4$ ו-$5$.'
+    solution:
+      - kind: idea
+        text: >-
+          מחיקה של מספר סופי של איברים לא משנה **התכנסות** (טענה 3.2.7), אבל משנה את **הסכום** בדיוק בסכום האיברים
+          שנמחקו. וחשבון עם טורים מתכנסים הוא לינארי (טענה 3.2.6).
+      - kind: theorem
+        text: >-
+          (א) לפי טענה 3.2.7 (א) עם $m=3$, $\sum_{n=3}^{\infty}a_n$ מתכנס ו-$5=(a_1+a_2)+\sum_{n=3}^{\infty}a_n$, ולכן
+          $\sum_{n=3}^{\infty}a_n=5-(2-1)=4$.
+      - kind: step
+        text: >-
+          הסכום החלקי של $\sum_{n=1}^{\infty}a_{n+2}$ עד $N$ הוא $\sum_{m=3}^{N+2}a_m$ (הגדרה 0.5.5 (ג)), הסכום החלקי עד
+          $N+2$ של $\sum_{m\ge3}a_m$. לפי מסקנה 2.2.12 (א) לשתי הסדרות אותו גבול, ולכן $\sum_{n=1}^{\infty}a_{n+2}=4$.
+      - kind: computation
+        text: >-
+          (ב) $\sum_{n=1}^{\infty}\frac1{2^n}=1$ (טענה 3.2.2 (ב)), ושני הטורים מתכנסים; לפי טענה 3.2.6 (א) עם $\alpha=3$,
+          $\beta=-1$, הסכום הוא $3\cdot5-1=14$.
+      - kind: step
+        text: >-
+          (ג) הטענה לא נכונה בנתונים של השאלה: לפי (א) $\sum a_{n+2}=4\ne5$. ההתכנסות לא השתנתה, והסכום ירד ב-$a_1+a_2=1$.
+          דוגמה מפורשת: $a_n=\frac1{2^n}$, עם $\sum_{n\ge1}a_n=1$ ו-$\sum_{n\ge1}a_{n+2}=\frac{1/8}{1/2}=\frac14$.
+      - kind: check
+        text: >-
+          ב-(ב) מי שמפצל לפני שבדק ששני הטורים מתכנסים מסתכן; כאן שניהם מתכנסים, ולכן מותר. ב-(ג) הטענה נכונה רק כש-$a_1+a_2=0$.
+      - kind: result
+        text: '(א) $4$, $4$. (ב) $14$. (ג) לא נכון: $\sum a_{n+2}=4$, ו-$\sum a_n=5$.'
+
+  - id: W-3.2-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.2-2]
+    prompt: >-
+      (א) הוכיחו: אם $\sum_{n=1}^{\infty}a_n$ מתכנס, אז $a_{n+1}+a_{n+2}+\dots+a_{2n}\to0$.
+
+      (ב) הסיקו מ-(א) ש-$\sum_{n=1}^{\infty}\frac1{2n-1}$ מתבדר.
+
+      (ג) הפריכו: אם $a_n\to0$, אז $a_{n+1}+a_{n+2}+\dots+a_{2n}\to0$.
+    answer: >-
+      (א) $a_{n+1}+\dots+a_{2n}=S_{2n}-S_n\to S-S=0$. (ב) בטור הזה הגוש גדול מ-$\frac14$ לכל $n$. (ג) $a_n=\frac1n$: הגוש
+      לפחות $\frac12$.
+    solution:
+      - kind: idea
+        text: >-
+          גוש של איברים מ-$n+1$ עד $2n$ הוא הפרש של שני סכומים חלקיים, $S_{2n}-S_n$. בטור מתכנס שניהם שואפים לאותו סכום.
+          זה מבחן התבדרות חזק יותר ממשפט 3.2.4: הוא בודק גוש שהולך ומתארך, ולא איבר בודד.
+      - kind: step
+        text: >-
+          (א) לפי למה 0.5.6 (ג), $a_{n+1}+\dots+a_{2n}=S_{2n}-S_n$. $(S_{2n})$ היא תת-סדרה של $(S_N)$, ולפי משפט 2.9.3
+          היא שואפת ל-$S$. לפי משפט 2.4.1, $S_{2n}-S_n\to S-S=0$.
+      - kind: step
+        text: >-
+          (ב) עם $a_k=\frac1{2k-1}$: בגוש $k=n+1,\dots,2n$ יש $n$ מחוברים, ובכל אחד $2k-1\le4n-1<4n$, ולכן
+          $\frac1{2k-1}>\frac1{4n}$, והגוש גדול מ-$n\cdot\frac1{4n}=\frac14$ לכל $n$.
+      - kind: step
+        text: >-
+          לכן הגוש אינו שואף לאפס: לפי משפט 2.2.8 עם $\varepsilon=\frac14$, לכל $N$ המקום $n=N+1$ נותן גוש שמרחקו מאפס לפחות
+          $\frac14$. לפי (א), בשלילה ההפוכה, הטור מתבדר.
+      - kind: step
+        text: >-
+          (ג) $a_n=\frac1n\to0$ (טענה 2.2.2 (ב)), אבל לפי טענה 3.2.5 (א) הגוש $\frac1{n+1}+\dots+\frac1{2n}$ לפחות $\frac12$
+          לכל $n$, ולכן אינו שואף לאפס.
+      - kind: check
+        text: >-
+          בטור $\sum\frac1{2n-1}$: עבור $n=1$ הגוש הוא $\frac13>\frac14$; עבור $n=2$, $\frac15+\frac17\approx0.343>\frac14$. (ג)
+          מראה שהמבחן של (א) באמת חזק יותר ממשפט 3.2.4: הטור ההרמוני עובר את משפט 3.2.4 ונכשל ב-(א).
+      - kind: result
+        text: '(א) נכון. (ב) הטור מתבדר, כי הגוש גדול מ-$\frac14$. (ג) לא נכון: $a_n=\frac1n$.'
+
+  - id: W-3.2-08
+    level: exam
+    objectives: [OBJ-3.2-1]
+    prompt: >-
+      בשאלה הזו מותר להשתמש בעובדות מבית הספר על $\ln$ (כמו בשיעור 2.8; מוכחות בשיעור 5.6): $\ln$ עולה ממש על
+      $(0,\infty)$, $\ln(xy)=\ln x+\ln y$, $\ln1=0$ ו-$\ln e=1$.
+
+      הוכיחו ש-$\sum_{n=2}^{\infty}\ln\left(1-\frac1{n^2}\right)=-\ln2$.
+    answer: >-
+      $\ln\left(1-\frac1{n^2}\right)=b_n-b_{n+1}$ עם $b_n=-\ln\frac{n}{n-1}$, $b_2=-\ln2$ ו-$b_n\to0$.
+    solution:
+      - kind: idea
+        text: >-
+          $1-\frac1{n^2}=\frac{(n-1)(n+1)}{n^2}=\frac{n-1}{n}\cdot\frac{n+1}{n}$. הלוגריתם הופך את המכפלה לסכום, ומתקבל הפרש
+          של שני איברים עוקבים של סדרה אחת: טור טלסקופי. את הגבול של הסדרה מוצאים בלי רציפות, מהחסם של שיעור 2.7.
+      - kind: computation
+        text: >-
+          לכל $n\ge2$ נגדיר $b_n=\ln\frac{n-1}{n}$. לפי $\ln(xy)=\ln x+\ln y$:
+
+          $$\ln\left(1-\frac1{n^2}\right)=\ln\frac{n-1}{n}+\ln\frac{n+1}{n}=\ln\frac{n-1}{n}-\ln\frac{n}{n+1}=b_n-b_{n+1},$$
+
+          כי $\ln\frac{n+1}{n}+\ln\frac{n}{n+1}=\ln1=0$.
+      - kind: step
+        text: >-
+          הטור מתחיל ב-$n=2$. נעבור לאינדקס $j=n-1\ge1$ ונסמן $c_j=b_{j+1}$: הטור הוא $\sum_{j=1}^{\infty}(c_j-c_{j+1})$,
+          ולפי טענה 3.2.3 (א) הסכום החלקי שלו עד $j=N-1$ הוא $c_1-c_N=b_2-b_{N+1}$, עם $b_2=\ln\frac12=-\ln2$ (כי
+          $\ln\frac12+\ln2=\ln1=0$).
+      - kind: step
+        text: >-
+          $c_j\to0$: באותו אופן $\ln\frac{j}{j+1}=-\ln\frac{j+1}{j}$, ולכן $c_j=b_{j+1}=-\ln\left(1+\frac1j\right)$. לפי התרגיל
+          W-3.2-04 (א), $0<\ln\left(1+\frac1j\right)<\frac1j$, ו-$\frac1j\to0$; לפי כלל הסנדוויץ' $\ln\left(1+\frac1j\right)\to0$,
+          ולכן $c_j\to0$.
+      - kind: theorem
+        text: >-
+          לפי טענה 3.2.3 (א) הטור מתכנס, וסכומו $c_1-\lim c_j=-\ln2-0=-\ln2$.
+      - kind: check
+        text: >-
+          סכום ישיר מ-$n=2$ עד $10^6$ נותן $-0.693146$, ו-$-\ln2\approx-0.693147$. סימן: כל האיברים שליליים, כי
+          $1-\frac1{n^2}<1$, ולכן הסכום שלילי. ובצורה סגורה, $S_N=b_2-b_{N+1}=\ln\frac{N+1}{2N}$; למשל $S_2=\ln\frac34$, שהוא
+          בדיוק האיבר היחיד $\ln\left(1-\frac14\right)$.
+      - kind: result
+        text: '$\sum_{n=2}^{\infty}\ln\left(1-\frac1{n^2}\right)=-\ln2$.'
+
+  - id: W-3.2-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.2-2, OBJ-3.2-1]
+    prompt: >-
+      יהיו $S_N$ הסכומים החלקיים של $\sum_{n=1}^{\infty}a_n$.
+
+      (א) הוכיחו: אם $a_n\to0$ ו-$S_{2N}\to S\in\mathbb{R}$, אז הטור מתכנס, וסכומו $S$.
+
+      (ב) הפריכו את (א) בלי ההנחה $a_n\to0$.
+
+      (ג) הוכיחו שהטור $1-\frac12+\frac12-\frac13+\frac13-\frac14+\dots$, כלומר $a_{2k-1}=\frac1k$ ו-$a_{2k}=-\frac1{k+1}$,
+      מתכנס, ומצאו את סכומו.
+    answer: >-
+      (א) $S_{2N-1}=S_{2N}-a_{2N}\to S$, ושתי התת-סדרות מכסות את כל המקומות. (ב) $a_n=(-1)^{n+1}$: $S_{2N}=0$. (ג) הסכום
+      $1$.
+    solution:
+      - kind: idea
+        text: >-
+          הסכומים החלקיים במקומות האי-זוגיים נבדלים מהזוגיים באיבר אחד בלבד, $S_{2N-1}=S_{2N}-a_{2N}$. אם האיברים שואפים
+          לאפס, שתי התת-סדרות שואפות לאותו גבול, וביחד הן כל הסדרה.
+      - kind: step
+        text: >-
+          (א) $S_{2N-1}=S_{2N}-a_{2N}$ (הגדרה 0.5.5 (א)). $(a_{2N})$ היא תת-סדרה של $(a_n)$, ולפי משפט 2.9.3 $a_{2N}\to0$.
+          לפי משפט 2.4.1 $S_{2N-1}\to S-0=S$.
+      - kind: theorem
+        text: >-
+          $(S_{2N})$ ו-$(S_{2N-1})$ מכסות יחד את כל המקומות, ושתיהן שואפות ל-$S$. לפי למה 3.1.7ב ומשפט 3.1.8 (א)
+          $S_N\to S$.
+      - kind: step
+        text: >-
+          (ב) $a_n=(-1)^{n+1}$: $S_{2N}=0\to0$ לכל $N$, אבל הטור מתבדר (הדוגמה שאחרי הגדרה 3.2.1). כאן $a_n$ אינה שואפת
+          לאפס, וזו בדיוק ההנחה שחסרה.
+      - kind: computation
+        text: >-
+          (ג) $S_{2k}=\sum_{j=1}^{k}\left(\frac1j-\frac1{j+1}\right)=1-\frac1{k+1}$ (טענה 3.2.3 (א)), ולכן $S_{2k}\to1$.
+          והאיברים: $|a_n|\le\frac1k$ כאשר $n\in\{2k-1,2k\}$, כלומר $|a_n|\le\frac{2}{n}$, ולפי טענה 2.2.13 $a_n\to0$.
+      - kind: theorem
+        text: 'לפי (א) הטור מתכנס, וסכומו $1$.'
+      - kind: check
+        text: >-
+          $S_1=1$, $S_2=0.5$, $S_3=1$, $S_4\approx0.667$, $S_5=1$, $S_6=0.75$: האי-זוגיים כולם $1$, והזוגיים עולים אל
+          $1$. ב-$n=2k$, $|a_n|=\frac1{k+1}<\frac2n$, וב-$n=2k-1$, $|a_n|=\frac1k\le\frac2n$ כי $2k\ge n+1$.
+      - kind: result
+        text: '(א) נכון. (ב) $a_n=(-1)^{n+1}$. (ג) הטור מתכנס, וסכומו $1$.'
+
+  - id: W-3.2-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.2-3, OBJ-3.2-1]
+    prompt: >-
+      יהי $\sum_{n=1}^{\infty}a_n=S$ טור מתכנס, ו-$r_N=\sum_{n=N+1}^{\infty}a_n$ הזנבות שלו.
+
+      (א) הוכיחו ש-$r_N\to0$ (בלי לצטט את טענה 3.2.7 (ב): הוכיחו אותה).
+
+      (ב) הפריכו: הטור $\sum_{N=1}^{\infty}r_N$ מתכנס תמיד.
+
+      (ג) עבור $a_n=\frac1{2^n}$ חשבו את $\sum_{N=0}^{\infty}r_N$, כאשר $r_0=S$.
+    answer: '(א) $r_N=S-S_N\to0$. (ב) $a_n=\frac1{n(n+1)}$: $r_N=\frac1{N+1}$. (ג) $2$.'
+    solution:
+      - kind: idea
+        text: >-
+          הזנב הוא מה שחסר לסכום החלקי כדי להגיע לסכום: $r_N=S-S_N$. הוא שואף לאפס, אבל יכול לשאוף לאפס לאט מכדי
+          שסכום הזנבות יתכנס.
+      - kind: step
+        text: >-
+          (א) יהי $N\in\mathbb{N}$. הסכום החלקי של $\sum_{n=N+1}^{\infty}a_n$ עד $M>N$ הוא $\sum_{n=N+1}^{M}a_n=S_M-S_N$ (למה
+          0.5.6 (ג)). כש-$M\to\infty$, $S_M\to S$, ולכן לפי משפט 2.4.1 הזנב מתכנס ו-$r_N=S-S_N$.
+      - kind: step
+        text: 'לפי משפט 2.4.1, $r_N=S-S_N\to S-S=0$.'
+      - kind: computation
+        text: >-
+          (ב) $a_n=\frac1{n(n+1)}$, $S=1$, $S_N=1-\frac1{N+1}$ (טענה 3.2.3), ולכן $r_N=\frac1{N+1}$. הטור $\sum_{N\ge1}\frac1{N+1}$
+          הוא הטור ההרמוני בלי האיבר הראשון, ולפי טענות 3.2.5 ו-3.2.7 (א) הוא שווה לאינסוף.
+      - kind: computation
+        text: >-
+          (ג) לפי טענה 3.2.2 (ב), $r_N=\sum_{n=N+1}^{\infty}\frac1{2^n}=\frac{(1/2)^{N+1}}{1/2}=\frac1{2^N}$ לכל $N\ge0$ (ו-$r_0=1=S$).
+          לכן $\sum_{N=0}^{\infty}r_N=\sum_{N=0}^{\infty}\frac1{2^N}=2$.
+      - kind: check
+        text: >-
+          $r_0=1$, $r_1=0.5$, $r_2=0.25$, $r_3=0.125$, כמו שחישוב ישיר של הזנבות נותן. בדיקה נוספת, שאינה הוכחה (היא
+          מחליפה סדר של שני סכומים אינסופיים, ראו את W-3.2-c1): $\sum_N r_N$ סופר כל איבר $a_n$ פעם אחת לכל $N<n$, כלומר
+          $n$ פעמים, ו-$\sum\frac{n}{2^n}=2$ (דוגמה 6 בשיעור).
+      - kind: result
+        text: '(א) $r_N\to0$. (ב) לא נכון: עם $a_n=\frac1{n(n+1)}$, $\sum r_N=\infty$. (ג) $2$.'
+
+challenge:
+  - id: W-3.2-c1
+    stars: 1
+    objectives: [OBJ-3.2-3]
+    prompt: >-
+      (א) יהי $k\in\mathbb{N}$, ולכל $i=1,\dots,k$ תהי $(x_{i,n})_{n=1}^{\infty}$ סדרה כך שהטור $\sum_{n=1}^{\infty}x_{i,n}$
+      מתכנס. הוכיחו:
+
+      $$\sum_{i=1}^{k}\left(\sum_{n=1}^{\infty}x_{i,n}\right)=\sum_{n=1}^{\infty}\left(\sum_{i=1}^{k}x_{i,n}\right).$$
+
+      (ב) הראו שבלי ההנחה ש-$k$ סופי זה נכשל: מצאו מספרים $x_{i,n}$ ($i,n\in\mathbb{N}$) כך שכל הטורים
+      $\sum_{n=1}^{\infty}x_{i,n}$ (לכל $i$) ו-$\sum_{i=1}^{\infty}x_{i,n}$ (לכל $n$) מתכנסים, וגם
+      $\sum_{i=1}^{\infty}\sum_{n=1}^{\infty}x_{i,n}$ ו-$\sum_{n=1}^{\infty}\sum_{i=1}^{\infty}x_{i,n}$ מתכנסים, אבל לסכומים שונים.
+    answer: >-
+      (א) באינדוקציה על $k$ מטענה 3.2.6 (א). (ב) $x_{i,i}=1$, $x_{i,i+1}=-1$ ו-$0$ בשאר המקומות: סכום השורות $0$, וסכום
+      העמודות $1$.
+    solution:
+      - kind: idea
+        text: >-
+          ל-$k$ סופי זו הלינאריות של טורים, מופעלת $k-1$ פעמים. כשהסכום החיצוני אינסופי, אין לינאריות: הסכומים החלקיים
+          של "סכום השורות" ושל "סכום העמודות" הם שני גבולות שונים של טבלה אינסופית, ואין סיבה שיהיו שווים.
+      - kind: step
+        text: >-
+          (א) באינדוקציה על $k$. **בסיס:** עבור $k=1$ שני האגפים הם $\sum_{n=1}^{\infty}x_{1,n}$.
+      - kind: step
+        text: >-
+          **צעד:** נניח את הטענה ל-$k$, ויהיו $k+1$ טורים מתכנסים. לפי ההנחה, הטור $\sum_{n}\left(\sum_{i=1}^{k}x_{i,n}\right)$
+          מתכנס, וסכומו $\sum_{i=1}^{k}\sum_{n}x_{i,n}$. הטור $\sum_{n}x_{k+1,n}$ מתכנס. לפי טענה 3.2.6 (א) עם $\alpha=\beta=1$,
+          הטור $\sum_n\left(\sum_{i=1}^{k}x_{i,n}+x_{k+1,n}\right)=\sum_n\sum_{i=1}^{k+1}x_{i,n}$ מתכנס (הגדרה 0.5.5 (א)), וסכומו
+          $\sum_{i=1}^{k}\sum_nx_{i,n}+\sum_nx_{k+1,n}=\sum_{i=1}^{k+1}\sum_nx_{i,n}$.
+      - kind: computation
+        text: >-
+          (ב) נגדיר $x_{i,i}=1$, $x_{i,i+1}=-1$, ו-$x_{i,n}=0$ בכל מקום אחר. בשורה $i$ יש רק שני איברים שאינם אפס, $1$ ו-$(-1)$:
+          לכל $N\ge i+1$ הסכום החלקי של השורה הוא $1-1=0$, ולכן $\sum_{n=1}^{\infty}x_{i,n}=0$ לכל $i$, ו-$\sum_i\sum_nx_{i,n}=\sum_i0=0$.
+      - kind: computation
+        text: >-
+          בעמודה $n=1$ יש רק $x_{1,1}=1$, ולכן סכומה $1$. בעמודה $n\ge2$ יש $x_{n,n}=1$ ו-$x_{n-1,n}=-1$, וסכומה $0$. לכן
+          $\sum_n\sum_ix_{i,n}=1+0+0+\dots=1$.
+      - kind: check
+        text: >-
+          כל הטורים בשאלה מתכנסים, כי בכל שורה ובכל עמודה יש לכל היותר שני איברים שאינם אפס (טענה 3.2.7 (ג) עם הטור
+          האפס). ובכל זאת $0\ne1$. ב-(א) הכלל עובד כי הסכום החיצוני סופי; ההחלפה של שני סכומים אינסופיים דורשת הנחה
+          נוספת, למשל התכנסות בהחלט, שתוגדר בשיעור 3.8.
+      - kind: result
+        text: '(א) מתקיים לכל $k$ סופי. (ב) $x_{i,i}=1$, $x_{i,i+1}=-1$: סכום השורות $0$, וסכום העמודות $1$.'
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (HTML edition), Section 2.5'
+      year: 2026
+      problem: 'Exercise 2.5.5'
+      url: 'https://www.jirka.org/ra/html/sec_series.html'
+      verified: '2026-11-28'
+      adapted: true
+
+  - id: W-3.2-c2
+    stars: 2
+    objectives: [OBJ-3.2-1]
+    prompt: >-
+      חשבו את הסכום
+
+      $$\sum_{k=1}^{\infty}\frac{6^k}{\left(3^{k+1}-2^{k+1}\right)\left(3^k-2^k\right)}=\frac{6}{(9-4)(3-2)}+\frac{36}{(27-8)(9-4)}+\dots$$
+
+      והוכיחו שהטור מתכנס.
+    answer: '$2$.'
+    solution:
+      - kind: idea
+        text: >-
+          המכנה הוא מכפלה של שני ביטויים עוקבים מהצורה $3^k-2^k$. זה רמז לטור טלסקופי: מחפשים $b_k$ עם מכנה $3^k-2^k$ כך
+          ש-$b_k-b_{k+1}$ ייתן את האיבר. המונה $6^k=2^k3^k$ מציע $b_k=\frac{2^k}{3^k-2^k}$.
+      - kind: computation
+        text: >-
+          לכל $k\in\mathbb{N}$, $3^k-2^k>0$ (כי $3^k>2^k$), ונגדיר $b_k=\frac{2^k}{3^k-2^k}$. עם מכנה משותף:
+
+          $$b_k-b_{k+1}=\frac{2^k\left(3^{k+1}-2^{k+1}\right)-2^{k+1}\left(3^k-2^k\right)}{\left(3^{k+1}-2^{k+1}\right)\left(3^k-2^k\right)}.$$
+      - kind: computation
+        text: >-
+          המונה: $2^k3^{k+1}-2^{2k+1}-2^{k+1}3^k+2^{2k+1}=2^k3^k(3-2)=6^k$. לכן $b_k-b_{k+1}$ הוא בדיוק האיבר הכללי.
+      - kind: step
+        text: >-
+          $b_1=\frac{2}{3-2}=2$. ו-$b_k\to0$: חלוקה ב-$3^k>0$ נותנת $b_k=\frac{(2/3)^k}{1-(2/3)^k}$; לפי טענה 2.8.1 (א)
+          $\left(\frac23\right)^k\to0$, ולפי משפט 2.4.4 $b_k\to\frac{0}{1-0}=0$.
+      - kind: theorem
+        text: >-
+          לפי טענה 3.2.3 (א) הטור מתכנס, וסכומו $b_1-\lim b_k=2-0=2$. הסכום החלקי הוא $S_n=2-\frac{2^{n+1}}{3^{n+1}-2^{n+1}}=\frac{6\left(3^n-2^n\right)}{3^{n+1}-2^{n+1}}$.
+      - kind: check
+        text: >-
+          $S_1=\frac65=1.2$, ובנוסחה $\frac{6\cdot1}{5}=1.2$. $S_2=1.2+\frac{36}{95}\approx1.5789$, ובנוסחה
+          $\frac{6\cdot5}{19}\approx1.5789$. סכום של $60$ האיברים הראשונים נותן $1.99999999998$.
+      - kind: result
+        text: 'הטור מתכנס, וסכומו $2$.'
+    source:
+      name: '45th William Lowell Putnam Mathematical Competition (Kalva archive)'
+      year: 1984
+      problem: 'A2'
+      url: 'https://prase.cz/kalva/putnam/psoln/psol842.html'
+      verified: '2026-11-28'
+      adapted: true

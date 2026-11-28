@@ -4,7 +4,8 @@
 #   OBJ-3.5-2  deduce when the series of 1/n^p converges, and use it as a comparison series
 #   OBJ-3.5-3  decide series with logarithms, such as 1/(n (ln n)^p)
 # No integrals: the p-series is decided by condensation. ln is used as the school function (ln(2^k) = k ln 2,
-# monotone) and with the growth scale of lesson 2.8 (a power of ln n grows slower than any positive power of n).
+# monotone) and with מסקנה 3.5.4 (א) (a power of ln n grows slower than any positive power of n, from 2.8.7).
+# Fixed 2026-11-27 for the move to chapter 3: no e^x ((ln n)^{ln n} replaced by (ln n)^n); citations to 3.5.x.
 # Keys recomputed in screens/tools/recompute-ch3.py.
 chapter: 3
 questions:
@@ -66,8 +67,9 @@ questions:
       - text: '$p>1$'
         correct: true
         feedback: >-
-          נכון. ל-$p>0$ הסדרה $\frac1{n^p}$ יורדת, והטור המעובה $\sum2^k\cdot2^{-kp}=\sum\left(2^{1-p}\right)^k$ הוא טור
-          הנדסי שמתכנס בדיוק כש-$2^{1-p}<1$, כלומר $p>1$. ל-$p\le0$ האיברים אינם שואפים ל-$0$.
+          נכון (מסקנה 3.5.2). ל-$p>0$ רציונלי הסדרה $\frac1{n^p}$ יורדת, והטור המעובה
+          $\sum2^k\cdot2^{-kp}=\sum\left(2^{1-p}\right)^k$ הוא טור הנדסי שמתכנס בדיוק כש-$2^{1-p}<1$, כלומר $p>1$;
+          ל-$p$ אי-רציונלי משווים לטור עם מעריך רציונלי קרוב. ל-$p\le0$ האיברים אינם שואפים ל-$0$.
       - text: '$p\ge1$'
         feedback: >-
           ב-$p=1$ זה הטור ההרמוני, והטור המעובה הוא $\sum1$: מתבדר.
@@ -78,8 +80,8 @@ questions:
         misconception: MC-c3-terms-to-zero-enough
       - text: '$p\ge2$'
         feedback: >-
-          גם $1<p<2$ מתכנס: ל-$p=\frac32$ הטור המעובה הנדסי עם מנה $2^{-1/2}<1$. ההשוואה ל-$\frac1{n^2}$ (שיעור 3.4)
-          לא הכריעה את המקרים האלה; מבחן העיבוי כן.
+          גם $1<p<2$ מתכנס: ל-$p=\frac32$ הטור המעובה הנדסי עם מנה $2^{-1/2}<1$. ההשוואות של שיעור 3.4 הכריעו רק את
+          $p\ge\frac32$; את $1<p<\frac32$ מכריע מבחן העיבוי.
         misconception: MC-c3-pseries-boundary
 
   - id: Q-3.5-condensed-ratio
@@ -297,7 +299,7 @@ questions:
           המונה גדל, אבל לאט מאוד: $(\ln n)^{100}\le n^{0.005}$ מאיזשהו מקום, ואז האיבר קטן מ-$\frac{1}{n^{1.005}}$.
         misconception: MC-c3-limit-comparison-zero
     reasons:
-      - text: '$\frac{(\ln n)^{100}/n^{1.01}}{1/n^{1.005}}=\frac{(\ln n)^{100}}{n^{0.005}}\to0$ (שיעור 2.8), ו-$\sum\frac1{n^{1.005}}$ מתכנס'
+      - text: '$\frac{(\ln n)^{100}/n^{1.01}}{1/n^{1.005}}=\frac{(\ln n)^{100}}{n^{0.005}}\to0$ (מסקנה 3.5.4 (א)), ו-$\sum\frac1{n^{1.005}}$ מתכנס'
         correct: true
         feedback: >-
           בדיוק. גבול $0$ עם טור מתכנס במכנה: מאיזשהו מקום $a_n\le b_n$, ומבחן ההשוואה.
@@ -318,11 +320,11 @@ questions:
         correct: true
         feedback: >-
           נכון: הטור המעובה הוא $\frac1{(\ln2)^2}\sum\frac1{k^2}$.
-      - text: '$\sum\frac{1}{(\ln n)^{\ln n}}$'
+      - text: '$\sum\frac{1}{(\ln n)^{n}}$'
         correct: true
         feedback: >-
-          נכון. $(\ln n)^{\ln n}=e^{\ln n\cdot\ln\ln n}=n^{\ln\ln n}$, ומאיזשהו מקום (כש-$\ln\ln n\ge2$, כלומר
-          $n\ge e^{e^2}\approx1618$) זה לפחות $n^2$: האיבר לכל היותר $\frac1{n^2}$.
+          נכון. ל-$n\ge9$ מתקיים $\ln n\ge\ln9=2\ln3>2$ (כי $3>e$ ו-$\ln e=1$), ולכן $(\ln n)^n>2^n$ והאיבר קטן
+          מ-$\frac1{2^n}$: השוואה לטור הנדסי (שיעור 3.4).
       - text: '$\sum\frac{1}{(\ln n)^2}$'
         feedback: >-
           $(\ln n)^2\le n$ מאיזשהו מקום (שיעור 2.8), ולכן האיבר לפחות $\frac1n$: מתבדר. לוגריתם בחזקה קבועה במכנה
@@ -350,7 +352,7 @@ questions:
           $a_n=\frac1{n\ln n}$ יורדת, $a_{n+1}+\dots+a_{2n}\le\frac{n}{n\ln n}=\frac{1}{\ln n}\to0$, והטור מתבדר.
         misconception: MC-cauchy-consecutive-terms
     reasons:
-      - text: 'עם $a_n=\frac1{n\ln n}$ כל אחד מ-$n$ המחוברים לכל היותר $\frac{1}{n\ln n}$, והסכום לכל היותר $\frac1{\ln n}\to0$; והטור מתבדר לפי מבחן העיבוי'
+      - text: 'עם $a_n=\frac1{n\ln n}$ ($n\ge2$, ו-$a_1=1$) כל אחד מ-$n$ המחוברים לכל היותר $\frac{1}{n\ln n}$, והסכום לכל היותר $\frac1{\ln n}\to0$; והטור מתבדר לפי מבחן העיבוי'
         correct: true
         feedback: >-
           בדיוק. קריטריון קושי דורש שליטה בכל זוג $m>n$, לא רק ב-$m=2n$. כאן הטור מתבדר, ולכן תנאי קושי נכשל בזוגות אחרים, ארוכים יותר.

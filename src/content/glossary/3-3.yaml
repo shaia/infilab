@@ -8,3 +8,14 @@
     כי $S_m-S_n=a_{n+1}+\dots+a_m$.
   reject: []
   lesson: '3.3'
+
+- id: grouped-series
+  term: טור מקובץ
+  en: grouped series (inserting parentheses)
+  definition: >-
+    יהיו $0=n_0<n_1<n_2<\dots$ שלמים. הטור המקובץ של $\sum a_n$ הוא הטור $\sum_{k=1}^{\infty}b_k$ עם
+    $b_k=a_{n_{k-1}+1}+\dots+a_{n_k}$: מכניסים סוגריים סביב קבוצות של איברים עוקבים, בלי לשנות את סדרם. הסכום
+    החלקי ה-$K$-י שלו הוא $S_{n_K}$, ולכן קיבוץ של טור מתכנס לא משנה את הסכום; בטור מתבדר קיבוץ יכול ליצור
+    התכנסות.
+  reject: []
+  lesson: '3.3'

@@ -3,9 +3,11 @@
 #   OBJ-3.9-1  every rearrangement of an absolutely convergent series converges to the same sum
 #   OBJ-3.9-2  Riemann's theorem for conditionally convergent series and the construction behind it
 #   OBJ-3.9-3  the sum of a particular rearrangement of the alternating harmonic series
-# The sums use H_n = 1 + 1/2 + ... + 1/n = ln n + c + o(1), where c = lim (H_n - ln n) exists: H_n - ln n decreases and
-# stays positive, by 1/(n+1) < ln(1 + 1/n) < 1/n, which follows from (1+1/n)^n < e < (1+1/n)^(n+1) (lesson 2.7).
-# Hence 1 - 1/2 + 1/3 - ... = lim (H_2n - H_n) = ln 2. Keys recomputed in screens/tools/recompute-ch3.py.
+# The sums use H_n = 1 + 1/2 + ... + 1/n and gamma_n = H_n - ln n, which converges (lemma 3.7.4, lesson 3.7: it
+# decreases and stays positive, by 1/(n+1) < ln(1 + 1/n) < 1/n, the ln of 2.7.6 (ג)). Corollary 3.7.5: S_2n = H_2n - H_n
+# -> ln 2. Lesson 3.9: claim 3.9.5 via T_3k = S_4k + S_2k/2 (no gamma needed); example 6 for p positive, q negative
+# (ln 2 + ln(p/q)/2, with gamma). The overshoot bound of the construction is one-sided (the last term of the sign that
+# brings the sum back), as the figure Rearrange states it. Keys recomputed with src/math/rearrange.ts (2026-11-27).
 chapter: 3
 questions:
   - id: Q-3.9-abs-rearr
@@ -19,7 +21,7 @@ questions:
       - text: נכון
         correct: true
         feedback: >-
-          נכון. זה המשפט של השיעור: בטור מתכנס בהחלט הזנב קטן גם בערך מוחלט, ולכן הסדר לא משנה.
+          נכון. זה משפט 3.9.3 (דיריכלה): בטור מתכנס בהחלט הזנב קטן גם בערך מוחלט, ולכן הסדר לא משנה.
       - text: 'לא נכון: לפי משפט רימן אפשר לסדר מחדש כל טור לכל סכום'
         feedback: >-
           משפט רימן הוא על טורים מתכנסים **בתנאי**. טור מתכנס בהחלט אי אפשר לסדר מחדש לסכום אחר.
@@ -119,8 +121,8 @@ questions:
     answer: 1.03972077084
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $\frac32\ln2$. אחרי $3k$ איברים: $H_{4k}-\frac12H_{2k}-\frac12H_k$, ועם $H_n=\ln n+c+o(1)$ זה שואף
-      ל-$\ln4-\frac12\ln2=\frac32\ln2$.
+      נכון, $\frac32\ln2$ (טענה 3.9.5). אחרי $3k$ איברים הסכום $H_{4k}-\frac12H_{2k}-\frac12H_k=S_{4k}+\frac12S_{2k}$,
+      כאשר $S_N$ הסכומים החלקיים בסדר הרגיל, ושניהם שואפים ל-$\ln2$.
     wrongFeedback: >-
       כתבו את הסכום החלקי אחרי $3k$ איברים בעזרת $H_n=1+\frac12+\dots+\frac1n$: החיוביים עד $\frac1{4k-1}$ והשליליים עד
       $\frac1{2k}$.
@@ -198,7 +200,7 @@ questions:
       - id: repeat
         label: 'חוזרים על שני הצעדים שוב ושוב; כל איבר של הטור נלקח בשלב כלשהו, ולכן זה סידור מחדש.'
       - id: close
-        label: 'אחרי כל מעבר של $L$ הסכום החלקי רחוק מ-$L$ לכל היותר באיבר האחרון שנלקח, ואלה שואפים ל-$0$; לכן הסכומים החלקיים שואפים ל-$L$.'
+        label: 'אם הסכום החלקי מעל $L$, הוא רחוק מ-$L$ לכל היותר באיבר החיובי האחרון שנלקח; אם הוא לכל היותר $L$, פחות מהשלילי האחרון בערך מוחלט. האיברים שואפים ל-$0$, ולכן הסכומים החלקיים שואפים ל-$L$.'
     order: [parts, up, down, repeat, close]
     correctFeedback: >-
       נכון. שתי העובדות מהשלב הראשון עושות את כל העבודה: התבדרות החלקים מאפשרת לעבור את $L$ שוב ושוב, ו-$a_n\to0$
@@ -310,12 +312,13 @@ questions:
     answer: 0
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $0$. אחרי $5k$ איברים הסכום $\left(H_{2k}-\frac12H_k\right)-\frac12H_{4k}$, ועם $H_n=\ln n+c+o(1)$ זה שואף
-      ל-$\ln2k-\frac12\ln k-\frac12\ln4k=\ln2-\ln2=0$. האיברים שבאמצע בלוק שואפים ל-$0$, ולכן כל הסכומים החלקיים
+      נכון, $0$. אחרי $5k$ איברים הסכום $\left(H_{2k}-\frac12H_k\right)-\frac12H_{4k}$. עם $H_n=\ln n+\gamma_n$, כאשר
+      $\gamma_n\to\gamma$ (למה 3.7.4), הקבועים מצטמצמים והסכום שואף ל-$\ln2k-\frac12\ln k-\frac12\ln4k=\ln2-\ln2=0$
+      (דוגמה 6 בשיעור 3.9: $\ln2+\frac12\ln\frac14$). האיברים שבאמצע בלוק שואפים ל-$0$, ולכן כל הסכומים החלקיים
       שואפים לאותו גבול.
     wrongFeedback: >-
       כתבו את הסכום אחרי $k$ בלוקים: החיוביים הם $\frac1{2j-1}$ עד $j=k$, והשליליים $\frac1{2j}$ עד $j=4k$. השתמשו
-      ב-$H_n=\ln n+c+o(1)$.
+      ב-$H_n=\ln n+\gamma_n$, כאשר $\gamma_n\to\gamma$ (למה 3.7.4).
     commonWrong:
       - value: 0.69314718056
         feedback: >-
@@ -331,8 +334,8 @@ questions:
     objectives: [OBJ-3.9-3]
     level: exam
     prompt: >-
-      חישוב הסכום של $1+\frac13-\frac12+\frac15+\frac17-\frac14+\dots$, עם $H_n=1+\frac12+\dots+\frac1n$ והגבול
-      $c=\lim(H_n-\ln n)$.
+      חישוב הסכום של $1+\frac13-\frac12+\frac15+\frac17-\frac14+\dots$, עם $H_n=1+\frac12+\dots+\frac1n$ והסדרה
+      $\gamma_n=H_n-\ln n$, שמתכנסת לגבול $\gamma$ (למה 3.7.4).
     help: 'סדרו את שלבי החישוב לפי הסדר הנכון.'
     items:
       - id: pos
@@ -340,9 +343,9 @@ questions:
       - id: neg
         label: 'ו-$k$ שליליים: $\frac12+\frac14+\dots+\frac1{2k}=\frac12H_k$.'
       - id: sub
-        label: 'מציבים $H_n=\ln n+c+\varepsilon_n$ עם $\varepsilon_n\to0$: $T_{3k}=\ln4k-\frac12\ln2k-\frac12\ln k+\left(\varepsilon_{4k}-\frac12\varepsilon_{2k}-\frac12\varepsilon_k\right)$.'
+        label: 'מציבים $H_n=\ln n+\gamma_n$: $T_{3k}=\ln4k-\frac12\ln2k-\frac12\ln k+\left(\gamma_{4k}-\frac12\gamma_{2k}-\frac12\gamma_k\right)$.'
       - id: lim
-        label: 'הקבוע $c$ מצטמצם, ו-$\ln4k-\frac12\ln2k-\frac12\ln k=\ln4-\frac12\ln2=\frac32\ln2$, ולכן $T_{3k}\to\frac32\ln2$.'
+        label: 'הסוגריים שואפים ל-$\gamma-\frac12\gamma-\frac12\gamma=0$, ו-$\ln4k-\frac12\ln2k-\frac12\ln k=\ln4-\frac12\ln2=\frac32\ln2$, ולכן $T_{3k}\to\frac32\ln2$.'
       - id: rest
         label: '$T_{3k+1}$ ו-$T_{3k+2}$ שונים מ-$T_{3k}$ באיברים ששואפים ל-$0$, ולכן כל הסדרה $T_m$ שואפת ל-$\frac32\ln2$.'
     order: [pos, neg, sub, lim, rest]

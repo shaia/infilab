@@ -1,0 +1,370 @@
+---
+chapter: 3
+title: 'סיכום פרק 3: גבול עליון וטורים של מספרים'
+---
+
+## הרעיון הגדול
+
+הפרק הזה **מעבר לסילבוס של 80131**. טורים של מספרים הם החלק השני של הסילבוס של 80132 (אינפי 2), והגבול העליון והתחתון הם אחת מ"השלמות אינפי 1" שבראש אותו סילבוס. הקורס הקדים את שניהם לכאן, מיד אחרי הסדרות: הגבול העליון הוא נושא של סדרות, ומבחני המנה והשורש לטורים צריכים אותו. שיעור 3.11, מכפלות אינסופיות, הוא העשרה. הפרק משתמש רק בפרקים 0–2 ובעובדות מבית הספר שהוכרזו ככאלה (על $\ln$, $\sin$ ו-$\cos$): אין בו גבולות של פונקציות, רציפות, נגזרות, $e^x$ או אינטגרלים.
+
+הרעיון שמחזיק את כל הפרק: **טור הוא סדרה**. הטור $\sum a_n$ הוא סדרת הסכומים החלקיים $S_N=a_1+\dots+a_N$, והסכום שלו הוא הגבול שלה (הגדרה 3.2.1). לכן כל שאלה על טור היא שאלה של פרק 2 על $(S_N)$, וכמעט כל משפט של הפרק הוא משפט של פרק 2 שהופעל על $(S_N)$:
+
+| השיעור | השאלה | הכלי מפרק קודם |
+|---|---|---|
+| 3.1 גבול עליון וגבול תחתון | כמה גבוה הסדרה מגיעה בסוף, גם כשאין לה גבול | סופרמום (שיעור 1.4), התכנסות מונוטונית (משפט 2.7.1), גבולות חלקיים (שיעור 2.9) |
+| 3.2 טור וסכום חלקי | מתי לאינסוף מחוברים יש סכום | הגדרת הגבול (הגדרה 2.2.1), $q^n$ (טענה 2.8.1) |
+| 3.3 קריטריון קושי וקיבוץ איברים | איך מוכיחים התכנסות בלי לדעת את הסכום, ומתי מותר להכניס סוגריים | קריטריון קושי (משפט 2.10.5), תת-סדרות (שיעור 2.9) |
+| 3.4 מבחני ההשוואה | טור עם איברים אי-שליליים: מתכנס אם ורק אם הסכומים החלקיים חסומים | התכנסות מונוטונית (משפט 2.7.1), סולם הגדילה (מסקנה 2.8.7) |
+| 3.5 מבחן העיבוי והטורים של p | לאילו $p$ ממשיים $\sum\frac1{n^p}$ מתכנס | חזקות (שיעור 1.7), הטור ההנדסי (טענה 3.2.2) |
+| 3.6 מבחני המנה והשורש | השוואה לטור הנדסי בלי לנחש אותו | מבחני המנה והשורש לסדרות (משפטים 2.8.4, 2.8.6), הגבול העליון (שיעור 3.1), $e$ (שיעור 2.7) |
+| 3.7 טורים מתחלפים | מתי ביטולים בין סימנים מספיקים להתכנסות | התכנסות מונוטונית (משפט 2.7.1), $e_n<e<f_n$ (טענה 2.7.6 (ג)) |
+| 3.8 בהחלט ובתנאי; דיריכלה ואבל | מה עושים עם סימנים מעורבים | קריטריון קושי לטורים (משפט 3.3.1), אי-שוויון המשולש (טענה 0.9.10) |
+| 3.9 סידור מחדש | האם סדר המחוברים משנה את הסכום | החלק החיובי והשלילי (טענה 3.8.3), קיבוץ (טענה 3.3.4) |
+| 3.10 מכפלת קושי | איך כופלים שני טורים | התכנסות בהחלט (שיעור 3.8), הבינום של ניוטון (משפט 0.6.11) |
+| 3.11 מכפלות אינסופיות (העשרה) | מתי מכפלה של אינסוף גורמים היא מספר | מבחני ההשוואה (שיעור 3.4), ברנולי (משפט 0.6.6), אי-שוויון הממוצעים (משפט 0.9.14) |
+
+הפרק מספר שלושה סיפורים. **טורים עם איברים אי-שליליים** (שיעורים 3.4–3.6): הסכומים החלקיים עולים, ולכן יש רק שתי אפשרויות, מתכנס או סכום אינסופי (משפט 3.4.1), וכל ההכרעה היא השוואה לטור ידוע. הסולם שמשווים אליו: הטורים האלה מתכנסים,
+
+$$\begin{gathered}\sum q^n\ \ (|q|<1),\qquad \sum\frac1{n^p}\ \ (p>1),\\ \sum_{n\ge2}\frac1{n(\ln n)^p}\ \ (p>1),\end{gathered}$$
+
+והטורים האלה מתבדרים:
+
+$$\sum\frac1n,\qquad \sum_{n\ge2}\frac1{n\ln n}.$$
+
+**טורים עם סימנים מעורבים** (שיעורים 3.7–3.8): אם $\sum|a_n|$ מתכנס, חזרנו לסיפור הראשון (משפט 3.8.2); אחרת ההתכנסות באה מביטולים, ונוכחת בעזרת לייבניץ או דיריכלה. **המחיר של ביטולים** (שיעורים 3.9–3.10): טור שמתכנס בהחלט מתנהג כמו סכום סופי, אפשר לסדר אותו מחדש (משפט 3.9.3) ולכפול אותו (משפט 3.10.3); טור שמתכנס בתנאי אפשר לסדר לכל סכום (משפט 3.9.4), ומכפלת קושי של שניים כאלה יכולה להתבדר (טענה 3.10.5).
+
+## מה חייבים לזכור
+
+### גבול עליון וגבול תחתון (<LessonLink id="3.1">שיעור 3.1</LessonLink>)
+
+- **הגדרה 3.1.1 (סופרמום במובן הרחב):** תהי $A\subseteq\mathbb{R}$ לא ריקה. אם $A$ אינה חסומה מלעיל, כותבים $\sup A=\infty$; אם אינה חסומה מלרע, $\inf A=-\infty$; אחרת אלה הסופרמום והאינפימום של הגדרה 1.4.5. הסדר: כל $\alpha$ מקיים $-\infty\le\alpha\le\infty$, כלומר מינוס אינסוף הוא הקטן ביותר. לסדרה יש **גבול במובן הרחב** אם היא מתכנסת, שואפת ל-$\infty$ או שואפת למינוס אינסוף, ולכל היותר אחד מאלה. זה כתיב, לא מספר: לא מחברים ולא כופלים עם $\infty$ (<LessonLink id="3.1" anchor="def-extended">סופרמום במובן הרחב</LessonLink>).
+- **טענה 3.1.1א:** תהי $A$ קבוצת הערכים של $(a_n)$. אם $(a_n)$ עולה, $a_n\to\sup A$; אם יורדת, $a_n\to\inf A$; במובן הרחב (<LessonLink id="3.1" anchor="def-extended">לסדרה מונוטונית יש גבול במובן הרחב</LessonLink>).
+- **הגדרה וטענה 3.1.2 (הזנבות):** $s_n=\sup_{k\ge n}a_k$ ו-$i_n=\inf_{k\ge n}a_k$, במובן הרחב. (א) $i_n\le a_n\le s_n$; (ב) $(s_n)$ יורדת ו-$(i_n)$ עולה; (ג) אם $(a_n)$ אינה חסומה מלעיל, $s_n=\infty$ לכל $n$, ואם היא חסומה מלעיל על ידי $M$, כל $s_n$ ממשי ו-$s_n\le M$; וכך מלרע (<LessonLink id="3.1" anchor="tails">הזנבות</LessonLink>).
+- **הגדרה 3.1.3 (גבול עליון וגבול תחתון):** $\limsup a_n=\lim s_n$ ו-$\liminf a_n=\lim i_n$, במובן הרחב. שניהם **קיימים לכל סדרה**: כש-$(a_n)$ חסומה מלעיל, $(s_n)$ יורדת ו-$\limsup a_n=\inf_n s_n$. לסדרה $(-1)^n$ אין גבול, והגבול העליון שלה $1$ והתחתון $(-1)$ (<LessonLink id="3.1" anchor="def-limsup">ההגדרה</LessonLink>).
+- **טענה 3.1.4 (תכונות יסוד):** (א) $\liminf a_n\le\limsup a_n$; (ב) לסדרה חסומה שניהם ממשיים, והם בין $\inf_na_n$ ל-$\sup_na_n$; (ג) $\limsup(-a_n)=-\liminf a_n$; (ד) שינוי של מספר סופי של איברים, או מחיקת $k$ האיברים הראשונים, אינו משנה אותם. **הגבול העליון אינו הסופרמום**: ב-$(-1)^n\left(1+\frac1n\right)$ הסופרמום $\frac32$ והגבול העליון $1$ (<LessonLink id="3.1" anchor="basic-properties">תכונות יסוד</LessonLink>).
+- **הגדרה 3.1.5 (גבול חלקי במובן הרחב):** מספר ממשי הוא גבול חלקי במובן הרחב אם הוא גבול חלקי (הגדרה 2.9.4); $\infty$ הוא גבול חלקי במובן הרחב אם יש תת-סדרה ששואפת ל-$\infty$, ומינוס אינסוף אם יש תת-סדרה ששואפת למינוס אינסוף. $(a_n)$ אינה חסומה מלעיל אם ורק אם $\infty$ גבול חלקי שלה במובן הרחב (<LessonLink id="3.1" anchor="extended-partial-limits">גבולות חלקיים במובן הרחב</LessonLink>).
+- **משפט 3.1.6 (אפיון באפסילון):** (א) עבור $L\in\mathbb{R}$, $L=\limsup a_n$ אם ורק אם לכל $\varepsilon>0$: (1) רק מספר סופי של מקומות עם $a_n>L+\varepsilon$, ו-(2) אינסוף מקומות עם $a_n>L-\varepsilon$. (ב) $\limsup a_n=\infty$ אם ורק אם $(a_n)$ אינה חסומה מלעיל. (ג) הגבול העליון הוא מינוס אינסוף אם ורק אם $a_n$ שואפת למינוס אינסוף. (ד) המראה לגבול התחתון (<LessonLink id="3.1" anchor="eps-characterisation">האפיון באפסילון</LessonLink>).
+- **משפט 3.1.7:** (א) $\limsup a_n$ הוא גבול חלקי במובן הרחב של $(a_n)$; (ב) כל גבול חלקי במובן הרחב $b$ מקיים $b\le\limsup a_n$. לכן $\limsup a_n$ הוא **הגבול החלקי הגדול ביותר** במובן הרחב, ו-$\liminf a_n$ הקטן ביותר. "במובן הרחב" נחוץ: ל-$a_n=-n$ אין אף גבול חלקי ממשי (<LessonLink id="3.1" anchor="limsup-is-partial-limit">הגבול החלקי הגדול ביותר</LessonLink>).
+- **מסקנה 3.1.7א (הוכחה שלישית של בולצאנו-ויירשטראס):** לכל סדרה יש גבול חלקי במובן הרחב; לכל סדרה חסומה יש תת-סדרה מתכנסת (<LessonLink id="3.1" anchor="third-bw">הוכחה שלישית</LessonLink>).
+- **למה 3.1.7ב (פיצול לתת-סדרות):** אם $r$ תת-סדרות $a_{\sigma_j(t)}$ מכסות **את כל המקומות** ושואפות ל-$L_1,\dots,L_r$ במובן הרחב, אז קבוצת הגבולות החלקיים במובן הרחב היא בדיוק $\{L_1,\dots,L_r\}$, ו-$\limsup a_n=\max_jL_j$, $\liminf a_n=\min_jL_j$ (<LessonLink id="3.1" anchor="cover-lemma">פיצול לתת-סדרות</LessonLink>).
+- **משפט 3.1.8 (התכנסות):** (א) עבור $L\in\mathbb{R}$, $a_n\to L$ אם ורק אם $\limsup a_n=\liminf a_n=L$. (ב) $a_n\to\infty$ אם ורק אם $\liminf a_n=\infty$, ו-$a_n$ שואפת למינוס אינסוף אם ורק אם הגבול העליון הוא מינוס אינסוף. שוויון ב-$\infty$ אינו התכנסות (<LessonLink id="3.1" anchor="convergence">התכנסות</LessonLink>).
+- **טענה 3.1.9 (חשבון, לסדרות חסומות):** (א)
+
+  $$\limsup(a_n+b_n)\le\limsup a_n+\limsup b_n,$$
+
+  ולפעמים ממש: עם $a_n=(-1)^n$ ו-$b_n=-(-1)^n$, אגף שמאל $0$ ואגף ימין $2$; (ב) אם $b_n\to b\in\mathbb{R}$, יש שוויון: $\limsup(a_n+b_n)=\limsup a_n+b$; (ג) $\limsup(c\,a_n)=c\limsup a_n$ כש-$c>0$ (<LessonLink id="3.1" anchor="arithmetic">חשבון</LessonLink>).
+
+<Formula tex="\limsup_{n\to\infty}a_n=\lim_{n\to\infty}\ \sup_{k\ge n}a_k,\qquad \liminf_{n\to\infty}a_n=\lim_{n\to\infty}\ \inf_{k\ge n}a_k" label="הגדרה 3.1.3" />
+
+<Formula tex="L=\limsup a_n\iff\forall\varepsilon>0:\quad \#\{n:\ a_n>L+\varepsilon\}<\infty,\quad \#\{n:\ a_n>L-\varepsilon\}=\infty" label="משפט 3.1.6 (א): מעל L+ε מספר סופי של מקומות, מעל L−ε אינסוף" />
+
+<Formula tex="a_n\to L\in\mathbb{R}\iff\limsup_{n\to\infty}a_n=\liminf_{n\to\infty}a_n=L" label="משפט 3.1.8 (א)" />
+
+### טור וסכום חלקי (<LessonLink id="3.2">שיעור 3.2</LessonLink>)
+
+- **הגדרה 3.2.1 (טור, סכום חלקי, התכנסות, סכום):** הטור $\sum_{n=1}^{\infty}a_n$ הוא סדרת הסכומים החלקיים $S_N=a_1+\dots+a_N$. הוא **מתכנס** אם $(S_N)$ מתכנסת, והגבול $S$ הוא **סכום הטור**; אחרת הוא מתבדר. אם $S_N\to\infty$ כותבים $\sum a_n=\infty$, ואם $S_N$ שואפת למינוס אינסוף, שהסכום הוא מינוס אינסוף; גם אלה טורים מתבדרים. טור מאינדקס שלם $m$: $S_N=\sum_{n=m}^{N}a_n$ עבור $N\ge m$. הסכום אינו גבול האיברים ואינו אף סכום חלקי (<LessonLink id="3.2" anchor="definition">ההגדרה</LessonLink>).
+- **טענה 3.2.2 (הטור ההנדסי):** (א) $\sum_{n=0}^{\infty}q^n$ מתכנס אם ורק אם $|q|<1$, ואז סכומו $\frac1{1-q}$; אם $q\ge1$ הסכום אינסוף, ואם $q\le-1$ הטור מתבדר בלי לשאוף ל-$\pm\infty$. (ב) אם $|q|<1$ ו-$k\ge0$ שלם, $\sum_{n=k}^{\infty}q^n=\frac{q^k}{1-q}$: **האיבר הראשון** חלקי $1-q$ (<LessonLink id="3.2" anchor="geometric">הטור ההנדסי</LessonLink>).
+- **טענה 3.2.3 (טור טלסקופי):** (א) $\sum_{n=1}^{N}(b_n-b_{n+1})=b_1-b_{N+1}$, ולכן $\sum(b_n-b_{n+1})$ מתכנס אם ורק אם $(b_n)$ מתכנסת, וסכומו $b_1-\lim b_n$; אם $b_n\to\infty$ הסכום מינוס אינסוף, ואם $b_n$ שואפת למינוס אינסוף, הסכום אינסוף. (ב) הפרש של איברים שרחוקים $p$ מקומות: נשארים $p$ איברים מההתחלה, ואם $b_n\to L\in\mathbb{R}$ (<LessonLink id="3.2" anchor="telescoping">הטור הטלסקופי</LessonLink>):
+
+  $$\sum_{n=1}^{\infty}(b_n-b_{n+p})=(b_1+\dots+b_p)-pL$$
+
+- **משפט 3.2.4 (תנאי הכרחי):** אם $\sum a_n$ מתכנס, אז $a_n\to0$. בניסוח השקול: אם $a_n$ אינה שואפת לאפס, הטור מתבדר. כש-$a_n\to0$ המשפט לא אומר כלום (<LessonLink id="3.2" anchor="necessary">התנאי ההכרחי</LessonLink>).
+- **טענה 3.2.5 (הטור ההרמוני):** $\sum\frac1n=\infty$: (א) $S_{2N}-S_N\ge\frac12$ לכל $N$; (ב) $S_{2^k}\ge1+\frac k2$ לכל שלם $k\ge0$. לכן **ההפך של משפט 3.2.4 אינו נכון** (<LessonLink id="3.2" anchor="harmonic">הטור ההרמוני</LessonLink>).
+- **טענה 3.2.6 (לינאריות):** (א) אם $\sum a_n=A$ ו-$\sum b_n=B$, אז $\sum(\alpha a_n+\beta b_n)=\alpha A+\beta B$; (ב) אם $\sum a_n$ מתכנס, $\sum b_n$ מתבדר ו-$\beta\ne0$, אז $\sum(a_n+\beta b_n)$ מתבדר; (ג) שני טורים מתבדרים יכולים לתת טור מתכנס: $\sum1$ ו-$\sum(-1)$; (ד) אם $\sum a_n=\infty$ ו-$\sum b_n$ מתכנס או שווה לאינסוף, $\sum(a_n+b_n)=\infty$, ו-$\sum c\,a_n=\infty$ כש-$c>0$ (<LessonLink id="3.2" anchor="linearity">לינאריות</LessonLink>).
+- **טענה 3.2.7 (זנב; שינוי של מספר סופי של איברים):** (א) $\sum_{n\ge1}a_n$ מתכנס אם ורק אם $\sum_{n\ge m}a_n$ מתכנס, לאיזה $m$ ולכל $m$, ואז הסכומים נבדלים ב-$a_1+\dots+a_{m-1}$, וכך גם לטור שמתחיל באינדקס שלם כלשהו; (ב) אם $\sum a_n=S$, הזנב $r_N=\sum_{n>N}a_n$ מתכנס, $r_N=S-S_N$ ו-$r_N\to0$; (ג) אם $b_n=a_n$ לכל $n>M$, הטורים מתכנסים יחד, והסכום משתנה ב-$\sum_{n=1}^{M}(b_n-a_n)$ (<LessonLink id="3.2" anchor="tail">רק הזנב קובע</LessonLink>).
+
+<Formula tex="\sum_{n=1}^{\infty}a_n=S\iff S_N=\sum_{n=1}^{N}a_n\to S" label="הגדרה 3.2.1" />
+
+<Formula tex="|q|<1:\quad \sum_{n=k}^{\infty}q^n=\frac{q^k}{1-q}" label="טענה 3.2.2" />
+
+<Formula tex="\sum_{n=1}^{\infty}(b_n-b_{n+1})=b_1-\lim_{n\to\infty}b_n" label="טענה 3.2.3" />
+
+<Formula tex="S_N\to S\in\mathbb{R}\ \Longrightarrow\ a_n=S_n-S_{n-1}\to0,\qquad \frac1n\to0,\ \ \sum_{n=1}^{\infty}\frac1n=\infty" label="משפט 3.2.4 וטענה 3.2.5: תנאי הכרחי שאינו מספיק" />
+
+### קריטריון קושי לטורים וקיבוץ איברים (<LessonLink id="3.3">שיעור 3.3</LessonLink>)
+
+- **משפט 3.3.1 (קריטריון קושי לטורים):** (א) $\sum a_n$ מתכנס אם ורק אם לכל $\varepsilon>0$ קיים $N$ כך ש-$\left|a_{n+1}+\dots+a_m\right|<\varepsilon$ לכל $m>n>N$; (ב) שקול: לכל $n>N$ ולכל $p\in\mathbb{N}$, $\left|a_{n+1}+\dots+a_{n+p}\right|<\varepsilon$; (ג) הטור מתבדר אם ורק אם יש $\varepsilon>0$ כך שאחרי כל $N$ יש קטע $m>n>N$ עם $\left|a_{n+1}+\dots+a_m\right|\ge\varepsilon$. קטע שמתחיל רחוק קטן, **כמה ארוך שיהיה** (<LessonLink id="3.3" anchor="criterion">קריטריון קושי לטורים</LessonLink>).
+- **מסקנה 3.3.2:** (א) אם $\sum a_n$ מתכנס, $a_n\to0$; (ב) $\sum\frac1n$ מתבדר, כי $S_{2n}-S_n\ge\frac12$ לכל $n$ (<LessonLink id="3.3" anchor="necessary">התנאי ההכרחי מחדש</LessonLink>).
+- **סימון (טור מקובץ):** עבור $0=n_0<n_1<n_2<\cdots$, $b_k=a_{n_{k-1}+1}+\dots+a_{n_k}$, והסכומים החלקיים $T_K=b_1+\dots+b_K$ (<LessonLink id="3.3" anchor="grouping-def">טור מקובץ</LessonLink>).
+- **משפט 3.3.3 (קיבוץ בטור מתכנס):** (א) $T_K=S_{n_K}$; (ב) אם $\sum a_n=S$, אז $\sum b_k=S$, וכך גם כש-$S_N\to\pm\infty$; (ג) לכן אם הטור המקובץ מתבדר, גם המקורי מתבדר (<LessonLink id="3.3" anchor="grouping-convergent">קיבוץ בטור מתכנס</LessonLink>).
+- **טענה 3.3.4 (קיבוץ בטור מתבדר; מתי מותר להוציא סוגריים):** (א) $1-1+1-\cdots$ מתבדר, והקיבוצים $(1-1)+(1-1)+\cdots$ ו-$1+(-1+1)+\cdots$ מתכנסים ל-$0$ ול-$1$. (ב) אם $\sum b_k=T\in\mathbb{R}$ ומתקיים אחד התנאים: (1) $a_n\to0$ ואורכי הקבוצות חסומים, או (2) בכל קבוצה כל האיברים מאותו סימן, אז $\sum a_n=T$ (<LessonLink id="3.3" anchor="grandi">קיבוץ בטור מתבדר</LessonLink>, <LessonLink id="3.3" anchor="ungroup">הוצאת סוגריים</LessonLink>).
+- **טענה 3.3.5 (שלושה תנאים שונים):** (א) התכנסות גוררת ש-$(S_N)$ חסומה וש-$a_n\to0$; (ב) חסימות אינה גוררת אף אחד מהשניים: $\sum(-1)^{n+1}$; (ג) $a_n\to0$ אינו גורר אף אחד מהשניים: $\sum\frac1n$; (ד) גם שניהם יחד אינם גוררים התכנסות: טור הבלוקים, שבו $\frac1k$ מופיע $k$ פעמים ואחריו $\left(-\frac1k\right)$ מופיע $k$ פעמים, עם $0\le S_N\le1$ (<LessonLink id="3.3" anchor="three-conditions">שלושה תנאים שונים</LessonLink>).
+
+<Formula tex="\forall\varepsilon>0\ \exists N\ \forall m>n>N:\ \left|a_{n+1}+\dots+a_m\right|<\varepsilon" label="משפט 3.3.1: הטור מתכנס אם ורק אם" />
+
+<Formula tex="T_K=b_1+\dots+b_K=S_{n_K}" label="משפט 3.3.3: הסכומים החלקיים של הטור המקובץ הם תת-סדרה" />
+
+### טורים חיוביים: מבחני ההשוואה (<LessonLink id="3.4">שיעור 3.4</LessonLink>)
+
+- **משפט 3.4.1:** נניח $a_n\ge0$ לכל $n>n_0$. (א) $(S_N)$ עולה החל מ-$n_0$; (ב) $\sum a_n$ מתכנס אם ורק אם $(S_N)$ חסומה מלעיל; (ג) אחרת $\sum a_n=\infty$: יש רק שתי אפשרויות; (ד) אם $a_n\ge0$ לכל $n$ והטור מתכנס, סכומו $\sup_NS_N$. בלי הסימן: $1-1+1-\cdots$ חסום ומתבדר (<LessonLink id="3.4" anchor="bounded">חסום אם ורק אם מתכנס</LessonLink>, <LessonLink id="3.4" anchor="bounded-sign">מאיזה מקום מספיק</LessonLink>).
+- **משפט 3.4.2 (מבחן ההשוואה):** נניח $0\le a_n\le b_n$ לכל $n>n_0$. (א) אם $\sum b_n$ מתכנס, $\sum a_n$ מתכנס, ו-$\sum a_n\le\sum b_n$ כשהאי-שוויון מתקיים לכל $n$; (ב) אם $\sum a_n=\infty$, אז $\sum b_n=\infty$. בלי $a_n\ge0$ המבחן נכשל: $a_n=-\frac1n\le\frac1{n^2}$ (<LessonLink id="3.4" anchor="comparison">מבחן ההשוואה</LessonLink>, <LessonLink id="3.4" anchor="comparison-sign">הסימן נחוץ</LessonLink>).
+- **משפט 3.4.3 (מבחן ההשוואה הגבולי):** $a_n\ge0$, $b_n>0$ לכל $n$, ו-$\frac{a_n}{b_n}\to L$ עם $L\in[0,\infty)$ או $L=\infty$. (א) $0<L<\infty$: $\sum a_n$ מתכנס אם ורק אם $\sum b_n$ מתכנס; (ב) $L=0$: $\sum b_n$ מתכנס גורר ש-$\sum a_n$ מתכנס; (ג) $L=\infty$: $\sum b_n=\infty$ גורר ש-$\sum a_n=\infty$. הכיוונים ההפוכים של (ב) ו-(ג) נכשלים על $\frac1n$ ו-$\frac1{n^2}$ (<LessonLink id="3.4" anchor="limit-comparison-theorem">מבחן ההשוואה הגבולי</LessonLink>, <LessonLink id="3.4" anchor="limit-comparison-edges">הגבולות 0 ואינסוף</LessonLink>).
+- **טענה 3.4.4:** (א) $\sum\frac1{n^2}$ מתכנס, וסכומו לכל היותר $2$; (ב) $\sum\frac1{n^p}$ מתכנס לכל $p\ge2$ ממשי; (ג) $\sum\frac1{n^p}=\infty$ לכל $p\le1$ ממשי (<LessonLink id="3.4" anchor="p-series-partial">מה שמעל ומה שמתחת</LessonLink>).
+- **למה 3.4.4א (חזקה שלוש חצאים):** לכל $n\ge2$, $\frac1{n^{3/2}}<2\left(\frac1{\sqrt{n-1}}-\frac1{\sqrt n}\right)$. לכן $\sum\frac1{n^{3/2}}$ מתכנס, סכומו לכל היותר $3$, ו-$\sum\frac1{n^p}$ מתכנס לכל $p\ge\frac32$ (<LessonLink id="3.4" anchor="three-halves">חזקה שלוש חצאים</LessonLink>).
+- **מסקנה 3.4.5 (מנות של פולינומים):** יהיו $P\ne0$ ו-$Q$ פולינומים ממעלות $d_P$ ו-$d_Q$, ו-$n_1$ כך ש-$Q(n)\ne0$ לכל $n\ge n_1$. אז $\sum_{n\ge n_1}\frac{P(n)}{Q(n)}$ מתכנס אם ורק אם $d_Q\ge d_P+2$. האיברים בעלי סימן קבוע מאיזה מקום, ואין צורך להניח זאת (<LessonLink id="3.4" anchor="rational">מנות של פולינומים</LessonLink>).
+
+<Formula tex="a_n\ge0:\qquad \sum a_n<\infty\iff \sup_N S_N<\infty" label="משפט 3.4.1" />
+
+<Formula tex="0\le a_n\le b_n:\qquad \sum b_n<\infty\Rightarrow\sum a_n<\infty,\qquad \sum a_n=\infty\Rightarrow\sum b_n=\infty" label="משפט 3.4.2: מבחן ההשוואה" />
+
+<Formula tex="a_n\ge0,\ b_n>0,\ \ \frac{a_n}{b_n}\to L\in(0,\infty)\ \Longrightarrow\ \Big(\sum a_n<\infty\iff\sum b_n<\infty\Big)" label="משפט 3.4.3 (א): מבחן ההשוואה הגבולי" />
+
+### מבחן העיבוי והטורים של p (<LessonLink id="3.5">שיעור 3.5</LessonLink>)
+
+- **משפט 3.5.1 (מבחן העיבוי של קושי):** תהי $(a_n)$ יורדת עם $a_n\ge0$, ו-$T_K=\sum_{k=0}^{K}2^ka_{2^k}$ הסכומים החלקיים של הטור המעובה. (א) לכל שלם $K\ge0$, $S_{2^{K+1}-1}\le T_K\le2S_{2^K}$. (ב) $\sum a_n$ מתכנס אם ורק אם $\sum_{k\ge0}2^ka_{2^k}$ מתכנס, ואז $\sum a_n\le\sum2^ka_{2^k}\le2\sum a_n$. (ג) מספיק שהסדרה אי-שלילית ויורדת החל מ-$n_0$, עם $2^{k_0}\ge n_0$: אז $\sum_{n\ge n_0}a_n$ ו-$\sum_{k\ge k_0}2^ka_{2^k}$ מתכנסים יחד. בלי "יורדת" המבחן נכשל בשני הכיוונים (<LessonLink id="3.5" anchor="condensation-theorem">מבחן העיבוי</LessonLink>, <LessonLink id="3.5" anchor="monotone-needed">למה צריך ירידה</LessonLink>).
+- **למה 3.5.1א (חזקה עולה בבסיס):** (א) אם $r>0$ רציונלי ו-$0<x<y$, אז $x^r<y^r$; (ב) אם $p>0$ ממשי ו-$1\le x<y$, אז $x^p<y^p$; (ג) לכן $\frac1{n^p}$ יורדת ממש וחיובית לכל $p>0$ (<LessonLink id="3.5" anchor="powers-lemma">חזקה עולה בבסיס</LessonLink>).
+- **מסקנה 3.5.2 (הטורים של p):** (א) עבור $p\in\mathbb{R}$, $\sum\frac1{n^p}$ מתכנס אם ורק אם $p>1$; (ב) אם $p>1$ רציונלי, $1\le\sum\frac1{n^p}\le\frac1{1-2^{1-p}}$. המעריך חייב להיות קבוע: $\sum\frac1{n^{1+1/n}}$ מתבדר (<LessonLink id="3.5" anchor="p-series">הטורים של p</LessonLink>, <LessonLink id="3.5" anchor="constant-exponent">המעריך קבוע</LessonLink>).
+- **מסקנה 3.5.3 (טורים עם לוגריתם):** (א) $\ln1=0$; $\ln\left(y^m\right)=m\ln y$ לכל $y>0$ ו-$m\in\mathbb{N}$, ובפרט $\ln\left(2^k\right)=k\ln2$; $\frac12<\ln2<1$; $\ln n>1$ לכל $n\ge3$; ו-$\ln n\to\infty$. (ב) לכל $p\in\mathbb{R}$, $\sum_{n\ge2}\frac1{n(\ln n)^p}$ מתכנס אם ורק אם $p>1$ (<LessonLink id="3.5" anchor="log-series">טורים עם לוגריתם</LessonLink>).
+- **מסקנה 3.5.4 (סולם ההשוואה):** לכל $p,q\in\mathbb{R}$, בטורים מ-$n=2$: (א) $\frac{(\ln n)^q}{n^s}\to0$ לכל $s>0$; (ב) אם $p>1$, $\sum\frac{(\ln n)^q}{n^p}$ מתכנס; (ג) אם $p<1$, הוא מתבדר; (ד) אם $p=1$, $\sum\frac{(\ln n)^q}{n}$ מתכנס אם ורק אם $q<-1$ (<LessonLink id="3.5" anchor="ladder-theorem">סולם ההשוואה</LessonLink>).
+- **סדר הידע:** חוקי החזקות למעריך ממשי מוכחים רק בשיעור 5.6; השיעור עובד עם מעריכים רציונליים (משפט 1.7.8) ועם מונוטוניות במעריך (טענה 1.7.13), וכולא מעריך אי-רציונלי בין רציונליים.
+
+<Formula tex="S_{2^{K+1}-1}\ \le\ \sum_{k=0}^{K}2^ka_{2^k}\ \le\ 2S_{2^K}" label="משפט 3.5.1 (א): מבחן העיבוי, כש-a_n אי-שליליים ויורדים" />
+
+<Formula tex="\sum_{n=1}^{\infty}\frac{1}{n^p}<\infty\iff p>1,\qquad \sum_{n=2}^{\infty}\frac{1}{n(\ln n)^p}<\infty\iff p>1" label="מסקנות 3.5.2 ו-3.5.3" />
+
+<Formula tex="p>1\Rightarrow\sum_{n=2}^{\infty}\frac{(\ln n)^q}{n^p}<\infty,\qquad p<1\Rightarrow\sum_{n=2}^{\infty}\frac{(\ln n)^q}{n^p}=\infty" label="מסקנה 3.5.4 (ב), (ג): לכל q" />
+
+### מבחני המנה והשורש (<LessonLink id="3.6">שיעור 3.6</LessonLink>)
+
+- **משפט 3.6.1 (מבחן המנה של ד'אלמבר):** $a_n>0$ לכל $n$, $r_n=\frac{a_{n+1}}{a_n}$. (א) אם יש $q<1$ ו-$n_0$ עם $r_n\le q$ לכל $n>n_0$, הטור מתכנס; אם $r_n\ge1$ לכל $n>n_0$, האיברים אינם שואפים ל-$0$ ו-$\sum a_n=\infty$. (ב) $\limsup r_n<1$ גורר התכנסות; $\liminf r_n>1$, במובן הרחב, גורר $\sum a_n=\infty$. (ג) אם $r_n\to L$ ($L$ ממשי או $\infty$): $L<1$ מתכנס, $L>1$ או $L=\infty$ נותן $\sum a_n=\infty$ (<LessonLink id="3.6" anchor="ratio-test">מבחן המנה</LessonLink>, <LessonLink id="3.6" anchor="ratio-hypotheses">ההנחות</LessonLink>).
+- **משפט 3.6.2 (מבחן השורש של קושי):** $a_n\ge0$ לכל $n$, $b_n=\sqrt[n]{a_n}$, $L=\limsup b_n$ במובן הרחב. (א) אם $b_n\le q<1$ לכל $n>n_0$, הטור מתכנס; אם $b_n\ge1$ באינסוף מקומות, אז $a_n\ge1$ שם ו-$\sum a_n=\infty$. (ב) $L<1$ מתכנס; $L>1$, כולל $L=\infty$, נותן $a_n>1$ באינסוף מקומות ו-$\sum a_n=\infty$. (ג) אותו דבר כש-$b_n\to L$ (<LessonLink id="3.6" anchor="root-test">מבחן השורש</LessonLink>, <LessonLink id="3.6" anchor="root-hypotheses">ההנחות</LessonLink>).
+- **טענה 3.6.3 (המקרה $L=1$ אינו מכריע):** ב-$\sum\frac1n$ וב-$\sum\frac1{n^2}$ גם המנה וגם השורש שואפים ל-$1$; הראשון מתבדר והשני מתכנס. מה שנשאר: צורת אי-השוויון, או מבחן אחר (<LessonLink id="3.6" anchor="inconclusive">כשהגבול 1</LessonLink>).
+- **משפט 3.6.4 (השורש חזק מהמנה):** לכל $a_n>0$, במובן הרחב, השרשרת שבכרטיס למטה. לכן כל טור שמשפט 3.6.1 (ב) מכריע, משפט 3.6.2 (ב) מכריע באותה תשובה. ההפך לא נכון: ב-$a_n=2^{-n+(-1)^n}$ המנות מתחלפות בין $2$ ל-$\frac18$, ו-$\sqrt[n]{a_n}\to\frac12$. וצורת אי-השוויון של מבחן המנה להתבדרות אינה מכוסה: ב-$a_n=\frac12$ כל המנות $1$, ושום חלק של משפט 3.6.2 אינו מכריע (<LessonLink id="3.6" anchor="root-vs-ratio">השורש חזק מהמנה</LessonLink>).
+- **מסקנה 3.6.4א (גבול המנה הוא גבול השורש):** אם $a_n>0$ ו-$\frac{a_{n+1}}{a_n}\to L$, עם $L\in[0,\infty)$ או $L=\infty$, אז $\sqrt[n]{a_n}\to L$. למשל $\frac{\sqrt[n]{n!}}{n}\to\frac1e$ (<LessonLink id="3.6" anchor="ratio-limit-root">גבול המנה וגבול השורש</LessonLink>).
+
+<Formula tex="\limsup\frac{a_{n+1}}{a_n}<1\quad\vee\quad \limsup\sqrt[n]{a_n}<1\ \Longrightarrow\ \sum a_n<\infty" label="משפטים 3.6.1 (ב), 3.6.2 (ב): התכנסות" />
+
+<Formula tex="\liminf\frac{a_{n+1}}{a_n}>1\quad\vee\quad \limsup\sqrt[n]{a_n}>1\ \Longrightarrow\ \sum a_n=\infty" label="משפטים 3.6.1 (ב), 3.6.2 (ב): התבדרות" />
+
+<Formula tex="\liminf\frac{a_{n+1}}{a_n}\le\liminf\sqrt[n]{a_n}\le\limsup\sqrt[n]{a_n}\le\limsup\frac{a_{n+1}}{a_n}" label="משפט 3.6.4" />
+
+<Formula tex="\frac{(n+1)^{\,n}}{n^n}=\left(1+\frac1n\right)^n=e_n\to e,\qquad e_n<e" label="הכלי לעצרות: הגדרה 2.7.5, טענה 2.7.6" />
+
+### טורים מתחלפים ומשפט לייבניץ (<LessonLink id="3.7">שיעור 3.7</LessonLink>)
+
+- **טור מתחלף:** $\sum(-1)^{n+1}a_n$ עם $a_n\ge0$; $S_N=a_1-a_2+\dots+(-1)^{N+1}a_N$, ו-$S_0=0$ (<LessonLink id="3.7" anchor="alternating-def">טור מתחלף</LessonLink>).
+- **משפט 3.7.1 (לייבניץ):** תהי $(a_n)$ יורדת עם $a_n\to0$. אז (א) $a_n\ge0$ לכל $n$; (ב) $(S_{2n})$ עולה, $(S_{2n-1})$ יורדת, ו-$S_{2n}\le S_{2n-1}$; (ג) הטור מתכנס, וסכומו מקיים $S_{2n}\le S\le S_{2n-1}$, ובפרט $S$ בין $S_N$ ל-$S_{N+1}$ לכל $N\ge0$; (ד) אם $(a_n)$ יורדת **ממש**, כל אי-השוויונות ב-(ג) חזקים. טור כזה נקרא **טור לייבניץ**. מספיקה ירידה החל ממקום מסוים, ו-$a_n\to0$ נחוצה: $a_n=1+\frac1n$ (<LessonLink id="3.7" anchor="leibniz-theorem">משפט לייבניץ</LessonLink>, <LessonLink id="3.7" anchor="leibniz-hypotheses">ההנחות</LessonLink>).
+- **מסקנה 3.7.2 (הערכת השגיאה):** לכל $N\ge0$: (א) $|S-S_N|\le a_{N+1}$, **האיבר הראשון שהושמט**; (ב) $S-S_N$ בסימן של האיבר הזה: $(-1)^N(S-S_N)\ge0$, כלומר אחרי מספר זוגי של איברים $S_N\le S$, ואחרי מספר אי-זוגי $S_N\ge S$; (ג) עם ירידה ממש, $0<(-1)^N(S-S_N)<a_{N+1}$ (<LessonLink id="3.7" anchor="error-estimate">הערכת השגיאה</LessonLink>).
+- **טענה 3.7.3 (המונוטוניות נחוצה):** עם $a_{2k-1}=\frac1k$ ו-$a_{2k}=\frac1{k^2}$: (א) $a_n>0$ ו-$a_n\to0$; (ב) $(a_n)$ אינה יורדת החל מאף מקום; (ג) $S_N\to\infty$. לכן אי אפשר לוותר על הירידה (<LessonLink id="3.7" anchor="monotone-needed">בלי ירידה המשפט נשבר</LessonLink>).
+- **למה 3.7.4 (קבוע אוילר):** עם $H_N=\sum_{n=1}^{N}\frac1n$, המספר ההרמוני: (א) $\frac1{n+1}<\ln\left(1+\frac1n\right)<\frac1n$ לכל $n$ (הלוגריתם של $e_n<e<f_n$); (ב) $\gamma_N=H_N-\ln N$ יורדת ממש, $0<\gamma_N\le1$, ולכן מתכנסת לקבוע אוילר $\gamma$, עם $0\le\gamma<1$; (ג) $\ln N<H_N\le\ln N+1$ (<LessonLink id="3.7" anchor="euler-lemma">קבוע אוילר</LessonLink>).
+- **מסקנה 3.7.5:** $1-\frac12+\frac13-\frac14+\cdots=\ln2$, ולכל $N$ (<LessonLink id="3.7" anchor="ln2">הסכום ln 2</LessonLink>):
+
+  $$S_{2N}=H_{2N}-H_N=\frac1{N+1}+\dots+\frac1{2N}.$$
+
+<Formula tex="a_n\searrow0\ \Longrightarrow\ \sum_{n=1}^{\infty}(-1)^{n+1}a_n=S\in\mathbb{R},\qquad S_{2n}\le S\le S_{2n-1}" label="משפט 3.7.1" />
+
+<Formula tex="|S-S_N|\le a_{N+1},\qquad (-1)^N\,(S-S_N)\ge0" label="מסקנה 3.7.2" />
+
+<Formula tex="\frac1{n+1}<\ln\!\left(1+\frac1n\right)<\frac1n,\qquad H_N-\ln N\ \searrow\ \gamma\in[0,1),\qquad \sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}=\ln2" label="למה 3.7.4 ומסקנה 3.7.5" />
+
+### התכנסות בהחלט ובתנאי; מבחני דיריכלה ואבל (<LessonLink id="3.8">שיעור 3.8</LessonLink>)
+
+- **הגדרה 3.8.1:** $\sum a_n$ **מתכנס בהחלט** אם $\sum|a_n|$ מתכנס, ו**מתכנס בתנאי** אם הוא מתכנס ו-$\sum|a_n|$ מתבדר. לטור עם איברים אי-שליליים אין הבדל (<LessonLink id="3.8" anchor="def-absolute">התכנסות בהחלט ובתנאי</LessonLink>).
+- **משפט 3.8.2:** אם $\sum a_n$ מתכנס בהחלט, הוא מתכנס, ו-$\left|\sum a_n\right|\le\sum|a_n|$ (קריטריון קושי ואי-שוויון המשולש). ההפך לא נכון: $\sum\frac{(-1)^{n+1}}{n}$. כל טור הוא בדיוק אחד מ: מתכנס בהחלט, מתכנס בתנאי, מתבדר (<LessonLink id="3.8" anchor="abs-implies">בהחלט גורר התכנסות</LessonLink>).
+- **טענה 3.8.3 (החלק החיובי והחלק השלילי):** $a_n^+=\max(a_n,0)$, $a_n^-=\max(-a_n,0)$. (א) שניהם אי-שליליים, $a_n=a_n^+-a_n^-$, $|a_n|=a_n^++a_n^-$, ושניהם לכל היותר $|a_n|$; (ב) $\sum a_n$ מתכנס בהחלט אם ורק אם $\sum a_n^+$ ו-$\sum a_n^-$ מתכנסים, ואז $\sum a_n=\sum a_n^+-\sum a_n^-$; (ג) אם $\sum a_n$ מתכנס בתנאי, אז $\sum a_n^+=\infty$ וגם $\sum a_n^-=\infty$ (<LessonLink id="3.8" anchor="parts">החלק החיובי והשלילי</LessonLink>).
+- **למה 3.8.4 (סכימה בחלקים של אבל):** עם $B_k=b_1+\dots+b_k$ ו-$B_0=0$, לכל $m>n\ge0$ שלמים (צורת החלון; עם $n=0$ זו הצורה הרגילה) (<LessonLink id="3.8" anchor="summation-by-parts">סכימה בחלקים</LessonLink>):
+
+  $$\begin{aligned}\sum_{k=n+1}^{m}a_kb_k&=a_mB_m-a_{n+1}B_n\\&\quad-\sum_{k=n+1}^{m-1}\left(a_{k+1}-a_k\right)B_k\end{aligned}$$
+
+- **משפט 3.8.5 (מבחן דיריכלה):** אם $|B_n|\le M$ לכל $n$, ו-$(a_n)$ מונוטונית ושואפת ל-$0$, אז (א) $\sum a_nb_n$ מתכנס; (ב) לכל $m>n\ge0$, $\left|\sum_{k=n+1}^{m}a_kb_k\right|\le2M|a_{n+1}|$, ולכן $|S-S_n|\le2M|a_{n+1}|$. לייבניץ הוא המקרה $b_n=(-1)^{n+1}$. כל אחת משלוש ההנחות נחוצה (<LessonLink id="3.8" anchor="dirichlet-theorem">מבחן דיריכלה</LessonLink>, <LessonLink id="3.8" anchor="leibniz-case">לייבניץ כמקרה פרטי</LessonLink>, <LessonLink id="3.8" anchor="dirichlet-needs">ההנחות נחוצות</LessonLink>).
+- **משפט 3.8.6 (מבחן אבל):** אם $\sum b_n$ מתכנס ו-$(a_n)$ מונוטונית וחסומה, אז $\sum a_nb_n$ מתכנס (<LessonLink id="3.8" anchor="abel-theorem">מבחן אבל</LessonLink>).
+- **טענה 3.8.7 (סכומי סינוסים):** יהי $x$ שאינו כפולה שלמה של $2\pi$. (א) לכל $n$, $\left|\sum_{k=1}^{n}\sin(kx)\right|\le\frac1{|\sin(x/2)|}$, וכך גם לקוסינוסים; (ב) לכל $(a_n)$ מונוטונית ששואפת ל-$0$, $\sum a_n\sin(nx)$ ו-$\sum a_n\cos(nx)$ מתכנסים, ובפרט $\sum\frac{\sin n}{n}$ ו-$\sum\frac{\cos(2n)}{n}$; (ג) $\sum\frac{|\sin n|}{n}=\infty$, דרך $|\sin n|\ge\sin^2n=\frac{1-\cos2n}2$, ולכן $\sum\frac{\sin n}{n}$ מתכנס בתנאי (<LessonLink id="3.8" anchor="sine-sums">סכומי סינוסים</LessonLink>).
+
+<Formula tex="\sum_{n=1}^{\infty}|a_n|<\infty\ \Longrightarrow\ \left|\sum_{n=1}^{\infty}a_n\right|\le\sum_{n=1}^{\infty}|a_n|" label="משפט 3.8.2" />
+
+<Formula tex="|B_k|\le M\ \ (k\in\mathbb{N})\ \Longrightarrow\ \left|\sum_{k=n+1}^{m}a_kb_k\right|\le2M|a_{n+1}|" label="משפט 3.8.5 (דיריכלה), כש-a_n מונוטונית ושואפת לאפס" />
+
+<Formula tex="\left|\sum_{k=1}^{n}\sin(kx)\right|\le\frac{1}{|\sin(x/2)|}\qquad(x\ne2k\pi)" label="טענה 3.8.7" />
+
+### סידור מחדש של טורים (<LessonLink id="3.9">שיעור 3.9</LessonLink>)
+
+- **הגדרה 3.9.1 (סידור מחדש):** עבור $\sigma:\mathbb{N}\to\mathbb{N}$ חד-חד-ערכית ועל, $\sum a_{\sigma(n)}$ הוא סידור מחדש של $\sum a_n$, עם סכומים חלקיים $T_m=a_{\sigma(1)}+\dots+a_{\sigma(m)}$: כל איבר מופיע **פעם אחת בדיוק** (<LessonLink id="3.9" anchor="def">ההגדרה</LessonLink>).
+- **למה 3.9.1א (סכום סופי אינו תלוי בסדר):** (א) סכום של $m$ מספרים אינו משתנה בתמורה; (ב) לכן $\sum_{n\in F}a_n$ על קבוצה סופית $F$ מוגדר היטב; (ג) על איחוד זר הסכום מתחבר, לאיברים אי-שליליים קבוצה גדולה יותר נותנת סכום גדול יותר, ו-$\left|\sum_{n\in F}a_n\right|\le\sum_{n\in F}|a_n|$ (<LessonLink id="3.9" anchor="finite-sums">סכום סופי</LessonLink>).
+- **למה 3.9.1ב (מה $\sigma$ עושה):** עם $F_m=\{\sigma(1),\dots,\sigma(m)\}$: (א) $T_m=\sum_{n\in F_m}a_n$; (ב) לכל $N$ יש $M$ כך ש-$\{1,\dots,N\}\subseteq F_m$ לכל $m\ge M$, ואז $\sigma(k)>N$ לכל $k>M$; (ג) אם $a_n\to L\in\mathbb{R}$, אז $a_{\sigma(n)}\to L$; (ד) $\sum a_n$ הוא סידור מחדש של $\sum a_{\sigma(n)}$; (ה) אם $\sigma(n)=n$ לכל $n>K$, אז $T_m=S_m$ לכל $m\ge K$ (<LessonLink id="3.9" anchor="bijection-facts">מה הסידור עושה</LessonLink>).
+- **למה 3.9.1ג (שזירה של שתי רשימות):** יהיו $I,J$ זרות ואינסופיות עם $I\cup J=\mathbb{N}$, ואיבריהן לפי הסדר $p_1<p_2<\cdots$ ו-$q_1<q_2<\cdots$. סדרת סימנים שבה כל סימן מופיע אינסוף פעמים קובעת סידור מחדש: ב-$m$ הראשונים נלקחו $i(m)$ איברים מ-$I$ ו-$j(m)=m-i(m)$ מ-$J$, כל אחד לפי הסדר שלו (<LessonLink id="3.9" anchor="merge">שזירה</LessonLink>):
+
+  $$T_m=\sum_{k=1}^{i(m)}a_{p_k}+\sum_{k=1}^{j(m)}a_{q_k}$$
+
+- **משפט 3.9.2 (טורים אי-שליליים):** אם $a_n\ge0$ לכל $n$, לכל סידור מחדש אותו סכום במובן הרחב: שניהם מתכנסים לאותו מספר, או ששניהם שואפים ל-$\infty$ (<LessonLink id="3.9" anchor="nonnegative">טורים אי-שליליים</LessonLink>).
+- **משפט 3.9.3 (דיריכלה):** אם $\sum a_n$ מתכנס בהחלט וסכומו $S$, כל סידור מחדש מתכנס בהחלט, וסכומו $S$ (<LessonLink id="3.9" anchor="dirichlet">סידור של טור שמתכנס בהחלט</LessonLink>).
+- **משפט 3.9.4 (רימן):** אם $\sum a_n$ מתכנס בתנאי: (א) לכל $L\in\mathbb{R}$ יש סידור מחדש שמתכנס ל-$L$; (ב) יש סידור שסכומו $\infty$, ויש סידור שהסכומים החלקיים שלו שואפים למינוס אינסוף; (ג) יש סידור שלסכומים החלקיים שלו אין גבול, גם לא במובן הרחב. הבנייה של רימן: לוקחים חיובי כש-$T\le L$ ושלילי כש-$T>L$; לפי טענה 3.8.3 (ג) המלאי של כל סימן אינסופי, והחריגה חסומה באיבר האחרון מהסימן שהעביר את הסכום לצד של $L$ שבו הוא נמצא, ששואף ל-$0$ (<LessonLink id="3.9" anchor="riemann-statement">משפט רימן</LessonLink>, <LessonLink id="3.9" anchor="riemann-real">הבנייה</LessonLink>).
+- **טענה 3.9.5:** $1+\frac13-\frac12+\frac15+\frac17-\frac14+\cdots$ (שני חיוביים ושלילי אחד) מתכנס, וסכומו $\frac32\ln2$, דרך $T_{3k}=S_{4k}+\frac12S_{2k}$. באופן כללי, $p$ חיוביים ו-$q$ שליליים נותנים $\ln2+\frac12\ln\frac pq$ (<LessonLink id="3.9" anchor="three-halves">שניים ואחד</LessonLink>, <LessonLink id="3.9" anchor="ex-3-9-6">דוגמה 6</LessonLink>).
+- **יחד:** לטור מתכנס, הסכום אינו תלוי בסדר אם ורק אם הטור מתכנס בהחלט.
+
+<Formula tex="\sum|a_n|<\infty\ \Longrightarrow\ \sum_{n=1}^{\infty}a_{\sigma(n)}=\sum_{n=1}^{\infty}a_n" label="משפט 3.9.3: לכל סידור מחדש" />
+
+<Formula tex="S_N\to S\in\mathbb{R},\ \ \sum|a_n|=\infty\ \Longrightarrow\ \forall L\in\mathbb{R}\cup\{\pm\infty\}\ \ \exists\sigma:\ \ \sum_{n=1}^{\infty}a_{\sigma(n)}=L" label="משפט 3.9.4 (רימן): טור שמתכנס בתנאי" />
+
+<Formula tex="1+\frac13-\frac12+\frac15+\frac17-\frac14+\dots=\frac32\ln 2" label="טענה 3.9.5" />
+
+### מכפלת קושי של טורים (<LessonLink id="3.10">שיעור 3.10</LessonLink>)
+
+- **הגדרה 3.10.1 (מכפלת קושי):** לטורים $\sum_{n\ge0}a_n$ ו-$\sum_{n\ge0}b_n$, $c_n=\sum_{k=0}^{n}a_kb_{n-k}$: סכום האלכסון $k+l=n$ בטבלת המכפלות. הטור $\sum_{n\ge0}c_n$ הוא מכפלת קושי. היא **אינה** $\sum a_nb_n$: עם $a_n=b_n=\frac1{2^n}$, $\sum a_nb_n=\frac43$ ואילו מכפלת הסכומים $4$. הסדר בין שני הטורים לא משנה אותה (<LessonLink id="3.10" anchor="def">ההגדרה</LessonLink>).
+- **למה 3.10.1א (הסכום החלקי לפי שורות):** עם $A_N=\sum_{n=0}^{N}a_n$, ו-$B_N$, $C_N$ באותו אופן, לכל $N\ge0$ (<LessonLink id="3.10" anchor="regroup">לפי שורות</LessonLink>):
+
+  $$C_N=\sum_{k=0}^{N}a_kB_{N-k}=\sum_{j=0}^{N}b_jA_{N-j}$$
+
+- **טענה 3.10.2 (טורים הנדסיים):** מכפלת קושי של $\sum p^n$ ו-$\sum q^n$: (א) $c_n=(n+1)q^n$ כש-$p=q$, ו-$c_n=\frac{p^{n+1}-q^{n+1}}{p-q}$ כש-$p\ne q$; (ב) אם $|q|<1$, $\sum_{n\ge0}(n+1)q^n=\frac1{(1-q)^2}$; (ג) אם $|p|,|q|<1$ ו-$p\ne q$, $\sum c_n=\frac1{(1-p)(1-q)}$ (<LessonLink id="3.10" anchor="geometric-claim">טורים הנדסיים</LessonLink>).
+- **טענה 3.10.2א (טורים אי-שליליים):** אם $a_n,b_n\ge0$, $\sum a_n=A$ ו-$\sum b_n=B$, אז $\sum c_n=AB$, כי $C_N\le A_NB_N\le C_{2N}$ (<LessonLink id="3.10" anchor="nonnegative">טורים אי-שליליים</LessonLink>).
+- **משפט 3.10.3 (משפט מרטנס):** אם $\sum a_n=A$ מתכנס **בהחלט** ו-$\sum b_n=B$ מתכנס, מכפלת קושי מתכנסת ל-$AB$. מספיק שאחד משני הטורים, כל אחד מהם, מתכנס בהחלט (<LessonLink id="3.10" anchor="mertens-theorem">משפט מרטנס</LessonLink>).
+- **מסקנה 3.10.4 (משפט קושי):** אם שני הטורים מתכנסים בהחלט, מכפלת קושי מתכנסת **בהחלט**, וסכומה $AB$. אם רק אחד מתכנס בהחלט, המכפלה יכולה להתכנס רק בתנאי (<LessonLink id="3.10" anchor="cauchy-corollary">משפט קושי</LessonLink>).
+- **טענה 3.10.5 (שני טורים בתנאי):** עם $a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$: (א) $\sum a_n$ מתכנס בתנאי; (ב) $|c_n|\ge\frac{2(n+1)}{n+2}\ge1$ (אי-שוויון הממוצעים), ולכן $c_n$ אינו שואף ל-$0$ והמכפלה מתבדרת. ההנחה של מרטנס מספיקה ואינה הכרחית: עם $\frac{(-1)^n}{n+1}$ המכפלה מתכנסת (<LessonLink id="3.10" anchor="sqrt-counter">מכפלה מתבדרת</LessonLink>, <LessonLink id="3.10" anchor="ex-3-10-5">דוגמה 5</LessonLink>).
+
+<Formula tex="c_n=\sum_{k=0}^{n}a_kb_{n-k}=a_0b_n+a_1b_{n-1}+\dots+a_nb_0" label="הגדרה 3.10.1" />
+
+<Formula tex="\sum_{n=0}^{\infty}(n+1)q^n=\frac1{(1-q)^2}\qquad(|q|<1)" label="טענה 3.10.2 (ב)" />
+
+<Formula tex="\sum|a_n|<\infty,\ \sum a_n=A,\ \sum b_n=B\ \Longrightarrow\ \sum c_n=AB" label="משפט 3.10.3: מרטנס" />
+
+<Formula tex="a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}\ \Longrightarrow\ |c_n|\ge\frac{2(n+1)}{n+2}\ge1" label="טענה 3.10.5" />
+
+### מכפלות אינסופיות, העשרה (<LessonLink id="3.11">שיעור 3.11</LessonLink>)
+
+- **הגדרה 3.11.1 (מכפלה אינסופית):** עבור $p_n\ne0$, המכפלה החלקית היא $P_N=p_1\cdots p_N$. המכפלה $\prod p_n$ **מתכנסת** אם $P_N\to P$ עם $P\in\mathbb{R}$ ו-$P\ne0$; אחרת היא מתבדרת: **מתבדרת לאפס** אם $P_N\to0$, ו-$\prod p_n=\infty$ אם $P_N\to\infty$. גבול אפס אינו התכנסות: אחרת כל מכפלה של גורמים קבועים $\frac12$ הייתה "מתכנסת" (<LessonLink id="3.11" anchor="def">ההגדרה</LessonLink>).
+- **טענה 3.11.1א (זנב של מכפלה):** לכל $m\ge2$, $\prod_{n\ge1}p_n$ מתכנסת אם ורק אם $\prod_{n\ge m}p_n$ מתכנסת, ואז $\prod_{n\ge1}p_n=p_1\cdots p_{m-1}\prod_{n\ge m}p_n$ (<LessonLink id="3.11" anchor="tail">זנב של מכפלה</LessonLink>).
+- **טענה 3.11.2 (מכפלות טלסקופיות):** (א) $\prod_{n\ge2}\left(1-\frac1{n^2}\right)=\frac12$, עם $P_N=\frac{N+1}{2N}$; (ב) $\prod_{n\ge1}\left(1+\frac1n\right)=\infty$, עם $P_N=N+1$; (ג) $\prod_{n\ge2}\left(1-\frac1n\right)$ מתבדרת לאפס, עם $P_N=\frac1N$ (<LessonLink id="3.11" anchor="telescoping-products">מכפלות טלסקופיות</LessonLink>).
+- **טענה 3.11.3 (תנאי הכרחי):** אם $\prod p_n$ מתכנסת, אז $p_n\to1$. ההפך לא נכון: $\prod\left(1+\frac1n\right)$ (<LessonLink id="3.11" anchor="necessary-condition">תנאי הכרחי</LessonLink>).
+- **משפט 3.11.4:** $a_n\ge0$ לכל $n$. (א) $\prod(1+a_n)$ מתכנסת אם ורק אם $\sum a_n$ מתכנס; (ב) אם $\sum a_n=\infty$, אז $\prod(1+a_n)=\infty$; (ג) אם $\sum a_n\le M\in\mathbb{N}$, אז $1+\sum a_n\le\prod(1+a_n)\le e^M$. ההוכחה בלי $e^x$: אי-שוויון הממוצעים, ברנולי ו-$e_N<e$. בלי $a_n\ge0$ המשפט נכשל בשני הכיוונים (<LessonLink id="3.11" anchor="main-theorem">אחד ועוד מספר אי-שלילי</LessonLink>, <LessonLink id="3.11" anchor="sign-needed">הסימן נחוץ</LessonLink>).
+- **משפט 3.11.5:** $0\le a_n<1$ לכל $n$. (א) $\prod(1-a_n)$ מתכנסת אם ורק אם $\sum a_n$ מתכנס; (ב) אם $\sum a_n=\infty$, אז $P_N\to0$: המכפלה מתבדרת לאפס (<LessonLink id="3.11" anchor="minus-theorem">אחד פחות מספר אי-שלילי</LessonLink>).
+- **טענה 3.11.6 (קשר ללוגריתמים):** $p_n>0$ לכל $n$. (א) $\prod p_n$ מתכנסת אם ורק אם $\sum\ln p_n$ מתכנס, ואז $\ln\prod p_n=\sum\ln p_n$; (ב) $P_N\to0$ אם ורק אם הסכום $\sum\ln p_n$ הוא מינוס אינסוף; (ג) $P_N\to\infty$ אם ורק אם $\sum\ln p_n=\infty$ (<LessonLink id="3.11" anchor="log-theorem">מכפלה וטור של לוגריתמים</LessonLink>).
+- **למה 3.11.6א (הלוגריתם ליד 1, בסדרות):** לסדרות חיוביות: (א) $t_n\to1$ גורר $\ln t_n\to0$; (ב) $\ln t_n\to0$ גורר $t_n\to1$; (ג) $x_n\to x>0$ גורר $\ln x_n\to\ln x$ (<LessonLink id="3.11" anchor="log-theorem">הלוגריתם ליד 1</LessonLink>).
+
+<Formula tex="\prod_{n=1}^{\infty}p_n=P\iff P_N=p_1\cdots p_N\to P,\quad P\ne0" label="הגדרה 3.11.1" />
+
+<Formula tex="1+S_N\ \le\ P_N\ \le\ \left(1+\frac{S_N}{N}\right)^{N}\ \le\ \left(\left(1+\frac1N\right)^{N}\right)^{M}<e^M\qquad(S_N\le M\in\mathbb{N})" label="משפט 3.11.4: עבור a_n ≥ 0 המכפלה בין שני חסמים" />
+
+<Formula tex="p_n>0:\quad \ln P_N=\sum_{n=1}^{N}\ln p_n,\qquad \ln\prod_{n=1}^{\infty}p_n=\sum_{n=1}^{\infty}\ln p_n" label="טענה 3.11.6" />
+
+## טעויות נפוצות
+
+- **מבלבלים בין הגבול העליון לסופרמום.** הגבול העליון תלוי רק בזנבות: ב-$(-1)^n\left(1+\frac1n\right)$ הסופרמום $\frac32$ והגבול העליון $1$. התיקון: <LessonLink id="3.1" anchor="basic-properties">סופרמום של זנבות, לא של כל הסדרה</LessonLink>.
+- **לוקחים את הגבול העליון מהטווח של הפונקציה.** $\sin\left(\frac{n\pi}3\right)$ מקבלת רק $0$ ו-$\pm\frac{\sqrt3}2$, ולכן הגבול העליון שלה $\frac{\sqrt3}2$ ולא $1$. התיקון: <LessonLink id="3.1" anchor="ex-3-1-1">מוצאים את הגבולות החלקיים</LessonLink>.
+- **חושבים שלסדרה שאינה מתכנסת אין גבול עליון.** לכל סדרה יש, אולי $\pm\infty$; ל-$(-1)^n$ הוא $1$. התיקון: <LessonLink id="3.1" anchor="def-limsup">למה לכל סדרה יש גבול עליון</LessonLink>.
+- **שוכחים שבמשפט ההתכנסות הגבולות צריכים להיות סופיים.** ל-$a_n=n$ שניהם $\infty$, והסדרה אינה מתכנסת. התיקון: <LessonLink id="3.1" anchor="convergence">שווים וסופיים</LessonLink>.
+- **חושבים שמאיזה מקום כל האיברים לכל היותר הגבול העליון.** מובטח רק $a_n<L+\varepsilon$: $\limsup\frac1n=0$ וכל האיברים חיוביים. התיקון: <LessonLink id="3.1" anchor="eps-characterisation">האפיון באפסילון</LessonLink>.
+- **חושבים שהגבול העליון של סכום הוא סכום הגבולות העליונים.** רק אי-שוויון: $a_n=(-1)^n$ ו-$b_n=-(-1)^n$ נותנים $0$ מול $2$. התיקון: <LessonLink id="3.1" anchor="arithmetic">גבול עליון של סכום</LessonLink>.
+- **לוקחים את הגבול של תת-סדרה נוחה אחת בתור הגבול העליון.** צריך את **כל** הגבולות החלקיים: מפצלים לתת-סדרות שמכסות את כל המקומות. התיקון: <LessonLink id="3.1" anchor="limsup-is-partial-limit">הגבול החלקי הגדול ביותר</LessonLink>.
+- **מחליפים את התנאי ההכרחי בתנאי מספיק.** $\frac1n\to0$ והטור ההרמוני מתבדר. התיקון: <LessonLink id="3.2" anchor="harmonic">התנאי ההכרחי והטור ההרמוני</LessonLink>.
+- **מבלבלים בין סכום הטור לבין גבול האיברים או סכום חלקי.** הסכום הוא $\lim S_N$; כשהטור מתכנס האיברים שואפים ל-$0$, לא לסכום. התיקון: <LessonLink id="3.2" anchor="definition">ההגדרה</LessonLink>.
+- **מפעילים את נוסחת הטור ההנדסי בלי לבדוק מאיפה הוא מתחיל.** הסכום הוא האיבר הראשון חלקי $1-q$: $\sum_{n\ge1}\left(\frac23\right)^n=2$ ולא $3$. התיקון: <LessonLink id="3.2" anchor="geometric">הטור ההנדסי</LessonLink>.
+- **בטור טלסקופי מצמצמים הכול, או טועים באיברים שנשארים.** כותבים את $S_N$ עד הסוף: ב-$\frac1{n(n+2)}=\frac12\left(\frac1n-\frac1{n+2}\right)$ נשארים שני איברים, והסכום $\frac34$. התיקון: <LessonLink id="3.2" anchor="telescoping">הטור הטלסקופי</LessonLink>.
+- **חושבים שאם סכום של שני טורים מתכנס, כל אחד מהם מתכנס.** $\sum1$ ו-$\sum(-1)$ מתבדרים, וסכומם $0$. התיקון: <LessonLink id="3.2" anchor="linearity">לינאריות</LessonLink>.
+- **חושבים שהשמטה של מספר סופי של איברים לא משנה את הסכום.** ההתכנסות לא משתנה, הסכום כן: $\sum_{n\ge1}\frac1{n(n+1)}=1$ ו-$\sum_{n\ge4}\frac1{n(n+1)}=\frac14$. התיקון: <LessonLink id="3.2" anchor="tail">השמטת איברים</LessonLink>.
+- **חושבים שהוספה או הסרה של סוגריים לא משנה דבר.** בטור מתכנס קיבוץ מותר; בטור מתבדר הוא יכול ליצור התכנסות, ואת הסוגריים מוציאים רק בתנאי טענה 3.3.4 (ב). התיקון: <LessonLink id="3.3" anchor="ungroup">מתי מותר להוציא סוגריים</LessonLink>.
+- **מייחסים סכום לטור מתבדר כמו $1-1+1-\cdots$.** הסכומים החלקיים $1,0,1,0,\dots$ אינם מתכנסים, ואין סכום. התיקון: <LessonLink id="3.3" anchor="grandi">הטור והקיבוצים שלו</LessonLink>.
+- **חושבים שטור עם סכומים חלקיים חסומים מתכנס.** נכון לאיברים אי-שליליים בלבד; $\sum(-1)^n$ חסום ומתבדר, וגם חסימות עם $a_n\to0$ אינה מספיקה. התיקון: <LessonLink id="3.3" anchor="three-conditions">שלושה תנאים שונים</LessonLink>.
+- **מפעילים את מבחן ההשוואה בכיוון הלא נכון.** הגדול מתכנס גורר שהקטן מתכנס, הקטן מתבדר גורר שהגדול מתבדר; חסם מלעיל מתבדר לא אומר כלום. התיקון: <LessonLink id="3.4" anchor="comparison">באיזה כיוון המבחן עובד</LessonLink>.
+- **מפעילים את מבחן ההשוואה על איברים שאינם אי-שליליים.** $a_n=-\frac1n\le\frac1{n^2}$, ו-$\sum a_n$ מתבדר. התיקון: <LessonLink id="3.4" anchor="comparison-sign">רק לטורים חיוביים</LessonLink>.
+- **מפרשים לא נכון את מבחן ההשוואה הגבולי בגבול $0$ או $\infty$.** שם יש מסקנה בכיוון אחד בלבד: $\frac{1/n^2}{1/n}\to0$, ו-$\sum\frac1n$ מתבדר. התיקון: <LessonLink id="3.4" anchor="limit-comparison-edges">הגבולות 0 ואינסוף</LessonLink>.
+- **חושבים שמספר סופי של איברים שליליים מונע את מבחני ההשוואה.** מספיק $a_n\ge0$ החל ממקום מסוים: ב-$\sum\frac{n-5}{n^3}$, מ-$n>4$. התיקון: <LessonLink id="3.4" anchor="bounded-sign">מאיזה מקום מספיק</LessonLink>.
+- **מפעילים את מבחן העיבוי על איברים שאינם יורדים.** $\frac1n$ בחזקות של $2$ ו-$\frac1{n^2}$ בשאר: הטור מתכנס והמעובה מתבדר. התיקון: <LessonLink id="3.5" anchor="monotone-needed">למה צריך ירידה</LessonLink>.
+- **שוכחים את המשקל $2^k$ בטור המעובה.** בלי המשקל, $\sum\frac1{2^k}$ "היה מוכיח" שהטור ההרמוני מתכנס. התיקון: <LessonLink id="3.5" anchor="condensation-theorem">הטור המעובה</LessonLink>.
+- **טועים בגבול של הטור של $p$.** $\sum\frac1{n^p}$ מתכנס אם ורק אם $p>1$; ב-$p=1$ זה הטור ההרמוני. התיקון: <LessonLink id="3.5" anchor="p-series">הטורים של p</LessonLink>.
+- **חושבים שמעריך גדול מ-$1$ מספיק גם כשהוא שואף ל-$1$.** $\frac1{n^{1+1/n}}>\frac1{2n}$, כי $\sqrt[n]n<2$, והטור מתבדר. התיקון: <LessonLink id="3.5" anchor="constant-exponent">המעריך קבוע</LessonLink>.
+- **חושבים שכל טור שאיבריו קטנים בסדר גודל מ-$\frac1n$ מתכנס.** $\sum_{n\ge2}\frac1{n\ln n}$ מתבדר. התיקון: <LessonLink id="3.5" anchor="log-series">טורים עם לוגריתם</LessonLink>.
+- **חושבים שגבול $1$ של המנה או של השורש מכריע.** $\sum\frac1n$ ו-$\sum\frac1{n^2}$ נותנים שניהם $1$. התיקון: <LessonLink id="3.6" anchor="inconclusive">כשהמבחנים לא מכריעים</LessonLink>.
+- **חושבים שמספיקה מנה קטנה מ-$1$ בכל מקום.** צריך חסם **אחיד** $q<1$: ב-$\frac1n$ המנה $\frac n{n+1}<1$, והטור מתבדר. התיקון: <LessonLink id="3.6" anchor="ratio-hypotheses">חסם קבוע שקטן מאחת</LessonLink>.
+- **חושבים שמבחני המנה והשורש מכריעים אותם טורים.** השורש מכריע כל מה שהמנה מכריעה, לא להפך: $2^{-n+(-1)^n}$. התיקון: <LessonLink id="3.6" anchor="root-vs-ratio">השוואה בין המבחנים</LessonLink>.
+- **מסיקים התכנסות ממבחן השורש לפי תת-סדרה אחת.** צריך את כל הסדרה, או גבול עליון קטן מ-$1$: עם $a_n=1$ במקומות אי-זוגיים, הטור מתבדר. התיקון: <LessonLink id="3.6" anchor="root-hypotheses">כל הסדרה, לא תת-סדרה</LessonLink>.
+- **בודקים במבחן המנה את הגבול החלקי הלא נכון.** להתכנסות הגבול העליון של המנות קטן מ-$1$, להתבדרות הגבול התחתון גדול מ-$1$. התיקון: <LessonLink id="3.6" anchor="ratio-hypotheses">איזה גבול חלקי בודקים</LessonLink>.
+- **חושבים שטור מתחלף מתכנס ברגע שהאיברים שואפים לאפס.** לייבניץ דורש ירידה: טענה 3.7.3 שואפת לאינסוף. התיקון: <LessonLink id="3.7" anchor="monotone-needed">למה צריך מונוטוניות</LessonLink>.
+- **מעריכים את השגיאה של טור לייבניץ באיבר האחרון שנסכם.** החסם הוא **האיבר הראשון שהושמט**, $a_{N+1}$. התיקון: <LessonLink id="3.7" anchor="error-estimate">הערכת השגיאה</LessonLink>.
+- **מערבבים בין התכנסות להתכנסות בהחלט.** רק בהחלט גורר התכנסות; $\sum\frac{(-1)^{n+1}}{n}$ ו-$\sum\frac{\sin n}{n}$ מתכנסים בתנאי. התיקון: <LessonLink id="3.8" anchor="absolute">התכנסות בהחלט ובתנאי</LessonLink>.
+- **מפעילים את מבחני דיריכלה ואבל בלי ההנחות.** דיריכלה: הסכומים **החלקיים** חסומים ו-$(a_n)$ **מונוטונית** ושואפת ל-$0$; אבל: $\sum b_n$ מתכנס ו-$(a_n)$ מונוטונית וחסומה. התיקון: <LessonLink id="3.8" anchor="dirichlet-needs">ההנחות</LessonLink>.
+- **חושבים שסידור מחדש של טור מתכנס לא משנה את הסכום.** נכון רק בהחלט: $1+\frac13-\frac12+\cdots=\frac32\ln2$, בעוד $1-\frac12+\frac13-\cdots=\ln2$. התיקון: <LessonLink id="3.9" anchor="three-halves">שניים ואחד</LessonLink>.
+- **קוראים את משפט רימן כאילו כל סידור משנה את הסכום.** המשפט אומר ש**קיים** סידור לכל סכום; סידור שמזיז מספר סופי של איברים שומר על הסכום. התיקון: <LessonLink id="3.9" anchor="riemann">מה רימן אומר ומה לא</LessonLink>.
+- **חושבים שמכפלת קושי של שני טורים מתכנסים תמיד מתכנסת.** מרטנס דורש שאחד מהם יתכנס בהחלט; טענה 3.10.5 מתבדרת. התיקון: <LessonLink id="3.10" anchor="sqrt-counter">מכפלה שמתבדרת</LessonLink>.
+- **מכפילים טורים איבר באיבר.** $c_n$ אוסף את כל האלכסון: $\sum\frac1{4^n}=\frac43$, ואילו $\left(\sum\frac1{2^n}\right)^2=4$. התיקון: <LessonLink id="3.10" anchor="def">הגדרת מכפלת קושי</LessonLink>.
+- **חושבים שבלי התכנסות בהחלט מכפלת קושי בהכרח מתבדרת.** מרטנס מספיק, לא הכרחי: עם $\frac{(-1)^n}{n+1}$ המכפלה מתכנסת. התיקון: <LessonLink id="3.10" anchor="ex-3-10-5">מכפלה מתכנסת של שני טורים בתנאי</LessonLink>.
+- **קוראים למכפלה שהמכפלות החלקיות שלה שואפות לאפס מתכנסת.** זו התבדרות לאפס: ב-$\prod_{n\ge2}\left(1-\frac1n\right)$, $P_N=\frac1N$. התיקון: <LessonLink id="3.11" anchor="def">הגדרת ההתכנסות</LessonLink>.
+- **חושבים שמספיק שהגורמים שואפים ל-$1$.** זה תנאי הכרחי בלבד: ב-$\prod\left(1+\frac1n\right)$, $P_N=N+1$. התיקון: <LessonLink id="3.11" anchor="necessary-condition">התנאי ההכרחי</LessonLink>.
+- **מפעילים את הקשר בין המכפלה לטור כשהאיברים מחליפים סימן.** משפט 3.11.4 מניח $a_n\ge0$; בלעדיו הוא נכשל בשני הכיוונים. התיקון: <LessonLink id="3.11" anchor="sign-needed">למה צריך איברים אי-שליליים</LessonLink>.
+
+## איך פותרים
+
+### לחשב גבול עליון וגבול תחתון
+
+- **איך מזהים:** "חשבו את $\limsup a_n$ ואת $\liminf a_n$", "מצאו את כל הגבולות החלקיים", "האם הסדרה מתכנסת", סדרה שמתנהגת אחרת לפי השארית של $n$.
+- **המתכון:** (1) מפצלים את הסדרה לתת-סדרות **שמכסות את כל המקומות** (לפי זוגיות, לפי השארית בחלוקה ב-$3$), ומחשבים את הגבול של כל אחת, במובן הרחב. (2) לפי למה 3.1.7ב אלה כל הגבולות החלקיים, והגבול העליון הוא הגדול מהם (משפט 3.1.7). (3) כשהפיצול לא טבעי: מחשבים את $s_n$ ואת $i_n$ ישירות, או מוכיחים את שני התנאים של משפט 3.1.6. (4) מסיקים התכנסות לפי משפט 3.1.8.
+- **המלכודת:** לבלבל עם $\sup a_n$; לקחת תת-סדרה אחת; להסתכל על טווח הפונקציה ולא על הערכים שהסדרה מקבלת; לשכוח ששוויון ב-$\infty$ אינו התכנסות.
+- **דוגמאות פתורות:** <LessonLink id="3.1" anchor="ex-3-1-1">שיעור 3.1, דוגמה 1</LessonLink>, <LessonLink id="3.1" anchor="ex-3-1-2">שיעור 3.1, דוגמה 2</LessonLink>, <LessonLink id="3.1" anchor="ex-3-1-4">שיעור 3.1, דוגמה 4</LessonLink>, <LessonLink id="3.1" anchor="ex-3-1-6">שיעור 3.1, דוגמה 6</LessonLink>.
+
+### לחשב סכום של טור
+
+- **איך מזהים:** "חשבו את הסכום", "הוכיחו שסכום הטור הוא...", שבר עשרוני מחזורי, איבר כללי שהוא מנה של פולינומים שמתפרקת, $n q^n$.
+- **המתכון:** (1) **הנדסי:** האיבר הראשון חלקי $1-q$, אחרי בדיקה ש-$|q|<1$ (טענה 3.2.2). (2) **טלסקופי:** מפרקים לשברים חלקיים, כותבים את $S_N$ במפורש, ורק אז עוברים לגבול (טענה 3.2.3). (3) **לינאריות** של טורים מתכנסים (טענה 3.2.6), ו**זנב**: חיבור או השמטה של איברים בהתחלה (טענה 3.2.7). (4) $\sum(n+1)q^n$ ומשפחתו: מכפלת קושי (טענה 3.10.2) או טלסקופ. (5) $\ln2$ ודומיו: $S_{2N}=H_{2N}-H_N$ וקבוע אוילר (מסקנה 3.7.5).
+- **המלכודת:** נוסחה הנדסית לטור שמתחיל ב-$n=1$; לצמצם בטלסקופ גם את האיברים שנשארים; להשתמש בלינאריות כשאחד הטורים מתבדר.
+- **דוגמאות פתורות:** <LessonLink id="3.2" anchor="ex-3-2-1">שיעור 3.2, דוגמה 1</LessonLink>, <LessonLink id="3.2" anchor="ex-3-2-4">שיעור 3.2, דוגמה 4</LessonLink>, <LessonLink id="3.2" anchor="ex-3-2-6">שיעור 3.2, דוגמה 6</LessonLink>, <LessonLink id="3.10" anchor="ex-3-10-3">שיעור 3.10, דוגמה 3</LessonLink>, <LessonLink id="3.7" anchor="ex-3-7-6">שיעור 3.7, דוגמה 6</LessonLink>.
+
+### להכריע אם טור עם איברים אי-שליליים מתכנס: איזה מבחן מתי
+
+- **איך מזהים:** "האם הטור מתכנס", כשהאיברים אי-שליליים (לפחות מאיזה מקום).
+- **המתכון:** (1) **תנאי הכרחי:** אם $a_n\not\to0$, הטור מתבדר (משפט 3.2.4) וסיימנו. (2) **שורשים, חזקות של $n$ ומנות של פולינומים:** מוצאים את המחובר הקובע במונה ובמכנה (כפל בצמוד להפרש של שורשים), ומשווים ל-$\frac1{n^p}$ במבחן ההשוואה הגבולי (משפט 3.4.3, מסקנה 3.4.5). (3) **$\ln n$:** סולם ההשוואה (מסקנה 3.5.4): החזקה של $n$ מכריעה, ורק כשהיא בדיוק $1$ מכריעה החזקה של $\ln n$ (מסקנה 3.5.3). (4) **איבר יורד שאין לו השוואה מוכנה**, כמו $\frac1{n\ln n\,\ln\ln n}$: מבחן העיבוי (משפט 3.5.1). (5) **עצרות, חזקות $n$-יות, $q^n$:** מבחן המנה (עצרות, עם $\left(1+\frac1n\right)^n\to e$) או מבחן השורש (חזקות $n$-יות) (שיעור 3.6). (6) כשמבחן מחזיר $1$: חוזרים להשוואה או לעיבוי.
+- **המלכודת:** השוואה בכיוון הלא נכון; לשכוח לבדוק את הסימן; $\frac1{n^p}$ עם מעריך שאינו קבוע; מנות שקטנות מ-$1$ בלי חסם אחיד $q<1$; לקרוא גבול $1$ כהכרעה; עיבוי לסדרה שאינה יורדת.
+- **דוגמאות פתורות:** <LessonLink id="3.4" anchor="ex-3-4-1">שיעור 3.4, דוגמה 1</LessonLink>, <LessonLink id="3.4" anchor="ex-3-4-2">שיעור 3.4, דוגמה 2</LessonLink>, <LessonLink id="3.4" anchor="ex-3-4-4">שיעור 3.4, דוגמה 4</LessonLink>, <LessonLink id="3.4" anchor="ex-3-4-6">שיעור 3.4, דוגמה 6</LessonLink>, <LessonLink id="3.5" anchor="ex-3-5-4">שיעור 3.5, דוגמה 4</LessonLink>, <LessonLink id="3.5" anchor="ex-3-5-5">שיעור 3.5, דוגמה 5</LessonLink>, <LessonLink id="3.6" anchor="ex-3-6-1">שיעור 3.6, דוגמה 1</LessonLink>, <LessonLink id="3.6" anchor="ex-3-6-2">שיעור 3.6, דוגמה 2</LessonLink>, <LessonLink id="3.6" anchor="ex-3-6-6">שיעור 3.6, דוגמה 6</LessonLink>; ובשיעור 3.4 <LessonLink id="3.4" anchor="recipe">המתכון לבחירת טור להשוואה</LessonLink>.
+
+### להוכיח התכנסות בקריטריון קושי, עם $N$ מפורש
+
+- **איך מזהים:** "הוכיחו בעזרת קריטריון קושי", "מצאו $N$ שמתאים ל-$\varepsilon$", טור עם סימנים כלשהם שאין לו נוסחה לסכום.
+- **המתכון:** חוסמים את $\left|a_{n+1}+\dots+a_m\right|$ בביטוי שתלוי **רק ב-$n$** ושואף ל-$0$: אי-שוויון המשולש ואז סכום טלסקופי (כמו $\frac1{k^2}<\frac1{k-1}-\frac1k$). פותרים "החסם קטן מ-$\varepsilon$" ל-$n$, ובוחרים $N$ (משפט 3.3.1).
+- **המלכודת:** חסם שתלוי ב-$m$; לבדוק רק קטעים באורך קבוע, כמו $|a_{n+1}|<\varepsilon$, שאינו מספיק (הטור ההרמוני).
+- **דוגמאות פתורות:** <LessonLink id="3.3" anchor="ex-3-3-1">שיעור 3.3, דוגמה 1</LessonLink>, <LessonLink id="3.3" anchor="ex-3-3-3">שיעור 3.3, דוגמה 3</LessonLink>, ובשיעור עצמו <LessonLink id="3.3" anchor="how-to-use">איך משתמשים בקריטריון</LessonLink>.
+
+### טור מתחלף: התכנסות והערכת השגיאה
+
+- **איך מזהים:** $(-1)^n$ או $(-1)^{n+1}$ באיבר הכללי; "כמה איברים מספיקים כדי לקרב את הסכום בדיוק של...".
+- **המתכון:** (1) כותבים $\pm(-1)^na_n$ עם $a_n\ge0$. (2) בודקים $a_n\to0$ (אם לא, משפט 3.2.4). (3) מוכיחים ש-$(a_n)$ יורדת, לפחות מאיזה מקום: הפרש עוקבים, מנה, או ההיפוך $\frac1{a_n}$ עולה. (4) משפט 3.7.1. (5) לדיוק $\delta$: ה-$N$ הקטן ביותר עם $a_{N+1}\le\delta$ (מסקנה 3.7.2), והסימן של $S-S_N$ הוא הסימן של האיבר הראשון שהושמט. (6) כשהירידה נכשלת: מפרקים לסכום של טור לייבניץ וטור ידוע.
+- **המלכודת:** להסיק התכנסות רק מ-$a_n\to0$; להעריך את השגיאה ב-$a_N$ במקום ב-$a_{N+1}$; להסיק מהתכנסות שהאיברים יורדים.
+- **דוגמאות פתורות:** <LessonLink id="3.7" anchor="ex-3-7-1">שיעור 3.7, דוגמה 1</LessonLink>, <LessonLink id="3.7" anchor="ex-3-7-2">שיעור 3.7, דוגמה 2</LessonLink>, <LessonLink id="3.7" anchor="ex-3-7-4">שיעור 3.7, דוגמה 4</LessonLink>, <LessonLink id="3.7" anchor="ex-3-7-5">שיעור 3.7, דוגמה 5</LessonLink>.
+
+### לסווג טור: מתכנס בהחלט, מתכנס בתנאי או מתבדר
+
+- **איך מזהים:** "סווגו", "האם הטור מתכנס בהחלט", טור עם סימנים מעורבים, $\sin(nx)$ או $\cos(nx)$ באיבר הכללי.
+- **המתכון:** (1) אם $a_n\not\to0$: מתבדר. (2) בודקים את $\sum|a_n|$ בכלים של טורים חיוביים: אם מתכנס, מתכנס בהחלט (משפט 3.8.2). (3) אחרת מחפשים התכנסות מביטולים: לייבניץ (משפט 3.7.1); דיריכלה כשיש גורם עם סכומים חלקיים חסומים (סינוסים: טענה 3.8.7) כפול גורם מונוטוני ששואף ל-$0$ (משפט 3.8.5); אבל כשיש טור מתכנס כפול גורם מונוטוני וחסום (משפט 3.8.6). אם מתכנס, מתכנס בתנאי. (4) ל-$\sum\frac{|\sin(nx)|}{n}$: $|\sin|\ge\sin^2$ והזהות $\sin^2t=\frac{1-\cos2t}2$.
+- **המלכודת:** להסיק התבדרות מכך ש-$\sum|a_n|$ מתבדר; דיריכלה עם $(a_n)$ שאינה מונוטונית; לשכוח את $x$ שהוא כפולה של $2\pi$, שבו $\sin(x/2)=0$.
+- **דוגמאות פתורות:** <LessonLink id="3.8" anchor="ex-3-8-1">שיעור 3.8, דוגמה 1</LessonLink>, <LessonLink id="3.8" anchor="ex-3-8-3">שיעור 3.8, דוגמה 3</LessonLink>, <LessonLink id="3.8" anchor="ex-3-8-4">שיעור 3.8, דוגמה 4</LessonLink>, <LessonLink id="3.8" anchor="ex-3-8-5">שיעור 3.8, דוגמה 5</LessonLink>.
+
+### סידור מחדש
+
+- **איך מזהים:** "אותם איברים בסדר אחר", "$p$ חיוביים ואחריהם $q$ שליליים", "מצאו סידור שסכומו...".
+- **המתכון:** (1) קודם מסווגים את הטור: אם הוא מתכנס בהחלט, כל סידור נותן את אותו סכום (משפט 3.9.3), ואם האיברים אי-שליליים, גם (משפט 3.9.2). (2) לסכום של סידור מסוים: מקבצים לפי המחזור של הסידור, מבטאים את $T$ בעזרת מספרים הרמוניים, ומשתמשים בקבוע אוילר (למה 3.7.4); אחר כך עוברים מהתת-סדרה $T_{(p+q)k}$ לכל הסדרה, כי האיברים שואפים ל-$0$. (3) לבניית סידור עם סכום נתון: הבנייה של רימן (משפט 3.9.4).
+- **המלכודת:** להסיק מתת-הסדרה $T_{3k}$ בלבד; להחיל את רימן על טור שמתכנס בהחלט; לחשוב שכל סידור משנה את הסכום.
+- **דוגמאות פתורות:** <LessonLink id="3.9" anchor="ex-3-9-1">שיעור 3.9, דוגמה 1</LessonLink>, <LessonLink id="3.9" anchor="ex-3-9-3">שיעור 3.9, דוגמה 3</LessonLink>, <LessonLink id="3.9" anchor="ex-3-9-4">שיעור 3.9, דוגמה 4</LessonLink>, <LessonLink id="3.9" anchor="ex-3-9-5">שיעור 3.9, דוגמה 5</LessonLink>, <LessonLink id="3.9" anchor="ex-3-9-6">שיעור 3.9, דוגמה 6</LessonLink>.
+
+### מכפלת קושי
+
+- **איך מזהים:** "כפלו את הטורים", $\sum_{k=0}^{n}a_kb_{n-k}$, $\sum(n+1)q^n$, $E(x)E(y)$.
+- **המתכון:** (1) כותבים את $c_n$ כסכום האלכסון, ומחשבים אותו בצורה סגורה כשאפשר (סכום הנדסי, הבינום של ניוטון). (2) בודקים שאחד הטורים מתכנס בהחלט, ומפעילים את מרטנס (משפט 3.10.3); שניהם בהחלט: קושי (מסקנה 3.10.4); שניהם אי-שליליים: טענה 3.10.2א. (3) כשאף אחד אינו מתכנס בהחלט, בודקים את $\sum c_n$ ישירות: $c_n\not\to0$ (טענה 3.10.5), או לייבניץ.
+- **המלכודת:** מכפלה איבר באיבר; להפעיל את מרטנס בלי התכנסות בהחלט; להסיק ממכפלה מתכנסת ששני הטורים מתכנסים.
+- **דוגמאות פתורות:** <LessonLink id="3.10" anchor="ex-3-10-1">שיעור 3.10, דוגמה 1</LessonLink>, <LessonLink id="3.10" anchor="ex-3-10-3">שיעור 3.10, דוגמה 3</LessonLink>, <LessonLink id="3.10" anchor="ex-3-10-5">שיעור 3.10, דוגמה 5</LessonLink>, <LessonLink id="3.10" anchor="ex-3-10-6">שיעור 3.10, דוגמה 6</LessonLink>.
+
+### מכפלות אינסופיות (העשרה)
+
+- **איך מזהים:** $\prod$, "האם המכפלה מתכנסת, ומה ערכה".
+- **המתכון:** (1) **טלסקופ:** מפרקים כל גורם למנה של מכפלות, כותבים את $P_N$ ועוברים לגבול; בודקים שהגבול אינו $0$ (טענה 3.11.2). (2) **גורמים $1+a_n$ עם $a_n\ge0$**, או $1-a_n$ עם $0\le a_n<1$: ההתכנסות היא בדיוק ההתכנסות של $\sum a_n$ (משפטים 3.11.4, 3.11.5). (3) **סימנים מעורבים:** עוברים לטור $\sum\ln p_n$ (טענה 3.11.6), או מקבצים זוגות גורמים. (4) קודם בודקים את התנאי ההכרחי $p_n\to1$ (טענה 3.11.3).
+- **המלכודת:** לקרוא ל-$P_N\to0$ התכנסות; להפעיל את משפט 3.11.4 כש-$a_n$ מחליפים סימן; להסיק מ-$p_n\to1$ שהמכפלה מתכנסת.
+- **דוגמאות פתורות:** <LessonLink id="3.11" anchor="ex-3-11-1">שיעור 3.11, דוגמה 1</LessonLink>, <LessonLink id="3.11" anchor="ex-3-11-3">שיעור 3.11, דוגמה 3</LessonLink>, <LessonLink id="3.11" anchor="ex-3-11-5">שיעור 3.11, דוגמה 5</LessonLink>, <LessonLink id="3.11" anchor="ex-3-11-6">שיעור 3.11, דוגמה 6</LessonLink>.
+
+### הוכיחו או הפריכו
+
+- **איך מזהים:** טענה כללית על טורים: "אם $\sum a_n$ מתכנס אז $\sum a_n^2$ מתכנס", "אם $na_n\to0$ אז...", "אם $\limsup\frac{a_{n+1}}{a_n}>1$ אז...".
+- **המתכון:** קודם בודקים את הטענה על הדוגמאות של הפרק: $\frac1n$ ו-$\frac1{n^2}$; $\frac{(-1)^n}{\sqrt n}$ ו-$\frac{(-1)^{n+1}}n$; $1-1+1-\cdots$; טור הבלוקים; $2^{-n+(-1)^n}$; $\frac1{n\ln n}$. שימו לב במיוחד לטענות שנכונות לאיברים אי-שליליים ונכשלות עם סימנים: $\sum a_n^2$, השוואה, מכפלות. אם דוגמה מפריכה, מוכיחים שהיא מקיימת את ההנחות ולא את המסקנה; אם לא, מחפשים את המשפט של הפרק שהטענה היא מקרה פרטי שלו.
+- **המלכודת:** להפריך בדוגמה שלא מקיימת את ההנחות; להוכיח מספר סופי של סכומים חלקיים במחשב במקום הוכחה; לשכוח ש"מתכנס" ו"מתכנס בהחלט" הם שני דברים.
+- **דוגמאות פתורות:** <LessonLink id="3.1" anchor="ex-3-1-3">שיעור 3.1, דוגמה 3</LessonLink>, <LessonLink id="3.2" anchor="ex-3-2-5">שיעור 3.2, דוגמה 5</LessonLink>, <LessonLink id="3.3" anchor="ex-3-3-2">שיעור 3.3, דוגמה 2</LessonLink>, <LessonLink id="3.3" anchor="ex-3-3-6">שיעור 3.3, דוגמה 6</LessonLink>, <LessonLink id="3.4" anchor="ex-3-4-3">שיעור 3.4, דוגמה 3</LessonLink>, <LessonLink id="3.5" anchor="ex-3-5-2">שיעור 3.5, דוגמה 2</LessonLink>, <LessonLink id="3.6" anchor="ex-3-6-3">שיעור 3.6, דוגמה 3</LessonLink>, <LessonLink id="3.7" anchor="ex-3-7-3">שיעור 3.7, דוגמה 3</LessonLink>, <LessonLink id="3.8" anchor="ex-3-8-2">שיעור 3.8, דוגמה 2</LessonLink>, <LessonLink id="3.8" anchor="ex-3-8-6">שיעור 3.8, דוגמה 6</LessonLink>, <LessonLink id="3.9" anchor="ex-3-9-2">שיעור 3.9, דוגמה 2</LessonLink>, <LessonLink id="3.10" anchor="ex-3-10-2">שיעור 3.10, דוגמה 2</LessonLink>, <LessonLink id="3.10" anchor="ex-3-10-4">שיעור 3.10, דוגמה 4</LessonLink>, <LessonLink id="3.11" anchor="ex-3-11-2">שיעור 3.11, דוגמה 2</LessonLink>, <LessonLink id="3.11" anchor="ex-3-11-4">שיעור 3.11, דוגמה 4</LessonLink>.
+
+## רשימת בדיקה לפני מבחן
+
+- [ ] אנחנו מגדירים את הגבול העליון והתחתון בזנבות, מחשבים אותם בפיצול לתת-סדרות שמכסות את כל המקומות, ויודעים לנסח ולהוכיח את האפיון באפסילון ואת משפט 3.1.8.
+- [ ] אנחנו מגדירים טור, סכום חלקי וסכום, ומחשבים סכומים של טורים הנדסיים וטלסקופיים עם האיבר הראשון הנכון.
+- [ ] אנחנו מוכיחים את התנאי ההכרחי, ויודעים בעל פה שהטור ההרמוני מתבדר ולמה ($S_{2N}-S_N\ge\frac12$).
+- [ ] אנחנו מנסחים את קריטריון קושי לטורים ואת השלילה שלו, ומוכיחים בו התכנסות עם $N$ מפורש.
+- [ ] אנחנו יודעים מתי מותר להכניס ולהוציא סוגריים, ומבחינים בין התכנסות, $a_n\to0$ וסכומים חלקיים חסומים.
+- [ ] אנחנו מנסחים ומוכיחים את מבחן ההשוואה, את מבחן ההשוואה הגבולי ואת מבחן העיבוי, ונותנים לכל הנחה דוגמה נגדית.
+- [ ] אנחנו יודעים את הסולם: הנדסי, $\frac1{n^p}$, $\frac1{n(\ln n)^p}$, ובוחרים טור להשוואה לפי סדר הגודל של האיבר הכללי.
+- [ ] אנחנו מנסחים ומוכיחים את מבחני המנה והשורש בגרסת הגבול העליון, יודעים שגבול $1$ אינו מכריע, ושהשורש חזק מהמנה.
+- [ ] אנחנו מנסחים ומוכיחים את משפט לייבניץ, מעריכים שגיאה באיבר הראשון שהושמט, ונותנים טור מתחלף עם איברים שואפים לאפס שמתבדר.
+- [ ] אנחנו מוכיחים שהתכנסות בהחלט גוררת התכנסות, מסווגים טורים לשלושת הסוגים, ומפעילים את מבחני דיריכלה ואבל עם כל ההנחות.
+- [ ] אנחנו יודעים את משפט 3.9.3 ואת משפט רימן ואת הבנייה שלו, ומחשבים את הסכום של סידור מחדש של הטור ההרמוני המתחלף.
+- [ ] אנחנו מגדירים מכפלת קושי, מנסחים את משפט מרטנס, ויודעים את הדוגמה שבה המכפלה מתבדרת.
+- [ ] (העשרה) אנחנו מגדירים התכנסות של מכפלה אינסופית, ומקשרים את $\prod(1+a_n)$ ל-$\sum a_n$ כש-$a_n\ge0$.
+- [ ] פתרנו את שאלות החזרה ואת שאלות המבחן של הפרק, וחזרנו לכל שאלה שטעינו בה בביטחון.

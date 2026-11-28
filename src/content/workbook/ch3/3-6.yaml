@@ -1,0 +1,532 @@
+# Workbook of lesson 3.6 — the ratio and root tests.
+# Objectives (src/course.ts):
+#   OBJ-3.6-1  state and prove the ratio test and the root test, limit and lim sup versions
+#   OBJ-3.6-2  recognise the inconclusive case; both p-series give the same limit there
+#   OBJ-3.6-3  compare the tests; a series the root test decides and the ratio test does not
+# Every number below was recomputed by a command (npx tsx, plain arithmetic in double precision).
+lesson: '3.6'
+practice:
+  - id: W-3.6-01
+    level: basic
+    objectives: [OBJ-3.6-1]
+    prompt: >-
+      הוכיחו שהטור $\sum_{n=1}^{\infty}\frac{5^n}{n!}$ מתכנס, ושהטור $\sum_{n=1}^{\infty}\frac{n!}{5^n}$ מתבדר.
+    answer: >-
+      המנה של הראשון היא $\frac5{n+1}\to0<1$: מתכנס. המנה של השני היא $\frac{n+1}5\to\infty$: מתבדר.
+    solution:
+      - kind: idea
+        text: >-
+          יש עצרת, ולכן המנה של איברים עוקבים מצטמצמת: $\frac{(n+1)!}{n!}=n+1$. מבחן המנה בגרסת הגבול, משפט 3.6.1 (ג).
+      - kind: computation
+        text: >-
+          $a_n=\frac{5^n}{n!}>0$: $\frac{a_{n+1}}{a_n}=\frac{5^{n+1}}{(n+1)!}\cdot\frac{n!}{5^n}=\frac{5}{n+1}$. לכל $n$,
+          $0<\frac5{n+1}<5\cdot\frac1n$, ולפי טענה 2.2.13 (עם $C=5$ ו-$b_n=\frac1n$) המנה שואפת ל-$0$.
+      - kind: theorem
+        text: >-
+          $0<1$, ולפי משפט 3.6.1 (ג) $\sum\frac{5^n}{n!}$ מתכנס.
+      - kind: computation
+        text: >-
+          $c_n=\frac{n!}{5^n}>0$: $\frac{c_{n+1}}{c_n}=\frac{n+1}{5}\ge\frac n5$, ו-$\frac n5\to\infty$ (מסקנה 2.6.6 ומשפט
+          2.6.4 (ב)); לפי משפט 2.6.4 (ג) (השוואה) גם $\frac{n+1}5\to\infty$.
+      - kind: theorem
+        text: >-
+          לפי משפט 3.6.1 (ג) עם $L=\infty$, $\sum\frac{n!}{5^n}=\infty$.
+      - kind: check
+        text: >-
+          האיברים של הטור השני: $\frac15, \frac2{25}, \frac6{125}, \frac{24}{625}=0.0384, \frac{120}{3125}=0.0384,
+          \frac{720}{15625}\approx0.046$: הם יורדים עד $n=4$ ואחר כך עולים, כי $\frac{n+1}5\ge1$ בדיוק כש-$n\ge4$. בהתחלה
+          הם נראים כמו איברים של טור מתכנס; רק הזנב קובע.
+      - kind: result
+        text: >-
+          $\sum\frac{5^n}{n!}$ מתכנס; $\sum\frac{n!}{5^n}=\infty$.
+
+  - id: W-3.6-02
+    level: basic
+    objectives: [OBJ-3.6-1]
+    prompt: >-
+      הוכיחו שהטור $\sum_{n=1}^{\infty}\left(\frac{3n+1}{4n-1}\right)^n$ מתכנס, ושהטור
+      $\sum_{n=1}^{\infty}\left(\frac{2n+1}{n+3}\right)^n$ מתבדר.
+    answer: >-
+      השורשים הם $\frac{3n+1}{4n-1}\to\frac34<1$ ו-$\frac{2n+1}{n+3}\to2>1$.
+    solution:
+      - kind: idea
+        text: >-
+          כל איבר הוא חזקה $n$-ית של מספר חיובי, והשורש ה-$n$-י פשוט מוריד את החזקה. מבחן השורש בגרסת הגבול, משפט 3.6.2 (ג).
+      - kind: computation
+        text: >-
+          לכל $n\in\mathbb{N}$, $4n-1>0$ ו-$\frac{3n+1}{4n-1}>0$. לפי יחידות השורש (משפט 1.7.2),
+          $\sqrt[n]{\left(\frac{3n+1}{4n-1}\right)^n}=\frac{3n+1}{4n-1}=\frac{3+\frac1n}{4-\frac1n}\to\frac34$ (משפטים 2.4.1
+          ו-2.4.4).
+      - kind: theorem
+        text: >-
+          $\frac34<1$, ולפי משפט 3.6.2 (ג) הטור הראשון מתכנס.
+      - kind: computation
+        text: >-
+          באותו אופן $\sqrt[n]{\left(\frac{2n+1}{n+3}\right)^n}=\frac{2n+1}{n+3}=\frac{2+\frac1n}{1+\frac3n}\to2>1$, ולפי משפט
+          3.6.2 (ג) הטור השני שווה ל-$\infty$.
+      - kind: check
+        text: >-
+          בטור הראשון האיבר הראשון הוא $\frac43>1$ והשני $\left(\frac77\right)^2=1$; מ-$n=2$ הבסיס לכל היותר $1$ (כי
+          $3n+1\le4n-1$ בדיוק כש-$n\ge2$), ושואף ל-$\frac34$. בטור השני הבסיס גדול מ-$1$ כש-$n>2$, ולכן האיברים גדולים
+          מ-$1$ מ-$n=3$: הם אינם שואפים לאפס, בהתאם למשפט 3.6.2 (ב).
+      - kind: result
+        text: >-
+          הראשון מתכנס (שורש שואף ל-$\frac34$); השני מתבדר (שורש שואף ל-$2$).
+
+  - id: W-3.6-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.6-2]
+    prompt: >-
+      לכל אחד מהטורים $\sum_{n=1}^{\infty}\frac1{\sqrt n}$ ו-$\sum_{n=1}^{\infty}\frac1{n^3}$ חשבו את גבול המנה
+      $\frac{a_{n+1}}{a_n}$ ואת גבול השורש $\sqrt[n]{a_n}$. הסבירו למה מבחני המנה והשורש אינם מכריעים, והוכיחו בדרך
+      אחרת איזה טור מתכנס.
+    answer: >-
+      בשני הטורים שני הגבולות שווים ל-$1$, ולכן המבחנים אינם מכריעים. $\sum\frac1{\sqrt n}=\infty$ ו-$\sum\frac1{n^3}$
+      מתכנס, לפי מבחן ההשוואה.
+    solution:
+      - kind: idea
+        text: >-
+          חזקות של $n$ "נמחצות" בשורש ה-$n$-י ל-$1$, והמנה שלהן שואפת ל-$1$. לכן המבחנים לא רואים את ההבדל, וההכרעה
+          באה מהשוואה ל-$\frac1n$ ול-$\frac1{n^2}$.
+      - kind: computation
+        text: >-
+          $\frac1{\sqrt n}$: המנה היא $\frac{\sqrt n}{\sqrt{n+1}}=\sqrt{\frac{n}{n+1}}$ (טענה 1.7.5 (ב)), ו-$\frac n{n+1}\to1$,
+          ולפי טענה 2.4.6 (שורש של גבול) המנה שואפת ל-$1$. לשורש: נסמן $x_n=\sqrt[n]{\frac1{\sqrt n}}>0$. אז
+          $\left(x_n^2\right)^n=\left(x_n^n\right)^2=\frac1n$, ולפי יחידות השורש $x_n^2=\sqrt[n]{\frac1n}=\frac1{\sqrt[n]n}\to1$
+          (טענה 2.8.3). לפי טענה 2.4.6, $x_n=\sqrt{x_n^2}\to1$.
+      - kind: computation
+        text: >-
+          $\frac1{n^3}$: המנה היא $\left(\frac n{n+1}\right)^3\to1$ (מסקנה 2.4.5), והשורש הוא
+          $\left(\frac1{\sqrt[n]n}\right)^3\to1$ (טענה 1.7.5 (ב), טענה 2.8.3, מסקנה 2.4.5).
+      - kind: theorem
+        text: >-
+          לפי טענה 3.6.3, גבול $1$ אינו מכריע. גם צורת אי-השוויון לא עוזרת: בשני הטורים המנה קטנה מ-$1$ לכל $n$ ושואפת
+          ל-$1$, ולכן אין $q<1$ שחוסם אותה מאיזה מקום, וגם אינה גדולה או שווה ל-$1$ מאיזה מקום.
+      - kind: step
+        text: >-
+          הכרעה: $\sqrt n\le n$ לכל $n$ (כי $n=\sqrt n\cdot\sqrt n\ge\sqrt n\cdot1$), ולכן $\frac1{\sqrt n}\ge\frac1n$; לפי
+          טענה 3.2.5 ומבחן ההשוואה (משפט 3.4.2), $\sum\frac1{\sqrt n}=\infty$. ו-$\frac1{n^3}\le\frac1{n^2}$, ולפי טענה 3.4.4
+          ומבחן ההשוואה $\sum\frac1{n^3}$ מתכנס.
+      - kind: result
+        text: >-
+          בשני הטורים גבול המנה וגבול השורש הם $1$; $\sum\frac1{\sqrt n}=\infty$, ו-$\sum\frac1{n^3}$ מתכנס.
+
+  - id: W-3.6-04
+    level: mid
+    objectives: [OBJ-3.6-1, OBJ-3.6-3]
+    prompt: >-
+      נגדיר $a_n=n\left(\frac{8}{10}\right)^n$ כש-$n$ זוגי, ו-$a_n=n\left(\frac{2}{10}\right)^n$ כש-$n$ אי-זוגי.
+
+      (א) הוכיחו שהטור $\sum a_n$ מתכנס בעזרת מבחן השורש.
+
+      (ב) חשבו את $\limsup\frac{a_{n+1}}{a_n}$ ואת $\liminf\frac{a_{n+1}}{a_n}$, והוכיחו שמשפט 3.6.1 אינו מכריע.
+    answer: >-
+      (א) $\limsup\sqrt[n]{a_n}=0.8<1$. (ב) $\limsup$ של המנות הוא $\infty$ ו-$\liminf$ הוא $0$; אף תנאי של משפט 3.6.1
+      אינו מתקיים.
+    solution:
+      - kind: idea
+        text: >-
+          מפצלים לזוגיים ואי-זוגיים. השורש של כל חלק הוא $\sqrt[n]n$ כפול הבסיס, ולכן שואף לבסיס. המנות עוברות בין שני
+          החלקים, והבסיסים השונים גורמים להן לקפוץ לאפס ולאינסוף.
+      - kind: computation
+        text: >-
+          (א) לפי טענה 1.7.5 (ב), $\sqrt[n]{a_n}=0.8\sqrt[n]n$ כש-$n$ זוגי ו-$0.2\sqrt[n]n$ כש-$n$ אי-זוגי. לפי טענה 2.8.3,
+          משפט 2.9.3 (תת-סדרה) ומשפט 2.4.1, התת-סדרות שואפות ל-$0.8$ ול-$0.2$. הן מכסות את כל המקומות, ולפי למה 3.1.7ב
+          $\limsup\sqrt[n]{a_n}=0.8$.
+      - kind: theorem
+        text: >-
+          $0.8<1$, ולפי משפט 3.6.2 (ב) הטור מתכנס.
+      - kind: computation
+        text: >-
+          (ב) כש-$n$ זוגי: $\frac{a_{n+1}}{a_n}=\frac{(n+1)(0.2)^{n+1}}{n(0.8)^n}=0.2\left(1+\frac1n\right)\left(\frac14\right)^n\to0$
+          (טענה 2.8.1 (א), משפט 2.4.2). כש-$n$ אי-זוגי:
+          $\frac{a_{n+1}}{a_n}=\frac{(n+1)(0.8)^{n+1}}{n(0.2)^n}=0.8\left(1+\frac1n\right)4^n\ge0.8\cdot4^n\to\infty$
+          (טענה 2.8.1 (ב), משפט 2.6.4). לפי למה 3.1.7ב, $\limsup\frac{a_{n+1}}{a_n}=\infty$ ו-$\liminf\frac{a_{n+1}}{a_n}=0$.
+      - kind: step
+        text: >-
+          משפט 3.6.1 (ב) דורש $\limsup<1$ להתכנסות או $\liminf>1$ להתבדרות; אף אחד מהם לא מתקיים. גם צורת אי-השוויון (א)
+          לא חלה: המנות במקומות האי-זוגיים אינן חסומות, ולכן אין $q<1$ מעליהן מאיזה מקום, והמנות במקומות הזוגיים
+          שואפות ל-$0$, ולכן אינן גדולות או שוות ל-$1$ מאיזה מקום.
+      - kind: check
+        text: >-
+          האיברים הראשונים: $0.2, 1.28, 0.024, 1.6384, 0.0016, 1.572864$; המנה הראשונה $\frac{1.28}{0.2}=6.4$. השרשרת של משפט
+          3.6.4: $0\le0.2\le0.8\le\infty$.
+      - kind: result
+        text: >-
+          (א) מתכנס, כי $\limsup\sqrt[n]{a_n}=0.8$. (ב) המנות: $\limsup=\infty$, $\liminf=0$, ומבחן המנה אינו מכריע.
+
+  - id: W-3.6-05
+    level: mid
+    objectives: [OBJ-3.6-1, OBJ-3.6-3]
+    prompt: >-
+      לכל $x>0$ נתבונן בטור $\sum_{n=1}^{\infty}\frac{n^n x^n}{n!}$. הוכיחו שהוא מתכנס כש-$x<\frac1e$ ומתבדר כש-$x>\frac1e$,
+      וחשבו את $\lim_{n\to\infty}\sqrt[n]{a_n}$.
+    answer: >-
+      המנה היא $x\,e_n\to xe$, ולכן מתכנס כש-$xe<1$ ומתבדר כש-$xe>1$; לפי מסקנה 3.6.4א, $\sqrt[n]{a_n}\to xe$.
+    solution:
+      - kind: idea
+        text: >-
+          העצרת מצטמצמת במנה, והחזקות $n^n$ נותנות את $e_n=\left(1+\frac1n\right)^n$. גבול המנה הוא גם גבול השורש.
+      - kind: computation
+        text: >-
+          $a_n=\frac{n^nx^n}{n!}>0$, ו-
+          $\frac{a_{n+1}}{a_n}=\frac{(n+1)^{n+1}x^{n+1}}{(n+1)!}\cdot\frac{n!}{n^nx^n}=x\cdot\frac{(n+1)^n}{n^n}=x\,e_n$
+          (כי $\frac{(n+1)^{n+1}}{(n+1)!}=\frac{(n+1)^n}{n!}$).
+      - kind: theorem
+        text: >-
+          לפי הגדרה 2.7.5 ומשפט 2.4.1, $x\,e_n\to xe$. אם $x<\frac1e$, אז $xe<1$ והטור מתכנס; אם $x>\frac1e$, אז $xe>1$
+          והטור מתבדר (משפט 3.6.1 (ג)).
+      - kind: step
+        text: >-
+          לפי מסקנה 3.6.4א (גבול המנה הוא גבול השורש), $\sqrt[n]{a_n}\to xe$, לכל $x>0$.
+      - kind: check
+        text: >-
+          עם $x=\frac1e$ המנה היא $\frac{e_n}e\to1$, ושני המבחנים אינם מכריעים (טענה 3.6.3 ומשפט 3.6.4); את המקרה הזה
+          מכריע תרגיל 10. כדוגמה מספרית, עם $x=\frac13$ המנות הן $\frac{e_n}3$: $0.667$ ב-$n=1$, $0.865$ ב-$n=10$, ושואפות
+          ל-$\frac e3\approx0.906<1$.
+      - kind: result
+        text: >-
+          מתכנס כש-$0<x<\frac1e$, מתבדר כש-$x>\frac1e$; $\sqrt[n]{a_n}\to xe$.
+
+  - id: W-3.6-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.6-2]
+    prompt: >-
+      תהי $(a_n)$ סדרה עם $a_n>0$. הוכיחו או הפריכו:
+
+      (א) אם $\sqrt[n]{a_n}<1$ לכל $n\ge2$, הטור $\sum a_n$ מתכנס.
+
+      (ב) אם $\sqrt[n]{a_n}\ge1$ באינסוף מקומות $n$, הטור $\sum a_n$ מתבדר.
+
+      (ג) אם $\limsup\sqrt[n]{a_n}=1$, הטור $\sum a_n$ מתבדר.
+    answer: >-
+      (א) לא נכון: $\frac1n$. (ב) נכון: $a_n\ge1$ באינסוף מקומות. (ג) לא נכון: $\frac1{n^2}$.
+    solution:
+      - kind: idea
+        text: >-
+          מבחן השורש צריך מספר קבוע $q<1$ להתכנסות, ולהתבדרות מספיק ש-$a_n\ge1$ באינסוף מקומות. גבול עליון $1$ לבדו לא
+          אומר דבר (טענה 3.6.3).
+      - kind: step
+        text: >-
+          (א) הפרכה: $a_n=\frac1n$. לכל $n\ge2$, $n>1$, ולפי טענה 1.7.5 (ג) $\sqrt[n]n>1$, ולכן
+          $\sqrt[n]{\frac1n}=\frac1{\sqrt[n]n}<1$. הטור ההרמוני מתבדר (טענה 3.2.5).
+      - kind: step
+        text: >-
+          (ב) הוכחה: זה החלק השני של משפט 3.6.2 (א). במקום שבו $\sqrt[n]{a_n}\ge1$, לפי למה 1.7.1 (א) $a_n\ge1$. אילו
+          $a_n\to0$, לפי טענה 2.2.15 (ב) היה $N$ עם $a_n<1$ לכל $n>N$, ואחרי $N$ יש עוד מקום כזה: סתירה. לפי משפט 3.2.4
+          הטור מתבדר.
+      - kind: step
+        text: >-
+          (ג) הפרכה: $a_n=\frac1{n^2}$. לפי טענה 3.6.3, $\sqrt[n]{a_n}\to1$, ולפי משפט 3.1.8 (א) הגבול העליון הוא $1$. הטור
+          מתכנס (טענה 3.4.4).
+      - kind: check
+        text: >-
+          ב-(א) ההנחה $n\ge2$ נחוצה רק כי $\sqrt[1]{1}=1$. ב-(ג) גם $\frac1n$ מקיימת את ההנחה ומתבדרת: ההנחה אינה מכריעה
+          לשום כיוון.
+      - kind: result
+        text: >-
+          (א) לא נכון; (ב) נכון; (ג) לא נכון.
+
+  - id: W-3.6-07
+    level: mid
+    objectives: [OBJ-3.6-3]
+    prompt: >-
+      הוכיחו בעזרת מסקנה 3.6.4א:
+
+      (א) $\sqrt[n]{n!}\to\infty$.
+
+      (ב) $\sqrt[n]{\frac{(2n)!}{(n!)^2}}\to4$.
+    answer: >-
+      (א) המנה של $n!$ היא $n+1\to\infty$. (ב) המנה היא $\frac{2(2n+1)}{n+1}\to4$.
+    solution:
+      - kind: idea
+        text: >-
+          לחשב שורש $n$-י של עצרת ישירות קשה, אבל המנה של איברים עוקבים מצטמצמת. מסקנה 3.6.4א מעבירה את גבול המנה
+          לשורש.
+      - kind: computation
+        text: >-
+          (א) $a_n=n!>0$, $\frac{a_{n+1}}{a_n}=n+1\to\infty$ (מסקנה 2.6.6 ומשפט 2.6.4). לפי מסקנה 3.6.4א עם $L=\infty$,
+          $\sqrt[n]{n!}\to\infty$.
+      - kind: computation
+        text: >-
+          (ב) $c_n=\frac{(2n)!}{(n!)^2}>0$. $(2n+2)!=(2n+2)(2n+1)\cdot(2n)!$ ו-$((n+1)!)^2=(n+1)^2(n!)^2$, ולכן
+          $\frac{c_{n+1}}{c_n}=\frac{(2n+2)(2n+1)}{(n+1)^2}=\frac{2(2n+1)}{n+1}=\frac{4+\frac2n}{1+\frac1n}\to4$ (משפטים 2.4.1,
+          2.4.4).
+      - kind: theorem
+        text: >-
+          לפי מסקנה 3.6.4א, $\sqrt[n]{c_n}\to4$.
+      - kind: check
+        text: >-
+          בחישוב, $\sqrt[n]{c_n}$ הוא בערך $3.36$ ב-$n=10$, $3.89$ ב-$n=100$ ו-$3.98$ ב-$n=1000$: מתקרב ל-$4$ לאט. ב-(א),
+          $\frac{\sqrt[n]{n!}}{n}\to\frac1e$ (הדוגמה שאחרי מסקנה 3.6.4א), ו-$\frac ne\to\infty$, וזו דרך שנייה ל-(א).
+      - kind: result
+        text: >-
+          (א) $\sqrt[n]{n!}\to\infty$. (ב) $\sqrt[n]{\binom{2n}{n}}\to4$.
+
+  - id: W-3.6-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.6-3]
+    prompt: >-
+      נגדיר $a_{2k-1}=a_{2k}=\frac{1}{2^k}$ לכל $k\in\mathbb{N}$, כלומר הטור
+      $\frac12+\frac12+\frac14+\frac14+\frac18+\frac18+\cdots$.
+
+      (א) הוכיחו שמבחן המנה (אף אחד מהסעיפים של משפט 3.6.1) אינו מכריע את הטור.
+
+      (ב) הוכיחו בעזרת מבחן השורש שהטור מתכנס.
+
+      (ג) בדקו את השרשרת של משפט 3.6.4 לסדרה הזו.
+    answer: >-
+      (א) המנות מתחלפות בין $1$ ל-$\frac12$: $\limsup=1$, $\liminf=\frac12$. (ב) $\sqrt[n]{a_n}\to\frac1{\sqrt2}<1$.
+      (ג) $\frac12\le\frac1{\sqrt2}\le\frac1{\sqrt2}\le1$.
+    solution:
+      - kind: idea
+        text: >-
+          כל איבר מופיע פעמיים, ולכן כל מנה שנייה היא בדיוק $1$: אין $q<1$ מעל המנות. השורש מתעלם מהחזרה, כי לטווח ארוך
+          כל שני צעדים כופלים ב-$\frac12$, כלומר כל צעד, בממוצע, ב-$\frac1{\sqrt2}$.
+      - kind: computation
+        text: >-
+          (א) כש-$n=2k-1$: $\frac{a_{n+1}}{a_n}=\frac{a_{2k}}{a_{2k-1}}=1$. כש-$n=2k$:
+          $\frac{a_{n+1}}{a_n}=\frac{2^{-(k+1)}}{2^{-k}}=\frac12$. לפי למה 3.1.7ב, $\limsup\frac{a_{n+1}}{a_n}=1$ ו-$\liminf=\frac12$.
+      - kind: step
+        text: >-
+          (ב) של משפט 3.6.1 דורש $\limsup<1$ או $\liminf>1$; כאן $\limsup=1$ ו-$\liminf=\frac12$. (א) דורש $q<1$ עם מנות
+          קטנות או שוות ל-$q$ מאיזה מקום, אבל המנה $1$ מופיעה אחרי כל מקום; או מנות גדולות או שוות ל-$1$ מאיזה מקום, אבל
+          המנה $\frac12$ מופיעה אחרי כל מקום. (ג) של משפט 3.6.1 דורש גבול, ולמנות אין גבול (משפט 3.1.8 (א)).
+      - kind: computation
+        text: >-
+          (ב) נסמן $b_n=\sqrt[n]{a_n}$. לפי טענה 1.7.5 (ב), $b_n^2=\sqrt[n]{a_n^2}$. כש-$n=2k$:
+          $a_n^2=2^{-2k}=2^{-n}$, ולכן $b_n^2=\frac12$. כש-$n=2k-1$: $a_n^2=2^{-2k}=2^{-n}\cdot\frac12$, ולכן
+          $b_n^2=\frac12\sqrt[n]{\frac12}$. לפי טענה 2.8.2 ומשפט 2.9.3 שתי התת-סדרות של $b_n^2$ שואפות ל-$\frac12$, ולפי
+          למה 3.1.7ב (שתי התת-סדרות מכסות את כל המקומות) ומשפט 3.1.8 (א), $b_n^2\to\frac12$.
+      - kind: theorem
+        text: >-
+          לפי טענה 2.4.6 (שורש של גבול), $b_n=\sqrt{b_n^2}\to\frac1{\sqrt2}<1$, ולפי משפט 3.6.2 (ג) הטור מתכנס.
+      - kind: check
+        text: >-
+          (ג) $\frac12\le\frac1{\sqrt2}\le\frac1{\sqrt2}\le1$, ו-$\frac1{\sqrt2}\approx0.707$. גם ישירות: הסכומים החלקיים
+          הזוגיים הם $S_{2K}=2\sum_{k=1}^{K}2^{-k}=2-2^{1-K}<2$, והטור חיובי, ולכן מתכנס (משפט 3.4.1).
+      - kind: result
+        text: >-
+          (א) המנות: $\limsup=1$, $\liminf=\frac12$, ומבחן המנה אינו מכריע. (ב) $\sqrt[n]{a_n}\to\frac1{\sqrt2}$: מתכנס.
+
+  - id: W-3.6-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.6-1, OBJ-3.6-3]
+    prompt: >-
+      תהי $(a_n)$ סדרה עם $a_n>0$, ונניח ש-$\sum a_n$ מתכנס. הוכיחו או הפריכו:
+
+      (א) $\liminf\frac{a_{n+1}}{a_n}\le1$.
+
+      (ב) $\limsup\frac{a_{n+1}}{a_n}\le1$.
+
+      (ג) $\limsup\sqrt[n]{a_n}\le1$.
+
+      (ד) הגבול $\lim\sqrt[n]{a_n}$ קיים.
+    answer: >-
+      (א) נכון. (ב) לא נכון: $2^{-n+(-1)^n}$. (ג) נכון. (ד) לא נכון: $\frac1{2^n}$ במקומות האי-זוגיים ו-$\frac1{4^n}$
+      בזוגיים.
+    solution:
+      - kind: idea
+        text: >-
+          (א) ו-(ג) הם השלילה של חלקי ההתבדרות של המבחנים: אילו הגבול היה גדול מ-$1$, הטור היה מתבדר. ב-(ב) מבחן המנה
+          להתבדרות צריך $\liminf$, לא $\limsup$, ולכן אין סיבה ש-(ב) יתקיים.
+      - kind: step
+        text: >-
+          (א) נניח בשלילה ש-$\liminf\frac{a_{n+1}}{a_n}>1$ (אולי $\infty$). לפי משפט 3.6.1 (ב), $\sum a_n=\infty$, בסתירה
+          להנחה. לפי הגדרה 3.1.1 (ב) כל שני ערכים במובן הרחב ניתנים להשוואה, ולכן $\liminf\le1$.
+      - kind: step
+        text: >-
+          (ב) הפרכה: $a_n=2^{-n+(-1)^n}$. לפי הדוגמה שאחרי משפט 3.6.4, המנות מתחלפות בין $2$ ל-$\frac18$, ולכן
+          $\limsup=2>1$, והטור מתכנס ($0<a_n\le2\cdot2^{-n}$, מבחן ההשוואה).
+      - kind: step
+        text: >-
+          (ג) נניח בשלילה ש-$\limsup\sqrt[n]{a_n}>1$. לפי משפט 3.6.2 (ב), $\sum a_n=\infty$: סתירה.
+      - kind: step
+        text: >-
+          (ד) הפרכה: $a_n=2^{-n}$ כש-$n$ אי-זוגי ו-$a_n=4^{-n}$ כש-$n$ זוגי. $0<a_n\le2^{-n}$, ולכן הטור מתכנס (מבחן
+          ההשוואה). $\sqrt[n]{a_n}$ הוא $\frac12$ במקומות האי-זוגיים ו-$\frac14$ בזוגיים, ולפי למה 3.1.7ב
+          $\limsup=\frac12\ne\frac14=\liminf$; לפי משפט 3.1.8 (א) אין גבול.
+      - kind: check
+        text: >-
+          ב-(א) ייתכן שוויון: ב-$\frac1{n^2}$ המנות שואפות ל-$1$. ב-(ג) גם: אותו טור, $\sqrt[n]{\frac1{n^2}}\to1$. כלומר
+          הגבול $1$ אפשרי גם לטור מתכנס, כמו בטענה 3.6.3.
+      - kind: result
+        text: >-
+          (א) נכון; (ב) לא נכון; (ג) נכון; (ד) לא נכון.
+
+  - id: W-3.6-10
+    level: exam
+    objectives: [OBJ-3.6-2]
+    prompt: >-
+      נגדיר $a_n=\frac{n^n}{n!\,e^n}$.
+
+      (א) הוכיחו ש-$\frac{a_{n+1}}{a_n}<1$ לכל $n$, ושגבול המנה וגבול השורש שווים ל-$1$, כך שמבחני המנה והשורש אינם
+      מכריעים.
+
+      (ב) הוכיחו ש-$\sum a_n$ מתבדר. הדרכה: $f_n=\left(1+\frac1n\right)^{n+1}>e$ (טענה 2.7.6).
+    answer: >-
+      (א) המנה היא $\frac{e_n}{e}$, קטנה מ-$1$ ושואפת ל-$1$. (ב) $\frac{e_n}{e}>\frac{e_n}{f_n}=\frac n{n+1}$, ולכן $n a_n$
+      עולה, $a_n\ge\frac1{en}$, והטור מתבדר בהשוואה לטור ההרמוני.
+    solution:
+      - kind: idea
+        text: >-
+          המנה $\frac{e_n}e$ קטנה מ-$1$, אבל רק מעט: יותר מ-$\frac n{n+1}$, שהיא המנה של $\frac1n$. לכן $a_n$ יורדת לאט יותר
+          מ-$\frac1n$, ועם הטור ההרמוני מתבדר גם $\sum a_n$.
+      - kind: computation
+        text: >-
+          (א) כמו בתרגיל 5 עם $x=\frac1e$: $\frac{a_{n+1}}{a_n}=\frac{e_n}e$. לפי טענה 2.7.6, $e_n<e$, ולכן המנה קטנה מ-$1$ לכל
+          $n$. לפי הגדרה 2.7.5 ומשפט 2.4.1 היא שואפת ל-$1$, ולפי מסקנה 3.6.4א גם $\sqrt[n]{a_n}\to1$. לפי טענה 3.6.3 גבול
+          $1$ אינו מכריע, וצורת אי-השוויון לא חלה: המנות קטנות מ-$1$ ושואפות ל-$1$, ולכן אין $q<1$ מעליהן מאיזה מקום.
+      - kind: computation
+        text: >-
+          (ב) **1.** $f_n=e_n\cdot\left(1+\frac1n\right)=e_n\cdot\frac{n+1}n$, ולפי טענה 2.7.6 $e<f_n$. לכן
+          $\frac{a_{n+1}}{a_n}=\frac{e_n}{e}>\frac{e_n}{f_n}=\frac{n}{n+1}$.
+      - kind: step
+        text: >-
+          **2.** כופלים ב-$(n+1)a_n>0$: $(n+1)a_{n+1}>n\,a_n$. כלומר הסדרה $n\,a_n$ עולה, ובאינדוקציה $n\,a_n\ge1\cdot a_1=\frac1e$
+          לכל $n$. לכן $a_n\ge\frac1e\cdot\frac1n$.
+      - kind: theorem
+        text: >-
+          **3.** $\sum\frac1n=\infty$ (טענה 3.2.5), ולכן גם $\sum\frac1e\cdot\frac1n=\infty$ (טענה 3.2.6: אילו התכנס, גם
+          $e$ כפול הטור היה מתכנס). לפי מבחן ההשוואה (משפט 3.4.2), $\sum a_n=\infty$.
+      - kind: check
+        text: >-
+          בחישוב, $n\,a_n$ הוא $0.368$ ב-$n=1$, $0.541$ ב-$n=2$, $1.25$ ב-$n=10$ ו-$3.99$ ב-$n=100$: עולה, כמו שהוכחנו.
+          המנות: $\frac{e_1}e\approx0.736>\frac12$, $\frac{e_{10}}e\approx0.954>\frac{10}{11}\approx0.909$.
+      - kind: result
+        text: >-
+          (א) המנות קטנות מ-$1$ ושואפות ל-$1$, והשורשים שואפים ל-$1$: המבחנים אינם מכריעים. (ב) $a_n\ge\frac1{en}$, ולכן
+          $\sum a_n=\infty$.
+
+challenge:
+  - id: W-3.6-c1
+    stars: 1
+    objectives: [OBJ-3.6-1, OBJ-3.6-3]
+    prompt: >-
+      יהיו $\alpha,\beta>0$. נתבונן בטור
+      $\alpha+\alpha\beta+\alpha^2\beta+\alpha^2\beta^2+\alpha^3\beta^2+\alpha^3\beta^3+\cdots$, כלומר
+      $a_{2k-1}=\alpha^k\beta^{k-1}$ ו-$a_{2k}=\alpha^k\beta^k$.
+
+      (א) הפעילו את מבחן המנה: לאילו $\alpha,\beta$ הוא מכריע, ומה הוא מכריע?
+
+      (ב) הפעילו את מבחן השורש, והוכיחו שהטור מתכנס אם ורק אם $\alpha\beta<1$.
+
+      (ג) תנו $\alpha,\beta$ שבהם הטור מתכנס ומבחן המנה אינו מכריע.
+    answer: >-
+      (א) המנות מתחלפות בין $\beta$ ל-$\alpha$: מכריע רק כש-$\max(\alpha,\beta)<1$ (מתכנס) או $\min(\alpha,\beta)\ge1$
+      (מתבדר). (ב) $\sqrt[n]{a_n}\to\sqrt{\alpha\beta}$; ב-$\alpha\beta=1$ האיברים הזוגיים שווים ל-$1$. (ג) למשל
+      $\alpha=\frac14$, $\beta=2$.
+    solution:
+      - kind: idea
+        text: >-
+          כל שני צעדים כופלים את האיבר ב-$\alpha\beta$, ולכן הטור מתנהג כמו טור הנדסי עם מנה $\sqrt{\alpha\beta}$ לכל צעד.
+          המנות רואות כל צעד לחוד, $\alpha$ או $\beta$; השורש רואה את הממוצע הגיאומטרי.
+      - kind: computation
+        text: >-
+          (א) $\frac{a_{2k}}{a_{2k-1}}=\frac{\alpha^k\beta^k}{\alpha^k\beta^{k-1}}=\beta$ ו-$\frac{a_{2k+1}}{a_{2k}}=\frac{\alpha^{k+1}\beta^k}{\alpha^k\beta^k}=\alpha$.
+          לפי למה 3.1.7ב, $\limsup\frac{a_{n+1}}{a_n}=\max(\alpha,\beta)$ ו-$\liminf\frac{a_{n+1}}{a_n}=\min(\alpha,\beta)$.
+      - kind: theorem
+        text: >-
+          לפי משפט 3.6.1 (ב): אם $\max(\alpha,\beta)<1$ הטור מתכנס, ואם $\min(\alpha,\beta)>1$ הוא מתבדר. אם
+          $\min(\alpha,\beta)=1$, כל המנות גדולות או שוות ל-$1$, וצורת אי-השוויון (א) נותנת התבדרות. נשאר המקרה
+          $\min(\alpha,\beta)<1\le\max(\alpha,\beta)$: המנה $\max\ge1$ מופיעה באינסוף מקומות, ולכן אין $q<1$ מעל כל המנות
+          מאיזה מקום; והמנה $\min<1$ מופיעה באינסוף מקומות, ולכן המנות אינן גדולות או שוות ל-$1$ מאיזה מקום. במקרה הזה
+          מבחן המנה אינו מכריע.
+      - kind: computation
+        text: >-
+          (ב) נסמן $b_n=\sqrt[n]{a_n}$. כש-$n=2k$: $a_n=(\alpha\beta)^k$ ו-$a_n^2=(\alpha\beta)^n$, ולכן לפי טענה 1.7.5 (ב)
+          $b_n^2=\sqrt[n]{a_n^2}=\alpha\beta$. כש-$n=2k-1$: $a_n^2=\alpha^{2k}\beta^{2k-2}=(\alpha\beta)^n\cdot\frac\alpha\beta$, ולכן
+          $b_n^2=\alpha\beta\sqrt[n]{\frac\alpha\beta}$.
+      - kind: step
+        text: >-
+          לפי טענה 2.8.2 ומשפט 2.9.3 שתי התת-סדרות של $b_n^2$ שואפות ל-$\alpha\beta$; הן מכסות את כל המקומות, ולפי למה
+          3.1.7ב ומשפט 3.1.8 (א) $b_n^2\to\alpha\beta$. לפי טענה 2.4.6, $b_n\to\sqrt{\alpha\beta}$.
+      - kind: theorem
+        text: >-
+          לפי משפט 3.6.2 (ג): אם $\alpha\beta<1$ הטור מתכנס, ואם $\alpha\beta>1$ הוא מתבדר. אם $\alpha\beta=1$, אז
+          $a_{2k}=1$ לכל $k$, האיברים אינם שואפים ל-$0$, והטור מתבדר (משפט 3.2.4). לכן הטור מתכנס אם ורק אם $\alpha\beta<1$.
+      - kind: step
+        text: >-
+          (ג) $\alpha=\frac14$, $\beta=2$: $\alpha\beta=\frac12<1$, ולכן הטור מתכנס, אבל $\limsup\frac{a_{n+1}}{a_n}=2>1$
+          ו-$\liminf\frac{a_{n+1}}{a_n}=\frac14<1$: מבחן המנה אינו מכריע.
+      - kind: check
+        text: >-
+          השרשרת של משפט 3.6.4 היא $\min(\alpha,\beta)\le\sqrt{\alpha\beta}\le\max(\alpha,\beta)$: הממוצע הגיאומטרי בין
+          המינימום למקסימום. בדוגמה של (ג) הטור הוא $\frac14+\frac12+\frac18+\frac14+\frac1{16}+\frac18+\cdots$; כל זוג
+          $a_{2k-1}+a_{2k}=\alpha^k\beta^{k-1}(1+\beta)=\frac32\left(\frac12\right)^k$, ולכן הסכומים החלקיים הזוגיים
+          $S_{2K}=\frac32\sum_{k=1}^{K}\left(\frac12\right)^k=\frac32\left(1-2^{-K}\right)$ שואפים ל-$\frac32$.
+      - kind: result
+        text: >-
+          מבחן המנה מכריע רק כש-$\max(\alpha,\beta)<1$ או $\min(\alpha,\beta)\ge1$; מבחן השורש נותן $\sqrt{\alpha\beta}$, והטור
+          מתכנס בדיוק כש-$\alpha\beta<1$.
+    source:
+      name: Thomson, Bruckner, Bruckner, Elementary Real Analysis, 2nd edition
+      year: 2008
+      problem: Exercise 3.6.9
+      url: https://www.classicalrealanalysis.info/com/documents/TBB-AllChapters-Portrait.pdf
+      verified: '2026-11-28'
+      adapted: true
+
+  - id: W-3.6-c2
+    stars: 2
+    objectives: [OBJ-3.6-1]
+    prompt: >-
+      תהי $(a_n)$ סדרה של מספרים חיוביים. הוכיחו:
+
+      $$\limsup_{n\to\infty}\left(\frac{a_1+a_{n+1}}{a_n}\right)^n\ge e .$$
+
+      (הגבול העליון במובן הרחב; ייתכן שהוא $\infty$.)
+    answer: >-
+      מספיק להראות ש-$\frac{a_1+a_{n+1}}{a_n}\ge1+\frac1n$ באינסוף מקומות; אחרת $\frac{a_n}{n}$ קטנה מאיזה מקום לפחות
+      ב-$\frac{a_1}{n+1}$ בכל צעד, וסכום הצעדים הוא זנב של הטור ההרמוני, שאינו חסום.
+    solution:
+      - kind: idea
+        text: >-
+          המספר $e$ מגיע מ-$\left(1+\frac1n\right)^n$. לכן מראים שהבסיס גדול או שווה ל-$1+\frac1n$ באינסוף מקומות. אילו לא,
+          אי-השוויון ההפוך, אחרי חלוקה ב-$n+1$, אומר ש-$\frac{a_n}n$ יורדת בכל צעד לפחות ב-$\frac{a_1}{n+1}$, וסכום
+          הירידות הוא זנב של הטור ההרמוני: הוא היה מוריד את $\frac{a_n}n$ מתחת לאפס.
+      - kind: step
+        text: >-
+          **1. הרדוקציה.** נסמן $t_n=\frac{a_1+a_{n+1}}{a_n}>0$ ו-$x_n=t_n^{\,n}$. נניח ש-$t_n\ge1+\frac1n$ באינסוף מקומות.
+          באותם מקומות, לפי למה 1.7.1 (א), $x_n\ge e_n$. אם $(x_n)$ אינה חסומה מלעיל, $\limsup x_n=\infty\ge e$. אחרת,
+          כיוון ש-$x_n>0$, לפי טענה 3.1.4 (ב) $L=\limsup x_n$ ממשי. נניח בשלילה $L<e$, ונגדיר $\varepsilon=\frac{e-L}2$. לפי הגדרה 2.7.5 וטענה 2.2.15 (א) יש
+          $N_0$ עם $e_n>e-\varepsilon$ לכל $n>N_0$. לכן באינסוף מקומות $x_n\ge e_n>e-\varepsilon=L+\varepsilon$, בסתירה
+          למשפט 3.1.6 (א) (1). לכן $L\ge e$.
+      - kind: step
+        text: >-
+          **2.** נשאר להוכיח ש-$t_n\ge1+\frac1n$ באינסוף מקומות. נניח בשלילה שלא. אז קבוצת המקומות האלה סופית, ולפי למה
+          2.2.6 יש $N$ כך ש-$t_n<1+\frac1n=\frac{n+1}n$ לכל $n\ge N$.
+      - kind: computation
+        text: >-
+          **3.** כופלים ב-$a_n>0$ ומחלקים ב-$n+1>0$: $\frac{a_1+a_{n+1}}{n+1}<\frac{a_n}{n}$, כלומר, עם $c_n=\frac{a_n}n>0$,
+          $c_{n+1}<c_n-\frac{a_1}{n+1}$ לכל $n\ge N$.
+      - kind: step
+        text: >-
+          **4.** באינדוקציה על $M\in\mathbb{N}$: $c_{N+M}<c_N-a_1\sum_{k=N+1}^{N+M}\frac1k$. (ב-$M=1$ זה שלב 3 עם $n=N$; בצעד,
+          שלב 3 עם $n=N+M$ מחסיר עוד $\frac{a_1}{N+M+1}$.) כיוון ש-$c_{N+M}>0$, מקבלים
+          $\sum_{k=N+1}^{N+M}\frac1k<\frac{c_N}{a_1}$ לכל $M$.
+      - kind: theorem
+        text: >-
+          **5.** לכן הסכומים החלקיים של הטור ההרמוני חסומים: $H_{N+M}=H_N+\sum_{k=N+1}^{N+M}\frac1k<H_N+\frac{c_N}{a_1}$ לכל
+          $M$, ו-$(H_m)$ עולה. לפי משפט 3.4.1 הטור ההרמוני היה מתכנס, בסתירה לטענה 3.2.5. לכן $t_n\ge1+\frac1n$ באינסוף
+          מקומות, ולפי שלב 1 הגבול העליון לפחות $e$.
+      - kind: check
+        text: >-
+          שתי דוגמאות. עם $a_n=1$, $t_n=2$ ו-$2^n\to\infty$ (טענה 2.8.1 (ב)). עם $a_n=n$, $t_n=\frac{n+2}{n}=1+\frac2n>1+\frac1n$
+          לכל $n$, בדיוק המצב של שלב 1; בחישוב $\left(1+\frac2n\right)^n$ הוא בערך $6.19$ ב-$n=10$ ו-$7.24$ ב-$n=100$, מעל
+          $e\approx2.718$. הקשר למבחן המנה: $t_n=\frac{a_{n+1}}{a_n}+\frac{a_1}{a_n}$, מנה של איברים עוקבים ועוד
+          תיקון.
+      - kind: result
+        text: >-
+          $\limsup\left(\frac{a_1+a_{n+1}}{a_n}\right)^n\ge e$ לכל סדרה חיובית.
+    source:
+      name: 9th William Lowell Putnam Mathematical Competition (John Scholes's archive)
+      year: 1949
+      problem: B5
+      url: https://prase.cz/kalva/putnam/psoln/psol4911.html
+      verified: '2026-11-28'
+      adapted: true

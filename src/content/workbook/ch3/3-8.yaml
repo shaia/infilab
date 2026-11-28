@@ -1,0 +1,608 @@
+# Workbook of lesson 3.8 — absolute and conditional convergence; summation by parts; the Dirichlet and Abel tests.
+# Objectives (src/course.ts):
+#   OBJ-3.8-1  absolutely convergent implies convergent; classify: absolutely, conditionally, divergent
+#   OBJ-3.8-2  Abel's summation by parts; deduce the Dirichlet and Abel tests
+#   OBJ-3.8-3  apply Dirichlet to series such as sin n / n
+# Uses only chapters 0-2, 3.1-3.8 and the school facts the lesson declares ((ס1)-(ס4) for sin and cos; ln as lesson
+# 2.8 declares it). Every number below was recomputed with npx tsx on 2026-11-28 (scratch scripts wb38.ts, c2.ts):
+# sum k 2^k, sum k(-1)^(k+1) for n <= 10; (1-1/n)^n at n = 2, 3, 4, 10, 100; the partial sums of the periodic
+# patterns (1,1,-2), (1,1,-1); P_N/T_N of the alternating harmonic series; 2M/(n+1) < 0.01 first at n = 417 and
+# S_417 = 1.073156; sum sin k sin k^2 = (1 - cos(k(k+1)))/2 in [0, 1] up to k = 10^5; the lambda_n of c1; the
+# block-rearranged series of c2 (perm (2,1,3) of each block of 1/n: partial sums -> 0.231049).
+lesson: '3.8'
+practice:
+  - id: W-3.8-01
+    level: basic
+    objectives: [OBJ-3.8-1]
+    prompt: >-
+      סווגו כל טור כמתכנס בהחלט, מתכנס בתנאי או מתבדר, והוכיחו.
+
+      (א) $\sum_{n=1}^{\infty}\frac{(-1)^n}{n\sqrt n}$
+
+      (ב) $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n+\sqrt n}$
+
+      (ג) $\sum_{n=1}^{\infty}(-1)^n\left(1-\frac1n\right)^n$
+    answer: >-
+      (א) מתכנס בהחלט. (ב) מתכנס בתנאי. (ג) מתבדר: $\left(1-\frac1n\right)^n\ge\frac16$ לכל $n\ge2$, ולכן האיברים לא שואפים
+      ל-$0$.
+    solution:
+      - kind: idea
+        text: >-
+          המיון שאחרי משפט 3.8.2: קודם הטור של הערכים המוחלטים (טור חיובי, עם המבחנים של שיעורים 3.4–3.5). אם הוא
+          מתבדר, בודקים את הטור עצמו: לייבניץ, או התנאי ההכרחי (משפט 3.2.4).
+      - kind: step
+        text: >-
+          (א) $\left|\frac{(-1)^n}{n\sqrt n}\right|=\frac1{n^{3/2}}$, ו-$\sum\frac1{n^{3/2}}$ מתכנס לפי מסקנה 3.5.2
+          ($p=\frac32>1$). לכן הטור מתכנס בהחלט, ולפי משפט 3.8.2 גם מתכנס.
+      - kind: step
+        text: >-
+          (ב) $a_n=\frac1{n+\sqrt n}>0$. השורש עולה ממש (טענה 1.7.5), ולכן המכנה $n+\sqrt n$ עולה ממש ו-$(a_n)$ יורדת
+          ממש. בנוסף $0<a_n\le\frac1n$, ולפי משפט 2.5.3 $a_n\to0$. לפי משפט לייבניץ (משפט 3.7.1) הטור מתכנס.
+      - kind: step
+        text: >-
+          (ב), הערכים המוחלטים: $\sqrt n\le n$ (כי $n\le n^2$ והשורש עולה), ולכן $n+\sqrt n\le2n$
+          ו-$a_n\ge\frac1{2n}>0$. אילו $\sum a_n$ התכנס, לפי מבחן ההשוואה (משפט 3.4.2) גם $\sum\frac1{2n}$, ולפי טענה
+          3.2.6 (כפל ב-$2$) גם $\sum\frac1n$, בסתירה לטענה 3.2.5. לכן הטור מתכנס בתנאי.
+      - kind: computation
+        text: >-
+          (ג) לכל $n\ge2$:
+
+          $$\left(1-\frac1n\right)^n=\left(\frac{n-1}{n}\right)^n=\frac{1}{\left(1+\frac1{n-1}\right)^{n-1}\left(1+\frac1{n-1}\right)} .$$
+
+          לפי משפט 2.7.4, $\left(1+\frac1{n-1}\right)^{n-1}<3$, ו-$1+\frac1{n-1}\le2$; לכן
+          $\left(1-\frac1n\right)^n>\frac1{3\cdot2}=\frac16$.
+      - kind: step
+        text: >-
+          (ג) אילו האיברים $c_n=(-1)^n\left(1-\frac1n\right)^n$ היו שואפים ל-$0$, לפי טענה 2.3.6 גם $|c_n|\to0$, ולפי מסקנה
+          2.5.2 היה $0\ge\frac16$. לכן $c_n\not\to0$, ולפי משפט 3.2.4 הטור מתבדר.
+      - kind: check
+        text: >-
+          $\left(1-\frac12\right)^2=0.25$, $\left(1-\frac13\right)^3\approx0.296$, $\left(1-\frac1{10}\right)^{10}\approx0.349$,
+          $\left(1-\frac1{100}\right)^{100}\approx0.366$: כולם מעל $\frac16\approx0.167$. ב-(ג) הטור מתחלף, ובכל זאת
+          מתבדר: לייבניץ דורש שהאיברים ירדו ל-$0$.
+      - kind: result
+        text: '(א) מתכנס בהחלט; (ב) מתכנס בתנאי; (ג) מתבדר.'
+
+  - id: W-3.8-02
+    level: basic
+    objectives: [OBJ-3.8-2]
+    prompt: >-
+      השתמשו בסכימה בחלקים (למה 3.8.4 (ב)) כדי לחשב סכומים סופיים. לכל $n\in\mathbb{N}$:
+
+      (א) הוכיחו ש-$\sum_{k=1}^{n}k\,2^k=(n-1)2^{n+1}+2$.
+
+      (ב) מצאו נוסחה ל-$\sum_{k=1}^{n}(-1)^{k+1}k$, בנפרד ל-$n$ זוגי ול-$n$ אי-זוגי.
+    answer: >-
+      (א) עם $a_k=k$ ו-$b_k=2^k$: $B_k=2^{k+1}-2$, והנוסחה יוצאת. (ב) $-\frac n2$ כש-$n$ זוגי, $\frac{n+1}2$ כש-$n$ אי-זוגי.
+    solution:
+      - kind: idea
+        text: >-
+          ב-$\sum a_kb_k$ בוחרים את $b_k$ כגורם שאת הסכומים החלקיים שלו קל לחשב, ואת $a_k=k$, שההפרשים שלו
+          $a_{k+1}-a_k=1$. אז למה 3.8.4 (ב) נותנת
+          $\sum_{k=1}^{n}k\,b_k=nB_n-\sum_{k=1}^{n-1}B_k$.
+      - kind: computation
+        text: >-
+          (א) $b_k=2^k$, ו-$B_k=2+4+\dots+2^k=2^{k+1}-2$ (באינדוקציה: $B_1=2=2^2-2$,
+          ו-$B_{k+1}=2^{k+1}-2+2^{k+1}=2^{k+2}-2$). אז
+
+          $$\sum_{k=1}^{n}k\,2^k=n\left(2^{n+1}-2\right)-\sum_{k=1}^{n-1}\left(2^{k+1}-2\right)=n\,2^{n+1}-2n-\left(2^{n+1}-4\right)+2(n-1) .$$
+      - kind: computation
+        text: >-
+          (א) בסכום האחרון $\sum_{k=1}^{n-1}2^{k+1}=4+8+\dots+2^n=2^{n+1}-4$ ו-$\sum_{k=1}^{n-1}2=2(n-1)$. מכנסים:
+
+          $$\begin{aligned}&n\,2^{n+1}-2^{n+1}-2n+4+2n-2\\&\quad=(n-1)2^{n+1}+2.\end{aligned}$$
+      - kind: computation
+        text: >-
+          (ב) $b_k=(-1)^{k+1}$, ו-$B_k=1$ כש-$k$ אי-זוגי, $B_k=0$ כש-$k$ זוגי (כמו בלייבניץ כמקרה פרטי, אחרי משפט 3.8.5).
+          לכן $\sum_{k=1}^{n-1}B_k$ הוא מספר האי-זוגיים בין $1$ ל-$n-1$. ל-$n$ זוגי יש $\frac n2$ כאלה ו-$B_n=0$:
+          הסכום $0-\frac n2=-\frac n2$. ל-$n$ אי-זוגי יש $\frac{n-1}2$ כאלה ו-$B_n=1$: הסכום $n-\frac{n-1}2=\frac{n+1}2$.
+      - kind: check
+        text: >-
+          (א) $n=1$: $2=0+2$; $n=2$: $2+8=10=1\cdot8+2$; $n=5$: $2+8+24+64+160=258=4\cdot64+2$. (ב) $n=2$: $1-2=-1$;
+          $n=3$: $1-2+3=2$. הנוסחאות נבדקו בפקודה לכל $n\le10$.
+      - kind: result
+        text: >-
+          (א) $\sum_{k=1}^{n}k\,2^k=(n-1)2^{n+1}+2$. (ב) $\sum_{k=1}^{n}(-1)^{k+1}k=-\frac n2$ ל-$n$ זוגי,
+          ו-$\frac{n+1}2$ ל-$n$ אי-זוגי.
+
+  - id: W-3.8-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.8-1]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) אם $\sum a_n$ מתכנס בהחלט ו-$(c_n)$ סדרה חסומה, אז $\sum a_nc_n$ מתכנס בהחלט.
+
+      (ב) אם $\sum a_n$ מתכנס בהחלט ו-$\sum b_n$ מתכנס בתנאי, אז $\sum(a_n+b_n)$ מתכנס בתנאי.
+
+      (ג) אם $\sum_{n\ge2}a_n$ מתכנס, $b_n\ne0$ לכל $n\ge2$ ו-$\frac{a_n}{b_n}\to1$, אז $\sum_{n\ge2}b_n$ מתכנס.
+    answer: >-
+      (א) נכון. (ב) נכון. (ג) לא נכון: $a_n=\frac{(-1)^n}{\sqrt n}$, $b_n=\frac{(-1)^n}{\sqrt n}+\frac1n$; מבחן ההשוואה
+      הגבולי הוא לטורים חיוביים בלבד.
+    solution:
+      - kind: idea
+        text: >-
+          (א) מבחן ההשוואה על הערכים המוחלטים. (ב) טענה בשלילה: אם $\sum|a_n+b_n|$ היה מתכנס, אי-שוויון המשולש היה נותן
+          ש-$\sum|b_n|$ מתכנס. (ג) מבחן ההשוואה הגבולי (משפט 3.4.3) מניח $a_n\ge0$ ו-$b_n>0$; בלי זה מוסיפים ל-$a_n$
+          איבר קטן "בסדר גודל נמוך" שהטור שלו מתבדר.
+      - kind: step
+        text: >-
+          (א) יש $C\ge0$ עם $|c_n|\le C$ לכל $n$. אז $0\le|a_nc_n|\le C|a_n|$, ו-$\sum C|a_n|$ מתכנס לפי טענה 3.2.6. לפי מבחן
+          ההשוואה (משפט 3.4.2) $\sum|a_nc_n|$ מתכנס.
+      - kind: step
+        text: >-
+          (ב) לפי משפט 3.8.2 $\sum a_n$ מתכנס, ולפי טענה 3.2.6 $\sum(a_n+b_n)$ מתכנס. נניח בשלילה ש-$\sum|a_n+b_n|$
+          מתכנס. לפי אי-שוויון המשולש
+
+          $$\begin{aligned}0\le|b_n|&=|(a_n+b_n)-a_n|\\&\le|a_n+b_n|+|a_n|,\end{aligned}$$
+
+          והטור $\sum\left(|a_n+b_n|+|a_n|\right)$
+          מתכנס (טענה 3.2.6). לפי מבחן ההשוואה $\sum|b_n|$ מתכנס, בסתירה לכך ש-$\sum b_n$ מתכנס בתנאי (הגדרה 3.8.1).
+      - kind: step
+        text: >-
+          (ג) הפרכה. $a_n=\frac{(-1)^n}{\sqrt n}$: $\frac1{\sqrt n}$ יורדת לאפס (טענה 1.7.5 ומסקנה 2.2.14), ולפי לייבניץ
+          והכפל ב-$(-1)$ (טענה 3.2.6) $\sum_{n\ge2}a_n$ מתכנס. $b_n=a_n+\frac1n$. לכל $n\ge2$, $\frac1{\sqrt n}>\frac1n$
+          (כי $\sqrt n<n$), ולכן $|b_n|\ge\frac1{\sqrt n}-\frac1n>0$: $b_n\ne0$.
+      - kind: computation
+        text: >-
+          (ג) $\frac{b_n}{a_n}=1+\frac{(-1)^n}{\sqrt n}\to1$ (מסקנה 2.2.14 ומשפט 2.5.4), ולפי משפט 2.4.4 (מנה)
+          $\frac{a_n}{b_n}\to1$. אבל אילו $\sum b_n$ התכנס, לפי טענה 3.2.6 גם $\sum(b_n-a_n)=\sum_{n\ge2}\frac1n$ היה מתכנס, בסתירה
+          לטענה 3.2.5 (וטענה 3.2.7). לכן $\sum b_n$ מתבדר.
+      - kind: check
+        text: >-
+          ב-(ג) $b_2=\frac1{\sqrt2}+\frac12\approx1.207$, $b_3=-\frac1{\sqrt3}+\frac13\approx-0.244$: הסימנים מתחלפים, אבל
+          התוספת $\frac1n$ תמיד חיובית ומצטברת. ב-(ב) אי אפשר לוותר על "בהחלט": עם $a_n=-b_n$ הסכום הוא $\sum0$, שמתכנס
+          בהחלט.
+      - kind: result
+        text: '(א) נכון; (ב) נכון; (ג) לא נכון.'
+
+  - id: W-3.8-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.8-2, OBJ-3.8-3]
+    prompt: >-
+      $(b_n)$ היא הסדרה המחזורית $1,1,-2,1,1,-2,\dots$ ו-$(c_n)$ היא הסדרה המחזורית $1,1,-1,1,1,-1,\dots$
+
+      (א) הוכיחו ש-$\sum\frac{b_n}{n}$ מתכנס בתנאי.
+
+      (ב) הוכיחו ש-$\sum\frac{c_n}{n}$ מתבדר.
+
+      (ג) מה ההבדל בין שתי הסדרות שקובע את התוצאה?
+    answer: >-
+      (א) $|B_n|\le2$ ו-$\frac1n$ יורדת לאפס: דיריכלה; $\frac{|b_n|}n\ge\frac1n$. (ב) $C_{3m}=m$ אינם חסומים, והקבוצות
+      של שלושה איברים גדולות מ-$\frac1{3m}$. (ג) סכום של מחזור: $0$ ב-$(b_n)$, $1$ ב-$(c_n)$.
+    solution:
+      - kind: idea
+        text: >-
+          מבחן דיריכלה צריך סכומים חלקיים חסומים, לא איברים חסומים. ב-$(b_n)$ כל מחזור מתאפס, ולכן הסכומים החלקיים
+          חוזרים על $1,2,0$. ב-$(c_n)$ כל מחזור מוסיף $1$, והסכומים החלקיים גדלים. להתבדרות מקבצים בשלשות (משפט 3.3.3).
+      - kind: step
+        text: >-
+          (א) הסכומים החלקיים: $B_{3m+1}=1$, $B_{3m+2}=2$, $B_{3m+3}=0$ לכל $m\ge0$ (באינדוקציה על $m$: מחזור מוסיף
+          $1+1-2=0$). לכן $|B_n|\le2$. $\frac1n$ יורדת ושואפת ל-$0$, ולפי מבחן דיריכלה (משפט 3.8.5) $\sum\frac{b_n}{n}$
+          מתכנס.
+      - kind: step
+        text: >-
+          (א), הערכים המוחלטים: $|b_n|\ge1$, ולכן $\frac{|b_n|}{n}\ge\frac1n>0$. לפי מבחן ההשוואה (משפט 3.4.2) וטענה 3.2.5
+          $\sum\frac{|b_n|}{n}=\infty$. הטור מתכנס בתנאי (הגדרה 3.8.1).
+      - kind: step
+        text: >-
+          (ב) הסכומים החלקיים של $(c_n)$: $C_{3m}=m$, ולכן הם אינם חסומים ומבחן דיריכלה לא חל. נקבץ את $\sum\frac{c_n}n$
+          בשלשות: האיבר ה-$m$ של הטור המקובץ ($m\ge1$) הוא
+          $g_m=\frac1{3m-2}+\frac1{3m-1}-\frac1{3m}$.
+      - kind: computation
+        text: >-
+          (ב) $\frac1{3m-1}-\frac1{3m}>0$, ולכן $g_m>\frac1{3m-2}>\frac1{3m}>0$. לפי מבחן ההשוואה, טענה 3.2.6 וטענה 3.2.5,
+          $\sum_mg_m=\infty$: הטור המקובץ מתבדר.
+      - kind: theorem
+        text: >-
+          (ב) לפי משפט 3.3.3, אילו $\sum\frac{c_n}{n}$ התכנס, גם כל קיבוץ שלו היה מתכנס לאותו סכום. הקיבוץ בשלשות מתבדר, ולכן
+          $\sum\frac{c_n}{n}$ מתבדר.
+      - kind: step
+        text: >-
+          (ג) בשתי הסדרות האיברים חסומים, מחליפים סימן ו-$\frac{|b_n|}n,\frac{|c_n|}n\to0$. ההבדל הוא בסכום של מחזור: $0$
+          ב-$(b_n)$, ולכן הסכומים החלקיים חסומים; $1$ ב-$(c_n)$, ולכן $C_n$ גדלה כמו $\frac n3$, והטור "מרגיש" את
+          $\sum\frac1{3n}$. זו בדיוק ההנחה "סכומים חלקיים חסומים" של משפט 3.8.5.
+      - kind: check
+        text: >-
+          $g_1=1+\frac12-\frac13\approx1.167$, $g_2=\frac14+\frac15-\frac16\approx0.283$. בפקודה: הסכומים החלקיים של
+          $\sum\frac{b_n}n$ ב-$N=300,3000,30000$ הם בערך $1.0953$, $1.0983$, $1.0986$ (מתייצבים), ושל $\sum\frac{c_n}n$
+          בערך $2.82$, $3.59$, $4.36$ (עולים בכל פי $10$ בכ-$0.77$, כמו $\frac13\ln10$).
+      - kind: result
+        text: >-
+          (א) מתכנס בתנאי; (ב) מתבדר; (ג) ההבדל הוא הסכום של מחזור: $0$ נותן סכומים חלקיים חסומים, $1$ לא.
+
+  - id: W-3.8-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.8-2, OBJ-3.8-1]
+    prompt: >-
+      נניח ש-$\sum b_n$ מתכנס. הוכיחו או הפריכו:
+
+      (א) $\sum\frac{b_n}{n}$ מתכנס.
+
+      (ב) $\sum\frac{b_n}{n}$ מתכנס בהחלט.
+
+      (ג) $\sum\frac{n}{n+1}b_n$ מתכנס.
+    answer: >-
+      (א) נכון (מבחן אבל). (ב) לא נכון: $b_n=\frac{(-1)^{n+1}}{\ln(n+1)}$. (ג) נכון (מבחן אבל).
+    solution:
+      - kind: idea
+        text: >-
+          מבחן אבל (משפט 3.8.6) מתאים בדיוק: $\sum b_n$ מתכנס, ומכפילים בסדרה מונוטונית וחסומה. התכנסות בהחלט היא
+          עניין אחר: אם $\sum b_n$ מתכנס בתנאי ולאט מאוד, גם החלוקה ב-$n$ לא מספיקה.
+      - kind: step
+        text: >-
+          (א) $\frac1n$ יורדת, ו-$0<\frac1n\le1$: מונוטונית וחסומה. לפי מבחן אבל (משפט 3.8.6) $\sum\frac{b_n}{n}$ מתכנס.
+      - kind: step
+        text: >-
+          (ג) $\frac{n}{n+1}=1-\frac1{n+1}$ עולה (כי $\frac1{n+1}$ יורדת), ו-$0<\frac n{n+1}<1$. לפי מבחן אבל
+          $\sum\frac{n}{n+1}b_n$ מתכנס.
+      - kind: step
+        text: >-
+          (ב) הפרכה. $b_n=\frac{(-1)^{n+1}}{\ln(n+1)}$. ln עולה ממש (עובדה מבית הספר, כמו בשיעור 2.8), ולכן $\frac1{\ln(n+1)}$
+          יורדת ממש; ולפי מסקנה 3.5.3 $\ln n\to\infty$, ולכן (טענה 2.6.3) $\frac1{\ln(n+1)}\to0$. לפי לייבניץ (משפט 3.7.1)
+          $\sum b_n$ מתכנס.
+      - kind: computation
+        text: >-
+          (ב) $\left|\frac{b_n}{n}\right|=\frac1{n\ln(n+1)}\ge\frac1{(n+1)\ln(n+1)}>0$. הטור
+          $\sum_{n\ge1}\frac1{(n+1)\ln(n+1)}=\sum_{m\ge2}\frac1{m\ln m}$ מתבדר לפי מסקנה 3.5.3 עם $p=1$ (וטענה 3.2.7 על
+          הזזת האינדקס). לפי מבחן ההשוואה (משפט 3.4.2) $\sum\left|\frac{b_n}{n}\right|=\infty$.
+      - kind: check
+        text: >-
+          ב-(ב) $\sum\frac{b_n}n$ עדיין מתכנס, לפי (א): הוא מתכנס בתנאי. אם $\sum b_n$ מתכנס **בהחלט**, אז גם (ב) נכון,
+          כי $\left|\frac{b_n}{n}\right|\le|b_n|$ (מבחן ההשוואה).
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון; (ג) נכון.'
+
+  - id: W-3.8-06
+    level: mid
+    objectives: [OBJ-3.8-1]
+    prompt: >-
+      $\sum a_n$ מתכנס בתנאי. נסמן $P_N=\sum_{n=1}^{N}a_n^+$, $Q_N=\sum_{n=1}^{N}a_n^-$ ו-$T_N=\sum_{n=1}^{N}|a_n|$ (עם
+      $a_n^+$, $a_n^-$ של טענה 3.8.3). הוכיחו ש-$\frac{P_N}{T_N}\to\frac12$ וש-$\frac{Q_N}{T_N}\to\frac12$.
+    answer: >-
+      $P_N=\frac{T_N+S_N}{2}$ ו-$Q_N=\frac{T_N-S_N}{2}$, עם $S_N$ חסומה ו-$T_N\to\infty$; לכן
+      $\frac{P_N}{T_N}=\frac12+\frac{S_N}{2T_N}\to\frac12$, וכך גם $\frac{Q_N}{T_N}$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי טענה 3.8.3 (א) $S_N=P_N-Q_N$ ו-$T_N=P_N+Q_N$. מפתרים: $P_N=\frac{T_N+S_N}2$. $S_N$ מתכנסת ולכן חסומה,
+          ו-$T_N\to\infty$, ולכן $\frac{S_N}{T_N}\to0$: בטור שמתכנס בתנאי, "חצי" מהגודל חיובי וחצי שלילי.
+      - kind: step
+        text: >-
+          מסכמים את $a_n=a_n^+-a_n^-$ ואת $|a_n|=a_n^++a_n^-$ (טענה 3.8.3 (א)) מ-$1$ עד $N$: $S_N=P_N-Q_N$
+          ו-$T_N=P_N+Q_N$. מחברים ומחסרים: $P_N=\frac{T_N+S_N}2$, $Q_N=\frac{T_N-S_N}2$.
+      - kind: step
+        text: >-
+          $\sum a_n$ מתכנס, כלומר $(S_N)$ מתכנסת, ולפי משפט 2.3.3 יש $C$ עם $|S_N|\le C$ לכל $N$. $\sum|a_n|$ מתבדר
+          ואיבריו אי-שליליים, ולכן לפי משפט 3.4.1 $T_N\to\infty$; בפרט $T_N>0$ מאיזה מקום.
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$. כיוון ש-$T_N\to\infty$, יש $N_0$ כך ש-$T_N>\frac{C}{2\varepsilon}+1$ לכל $N>N_0$. אז לכל $N>N_0$:
+
+          $$\left|\frac{P_N}{T_N}-\frac12\right|=\frac{|S_N|}{2T_N}\le\frac{C}{2T_N}<\varepsilon ,$$
+
+          ולכן $\frac{P_N}{T_N}\to\frac12$. באותו חישוב $\left|\frac{Q_N}{T_N}-\frac12\right|=\frac{|S_N|}{2T_N}$, ו-$\frac{Q_N}{T_N}\to\frac12$.
+      - kind: check
+        text: >-
+          מכאן שוב טענה 3.8.3 (ג): $P_N\ge\frac{T_N}{4}$ מאיזה מקום (כי $\frac{P_N}{T_N}>\frac14$), ולכן $P_N\to\infty$. בטור
+          ההרמוני המתחלף, בפקודה: $\frac{P_N}{T_N}\approx0.610$ ($N=10$), $0.566$ ($N=100$), $0.546$ ($N=1000$), $0.529$
+          ($N=10^5$): מתקרב ל-$\frac12$, לאט.
+      - kind: result
+        text: '$\frac{P_N}{T_N}\to\frac12$ ו-$\frac{Q_N}{T_N}\to\frac12$.'
+
+  - id: W-3.8-07
+    level: mid
+    objectives: [OBJ-3.8-3]
+    prompt: >-
+      יהי $S=\sum_{n=1}^{\infty}\frac{\sin n}{n}$ ו-$S_n$ הסכומים החלקיים שלו.
+
+      (א) הוכיחו ש-$|S-S_n|\le\frac{2}{(n+1)|\sin(1/2)|}$ לכל $n\in\mathbb{N}$.
+
+      (ב) מצאו את ה-$n$ הקטן ביותר שעבורו החסם של (א) קטן מ-$0.01$.
+
+      (ג) למה אי אפשר להשתמש כאן בהערכת השגיאה של לייבניץ (מסקנה 3.7.2)?
+    answer: >-
+      (א) משפט 3.8.5 (ב) עם $M=\frac1{|\sin(1/2)|}$. (ב) $n=417$. (ג) הסימנים של $\sin n$ אינם מתחלפים בכל צעד, ולכן זה
+      אינו טור לייבניץ.
+    solution:
+      - kind: idea
+        text: >-
+          הערכת הזנב של מבחן דיריכלה, $|S-S_n|\le2M|a_{n+1}|$, עם החסם $M$ של טענה 3.8.7 (א) עבור $x=1$.
+      - kind: step
+        text: >-
+          (א) לפי טענה 3.8.7 (א) עם $x=1$, $\left|\sum_{k=1}^{n}\sin k\right|\le\frac1{|\sin(1/2)|}=M$ לכל $n$. $a_n=\frac1n$ יורדת לאפס. לפי משפט 3.8.5 (ב)
+          $|S-S_n|\le2M\cdot\frac1{n+1}$.
+      - kind: computation
+        text: >-
+          (ב) $|\sin(1/2)|\approx0.479426$, ולכן $2M=\frac2{|\sin(1/2)|}\approx4.171659$. צריך $\frac{4.171659}{n+1}<0.01$, כלומר $n+1>417.166$, כלומר $n+1\ge418$.
+          עבור $n=416$: $\frac{2M}{417}\approx0.010004\ge0.01$; עבור $n=417$: $\frac{2M}{418}\approx0.009980<0.01$.
+      - kind: computation
+        text: >-
+          (ב) בפקודה: $S_{417}\approx1.073156$. לכן $S$ נמצא בקטע $[1.0631,\,1.0832]$ (מכיל את הקטע $S_{417}\pm\frac{2M}{418}$).
+      - kind: step
+        text: >-
+          (ג) מסקנה 3.7.2 היא על טור מהצורה $\sum(-1)^{n+1}a_n$ עם $a_n$ יורדת לאפס. כאן $\sin1,\sin2,\sin3>0$
+          ו-$\sin4<0$ (כפי שראינו בשאלת הפתיחה של השיעור): הסימנים לא מתחלפים בכל צעד, וגם $|\sin n|$ אינה יורדת.
+          ההערכה של דיריכלה חלשה יותר (פי $2M$ לעומת $1$), אבל היא חלה.
+      - kind: check
+        text: >-
+          החסם חלש ממה שקורה בפועל: עד $n=200$ הערך המוחלט הגדול ביותר של $\sum_{k\le n}\sin k$ הוא בערך $1.958$, פחות
+          מ-$M\approx2.086$. כל מספר כאן חושב בפקודה; החישוב של $S_{417}$ הוא עדות, וההוכחה היא (א).
+      - kind: result
+        text: >-
+          (א) $|S-S_n|\le\frac{2}{(n+1)|\sin(1/2)|}$. (ב) $n=417$. (ג) הסימנים של $\sin n$ אינם מתחלפים, וזה אינו טור
+          לייבניץ.
+
+  - id: W-3.8-08
+    level: exam
+    objectives: [OBJ-3.8-3, OBJ-3.8-1]
+    prompt: >-
+      יהי $p$ מספר רציונלי. הוכיחו: הטור $\sum_{n=1}^{\infty}\frac{\cos n}{n^p}$ מתכנס בהחלט כש-$p>1$, מתכנס בתנאי כש-$0<p\le1$,
+      ומתבדר כש-$p\le0$.
+    answer: >-
+      $p>1$: $\frac{|\cos n|}{n^p}\le\frac1{n^p}$. $0<p\le1$: דיריכלה עם טענה 3.8.7, ו-$|\cos n|\ge\frac{1+\cos2n}2$. $p\le0$:
+      $\cos n\not\to0$, כי אחרת $\cos2n=2\cos^2n-1\to-1$.
+    solution:
+      - kind: idea
+        text: >-
+          שלושה תחומים, שלושה כלים: השוואה לטור של $p$; דיריכלה לכיוון אחד ו-$|\cos n|\ge\cos^2n$ (כמו בטענה 3.8.7 (ג))
+          לכיוון השני; והתנאי ההכרחי, דרך תת-הסדרה $\cos(2n)$.
+      - kind: step
+        text: >-
+          הכנה. נכתוב $p=\frac rs$ עם $r\in\mathbb Z$, $s\in\mathbb N$ (הגדרה 1.7.6). כש-$p>0$ ($r\ge1$): השורש עולה ממש
+          (טענה 1.7.5), ולכן $n^{1/s}<(n+1)^{1/s}$, ומכפלה של $r$ גורמים חיוביים שומרת על הסדר: $n^p<(n+1)^p$. כלומר
+          $\frac1{n^p}$ יורדת. בנוסף $n^{1/s}\ge1$, ולכן $n^p\ge n^{1/s}$. יהי $\varepsilon>0$; לכל $n>\varepsilon^{-s}$
+          (ארכימדס, מסקנה 1.6.2) $n^{1/s}>\frac1\varepsilon$, ולכן $0<\frac1{n^p}<\varepsilon$: $\frac1{n^p}\to0$.
+      - kind: step
+        text: >-
+          $p>1$: לפי (ס1), $0\le\frac{|\cos n|}{n^p}\le\frac1{n^p}$, ו-$\sum\frac1{n^p}$ מתכנס (מסקנה 3.5.2). לפי מבחן ההשוואה
+          הטור מתכנס בהחלט, ולפי משפט 3.8.2 מתכנס.
+      - kind: step
+        text: >-
+          $0<p\le1$, התכנסות: $x=1$ אינו כפולה שלמה של $2\pi$ (ההוכחה של טענה 3.8.7 (ב)), ו-$\frac1{n^p}$ יורדת לאפס (ההכנה).
+          לפי טענה 3.8.7 (ב) $\sum\frac{\cos n}{n^p}$ מתכנס.
+      - kind: computation
+        text: >-
+          $0<p\le1$, לא בהחלט: לפי (ס1) $0\le|\cos n|\le1$, ולכן $|\cos n|\ge\cos^2n=1-\sin^2n=\frac{1+\cos2n}{2}$ (הזהות
+          $\sin^2y=\frac{1-\cos2y}2$ מהשיעור). לכן
+
+          $$\frac{|\cos n|}{n^p}-\frac{\cos(2n)}{2n^p}\ge\frac1{2n^p}>0 .$$
+      - kind: step
+        text: >-
+          $x=2$ אינו כפולה שלמה של $2\pi$ (טענה 3.8.7 (ב)), ולכן $\sum\frac{\cos(2n)}{2n^p}$ מתכנס (טענה 3.8.7 (ב) וטענה 3.2.6).
+          אילו $\sum\frac{|\cos n|}{n^p}$ התכנס, לפי טענה 3.2.6 גם הטור של אגף שמאל היה מתכנס, ולפי מבחן ההשוואה גם
+          $\sum\frac1{2n^p}$, ואז $\sum\frac1{n^p}$, בסתירה למסקנה 3.5.2 ($p\le1$). הטור מתכנס בתנאי.
+      - kind: step
+        text: >-
+          $p\le0$: נראה קודם ש-$\cos n\not\to0$. נניח בשלילה ש-$\cos n\to0$. אז תת-הסדרה $\cos(2n)$ שואפת ל-$0$ (משפט 2.9.3).
+          מצד שני, לפי (ס1) ו-(ס2), $\cos2n=\cos^2n-\sin^2n=2\cos^2n-1$, ולפי משפטים 2.4.1 ו-2.4.2 $2\cos^2n-1\to-1$. לפי
+          יחידות הגבול (משפט 2.3.1) $0=-1$, סתירה.
+      - kind: step
+        text: >-
+          $p\le0$, סיום: $-p\ge0$ רציונלי, ולכן $n^{-p}\ge1$ (שורש של מספר $\ge1$ הוא $\ge1$, ומכפלה של גורמים $\ge1$ היא
+          $\ge1$). לכן $\left|\frac{\cos n}{n^p}\right|=|\cos n|\,n^{-p}\ge|\cos n|$. אילו $\frac{\cos n}{n^p}\to0$, לפי טענה 2.3.6
+          ומשפט 2.5.3 גם $|\cos n|\to0$, ולפי טענה 2.2.10 $\cos n\to0$: סתירה. לפי משפט 3.2.4 הטור מתבדר.
+      - kind: check
+        text: >-
+          המקרה $p=1$ הוא דוגמה 5 של השיעור עם $x=1$, ו-$p=0$ הוא $\sum\cos n$, שהסכומים החלקיים שלו חסומים (טענה 3.8.7 (א))
+          ובכל זאת מתבדר: סכומים חלקיים חסומים אינם התכנסות. ההגבלה ל-$p$ רציונלי פוטרת אותנו מההכנה למעריך ממשי: את המונוטוניות של $\frac1{n^p}$ גם ל-$p$ ממשי נותנת למה
+          3.5.1א (ג), אבל את השאיפה לאפס ואת $n^{-p}\ge1$ היינו צריכים להוכיח מהגדרת החזקה הממשית.
+      - kind: result
+        text: 'בהחלט ל-$p>1$; בתנאי ל-$0<p\le1$; מתבדר ל-$p\le0$.'
+
+  - id: W-3.8-09
+    level: exam
+    objectives: [OBJ-3.8-2]
+    prompt: >-
+      (א) הוכיחו: אם $\sum b_n$ מתכנס, אז $\frac{1}{n}\sum_{k=1}^{n}k\,b_k\to0$.
+
+      (ב) הסיקו: אם $\sum\frac{c_n}{n}$ מתכנס, אז $\frac{c_1+c_2+\dots+c_n}{n}\to0$.
+    answer: >-
+      (א) לפי למה 3.8.4 (ב) עם $a_k=k$: $\frac1n\sum_{k=1}^nk\,b_k=B_n-\frac1n\sum_{k=1}^{n-1}B_k$, ושני המחוברים שואפים ל-$B$
+      (הממוצעים של סדרה מתכנסת שואפים לגבולה). (ב) (א) עם $b_k=\frac{c_k}k$.
+    solution:
+      - kind: idea
+        text: >-
+          הסכימה בחלקים עם $a_k=k$ מעבירה את המשקלות $k$ אל הסכומים החלקיים $B_k$: מקבלים "הסכום החלקי האחרון פחות
+          הממוצע של הקודמים". ממוצעים של סדרה מתכנסת שואפים לאותו גבול (נוכיח זאת כלמה), ולכן ההפרש שואף ל-$0$.
+      - kind: computation
+        text: >-
+          (א) $a_k=k$, $a_{k+1}-a_k=1$. לפי למה 3.8.4 (ב), לכל $n\ge2$:
+
+          $$\frac1n\sum_{k=1}^{n}k\,b_k=\frac1n\left(nB_n-\sum_{k=1}^{n-1}B_k\right)=B_n-\frac{n-1}{n}\cdot\frac{B_1+\dots+B_{n-1}}{n-1} .$$
+      - kind: step
+        text: >-
+          למה (ממוצעים): אם $B_n\to B$, אז $M_n=\frac{B_1+\dots+B_n}{n}\to B$. הוכחה: יהי $\varepsilon>0$. יש $K$ כך
+          ש-$|B_k-B|<\frac\varepsilon2$ לכל $k>K$. נסמן $D=|B_1-B|+\dots+|B_K-B|$. לפי טענה 0.9.10, לכל $n>K$:
+
+          $$|M_n-B|=\left|\frac1n\sum_{k=1}^{n}(B_k-B)\right|\le\frac Dn+\frac1n\sum_{k=K+1}^{n}|B_k-B|<\frac Dn+\frac{n-K}{n}\cdot\frac\varepsilon2\le\frac Dn+\frac\varepsilon2 .$$
+
+          לפי ארכימדס יש $N\ge K$ עם $\frac DN<\frac\varepsilon2$, ולכל $n>N$, $|M_n-B|<\varepsilon$.
+      - kind: step
+        text: >-
+          (א), סיום: $\sum b_n$ מתכנס, כלומר $B_n\to B$. לפי הלמה $M_{n-1}\to B$ (טענה 2.2.11, הזזה באחד), ו-$\frac{n-1}n\to1$
+          (מסקנה 2.2.14 ומשפט 2.4.1). לפי משפטים 2.4.1 ו-2.4.2,
+
+          $$\begin{aligned}\frac1n\sum_{k=1}^nk\,b_k&=B_n-\frac{n-1}nM_{n-1}\\&\to B-1\cdot B=0.\end{aligned}$$
+      - kind: step
+        text: >-
+          (ב) $b_k=\frac{c_k}{k}$: $\sum b_k$ מתכנס לפי ההנחה, ו-$k\,b_k=c_k$. לפי (א), $\frac1n\sum_{k=1}^{n}c_k\to0$.
+      - kind: check
+        text: >-
+          $b_k=\frac{(-1)^{k+1}}{k}$ (מתכנס לפי לייבניץ): $\frac1n\sum_{k\le n}k\,b_k=\frac1n\sum_{k\le n}(-1)^{k+1}$, שהוא $0$
+          ל-$n$ זוגי ו-$\frac1n$ ל-$n$ אי-זוגי, ושואף ל-$0$. ההנחה נחוצה: עם $b_k=1$ מקבלים $\frac{n+1}2\to\infty$.
+      - kind: result
+        text: >-
+          (א) $\frac1n\sum_{k=1}^{n}k\,b_k\to0$. (ב) אם $\sum\frac{c_n}n$ מתכנס, הממוצעים $\frac{c_1+\dots+c_n}n$ שואפים ל-$0$.
+
+  - id: W-3.8-10
+    level: exam
+    objectives: [OBJ-3.8-3, OBJ-3.8-2]
+    prompt: >-
+      (א) הוכיחו שלכל $n\in\mathbb{N}$, $\sum_{k=1}^{n}\sin k\,\sin\left(k^2\right)=\frac{1-\cos\big(n(n+1)\big)}{2}$, ולכן הסכום בקטע $[0,1]$.
+
+      (ב) הוכיחו ש-$\sum_{n=1}^{\infty}\frac{\sin n\,\sin\left(n^2\right)}{\sqrt n}$ מתכנס, וחסמו את $|S-S_{99}|$.
+    answer: >-
+      (א)
+
+      $$\begin{aligned}2\sin k\sin\left(k^2\right)&=\cos\big(k(k-1)\big)\\&\quad-\cos\big(k(k+1)\big),\end{aligned}$$
+
+      וסכום טלסקופי. (ב) דיריכלה עם $M=1$
+      ו-$\frac1{\sqrt n}$; $|S-S_{99}|\le\frac{2}{\sqrt{100}}=0.2$.
+    solution:
+      - kind: idea
+        text: >-
+          הגורם $\sin(n^2)$ אינו מחזורי ואין לו סכומים חלקיים פשוטים, אבל המכפלה $\sin n\sin(n^2)$ כן: זהות המכפלה לסכום
+          הופכת אותה להפרש של שני קוסינוסים, ו-$n^2+n=(n+1)^2-(n+1)$ עושה את ההפרש טלסקופי. אחר כך מבחן דיריכלה.
+      - kind: computation
+        text: >-
+          (א) לפי הזהות $2\sin u\sin v=\cos(u-v)-\cos(u+v)$ (מהשיעור, לפני טענה 3.8.7) עם $u=k^2$, $v=k$:
+          $$\begin{aligned}2\sin k\sin\left(k^2\right)&=\cos\left(k^2-k\right)\\&\quad-\cos\left(k^2+k\right).\end{aligned}$$
+
+          נסמן $d_k=\cos\big(k(k-1)\big)$. אז
+          $k^2+k=(k+1)k$, כלומר $\cos\left(k^2+k\right)=d_{k+1}$, ו-$2\sin k\sin\left(k^2\right)=d_k-d_{k+1}$.
+      - kind: step
+        text: >-
+          (א) סוכמים מ-$k=1$ עד $n$; הסכום טלסקופי (טענה 3.2.3):
+
+          $$\begin{aligned}2\sum_{k=1}^{n}\sin k\sin\left(k^2\right)&=d_1-d_{n+1}\\&=\cos0-\cos\big(n(n+1)\big).\end{aligned}$$
+          לפי (ס3) $\sin0=0$, לפי (ס1) $\cos^20=1$, ולפי (ס2) עם $u=v=0$, $\cos0=\cos^20-\sin^20=1$. לכן הסכום
+          הוא $\frac{1-\cos(n(n+1))}{2}$. לפי (ס1) $-1\le\cos\big(n(n+1)\big)\le1$, ולכן הסכום בין $0$ ל-$1$.
+      - kind: step
+        text: >-
+          (ב) $B_n=\sum_{k=1}^{n}\sin k\sin\left(k^2\right)$ מקיימת $|B_n|\le1$ לפי (א). $\frac1{\sqrt n}$ יורדת ושואפת ל-$0$
+          (טענה 1.7.5, מסקנה 2.2.14). לפי מבחן דיריכלה (משפט 3.8.5) עם $M=1$ הטור מתכנס, ולפי 3.8.5 (ב)
+          $|S-S_{99}|\le2\cdot1\cdot\frac1{\sqrt{100}}=0.2$.
+      - kind: check
+        text: >-
+          בפקודה: עד $k=10^5$ הסכומים החלקיים של $\sin k\sin\left(k^2\right)$ נשארים ב-$[0,1]$ ומתאימים לנוסחה של (א);
+          $S_{99}\approx0.503$ ו-$S_{100000}\approx0.468$, בתוך הקטע $[0.303,\,0.703]$ שהחסם נותן. לבד, $\sum\frac{\sin(n^2)}{\sqrt n}$
+          אינו נגיש בכלים שלנו: רק המכפלה עם $\sin n$ טלסקופית.
+      - kind: result
+        text: >-
+          (א) $\sum_{k=1}^{n}\sin k\sin\left(k^2\right)=\frac{1-\cos(n(n+1))}{2}\in[0,1]$. (ב) הטור מתכנס לפי דיריכלה,
+          ו-$|S-S_{99}|\le0.2$.
+
+challenge:
+  - id: W-3.8-c1
+    stars: 1
+    objectives: [OBJ-3.8-2]
+    prompt: >-
+      (הכללה של מבחן דיריכלה.) נניח שהסכומים החלקיים $X_n=x_1+\dots+x_n$ חסומים, ש-$\lambda_n\to0$, ושהטור
+      $\sum_{n=1}^{\infty}|\lambda_{n+1}-\lambda_n|$ מתכנס.
+
+      (א) הוכיחו ש-$\sum\lambda_nx_n$ מתכנס.
+
+      (ב) הראו שמבחן דיריכלה (משפט 3.8.5) הוא מקרה פרטי, ומצאו $(\lambda_n)$ שאינה מונוטונית ובכל זאת מקיימת את ההנחות,
+      כך ש-$\sum\lambda_n\sin n$ מתכנס.
+    answer: >-
+      (א) סכימה בחלקים בצורת החלון וקריטריון קושי: סכום של חלון חסום ב-$M\big(|\lambda_m|+|\lambda_{n+1}|+\sum_{k=n+1}^{m-1}|\lambda_{k+1}-\lambda_k|\big)$.
+      (ב) למונוטונית ששואפת ל-$0$ הטור $\sum|\lambda_{n+1}-\lambda_n|$ טלסקופי; דוגמה: $\lambda_n=\frac1n+\frac{(-1)^n}{n^2}$.
+    solution:
+      - kind: idea
+        text: >-
+          בהוכחה של משפט 3.8.5 השתמשנו במונוטוניות רק כדי לחסום את $\sum|a_{k+1}-a_k|$ על חלון. כאן החסם הזה נתון: הזנבות
+          של טור מתכנס קטנים (קריטריון קושי). שאר ההוכחה זהה.
+      - kind: step
+        text: >-
+          (א) יהי $M\ge0$ עם $|X_k|\le M$ לכל $k$ (ו-$X_0=0$). לפי למה 3.8.4 (א) (עם $a_k=\lambda_k$, $b_k=x_k$), אי-שוויון המשולש
+          (טענה 0.9.10) ו-$|X_k|\le M$, לכל $m>n\ge0$:
+
+          $$\left|\sum_{k=n+1}^{m}\lambda_kx_k\right|\le M\left(|\lambda_m|+|\lambda_{n+1}|+\sum_{k=n+1}^{m-1}|\lambda_{k+1}-\lambda_k|\right) .$$
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$ ונסמן $\eta=\frac{\varepsilon}{3M+3}$. כיוון ש-$\lambda_k\to0$, יש $N_1$ עם $|\lambda_k|<\eta$ לכל $k>N_1$.
+          הטור $\sum|\lambda_{k+1}-\lambda_k|$ מתכנס, ולפי קריטריון קושי (משפט 3.3.1) יש $N_2$ כך שלכל $m>n>N_2$,
+          $\sum_{k=n+1}^{m-1}|\lambda_{k+1}-\lambda_k|<\eta$ (חלון של הטור; חלון ריק הוא $0$).
+      - kind: step
+        text: >-
+          (א) לכל $m>n>N=\max(N_1,N_2)$: $m,n+1>N_1$, ולכן הסכום של החלון לכל היותר $M(\eta+\eta+\eta)=\frac{3M\varepsilon}{3M+3}<\varepsilon$.
+          לפי משפט 3.3.1, $\sum\lambda_nx_n$ מתכנס.
+      - kind: step
+        text: >-
+          (ב) אם $(\lambda_n)$ מונוטונית ו-$\lambda_n\to0$, כל ההפרשים מאותו סימן, ולכן
+          $\sum_{k=1}^{m-1}|\lambda_{k+1}-\lambda_k|=|\lambda_m-\lambda_1|\le|\lambda_1|$ (שלבים 1–2 בהוכחה של משפט 3.8.5). אלה
+          סכומים חלקיים חסומים של טור אי-שלילי, ולפי משפט 3.4.1 הוא מתכנס: ההנחות של (א) מתקיימות, ו-(א) נותן את משפט 3.8.5 (א).
+      - kind: computation
+        text: >-
+          (ב) דוגמה: $\lambda_n=\frac1n+\frac{(-1)^n}{n^2}$. $\lambda_n\to0$ (מסקנה 2.2.14, משפט 2.5.4, משפט 2.4.1). אינה
+          מונוטונית: $\lambda_1=0$, $\lambda_2=0.75$, $\lambda_3=\frac29\approx0.222$, $\lambda_4=0.3125$. ולפי אי-שוויון המשולש
+
+          $$|\lambda_{n+1}-\lambda_n|\le\left(\frac1n-\frac1{n+1}\right)+\frac1{(n+1)^2}+\frac1{n^2} ,$$
+
+          ומימין טור מתכנס (טענה 3.2.3, טענה 3.4.4, טענה 3.2.6); לפי מבחן ההשוואה $\sum|\lambda_{n+1}-\lambda_n|$ מתכנס. עם
+          $x_n=\sin n$ (טענה 3.8.7 (א)), לפי (א) $\sum\lambda_n\sin n$ מתכנס.
+      - kind: check
+        text: >-
+          בפקודה: $\sum_{n<10^5}|\lambda_{n+1}-\lambda_n|\approx1.904$, והסכומים החלקיים של $\sum\lambda_n\sin n$ הם בערך
+          $0.42031$ ב-$n=1000$ ו-$0.42042$ ב-$n=10^5$. משפט 3.8.5 עצמו לא חל, כי $(\lambda_n)$ אינה מונוטונית.
+      - kind: result
+        text: >-
+          (א) $\sum\lambda_nx_n$ מתכנס. (ב) מונוטונית ששואפת ל-$0$ מקיימת את ההנחות (הסכום טלסקופי); הסדרה
+          $\frac1n+\frac{(-1)^n}{n^2}$ מקיימת אותן בלי להיות מונוטונית.
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (HTML edition), Section 2.5 (Series)'
+      year: 2026
+      problem: 'Exercise 2.5.17'
+      url: 'https://www.jirka.org/ra/html/sec_series.html'
+      verified: '2026-11-28'
+      adapted: true
+
+  - id: W-3.8-c2
+    stars: 2
+    objectives: [OBJ-3.8-1]
+    prompt: >-
+      $(a_n)$ סדרה יורדת של מספרים חיוביים עם $a_n\to0$. הסדרה $(b_n)$ מתקבלת מ-$(a_n)$ על ידי סידור מחדש בתוך כל בלוק
+      של שלושה: לכל $m\ge0$, האיברים $b_{3m+1},b_{3m+2},b_{3m+3}$ הם $a_{3m+1},a_{3m+2},a_{3m+3}$ בסדר כלשהו (לדוגמה, ששת
+      האיברים הראשונים יכולים להיות $a_2,a_1,a_3,a_5,a_4,a_6$). הוכיחו או הפריכו: הטור $\sum_{n=1}^{\infty}(-1)^nb_n$ מתכנס.
+    answer: >-
+      נכון: הטור מתכנס. ההפרש בין הבלוק ה-$m$ שלו לבין הבלוק ה-$m$ של $\sum(-1)^na_n$ חסום ב-$3(a_{3m+1}-a_{3m+4})$,
+      וטור ההפרשים מתכנס בהחלט.
+    solution:
+      - kind: idea
+        text: >-
+          משווים לטור $\sum(-1)^na_n$, שמתכנס לפי לייבניץ. בכל בלוק הערכים של $b$ ושל $a$ נמצאים באותו קטע
+          $[a_{3m+3},a_{3m+1}]$, ולכן ההפרש בין הבלוקים קטן כמו אורך הקטע. אורכי הקטעים מצטמצמים לטור טלסקופי, ולכן טור
+          ההפרשים מתכנס **בהחלט** (משפט 3.8.2). את המעבר מסכומים חלקיים בכפולות של $3$ לכל הסכומים החלקיים נותנת טענה 3.3.4 (ב).
+      - kind: step
+        text: >-
+          **1.** $\sum(-1)^{n+1}a_n$ מתכנס לפי משפט לייבניץ (משפט 3.7.1), ולפי טענה 3.2.6 גם $\sum(-1)^na_n$; נסמן את הסכומים
+          החלקיים שלו $A_N$ ואת סכומו $A$. נסמן ב-$S_N$ את הסכומים החלקיים של $\sum(-1)^nb_n$.
+      - kind: step
+        text: >-
+          **2.** יהי $m\ge0$. לכל $j\in\{3m+1,3m+2,3m+3\}$ גם $a_j$ וגם $b_j$ הם מבין $a_{3m+1},a_{3m+2},a_{3m+3}$, ולכן שניהם
+          בקטע $[a_{3m+3},a_{3m+1}]$ (הסדרה יורדת), ו-$|b_j-a_j|\le a_{3m+1}-a_{3m+3}$. נסמן
+          $d_m=\sum_{j=3m+1}^{3m+3}(-1)^j\left(b_j-a_j\right)$. לפי טענה 0.9.10 ו-$a_{3m+3}\ge a_{3m+4}$:
+
+          $$|d_m|\le3\left(a_{3m+1}-a_{3m+3}\right)\le3\left(a_{3m+1}-a_{3m+4}\right) .$$
+      - kind: step
+        text: >-
+          **3.** הטור $\sum_{m\ge0}3\left(a_{3m+1}-a_{3m+4}\right)$ טלסקופי: הסכום החלקי עד $m=K-1$ הוא $3\left(a_1-a_{3K+1}\right)\to3a_1$
+          (טענה 3.2.3). לפי מבחן ההשוואה (משפט 3.4.2) $\sum|d_m|$ מתכנס, כלומר $\sum d_m$ מתכנס בהחלט, ולפי משפט 3.8.2 מתכנס;
+          נסמן את סכומו $D$.
+      - kind: step
+        text: >-
+          **4.** לכל $K\in\mathbb{N}$: $S_{3K}=A_{3K}+\sum_{m=0}^{K-1}d_m$. $A_{3K}$ היא תת-סדרה של $(A_N)$, ולכן $A_{3K}\to A$
+          (משפט 2.9.3), והסכומים החלקיים של $\sum d_m$ שואפים ל-$D$. לפי משפט 2.4.1 $S_{3K}\to A+D$.
+      - kind: step
+        text: >-
+          **5.** נקבץ את $\sum(-1)^nb_n$ בשלשות: הסכומים החלקיים של הטור המקובץ הם בדיוק $S_{3K}$, והוא מתכנס ל-$A+D$. אורך כל קבוצה
+          $3$, והאיברים שואפים ל-$0$: לכל $j$ בבלוק $m$, $0<b_j\le a_{3m+1}\le a_{j-2}$ (עם $j\ge3$), ו-$a_{j-2}\to0$ (טענה 2.2.11),
+          ולכן $b_j\to0$ (משפט 2.5.3) וגם $(-1)^jb_j\to0$ (טענה 2.2.10). לפי טענה 3.3.4 (ב), $\sum(-1)^nb_n$ מתכנס, וסכומו $A+D$.
+      - kind: check
+        text: >-
+          הסכום יכול להשתנות: עם $a_n=\frac1n$ והסידור של הדוגמה ($a_2,a_1,a_3$ בכל בלוק), בפקודה $S_{3\cdot10^6}\approx0.23105$,
+          בזמן ש-$\sum\frac{(-1)^n}{n}=-\ln2\approx-0.69315$ (מסקנה 3.7.5); $d_0=1$, ו-$|d_m|$ עמד בחסם של שלב 2 לכל
+          $m<1000$. פתרון אחר (של המקור): $\sum(-1)^nb_n$ בשלשות הוא סכום של שלושה טורי לייבניץ, כי $b_{3m+1}\ge a_{3m+3}\ge a_{3m+4}\ge b_{3m+4}$.
+      - kind: result
+        text: 'נכון: $\sum(-1)^nb_n$ מתכנס, אם כי לא בהכרח לאותו סכום כמו $\sum(-1)^na_n$.'
+    source:
+      name: '28th Annual Virginia Tech Regional Mathematics Contest (problems and solutions, P. Linnell)'
+      year: 2006
+      problem: 'Problem 5 (numbered 4 on the solutions page, S06/index.html)'
+      url: 'https://personal.math.vt.edu/linnell/Vtregional/E06/index.html'
+      verified: '2026-11-28'
+      adapted: true

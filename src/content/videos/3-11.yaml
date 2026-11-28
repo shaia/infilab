@@ -1,0 +1,25 @@
+- id: v-3-11-telescoping
+  youtubeId: i4TzL62WeR0
+  title: '𝑯𝒐𝒘 𝒕𝒐 𝑷𝒓𝒐𝒗𝒆 ∏(𝟏−𝟏/𝒏^𝟐 ) =𝟏/𝟐 ? Infinite Product Proof Explained |'
+  channel: Ace Math Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 8
+  why: >-
+    לפי הכותרת והתיאור: הוכחה צעד אחר צעד שהמכפלה של אחד פחות אחד חלקי n בריבוע, מ-n שווה 2, שווה לחצי. זו
+    טענה 3.11.2 (א). עקבו אחרי הגורמים שמצטמצמים, ובדקו שהמכפלה החלקית שמתקבלת היא N ועוד 1 חלקי 2N.
+  verified: 2026-11-28
+- id: v-3-11-logs
+  youtubeId: WFItV-xnFcM
+  title: Convergence of Infinite Products by Sums of Logarithms
+  channel: Mike, the Mathematician
+  lang: en
+  captions: []
+  start: 0
+  minutes: 9
+  why: >-
+    לפי תיאור הסרטון: הגדרת ההתכנסות של מכפלה דרך המכפלות החלקיות, ההוכחה שהגורמים של מכפלה מתכנסת שואפים
+    לאחת, וההוכחה שמכפלה מתכנסת אם ורק אם הטור של הלוגריתמים מתכנס. השוו לטענות 3.11.3 ו-3.11.6. הסרטון עוסק
+    במספרים מרוכבים; בשיעור הגורמים חיוביים, והמעבר לגבול בין המכפלה ללוגריתם שלה הוא למה 3.11.6א.
+  verified: 2026-11-28

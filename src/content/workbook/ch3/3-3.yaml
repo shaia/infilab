@@ -1,0 +1,518 @@
+# Workbook of lesson 3.3 — the Cauchy criterion for series, grouping terms.
+# Objectives (src/course.ts):
+#   OBJ-3.3-1  state the Cauchy criterion for series and use it to prove convergence or divergence
+#   OBJ-3.3-2  grouping a convergent series keeps the sum; grouping a divergent series can create convergence
+#   OBJ-3.3-3  tell apart: convergence of the series, terms tending to 0, bounded partial sums
+# Every number below was recomputed with npx tsx (the block sums of 3^-n, 2^20, the sum of W-06).
+lesson: '3.3'
+practice:
+  - id: W-3.3-01
+    level: basic
+    objectives: [OBJ-3.3-1]
+    prompt: >-
+      (א) כתבו במלואו, עם כל הכמתים, את קריטריון קושי עבור הטור $\sum_{n=1}^{\infty}\frac1{3^n}$.
+
+      (ב) חשבו את סכום הקטע $a_{n+1}+\dots+a_m$ לכל $m>n\ge1$.
+
+      (ג) מצאו את ה-$N$ הקטן ביותר שמתאים ל-$\varepsilon=0.001$ בקריטריון.
+    answer: >-
+      (א) $\forall\varepsilon>0\ \exists N\in\mathbb{N}\ \forall m>n>N:\ \left|\frac1{3^{n+1}}+\dots+\frac1{3^m}\right|<\varepsilon$.
+
+      (ב) $\frac12\left(\frac1{3^n}-\frac1{3^m}\right)$.
+
+      (ג) $N=5$.
+    solution:
+      - kind: definition
+        text: >-
+          לפי משפט 3.3.1, הטור מתכנס אם ורק אם לכל $\varepsilon>0$ קיים $N\in\mathbb{N}$ כך שלכל $m>n>N$ מתקיים
+          $\left|a_{n+1}+\dots+a_m\right|<\varepsilon$. כאן $a_k=\frac1{3^k}$, וזה (א).
+      - kind: computation
+        text: >-
+          (ב) סכום של סדרה הנדסית עם $m-n$ איברים, האיבר הראשון $\frac1{3^{n+1}}$ והמנה $\frac13$ (טענה 0.5.8):
+
+          $$\sum_{k=n+1}^{m}\frac1{3^k}=\frac1{3^{n+1}}\cdot\frac{1-\frac1{3^{m-n}}}{1-\frac13}=\frac12\left(\frac1{3^n}-\frac1{3^m}\right).$$
+      - kind: step
+        text: >-
+          (ג) נקבע $n$. כש-$m$ גדל, הקטע $\frac12\left(\frac1{3^n}-\frac1{3^m}\right)$ גדל וקטן ממש מ-$\frac1{2\cdot3^n}$,
+          ומתקרב אליו כרצוננו (כי $\frac1{3^m}\to0$, טענה 2.8.1). לכן כל הקטעים שמתחילים אחרי $n$ קטנים מ-$\varepsilon$
+          אם ורק אם $\frac1{2\cdot3^n}\le\varepsilon$.
+      - kind: step
+        text: >-
+          $\frac1{2\cdot3^n}$ יורד ב-$n$, ולכן $N$ מתאים אם ורק אם התנאי מתקיים עבור $n=N+1$, כלומר
+          $\frac1{2\cdot3^{N+1}}\le0.001$, כלומר $3^{N+1}\ge500$. $3^5=243<500\le729=3^6$, ולכן $N+1\ge6$.
+      - kind: check
+        text: >-
+          $N=4$ אינו מתאים: עבור $n=5$, $m=6$ הקטע הוא $\frac12\left(\frac1{243}-\frac1{729}\right)\approx0.00137\ge0.001$.
+          $N=5$ מתאים: לכל $m>n\ge6$, הקטע קטן מ-$\frac1{2\cdot729}\approx0.000686<0.001$.
+      - kind: result
+        text: >-
+          (ב) $\frac12\left(\frac1{3^n}-\frac1{3^m}\right)$; (ג) ה-$N$ הקטן ביותר הוא $5$.
+
+  - id: W-3.3-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.3-2, OBJ-3.3-3]
+    prompt: >-
+      סטודנט כתב: "נסמן $S=1-1+1-1+\cdots$. אז $1-S=1-(1-1+1-\cdots)=1-1+1-1+\cdots=S$, ולכן $S=\frac12$."
+
+      (א) הוכיחו שהטור $\sum_{n=1}^{\infty}(-1)^{n+1}$ מתבדר.
+
+      (ב) מצאו את השגיאה בטיעון של הסטודנט.
+
+      (ג) הראו שאותו טיעון "מוכיח" ש-$1+2+4+8+\cdots=-1$.
+    answer: >-
+      (א) $a_n\not\to0$. (ב) הטיעון מניח שלטור יש סכום $S$, ומשתמש בחשבון של טורים מתכנסים. (ג) $T=1+2T$.
+    solution:
+      - kind: step
+        text: >-
+          (א) $|a_n|=1$ לכל $n$, ולכן $a_n\not\to0$: עם $\varepsilon=\frac12$ אף $N$ לא מתאים. לפי מסקנה 3.3.2 (א),
+          טור מתכנס מקיים $a_n\to0$, ולכן הטור מתבדר. (דרך שנייה: $S_{2k}=0$ ו-$S_{2k-1}=1$, טענה 3.3.4 (א).)
+      - kind: idea
+        text: >-
+          לפי הגדרה 3.2.1, לטור מתבדר אין סכום. "נסמן $S$" מניח שיש מספר כזה, וכל מה שנובע מההנחה הזו עלול להיות שקר.
+      - kind: step
+        text: >-
+          (ב) הצעד $1-(1-1+1-\cdots)=1-1+1-\cdots$ מכניס את המספר $1$ לתוך הטור ומחלק את המינוס בין איבריו. זה
+          חשבון של טורים מתכנסים (לינאריות, טענה 3.2.6, והוספת איבר בהתחלה, טענה 3.2.7): הוא חל רק כשהטורים מתכנסים.
+          כאן הטור מתבדר לפי (א), ולכן אין $S$ ואין מה להציב.
+      - kind: computation
+        text: >-
+          (ג) $T=1+2+4+\cdots=1+2(1+2+4+\cdots)=1+2T$, ולכן $T=-1$. התוצאה שלילית, אף שכל הסכומים החלקיים חיוביים,
+          והם $2^N-1\to\infty$: הטור הזה שווה $\infty$ (הגדרה 3.2.1), ושוב, הטיעון הניח מספר שאינו קיים.
+      - kind: check
+        text: >-
+          המספר $\frac12$ אינו מקרי: הוא הגבול של ממוצעי צ'זארו של הסכומים החלקיים $1,0,1,0,\dots$ (שיעור 2.5). אבל
+          זה מושג אחר, לא סכום של טור.
+      - kind: result
+        text: >-
+          הטור מתבדר ואין לו סכום. הטיעון נכשל כי הוא מניח שהסכום קיים ומפעיל עליו חשבון של טורים מתכנסים.
+
+  - id: W-3.3-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.3-3]
+    prompt: >-
+      לכל אחד מהטורים הבאים קבעו אילו מהתכונות מתקיימות: הטור מתכנס; הסכומים החלקיים חסומים; $a_n\to0$. הוכיחו או
+      הפריכו כל תכונה.
+
+      (א) $\sum_{n=1}^{\infty}\frac1{2^n}$
+
+      (ב) $\sum_{n=1}^{\infty}(-1)^n$
+
+      (ג) $\sum_{n=1}^{\infty}\frac1n$
+
+      (ד) $\sum_{n=1}^{\infty}(-1)^n n$
+    answer: >-
+      (א) שלושתן. (ב) חסומים בלבד. (ג) $a_n\to0$ בלבד. (ד) אף אחת.
+    solution:
+      - kind: theorem
+        text: >-
+          לפי טענה 3.3.5 (א), התכנסות גוררת את שתי התכונות האחרות. לכן טור שאחת מהן נכשלת בו מתבדר.
+      - kind: computation
+        text: >-
+          (א) $S_N=\frac12+\dots+\frac1{2^N}=1-\frac1{2^N}$ (טענה 0.5.8), ולפי טענה 2.8.1 $S_N\to1$: הטור מתכנס,
+          ולכן לפי טענה 3.3.5 (א) גם $0\le S_N<1$ וגם $\frac1{2^n}\to0$.
+      - kind: computation
+        text: >-
+          (ב) $S_N=-1$ כש-$N$ אי-זוגי ו-$S_N=0$ כש-$N$ זוגי (אינדוקציה), ולכן $-1\le S_N\le0$: חסומים. $|a_n|=1$, ולכן
+          $a_n\not\to0$, והטור מתבדר.
+      - kind: step
+        text: >-
+          (ג) $\frac1n\to0$ (טענה 2.2.2 (ב)). הסכומים החלקיים אינם חסומים והטור מתבדר: טענה 3.3.5 (ג).
+      - kind: computation
+        text: >-
+          (ד) באינדוקציה $S_{2k}=k$ ו-$S_{2k-1}=-k$: $S_1=-1$, $S_2=1$, ואם $S_{2k}=k$ אז $S_{2k+1}=k-(2k+1)=-(k+1)$
+          ו-$S_{2k+2}=-(k+1)+(2k+2)=k+1$. לכן $(S_N)$ אינה חסומה (תכונת ארכימדס), $|a_n|=n\not\to0$, והטור מתבדר.
+      - kind: check
+        text: >-
+          רק (א) מתכנס, והוא היחיד ששלוש התכונות מתקיימות בו. אבל שלוש התכונות יחד אינן מספיקות להתכנסות: טור הבלוקים
+          של טענה 3.3.5 (ד) חסום, איבריו שואפים לאפס, והוא מתבדר.
+      - kind: result
+        text: >-
+          (א) מתכנס, חסום, $a_n\to0$. (ב) חסום בלבד. (ג) $a_n\to0$ בלבד. (ד) אף אחת מהתכונות.
+
+  - id: W-3.3-04
+    level: mid
+    objectives: [OBJ-3.3-1]
+    prompt: >-
+      (א) הוכיחו באינדוקציה ש-$\frac1{k!}\le\frac1{2^{k-1}}$ לכל $k\in\mathbb{N}$.
+
+      (ב) הוכיחו בעזרת קריטריון קושי שהטור $\sum_{n=1}^{\infty}\frac1{n!}$ מתכנס, ומצאו מהחסם של (א) מספר $N$
+      שמתאים ל-$\varepsilon=10^{-6}$.
+    answer: >-
+      (א) $(k+1)!=(k+1)\,k!\ge2\cdot2^{k-1}$. (ב) כל קטע אחרי $n$ קטן מ-$\frac1{2^{n-1}}$; $N=20$ מתאים.
+    solution:
+      - kind: step
+        text: >-
+          (א) נוכיח $k!\ge2^{k-1}$. **בסיס:** $1!=1=2^0$. **צעד:** אם $k!\ge2^{k-1}$, אז $(k+1)!=(k+1)\cdot k!\ge2\cdot2^{k-1}=2^k$,
+          כי $k+1\ge2$. היפוך של שני מספרים חיוביים הופך את אי-השוויון.
+      - kind: idea
+        text: >-
+          (ב) הקטע של $\sum\frac1{k!}$ חסום בקטע של טור הנדסי, ואת הקטע ההנדסי מחשבים במדויק. החסם לא תלוי ב-$m$.
+      - kind: computation
+        text: >-
+          יהיו $m>n\ge1$. לפי (א) וטענה 0.5.8,
+
+          $$0<\sum_{k=n+1}^{m}\frac1{k!}\le\sum_{k=n+1}^{m}\frac1{2^{k-1}}=\frac1{2^{n-1}}-\frac1{2^{m-1}}<\frac1{2^{n-1}}.$$
+      - kind: step
+        text: >-
+          לפי אי-שוויון ברנולי (משפט 0.6.6), $2^{n-1}=(1+1)^{n-1}\ge n$, ולכן $\frac1{2^{n-1}}\le\frac1n$. יהי $\varepsilon>0$
+          ו-$N=\left\lceil\frac1\varepsilon\right\rceil$. לכל $m>n>N$: הקטע קטן מ-$\frac1n<\varepsilon$. לפי משפט 3.3.1
+          הטור מתכנס.
+      - kind: computation
+        text: >-
+          עבור $\varepsilon=10^{-6}$ אפשר לחסוך: צריך $\frac1{2^{n-1}}\le10^{-6}$ לכל $n>N$, כלומר
+          $2^{N}\ge10^6$. $2^{19}=524288<10^6\le1048576=2^{20}$, ולכן $N=20$ מתאים.
+      - kind: check
+        text: >-
+          הנוסחה הכללית נותנת $N=10^6$, גם הוא מתאים: ההגדרה מבקשת $N$ מתאים, לא את הקטן ביותר. את הסכום עצמו לא
+          חישבנו, ולא היינו צריכים: זה היתרון של קריטריון קושי.
+      - kind: result
+        text: >-
+          הטור מתכנס לפי קריטריון קושי, ו-$N=20$ מתאים ל-$\varepsilon=10^{-6}$.
+
+  - id: W-3.3-05
+    level: mid
+    objectives: [OBJ-3.3-1]
+    prompt: >-
+      יהיו $\alpha>0$ ו-$\beta\ge0$. הוכיחו בעזרת קריטריון קושי שהטור $\sum_{n=1}^{\infty}\frac1{\alpha n+\beta}$ מתבדר,
+      ומצאו $\varepsilon_0>0$ מפורש שמראה זאת.
+    answer: >-
+      $S_{2n}-S_n\ge\frac1{2\alpha+\beta}$ לכל $n$, ולכן $\varepsilon_0=\frac1{2\alpha+\beta}$.
+    solution:
+      - kind: goal
+        text: >-
+          לפי משפט 3.3.1 (ג): $\varepsilon_0>0$ כך שלכל $N$ יש $m>n>N$ עם $\left|a_{n+1}+\dots+a_m\right|\ge\varepsilon_0$.
+      - kind: idea
+        text: >-
+          כמו בטור ההרמוני (מסקנה 3.3.2 (ב)): הקטע מ-$n+1$ עד $2n$ מכיל $n$ איברים, וכל אחד גדול מקבוע חלקי $n$.
+      - kind: step
+        text: >-
+          יהי $n\in\mathbb{N}$ ויהי $n+1\le k\le2n$. אז $\alpha k+\beta\le2\alpha n+\beta\le2\alpha n+\beta n=(2\alpha+\beta)n$,
+          כי $\beta\ge0$ ו-$n\ge1$. המכנה חיובי, ולכן $\frac1{\alpha k+\beta}\ge\frac1{(2\alpha+\beta)n}$.
+      - kind: computation
+        text: >-
+          בקטע $n$ מחוברים, ולכן $S_{2n}-S_n=\sum_{k=n+1}^{2n}\frac1{\alpha k+\beta}\ge n\cdot\frac1{(2\alpha+\beta)n}=\frac1{2\alpha+\beta}$.
+      - kind: step
+        text: >-
+          נבחר $\varepsilon_0=\frac1{2\alpha+\beta}>0$. יהי $N\in\mathbb{N}$, ו-$n=N+1$, $m=2n$. אז $m>n>N$, והקטע
+          לפחות $\varepsilon_0$. לפי משפט 3.3.1 (ג) הטור מתבדר.
+      - kind: check
+        text: >-
+          עם $\alpha=1$, $\beta=0$ זה הטור ההרמוני ו-$\varepsilon_0=\frac12$, כמו במסקנה 3.3.2 (ב). איפה השתמשנו
+          ב-$\beta\ge0$: בחסם $\beta\le\beta n$. (גם עם $\beta<0$ הטור מתבדר, אם המכנים חיוביים, אבל צריך חסם אחר.)
+      - kind: result
+        text: >-
+          הטור מתבדר, ו-$\varepsilon_0=\frac1{2\alpha+\beta}$ מעיד על כך.
+
+  - id: W-3.3-06
+    level: mid
+    objectives: [OBJ-3.3-2]
+    prompt: >-
+      נתון הטור $1-\frac12+\frac12-\frac14+\frac14-\frac18+\frac18-\cdots$, כלומר $a_{2k-1}=\frac1{2^{k-1}}$ ו-$a_{2k}=-\frac1{2^k}$
+      לכל $k\in\mathbb{N}$. הוכיחו שהטור מתכנס, ומצאו את סכומו.
+    answer: 'הטור מתכנס, וסכומו $1$.'
+    solution:
+      - kind: idea
+        text: >-
+          בזוגות, $(a_{2k-1}+a_{2k})$, הטור הוא טור הנדסי. כדי להוציא את הסוגריים צריך את טענה 3.3.4 (ב): האיברים
+          שואפים לאפס, ובכל זוג שני איברים.
+      - kind: computation
+        text: >-
+          נקבץ עם $n_k=2k$: $b_k=\frac1{2^{k-1}}-\frac1{2^k}=\frac1{2^k}$. לפי טענה 3.2.2 (והורדת האיבר $q^0=1$),
+          $\sum_{k=1}^{\infty}\frac1{2^k}=\frac1{1-\frac12}-1=1$.
+      - kind: step
+        text: >-
+          $a_n\to0$: $|a_{2k-1}|=\frac1{2^{k-1}}=2\cdot\frac1{2^k}\to0$ ו-$|a_{2k}|=\frac1{2^k}\to0$ (טענה 2.8.1), ולפי
+          דוגמה 6 של שיעור 2.2 (הזוגיים והאי-זוגיים) $a_n\to0$.
+      - kind: theorem
+        text: >-
+          לפי טענה 3.3.4 (ב), תנאי 1 עם $L=2$: הטור המקובץ מתכנס ל-$1$, $a_n\to0$ ואורכי הקבוצות $2$, ולכן
+          $\sum a_n$ מתכנס ו-$\sum a_n=1$.
+      - kind: check
+        text: >-
+          ישירות: $S_{2k}=1-\frac1{2^k}$ ו-$S_{2k-1}=S_{2k-2}+\frac1{2^{k-1}}=1$ (עם $S_0=0$). שתי התת-סדרות שואפות
+          ל-$1$. קיבוץ אחר, $1+\left(-\frac12+\frac12\right)+\left(-\frac14+\frac14\right)+\cdots$, נותן $1+0+0+\cdots=1$,
+          כמו שמשפט 3.3.3 מבטיח לטור מתכנס.
+      - kind: result
+        text: >-
+          $\sum a_n=1$.
+
+  - id: W-3.3-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.3-3]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) אם $\sum a_n$ מתבדר והסכומים החלקיים שלו חסומים, אז $a_n\not\to0$.
+
+      (ב) אם הסכומים החלקיים של $\sum a_n$ אינם חסומים, אז הטור מתבדר.
+
+      (ג) אם הסכומים החלקיים של $\sum a_n$ אינם חסומים, אז $a_n\not\to0$.
+
+      (ד) אם $a_n\not\to0$, אז הסכומים החלקיים של $\sum a_n$ אינם חסומים.
+    answer: '(א) לא נכון. (ב) נכון. (ג) לא נכון. (ד) לא נכון.'
+    solution:
+      - kind: idea
+        text: >-
+          הגרירות הנכונות היחידות בין שלוש התכונות הן מהתכנסות אל שתי האחרות (טענה 3.3.5 (א)). לכל גרירה אחרת מחפשים
+          דוגמה נגדית בין שלושת הטורים של טענה 3.3.5.
+      - kind: step
+        text: >-
+          (א) לא נכון: טור הבלוקים (טענה 3.3.5 (ד)) מתבדר, $0\le S_N\le1$, ובכל זאת $a_n\to0$.
+      - kind: step
+        text: >-
+          (ב) נכון: אילו הטור היה מתכנס, $(S_N)$ הייתה מתכנסת, ולפי משפט 2.3.3 חסומה. זה הקונטרפוזיטיב של טענה
+          3.3.5 (א).
+      - kind: step
+        text: >-
+          (ג) לא נכון: בטור ההרמוני הסכומים החלקיים אינם חסומים (טענה 3.3.5 (ג)), ו-$\frac1n\to0$.
+      - kind: step
+        text: >-
+          (ד) לא נכון: ב-$\sum(-1)^{n+1}$, $|a_n|=1$, והסכומים החלקיים הם $1,0,1,0,\dots$, חסומים.
+      - kind: check
+        text: >-
+          (ב) הוא הכלי השימושי: כדי להוכיח התבדרות מספיק להראות שהסכומים החלקיים בורחים. (א), (ג), (ד) הם שלוש
+          טעויות שונות שמבלבלות בין התכונות.
+      - kind: result
+        text: >-
+          רק (ב) נכון.
+
+  - id: W-3.3-08
+    level: exam
+    objectives: [OBJ-3.3-1]
+    prompt: >-
+      (א) תהי $(a_n)$ סדרה, ונניח שהטור $\sum_{n=1}^{\infty}|a_{n+1}-a_n|$ מתכנס. הוכיחו שהסדרה $(a_n)$ מתכנסת.
+
+      (ב) הפריכו את ההפך: מצאו סדרה מתכנסת $(a_n)$ שעבורה $\sum|a_{n+1}-a_n|$ מתבדר.
+    answer: >-
+      (א) $|a_m-a_n|$ חסום בקטע של הטור $\sum|a_{k+1}-a_k|$, ולכן $(a_n)$ סדרת קושי. (ב) $a_n=\frac{(-1)^n}n$.
+    solution:
+      - kind: idea
+        text: >-
+          $a_m-a_n$ הוא סכום טלסקופי של ההפרשים העוקבים בדרך, ולכן $|a_m-a_n|$ חסום בקטע של הטור הנתון. קריטריון
+          קושי לטור הופך לתנאי קושי לסדרה.
+      - kind: step
+        text: >-
+          נסמן $c_k=|a_{k+1}-a_k|$. לכל $m>n$, לפי הסכום הטלסקופי (שלב 1 בהוכחת טענה 2.10.7) וטענה 0.9.10:
+
+          $$|a_m-a_n|=\left|\sum_{k=n}^{m-1}(a_{k+1}-a_k)\right|\le\sum_{k=n}^{m-1}c_k=c_n+\dots+c_{m-1}.$$
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$. לפי משפט 3.3.1 (א) עבור $\sum c_k$ יש $N$ כך ש-$c_{n'+1}+\dots+c_{m'}<\varepsilon$ לכל
+          $m'>n'>N$. יהיו $m>n>N+1$, ונציב $n'=n-1>N$ ו-$m'=m-1>n'$: הקטע $c_n+\dots+c_{m-1}$ קטן מ-$\varepsilon$, ולכן
+          $|a_m-a_n|<\varepsilon$.
+      - kind: step
+        text: >-
+          אם $m=n$ ההפרש $0$, ואם $m<n$ מחליפים את התפקידים. לכן $N+1$ מתאים ל-$\varepsilon$ בהגדרה 2.10.1, $(a_n)$
+          סדרת קושי, ולפי משפט 2.10.5 היא מתכנסת.
+      - kind: step
+        text: >-
+          (ב) $a_n=\frac{(-1)^n}n$: $|a_n-0|=\frac1n$, ולכן $a_n\to0$ (טענה 2.2.13). לכל $n$, $a_{n+1}$ ו-$a_n$ בסימנים
+          הפוכים, ולכן $|a_{n+1}-a_n|=\frac1{n+1}+\frac1n\ge\frac1n$.
+      - kind: step
+        text: >-
+          לכן הסכום החלקי ה-$N$-י של $\sum|a_{n+1}-a_n|$ לפחות $1+\frac12+\dots+\frac1N$, שאינו חסום (טענה 3.3.5 (ג)).
+          לפי טענה 3.3.5 (א) הטור $\sum|a_{n+1}-a_n|$ מתבדר.
+      - kind: check
+        text: >-
+          (א) הוא טענה 2.10.7 (ב) בניסוח של טורים: שם החסם היה $c_{k+1}-c_k$ של סדרה מתכנסת, כאן הוא האיבר של טור
+          מתכנס. ב-(ב) הסדרה מתכנסת "בזיגזג": היא קופצת מעל ומתחת לגבול, והאורך הכולל של הקפיצות אינסופי.
+      - kind: result
+        text: >-
+          (א) $(a_n)$ סדרת קושי ולכן מתכנסת. (ב) $a_n=\frac{(-1)^n}n$ מתכנסת ו-$\sum|a_{n+1}-a_n|$ מתבדר.
+
+  - id: W-3.3-09
+    level: exam
+    objectives: [OBJ-3.3-2]
+    prompt: >-
+      (א) תהי $(a_n)$ סדרה עם $|a_n|\le\frac1n$ לכל $n$, ונניח שהסדרה $S_{k^2}$ (הסכומים החלקיים במקומות שהם ריבועים)
+      שואפת ל-$T$. הוכיחו ש-$\sum a_n=T$.
+
+      (ב) הראו שהמסקנה אינה נכונה אם נתון רק $|a_n|\le\frac1{\sqrt n}$.
+    answer: >-
+      (א) קטע בין שני ריבועים עוקבים חסום ב-$\frac3k$. (ב) בבלוק בין $k^2$ ל-$(k+1)^2$: $k$ פעמים $\frac1{k+1}$, $k$ פעמים
+      $\left(-\frac1{k+1}\right)$, ו-$0$.
+    solution:
+      - kind: idea
+        text: >-
+          זה קיבוץ עם $n_k=k^2$, ואורכי הקבוצות, $2k+1$, אינם חסומים, ולכן טענה 3.3.4 (ב) לא חלה. אבל הקבוצה ה-$k$-ית
+          כולה קטנה: יש בה $2k+1$ איברים, כל אחד לכל היותר $\frac1{k^2}$ בערך מוחלט. זה מחליף את החסם על האורך.
+      - kind: step
+        text: >-
+          יהי $n\ge2$. הקבוצה $\{k\in\mathbb{N}:\ k^2<n\}$ אינה ריקה ($1$ בה) וחסומה ב-$n$, ויהי $k$ האיבר הגדול ביותר
+          שלה. אז $k^2<n\le(k+1)^2$. לפי למה 0.5.6 (ג), $S_n=S_{k^2}+\sum_{j=k^2+1}^{n}a_j$.
+      - kind: computation
+        text: >-
+          כל $j$ בקטע מקיים $j>k^2$, ולכן $|a_j|\le\frac1j<\frac1{k^2}$, ויש בקטע לכל היותר $(k+1)^2-k^2=2k+1\le3k$ איברים.
+          לפי טענה 0.9.10, $\left|\sum_{j=k^2+1}^{n}a_j\right|<\frac{3k}{k^2}=\frac3k$.
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$. יש $K_1$ כך ש-$|S_{k^2}-T|<\frac\varepsilon2$ לכל $k>K_1$, ויש $K_2\in\mathbb{N}$ עם
+          $K_2>\frac6\varepsilon$ (תכונת ארכימדס). נגדיר $K=\max(K_1,K_2)+1$, ויהי $n>K^2$. אז ה-$k$ של $n$ מקיים
+          $(k+1)^2\ge n>K^2$, ולכן $k\ge K>K_1$ ו-$k>K_2$, ו-$|S_n-T|\le|S_{k^2}-T|+\frac3k<\frac\varepsilon2+\frac\varepsilon2$.
+          לכן $S_n\to T$.
+      - kind: step
+        text: >-
+          (ב) נגדיר $a_1=0$, ולכל $k\in\mathbb{N}$, בבלוק $k^2<n\le(k+1)^2$ (שבו $2k+1$ מקומות): $k$ האיברים הראשונים
+          $\frac1{k+1}$, $k$ הבאים $\left(-\frac1{k+1}\right)$, והאחרון $0$. כל $n$ בבלוק מקיים $n\le(k+1)^2$, ולכן
+          $\sqrt n\le k+1$ ו-$|a_n|\le\frac1{k+1}\le\frac1{\sqrt n}$.
+      - kind: computation
+        text: >-
+          באינדוקציה על $k$, $S_{k^2}=0$: $S_1=0$, וכל בלוק מוסיף $\frac k{k+1}-\frac k{k+1}+0=0$. לכן $S_{k^2}\to0=T$.
+          אבל $S_{k^2+k}=\frac k{k+1}=1-\frac1{k+1}\to1$.
+      - kind: step
+        text: >-
+          $(S_{k^2})$ ו-$(S_{k^2+k})$ הן תת-סדרות של $(S_N)$ עם גבולות $0$ ו-$1$, ולפי מסקנה 2.9.3א הטור מתבדר.
+      - kind: check
+        text: >-
+          מספרים: עבור $k=10$ החסם של (א) הוא $\frac3{10}$, והחסם המדויק יותר $\frac{2k+1}{k^2+1}=\frac{21}{101}\approx0.208$.
+          ב-(ב) הבלוק ה-$k$-י הוא עדיין קבוצה של סכום $0$, אבל באמצע הוא מגיע עד $\frac k{k+1}\ge\frac12$: האיברים
+          $\frac1{k+1}$ גדולים מדי ביחס לאורך $2k+1$.
+      - kind: result
+        text: >-
+          (א) $\sum a_n=T$. (ב) עם $|a_n|\le\frac1{\sqrt n}$ יש טור עם $S_{k^2}\to0$ שמתבדר.
+
+  - id: W-3.3-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.3-3]
+    prompt: >-
+      בטור הבלוקים של טענה 3.3.5 (ד) הסכומים החלקיים חסומים והאיברים שואפים לאפס. הוכיחו שכל מספר $x\in[0,1]$
+      הוא גבול חלקי של סדרת הסכומים החלקיים $(S_N)$, ושאין לה גבולות חלקיים אחרים.
+    answer: >-
+      $S_{k(k-1)+\lfloor kx\rfloor}=\frac{\lfloor kx\rfloor}k\to x$; וכל גבול חלקי נמצא ב-$[0,1]$ כי $0\le S_N\le1$.
+    solution:
+      - kind: idea
+        text: >-
+          בבלוק ה-$k$-י הסכומים החלקיים עוברים על כל המספרים $\frac0k,\frac1k,\dots,\frac kk$. לכן בכל בלוק יש סכום חלקי
+          במרחק לכל היותר $\frac1k$ מ-$x$, ומהם בונים תת-סדרה.
+      - kind: step
+        text: >-
+          יהי $x\in[0,1]$, ולכל $k\ge2$ נגדיר $j_k=\lfloor kx\rfloor$ (שיעור 1.6). כיוון ש-$0\le kx\le k$, $0\le j_k\le k$,
+          ומ-$j_k\le kx<j_k+1$ נובע $\left|\frac{j_k}k-x\right|\le\frac1k$.
+      - kind: step
+        text: >-
+          נגדיר $p_k=k(k-1)+j_k$. לפי שלב 2 בהוכחת טענה 3.3.5 (ד), $S_{p_k}=\frac{j_k}k$. וגם $p_k\ge k(k-1)\ge2$, כלומר
+          $p_k\in\mathbb{N}$.
+      - kind: step
+        text: >-
+          $(p_k)_{k\ge2}$ עולה ממש: $p_k\le k(k-1)+k=k^2<k^2+k=(k+1)k\le p_{k+1}$. לכן $(S_{p_k})$ היא תת-סדרה של $(S_N)$
+          (הגדרה 2.9.1, אחרי מספור מחדש מ-$1$).
+      - kind: step
+        text: >-
+          $|S_{p_k}-x|\le\frac1k$, ולפי טענה 2.2.13 $S_{p_k}\to x$. לכן $x$ גבול חלקי.
+      - kind: step
+        text: >-
+          להפך: אם $L$ גבול חלקי, יש תת-סדרה $S_{N_i}\to L$, וכל איבריה ב-$[0,1]$. לפי מסקנה 2.5.2, $0\le L\le1$.
+      - kind: check
+        text: >-
+          $x=\frac12$, $k=10$: $j_{10}=5$, $p_{10}=95$, $S_{95}=\frac5{10}$; ואכן $S_{90}=0$ ואחריו חמישה איברים $\frac1{10}$.
+          $x=1$ נותן $p_k=k^2$ ו-$x=0$ נותן $p_k=k(k-1)$: שתי התת-סדרות של הוכחת טענה 3.3.5 (ד).
+      - kind: result
+        text: >-
+          קבוצת הגבולות החלקיים של $(S_N)$ היא כל הקטע $[0,1]$.
+
+challenge:
+  - id: W-3.3-c1
+    stars: 1
+    objectives: [OBJ-3.3-2, OBJ-3.3-3]
+    prompt: >-
+      יהי $\sum a_n$ טור עם סכומים חלקיים $S_n$.
+
+      (א) יהי $m\in\mathbb{N}$. נניח ש-$a_n\to0$ ושהסדרה $(S_{mk})_{k\ge1}$ מתכנסת. הוכיחו ישירות מההגדרות, בלי
+      טענה 3.3.4, שהטור מתכנס.
+
+      (ב) תנו דוגמה שבה $(S_{2k})$ מתכנסת והטור מתבדר.
+
+      (ג) תנו דוגמה לטור שבו $a_n\to0$, יש לסדרה $(S_n)$ תת-סדרה מתכנסת, וסדרת הסכומים החלקיים אינה חסומה.
+    answer: >-
+      (א) $S_n=S_{mk}+$ לכל היותר $m-1$ איברים קטנים. (ב) $\sum(-1)^{n+1}$. (ג) בבלוק ה-$k$-י: $k$ פעמים $\frac1{\sqrt k}$
+      ו-$k$ פעמים $\left(-\frac1{\sqrt k}\right)$.
+    solution:
+      - kind: idea
+        text: >-
+          (א) כל $S_n$ רחוק מ-$S_{mk}$ הקודם לו בפחות מ-$m$ איברים, וכל איבר קטן. (ג) כמו טור הבלוקים, אבל עם
+          בלוקים שעולים יותר ויותר גבוה: איברים $\frac1{\sqrt k}$ במקום $\frac1k$.
+      - kind: step
+        text: >-
+          (א) נסמן $T=\lim_k S_{mk}$. יהי $n\ge m$, ו-$k=\left\lfloor\frac nm\right\rfloor\ge1$, כך ש-$mk\le n<m(k+1)$. לפי
+          למה 0.5.6 (ג), $S_n=S_{mk}+\sum_{j=mk+1}^{n}a_j$, וזה סכום של $n-mk\le m-1$ איברים (ריק אם $n=mk$).
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$. יש $K$ כך ש-$|S_{mk}-T|<\frac\varepsilon2$ לכל $k>K$, ויש $M$ כך ש-$|a_j|<\frac{\varepsilon}{2m}$
+          לכל $j>M$. יהי $n\ge m(K+M+1)$. אז $k\ge K+M+1$, ולכן $k>K$, וכל $j$ בסכום מקיים $j>mk\ge k>M$.
+          לפי טענה 0.9.10, $|S_n-T|<\frac\varepsilon2+(m-1)\cdot\frac{\varepsilon}{2m}<\varepsilon$. לכן $S_n\to T$.
+      - kind: step
+        text: >-
+          (ב) $a_n=(-1)^{n+1}$: $S_{2k}=0\to0$, והטור מתבדר כי $a_n\not\to0$ (מסקנה 3.3.2 (א)). כאן (א) לא חל, כי
+          $a_n\not\to0$.
+      - kind: step
+        text: >-
+          (ג) בבלוק ה-$k$-י, המקומות $k(k-1)<n\le k(k+1)$ כמו בטענה 3.3.5 (ד): $a_n=\frac1{\sqrt k}$ כש-$n\le k^2$,
+          ו-$a_n=-\frac1{\sqrt k}$ כש-$n>k^2$. באינדוקציה כמו שם, $S_{k(k-1)}=0$ ו-$S_{k^2}=k\cdot\frac1{\sqrt k}=\sqrt k$.
+      - kind: step
+        text: >-
+          $(S_{k(k+1)})$ קבועה $0$: תת-סדרה מתכנסת. $S_{k^2}=\sqrt k$, ולכן $(S_n)$ אינה חסומה (לכל $M$ יש $k>M^2$, ואז
+          $\sqrt k>M$). $a_n\to0$: יהי $\varepsilon>0$ ו-$K>\frac1{\varepsilon^2}$; לכל $n>K(K+1)$ הבלוק $k$ של $n$ מקיים
+          $k>K$, ולכן $|a_n|=\frac1{\sqrt k}<\frac1{\sqrt K}<\varepsilon$.
+      - kind: check
+        text: >-
+          ב-(א) השתמשנו בשתי ההנחות: בלי $a_n\to0$ נכשל, כמו ב-(ב); ובלי אורך קבוע $m$ נכשל, כמו ב-(ג), שבו $S_{k(k+1)}$
+          מתכנסת אבל הקבוצות באורך $2k$. ב-(ג), $S_{16}=4\cdot\frac12=2$ ו-$S_{20}=0$.
+      - kind: result
+        text: >-
+          (א) הטור מתכנס ל-$\lim S_{mk}$. (ב) $\sum(-1)^{n+1}$. (ג) טור הבלוקים עם $\pm\frac1{\sqrt k}$.
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (HTML edition), Section 2.5'
+      year: 2026
+      problem: 'Exercise 2.5.13'
+      url: 'https://jirka.org/ra/html/sec_series.html'
+      verified: '2026-11-28'
+      adapted: true
+
+  - id: W-3.3-c2
+    stars: 2
+    objectives: [OBJ-3.3-1, OBJ-3.3-2]
+    prompt: >-
+      תהי $(a_n)$ סדרה של מספרים חיוביים כך ש-$a_n\le a_{2n}+a_{2n+1}$ לכל $n\in\mathbb{N}$. הוכיחו שהטור
+      $\sum_{n=1}^{\infty}a_n$ מתבדר.
+    answer: >-
+      סכומי הבלוקים הדיאדיים $B_k=\sum_{n=2^k}^{2^{k+1}-1}a_n$ אינם יורדים, ולכן $B_k\ge a_1>0$, וקריטריון קושי נכשל.
+    solution:
+      - kind: idea
+        text: >-
+          נקבץ את הטור לבלוקים $[2^k,2^{k+1})$. התנאי מעביר כל איבר $a_j$ בבלוק אחד לזוג $a_{2j},a_{2j+1}$ בבלוק הבא,
+          ולכן סכומי הבלוקים לא יורדים. קטעים שסכומם לפחות $a_1$ מופיעים אחרי כל $N$.
+      - kind: definition
+        text: >-
+          לכל $k\ge0$ נגדיר $B_k=\sum_{n=2^k}^{2^{k+1}-1}a_n$, סכום של $2^k$ איברים. $B_0=a_1$.
+      - kind: step
+        text: >-
+          כש-$j$ עובר על $2^k,\dots,2^{k+1}-1$, המספרים $2j$ ו-$2j+1$ עוברים על $2^{k+1},\dots,2^{k+2}-1$, כל אחד פעם אחת
+          בדיוק (כל מספר בקטע הזה הוא זוגי או אי-זוגי, וכותבים אותו $2j$ או $2j+1$ עם $j$ יחיד). לכן
+          $B_{k+1}=\sum_{j=2^k}^{2^{k+1}-1}(a_{2j}+a_{2j+1})\ge\sum_{j=2^k}^{2^{k+1}-1}a_j=B_k$.
+      - kind: step
+        text: >-
+          באינדוקציה $B_k\ge B_0=a_1>0$ לכל $k\ge0$.
+      - kind: step
+        text: >-
+          נשתמש במשפט 3.3.1 (ג) עם $\varepsilon=a_1$. יהי $N\in\mathbb{N}$, ו-$k=N+1$. נבחר $n=2^k-1$ ו-$m=2^{k+1}-1$.
+          לפי ברנולי $2^k\ge k+1$, ולכן $n\ge k=N+1>N$, ו-$m>n$. הקטע $a_{n+1}+\dots+a_m$ הוא בדיוק $B_k\ge a_1$. לכן
+          הטור מתבדר.
+      - kind: check
+        text: >-
+          דרך שנייה: הטור המקובץ $\sum_kB_k$ (עם $n_k=2^{k}-1$) מתבדר, כי $B_k\not\to0$; לפי משפט 3.3.3 (ג) גם הטור
+          המקורי מתבדר. דוגמה שמקיימת את התנאי: $a_n=\frac1{n+1}$, כי $\frac1{2n+1}+\frac1{2n+2}>\frac2{2n+2}=\frac1{n+1}$.
+          (ב-$\frac1n$ התנאי דווקא נכשל: $\frac1{2n}+\frac1{2n+1}<\frac1n$.)
+      - kind: result
+        text: >-
+          סכומי הבלוקים הדיאדיים לפחות $a_1>0$, ולכן הטור מתבדר.
+    source:
+      name: '55th William Lowell Putnam Mathematical Competition (Kalva archive)'
+      year: 1994
+      problem: 'Problem A1'
+      url: 'https://prase.cz/kalva/putnam/psoln/psol941.html'
+      verified: '2026-11-28'
+      adapted: true

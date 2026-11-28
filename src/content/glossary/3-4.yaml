@@ -13,7 +13,7 @@
   en: comparison test
   definition: >-
     אם $0\le a_n\le b_n$ לכל $n$ (או מאיזשהו מקום), אז: $\sum b_n$ מתכנס גורר ש-$\sum a_n$ מתכנס, ו-$\sum a_n$
-    מתבדר גורר ש-$\sum b_n$ מתבדר. ההנחה $a_n\ge0$ הכרחית.
+    מתבדר גורר ש-$\sum b_n$ מתבדר (משפט 3.4.2). ההנחה $a_n\ge0$ הכרחית.
   reject: []
   lesson: '3.4'
 
@@ -21,7 +21,19 @@
   term: מבחן ההשוואה הגבולי
   en: limit comparison test
   definition: >-
-    אם $a_n,b_n>0$ ו-$\frac{a_n}{b_n}\to L$ עם $0<L<\infty$, אז $\sum a_n$ ו-$\sum b_n$ מתכנסים או מתבדרים יחד.
-    אם $L=0$ אז רק: $\sum b_n$ מתכנס גורר ש-$\sum a_n$ מתכנס.
+    אם $a_n\ge0$, $b_n>0$ ו-$\frac{a_n}{b_n}\to L$ עם $0<L<\infty$, אז $\sum a_n$ ו-$\sum b_n$ מתכנסים או מתבדרים
+    יחד (משפט 3.4.3). אם $L=0$ אז רק: $\sum b_n$ מתכנס גורר ש-$\sum a_n$ מתכנס. אם $L=\infty$ אז רק:
+    $\sum b_n=\infty$ גורר ש-$\sum a_n=\infty$.
+  reject: []
+  lesson: '3.4'
+
+- id: same-order
+  term: מאותו סדר גודל
+  en: of the same order
+  symbol: '\frac{a_n}{b_n}\to L,\ 0<L<\infty'
+  definition: >-
+    שתי סדרות חיוביות $(a_n)$ ו-$(b_n)$ הן מאותו סדר גודל אם $\frac{a_n}{b_n}\to L$ עם $0<L<\infty$. לפי מבחן ההשוואה
+    הגבולי (משפט 3.4.3) הטורים $\sum a_n$ ו-$\sum b_n$ מתכנסים או מתבדרים יחד. למשל $\frac{n+1}{n^3+2}$ ו-$\frac1{n^2}$
+    מאותו סדר גודל, והמנה שואפת ל-$1$.
   reject: []
   lesson: '3.4'

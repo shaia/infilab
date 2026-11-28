@@ -1,0 +1,26 @@
+- id: v-3-2-mit-series
+  youtubeId: 0_w-R_g5lRA
+  title: 'Lecture 10: The Completeness of the Real Numbers and Basic Properties of Infinite Series'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 2371
+  minutes: 36
+  why: >-
+    הרצאה מקורס האנליזה הממשית של MIT (18.100A, סתיו 2020). לפי רשימת הפרקים של הסרטון, מ-39:31 היא עוברת לטורים:
+    מבוא לטורים, הטור ההנדסי ותכונות של טורים (50:05), זנב של טור (55:38), ומבחן ההתבדרות (61:50), עד סוף ההרצאה.
+    השוו את ההגדרה שלה להגדרה 3.2.1, את הטור ההנדסי לטענה 3.2.2, את הזנב לטענה 3.2.7 ואת מבחן ההתבדרות למשפט 3.2.4.
+  verified: 2026-11-28
+- id: v-3-2-geometric
+  youtubeId: Js5qK6AecSM
+  title: 'Sequences and Series: Introduction to Series - 03. Geometric series'
+  channel: Sean Fitzpatrick
+  lang: en
+  captions: []
+  start: 0
+  minutes: 8
+  why: >-
+    סרטון קצר מתוך ספר הלימוד הפתוח APEX Calculus (אוניברסיטת לת'ברידג'), שבו הוא מוצג לצד ההגדרה של הטור ההנדסי
+    ולצד המשפט שמכריע מתי הוא מתכנס. השוו את הנוסחה לסכום החלקי בסרטון לנוסחה שבהוכחה של טענה 3.2.2, ושימו לב מאיזה
+    אינדקס מתחיל הטור.
+  verified: 2026-11-28

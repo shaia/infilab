@@ -1,0 +1,25 @@
+- id: v-3-6-root-proof
+  youtubeId: iZvb-r6gzZw
+  title: Root Test Proof
+  channel: Dr Peyam
+  lang: en
+  captions: []
+  start: 0
+  minutes: 23
+  why: >-
+    לפי תיאור הסרטון (באנגלית): הוכחה של מבחן השורש, "מבחן קלאסי וחזק לקבוע אם טור מתכנס". השוו להוכחה של משפט
+    3.6.2: בחירת מספר $q$ בין הגבול העליון ל-$1$, החסם $a_n\le q^n$ מאיזה מקום, וההשוואה לטור הנדסי.
+  verified: 2026-11-28
+- id: v-3-6-pre-ratio
+  youtubeId: 5gn9qXZqXpg
+  title: Pre-Ratio Test
+  channel: Dr Peyam
+  lang: en
+  captions: []
+  start: 0
+  minutes: 18
+  why: >-
+    לפי תיאור הסרטון (באנגלית): הוכחה של תוצאה על סדרות שהמרצה קורא לה "Pre-Ratio Test", שממנה נובע שמבחן השורש
+    חזק ממבחן המנה: כשמבחן המנה מוכיח התכנסות גם מבחן השורש מוכיח התכנסות, ולא להפך. זו השרשרת של משפט 3.6.4; השוו את ההוכחה שלו
+    לשלבים 2–7 שם.
+  verified: 2026-11-28

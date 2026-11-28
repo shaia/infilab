@@ -1,0 +1,644 @@
+# Workbook of lesson 3.10 — the Cauchy product of series.
+# Objectives (src/course.ts):
+#   OBJ-3.10-1  define the Cauchy product and compute it for geometric series
+#   OBJ-3.10-2  Mertens' theorem: if one series converges absolutely, the product converges to the product of sums
+#   OBJ-3.10-3  an example where the Cauchy product of two conditionally convergent series diverges
+# Series in this workbook start at n = 0. Every number below was recomputed (exact fractions with Python's fractions
+# module, decimals in double precision).
+lesson: '3.10'
+practice:
+  - id: W-3.10-01
+    level: basic
+    objectives: [OBJ-3.10-1]
+    prompt: >-
+      יהיו $a_n=\left(\frac13\right)^n$ ו-$b_n=\left(-\frac23\right)^n$ לכל $n\ge0$, ותהי $\sum_{n=0}^{\infty}c_n$ מכפלת קושי
+      שלהם.
+
+      (א) חשבו את $c_0$, $c_1$ ו-$c_2$ ישירות מהגדרה 3.10.1.
+
+      (ב) מצאו נוסחה ל-$c_n$, וחשבו את $\sum_{n=0}^{\infty}c_n$.
+
+      (ג) חשבו את $\sum_{n=0}^{\infty}a_nb_n$, והשוו.
+    answer: >-
+      (א) $c_0=1$, $c_1=-\frac13$, $c_2=\frac13$. (ב) $c_n=\frac{1-(-2)^{n+1}}{3^{n+1}}$, ו-$\sum c_n=\frac9{10}$. (ג)
+      $\sum a_nb_n=\frac9{11}$, מספר אחר.
+    solution:
+      - kind: given
+        text: >-
+          שני טורים הנדסיים מ-$n=0$, עם המנות $p=\frac13$ ו-$q=-\frac23$: $|p|<1$, $|q|<1$ ו-$p\ne q$.
+      - kind: idea
+        text: >-
+          ב-(א) סוכמים את האלכסון $k+l=n$ של טבלת המכפלות. ב-(ב) זו טענה 3.10.2 (א) ו-(ג) עם $p-q=1$. ב-(ג) המכפלה
+          איבר באיבר היא שוב טור הנדסי.
+      - kind: computation
+        text: >-
+          (א) $c_0=a_0b_0=1$. $c_1=a_0b_1+a_1b_0=-\frac23+\frac13=-\frac13$. $c_2=a_0b_2+a_1b_1+a_2b_0=\frac49-\frac29+\frac19=\frac39=\frac13$.
+      - kind: theorem
+        text: >-
+          (ב) לפי טענה 3.10.2 (א), כיוון ש-$p-q=\frac13+\frac23=1$:
+
+          $$c_n=\frac{p^{n+1}-q^{n+1}}{p-q}=\frac1{3^{n+1}}-\frac{(-2)^{n+1}}{3^{n+1}}=\frac{1-(-2)^{n+1}}{3^{n+1}} .$$
+      - kind: theorem
+        text: >-
+          לפי טענה 3.10.2 (ג),
+
+          $$\sum_{n=0}^{\infty}c_n=\frac1{(1-p)(1-q)}=\frac1{\frac23\cdot\frac53}=\frac9{10} .$$
+      - kind: computation
+        text: >-
+          (ג) $a_nb_n=\left(\frac13\cdot\left(-\frac23\right)\right)^n=\left(-\frac29\right)^n$, ולפי טענה 3.2.2
+          $\sum_{n=0}^{\infty}a_nb_n=\frac1{1+\frac29}=\frac9{11}$.
+      - kind: check
+        text: >-
+          הנוסחה של (ב) עם $n=0,1,2$: $\frac{1+2}3=1$, $\frac{1-4}9=-\frac13$, $\frac{1+8}{27}=\frac13$, כמו ב-(א). $A=\frac32$
+          ו-$B=\frac35$, ו-$AB=\frac9{10}$, כמו שמשפט מרטנס מבטיח. בפקודה: $c_3=-\frac5{27}$, $c_4=\frac{11}{81}$, והסכום
+          החלקי $C_{79}\approx0.9$.
+      - kind: result
+        text: >-
+          $c_n=\frac{1-(-2)^{n+1}}{3^{n+1}}$ ו-$\sum c_n=\frac9{10}=AB$; המכפלה איבר באיבר נותנת $\frac9{11}$.
+
+  - id: W-3.10-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.10-1]
+    prompt: >-
+      יהי $\sum_{n=0}^{\infty}a_n$ טור כלשהו, ונסמן ב-$A_N$ את הסכומים החלקיים שלו.
+
+      (א) הוכיחו שמכפלת קושי של $\sum a_n$ עם הטור $1+0+0+\dots$ (כלומר $b_0=1$ ו-$b_n=0$ לכל $n\ge1$) היא הטור
+      $\sum a_n$ עצמו.
+
+      (ב) הוכיחו או הפריכו: מכפלת קושי של $\sum a_n$ עם הטור $0+1+0+0+\dots$ (כלומר $b_1=1$ ושאר האיברים $0$) מתכנסת
+      אם ורק אם $\sum a_n$ מתכנס, ואז הסכומים שווים.
+    answer: >-
+      (א) $c_n=a_n$ לכל $n$. (ב) נכון: $c_0=0$ ו-$c_n=a_{n-1}$ לכל $n\ge1$, ולכן $C_N=A_{N-1}$ לכל $N\ge1$.
+    solution:
+      - kind: given
+        text: >-
+          טור $\sum a_n$ כלשהו; ב-(א) $b_0=1$ ושאר האיברים אפס, וב-(ב) $b_1=1$ ושאר האיברים אפס.
+      - kind: idea
+        text: >-
+          בכל אלכסון של טבלת המכפלות רק תא אחד אינו אפס: התא בעמודה $l=0$ ב-(א), והתא בעמודה $l=1$ ב-(ב). כמו בפולינומים,
+          כפל ב-$1$ לא משנה דבר, וכפל ב-$x$ מזיז את המקדמים במקום אחד.
+      - kind: step
+        text: >-
+          (א) $c_n=\sum_{k=0}^{n}a_kb_{n-k}$, ו-$b_{n-k}\ne0$ רק כש-$n-k=0$, כלומר $k=n$. לכן $c_n=a_nb_0=a_n$ לכל $n\ge0$,
+          ומכפלת קושי היא $\sum a_n$.
+      - kind: step
+        text: >-
+          (ב) $c_0=a_0b_0=a_0\cdot0=0$. לכל $n\ge1$, $b_{n-k}\ne0$ רק כש-$n-k=1$, כלומר $k=n-1$, וזה מקום בתחום
+          $0\le k\le n$. לכן $c_n=a_{n-1}b_1=a_{n-1}$.
+      - kind: computation
+        text: >-
+          לכל $N\ge1$: $C_N=c_0+c_1+\dots+c_N=0+a_0+a_1+\dots+a_{N-1}=A_{N-1}$.
+      - kind: theorem
+        text: >-
+          הסדרה $(C_N)$ היא הסדרה $(A_N)$ מוזזת במקום אחד. לפי טענה 2.2.11, $(C_N)$ מתכנסת אם ורק אם $(A_N)$ מתכנסת,
+          ולאותו גבול. כלומר מכפלת קושי מתכנסת אם ורק אם $\sum a_n$ מתכנס, ואז הסכומים שווים.
+      - kind: check
+        text: >-
+          כש-$\sum a_n=A$ מתכנס, זה מתיישב עם משפט מרטנס: הטור $0+1+0+\dots$ מתכנס בהחלט וסכומו $B=1$, ולכן המכפלה
+          מתכנסת ל-$A\cdot1$. עם $a_n=1$ לכל $n$: $C_N=A_{N-1}=N\to\infty$, ושני הצדדים של "אם ורק אם" שקריים.
+      - kind: result
+        text: >-
+          (א) המכפלה היא $\sum a_n$. (ב) נכון: המכפלה היא $\sum a_n$ מוזז במקום אחד, $0+a_0+a_1+\dots$.
+
+  - id: W-3.10-03
+    level: basic
+    objectives: [OBJ-3.10-2]
+    prompt: >-
+      יהיו $a_n=\frac1{(n+1)(n+2)}$ ו-$b_n=\frac{(-1)^n}{n+1}$ לכל $n\ge0$. הוכיחו שמכפלת קושי שלהם מתכנסת, ומצאו את
+      סכומה. חשבו גם את $c_0$, $c_1$ ו-$c_2$.
+    answer: >-
+      המכפלה מתכנסת, וסכומה $\ln2$. $c_0=\frac12$, $c_1=-\frac1{12}$, $c_2=\frac16$.
+    solution:
+      - kind: given
+        text: >-
+          $a_n=\frac1{(n+1)(n+2)}>0$ ו-$b_n=\frac{(-1)^n}{n+1}$, מ-$n=0$.
+      - kind: idea
+        text: >-
+          בודקים את שתי ההנחות של משפט מרטנס: טור אחד מתכנס בהחלט, והשני מתכנס. הסכומים של שני הטורים כבר ידועים:
+          טלסקופי (טענה 3.2.3) וההרמוני המתחלף (מסקנה 3.7.5).
+      - kind: step
+        text: >-
+          עם $m=n+1$, $\sum_{n=0}^{\infty}a_n=\sum_{m=1}^{\infty}\frac1{m(m+1)}=1$ (טענה 3.2.3). כל $a_n$ חיובי, ולכן
+          $\sum|a_n|=\sum a_n$ מתכנס: $\sum a_n$ מתכנס בהחלט, ו-$A=1$.
+      - kind: step
+        text: >-
+          עם $m=n+1$, $\sum_{n=0}^{\infty}b_n=\sum_{m=1}^{\infty}\frac{(-1)^{m+1}}{m}$, שמתכנס לפי משפט לייבניץ (משפט
+          3.7.1), וסכומו $B=\ln2$ (מסקנה 3.7.5).
+      - kind: theorem
+        text: >-
+          לפי משפט מרטנס (משפט 3.10.3) מכפלת קושי מתכנסת, ו-$\sum_{n=0}^{\infty}c_n=AB=1\cdot\ln2=\ln2$.
+      - kind: computation
+        text: >-
+          $c_0=a_0b_0=\frac12$. $c_1=a_0b_1+a_1b_0=\frac12\cdot\left(-\frac12\right)+\frac16\cdot1=-\frac1{12}$.
+          $c_2=a_0b_2+a_1b_1+a_2b_0=\frac12\cdot\frac13+\frac16\cdot\left(-\frac12\right)+\frac1{12}\cdot1=\frac16$.
+      - kind: check
+        text: >-
+          $\sum b_n$ מתכנס רק בתנאי (טענה 3.2.5), ולכן מסקנה 3.10.4 אינה חלה; מרטנס צריך התכנסות בהחלט רק מטור אחד.
+          בפקודה, לפי למה 3.10.1א: $C_{4000}\approx0.69302$, ו-$\ln2\approx0.69315$.
+      - kind: result
+        text: 'מכפלת קושי מתכנסת, וסכומה $\ln2$.'
+
+  - id: W-3.10-04
+    level: mid
+    objectives: [OBJ-3.10-1]
+    prompt: >-
+      (א) הוכיחו שלכל $q$ עם $|q|<1$ הטור $\sum_{n=1}^{\infty}nq^n$ מתכנס, ושסכומו $\frac{q}{(1-q)^2}$.
+
+      (ב) חשבו את $\sum_{n=1}^{\infty}n\left(\frac25\right)^n$ ואת $\sum_{n=0}^{\infty}(n+1)\left(-\frac13\right)^n$.
+    answer: >-
+      (ב) $\sum_{n=1}^{\infty}n\left(\frac25\right)^n=\frac{10}9$ ו-$\sum_{n=0}^{\infty}(n+1)\left(-\frac13\right)^n=\frac9{16}$.
+    solution:
+      - kind: given
+        text: '$|q|<1$.'
+      - kind: idea
+        text: >-
+          $nq^n=(n+1)q^n-q^n$. לשני הטורים מימין יש סכום: $\sum(n+1)q^n$ הוא מכפלת קושי של $\sum q^n$ בעצמו (טענה
+          3.10.2 (ב)), ו-$\sum q^n$ הוא הטור ההנדסי.
+      - kind: theorem
+        text: >-
+          לפי טענה 3.10.2 (ב) $\sum_{n=0}^{\infty}(n+1)q^n=\frac1{(1-q)^2}$, ולפי טענה 3.2.2 $\sum_{n=0}^{\infty}q^n=\frac1{1-q}$.
+      - kind: computation
+        text: >-
+          לפי הלינאריות (טענה 3.2.6) הטור $\sum_{n=0}^{\infty}nq^n$ מתכנס, ו-
+
+          $$\sum_{n=0}^{\infty}nq^n=\frac1{(1-q)^2}-\frac1{1-q}=\frac{1-(1-q)}{(1-q)^2}=\frac{q}{(1-q)^2} .$$
+      - kind: step
+        text: >-
+          המחובר של $n=0$ הוא $0\cdot q^0=0$, ולכן לפי טענה 3.2.7 גם $\sum_{n=1}^{\infty}nq^n=\frac{q}{(1-q)^2}$.
+      - kind: computation
+        text: >-
+          (ב) עם $q=\frac25$: $\frac{2/5}{(3/5)^2}=\frac25\cdot\frac{25}9=\frac{10}9$. ועם $q=-\frac13$ בטענה 3.10.2 (ב):
+          $\frac1{(1+\frac13)^2}=\frac1{16/9}=\frac9{16}$.
+      - kind: check
+        text: >-
+          עם $q=0$ שני האגפים של (א) הם $0$. בפקודה: $\sum_{n=1}^{199}n\left(\frac25\right)^n\approx1.111111$ ו-
+          $\sum_{n=0}^{199}(n+1)\left(-\frac13\right)^n\approx0.5625$.
+      - kind: result
+        text: >-
+          $\sum_{n=1}^{\infty}nq^n=\frac{q}{(1-q)^2}$; הסכומים המבוקשים הם $\frac{10}9$ ו-$\frac9{16}$.
+
+  - id: W-3.10-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.10-2]
+    prompt: >-
+      הוכיחו או הפריכו: אם $\sum_{n=0}^{\infty}a_n$ מתכנס בהחלט וסכומו $A\ne0$, ו-$\sum_{n=0}^{\infty}b_n$ מתבדר, אז
+      מכפלת קושי שלהם מתבדרת.
+    answer: >-
+      לא נכון. עם $a_0=1$, $a_1=-2$, $a_n=0$ לכל $n\ge2$ (כאן $A=-1$), ו-$b_n=2^n$: $c_0=1$ ו-$c_n=0$ לכל $n\ge1$, ולכן
+      המכפלה מתכנסת ל-$1$.
+    solution:
+      - kind: goal
+        text: 'להוכיח את הטענה, או למצוא זוג טורים שמקיים את ההנחות ומכפלת קושי שלו מתכנסת.'
+      - kind: idea
+        text: >-
+          בפולינומים, $(1-2x)\left(1+2x+(2x)^2+\dots+(2x)^n\right)=1-(2x)^{n+1}$: כל המקדמים באמצע מתבטלים. לכן ננסה
+          את $1-2x$ כגורם הראשון ואת $\sum(2x)^n$ עם $x=1$ כגורם השני: בכל אלכסון שני תאים שמבטלים זה את זה.
+      - kind: step
+        text: >-
+          $a_0=1$, $a_1=-2$ ו-$a_n=0$ לכל $n\ge2$. אז $\sum|a_n|=3$, ולכן $\sum a_n$ מתכנס בהחלט, וסכומו $A=1-2=-1\ne0$.
+      - kind: step
+        text: >-
+          $b_n=2^n\ge1$ לכל $n$, ולכן $b_n$ אינו שואף ל-$0$, ולפי התנאי ההכרחי (משפט 3.2.4) $\sum b_n$ מתבדר.
+      - kind: computation
+        text: >-
+          $c_0=a_0b_0=1$. לכל $n\ge1$ רק המחוברים $k=0$ ו-$k=1$ של $c_n$ אינם אפס:
+
+          $$c_n=a_0b_n+a_1b_{n-1}=2^n-2\cdot2^{n-1}=0 .$$
+      - kind: step
+        text: >-
+          לכן $C_N=1$ לכל $N\ge0$, ומכפלת קושי מתכנסת ל-$1$. כל ההנחות מתקיימות והמסקנה לא, ולכן הטענה אינה נכונה.
+      - kind: check
+        text: >-
+          אין סתירה למשפט מרטנס: הוא מניח ש-$\sum b_n$ מתכנס, ו-$B$ כאן אינו מוגדר. ובכיוון ההפוך, עם $a_0=1$ ושאר
+          האיברים אפס, ו-$b_n=1$, המכפלה היא $\sum b_n$ ומתבדרת (ההערה אחרי משפט 3.10.3): כשטור אחד מתבדר, המכפלה יכולה
+          להתבדר ויכולה להתכנס.
+      - kind: result
+        text: 'לא נכון: מכפלת קושי של $1-2+0+0+\dots$ ושל $\sum2^n$ מתכנסת ל-$1$.'
+
+  - id: W-3.10-06
+    level: mid
+    objectives: [OBJ-3.10-3]
+    prompt: >-
+      יהי $a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$ לכל $n\ge0$.
+
+      (א) חשבו את $c_0$, $c_1$, $c_2$ ו-$c_3$ בדיוק (אפשר עם שורשים), ובדקו בכל אחד את החסם $|c_n|\ge\frac{2(n+1)}{n+2}$
+      של טענה 3.10.5.
+
+      (ב) הוכיחו ש-$|c_n|\ge1$ לכל $n\ge0$ בלי אי-שוויון הממוצעים: חסמו כל אחד משני השורשים שבמכנה ב-$\sqrt{n+1}$.
+
+      (ג) הוכיחו בעזרת קריטריון קושי לטורים (משפט 3.3.1) שמכפלת קושי מתבדרת.
+    answer: >-
+      (א) $c_0=1$, $c_1=-\sqrt2$, $c_2=\frac2{\sqrt3}+\frac12\approx1.6547$, $c_3=-\left(1+\frac2{\sqrt6}\right)\approx-1.8165$; החסמים
+      $1$, $\frac43$, $\frac32$, $\frac85$ מתקיימים. (ב) כל מחובר לפחות $\frac1{n+1}$. (ג) $|C_{n+1}-C_n|=|c_{n+1}|\ge1$.
+    solution:
+      - kind: given
+        text: '$a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$, מ-$n=0$.'
+      - kind: idea
+        text: >-
+          לכל מחוברי $c_n$ אותו סימן, $(-1)^n$ (שלב 1 בהוכחה של טענה 3.10.5). ב-(ב) חסם גס יותר מאי-שוויון הממוצעים
+          מספיק: כל מחובר לפחות $\frac1{n+1}$, ויש $n+1$ מחוברים. ב-(ג) לוקחים בקריטריון קושי "בלוק" של איבר אחד.
+      - kind: computation
+        text: >-
+          (א) $|c_n|=\sum_{k=0}^{n}\frac1{\sqrt{(k+1)(n-k+1)}}$, והסימן $(-1)^n$. $n=0$: $1$. $n=1$: $\frac1{\sqrt2}+\frac1{\sqrt2}=\sqrt2$,
+          ולכן $c_1=-\sqrt2$. $n=2$: $\frac1{\sqrt3}+\frac1{\sqrt4}+\frac1{\sqrt3}=\frac2{\sqrt3}+\frac12$. $n=3$:
+          $\frac1{\sqrt4}+\frac1{\sqrt6}+\frac1{\sqrt6}+\frac1{\sqrt4}=1+\frac2{\sqrt6}$, ולכן $c_3=-\left(1+\frac2{\sqrt6}\right)$.
+      - kind: check
+        text: >-
+          בפקודה: $|c_0|,\dots,|c_3|\approx1,\ 1.4142,\ 1.6547,\ 1.8165$, והחסמים $\frac{2(n+1)}{n+2}$ הם $1,\ \frac43\approx1.3333,\ \frac32,\ \frac85=1.6$.
+          בכל ארבעת המקרים החסם מתקיים, ושוויון רק ב-$n=0$.
+      - kind: step
+        text: >-
+          (ב) יהיו $n\ge0$ ו-$0\le k\le n$. אז $1\le k+1\le n+1$ ו-$1\le n-k+1\le n+1$, והשורש עולה (טענה 1.7.5 (ג)),
+          ולכן $\sqrt{k+1}\le\sqrt{n+1}$ ו-$\sqrt{n-k+1}\le\sqrt{n+1}$. כופלים (כל הגורמים חיוביים):
+          $\sqrt{k+1}\,\sqrt{n-k+1}\le n+1$, כלומר כל מחובר של $|c_n|$ לפחות $\frac1{n+1}$.
+      - kind: computation
+        text: '$|c_n|\ge(n+1)\cdot\frac1{n+1}=1$ לכל $n\ge0$.'
+      - kind: step
+        text: >-
+          (ג) נניח בשלילה ש-$\sum c_n$ מתכנס. לפי משפט 3.3.1 (אחרי הזזת האינדקס באחד, טענה 3.2.7) עם $\varepsilon=1$
+          יש $N$ כך ש-$|c_{n+1}+\dots+c_m|<1$ לכל $m>n>N$. עם $m=n+1$ מקבלים $|c_{n+1}|<1$, בסתירה ל-(ב). לכן
+          $\sum c_n$ מתבדר.
+      - kind: result
+        text: >-
+          $|c_n|\ge1$ לכל $n$, ומכפלת קושי של $\sum\frac{(-1)^n}{\sqrt{n+1}}$ בעצמו מתבדרת; החסם של (ב) חלש מזה של טענה
+          3.10.5, אבל מספיק.
+
+  - id: W-3.10-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.10-2]
+    prompt: >-
+      הוכיחו או הפריכו: אם $\sum_{n=0}^{\infty}a_n$ מתכנס בהחלט ו-$\sum_{n=0}^{\infty}b_n$ מתכנס בתנאי, אז מכפלת קושי
+      שלהם מתכנסת בתנאי, כלומר לא בהחלט.
+    answer: >-
+      לא נכון. עם $a_0=a_1=1$, $a_n=0$ לכל $n\ge2$, ו-$b_n=\frac{(-1)^n}{n+1}$: $c_0=1$ ו-$c_n=\frac{(-1)^{n+1}}{n(n+1)}$ לכל
+      $n\ge1$, והמכפלה מתכנסת בהחלט (לסכום $2\ln2$).
+    solution:
+      - kind: goal
+        text: 'להוכיח את הטענה, או למצוא זוג שמקיים את ההנחות ומכפלת קושי שלו מתכנסת בהחלט.'
+      - kind: idea
+        text: >-
+          בדוגמה 2 (ג) של השיעור ראינו שהמכפלה **יכולה** להתכנס רק בתנאי. כדי להפריך "תמיד" נבחר גורם ראשון שמחבר כל
+          איבר של הטור ההרמוני המתחלף עם קודמו: $c_n=b_n+b_{n-1}$, ושני איברים סמוכים כמעט מבטלים זה את זה.
+      - kind: step
+        text: >-
+          $\sum|a_n|=2$, ולכן $\sum a_n$ מתכנס בהחלט, ו-$A=2$. $\sum b_n=\sum_{m\ge1}\frac{(-1)^{m+1}}m$ מתכנס לפי משפט
+          3.7.1, ו-$\sum|b_n|$ הוא הטור ההרמוני, שמתבדר (טענה 3.2.5): $\sum b_n$ מתכנס בתנאי.
+      - kind: computation
+        text: >-
+          $c_0=a_0b_0=1$. לכל $n\ge1$:
+
+          $$c_n=a_0b_n+a_1b_{n-1}=\frac{(-1)^n}{n+1}+\frac{(-1)^{n-1}}{n}=(-1)^{n+1}\left(\frac1n-\frac1{n+1}\right)=\frac{(-1)^{n+1}}{n(n+1)} .$$
+      - kind: step
+        text: >-
+          $|c_n|=\frac1{n(n+1)}$ לכל $n\ge1$, ו-$\sum_{n=1}^{\infty}\frac1{n(n+1)}=1$ (טענה 3.2.3). לכן $\sum_{n=0}^{\infty}|c_n|=1+1=2$:
+          מכפלת קושי מתכנסת בהחלט, והטענה אינה נכונה.
+      - kind: theorem
+        text: >-
+          את הסכום נותן משפט מרטנס (משפט 3.10.3): $\sum c_n=AB=2\ln2$ (מסקנה 3.7.5).
+      - kind: check
+        text: >-
+          $c_1=-\frac12+1=\frac12$ ו-$c_2=\frac13-\frac12=-\frac16$, כמו בנוסחה. ישירות: $\sum_{n\ge1}\frac{(-1)^{n+1}}n=\ln2$ ו-
+          $\sum_{n\ge1}\frac{(-1)^{n+1}}{n+1}=1-\ln2$, ולכן $\sum c_n=1+\ln2-(1-\ln2)=2\ln2\approx1.386294$ (בפקודה, גם הסכום
+          החלקי עם $10^5$ מחוברים).
+      - kind: result
+        text: >-
+          לא נכון: כשרק טור אחד מתכנס בהחלט, המכפלה יכולה להתכנס בתנאי (דוגמה 2 (ג)) ויכולה להתכנס בהחלט (כאן).
+
+  - id: W-3.10-08
+    level: exam
+    objectives: [OBJ-3.10-2]
+    prompt: >-
+      נסמן $s_m=\sum_{k=0}^{m}\frac1{k!}$ ו-$e_n=\left(1+\frac1n\right)^n$. בדוגמה 2 של שיעור 2.7 הוכחנו ש-$(s_m)$ מתכנסת
+      לגבול $s$, ו-$e\le s\le3$.
+
+      (א) הוכיחו שלכל $k\ge0$ קבוע, $\binom nk\frac1{n^k}\to\frac1{k!}$ כש-$n\to\infty$.
+
+      (ב) הוכיחו שלכל $m\in\mathbb{N}$ ולכל $n\ge m$, $e_n\ge\sum_{k=0}^{m}\binom nk\frac1{n^k}$, והסיקו ש-$s_m\le e$.
+
+      (ג) הוכיחו ש-$s=e$. הסיקו שהפונקציה $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ של דוגמה 6 בשיעור 3.10 מקיימת
+      $E(1)=e$, ושלכל $m\in\mathbb{N}$, $E(m)=e^m$ ו-$E(-m)=\frac1{e^m}$.
+    answer: >-
+      $\sum_{k=0}^{\infty}\frac1{k!}=e$, כלומר $E(1)=e$; לכן $E(m)=e^m$ ו-$E(-m)=\frac1{e^m}$ לכל $m\in\mathbb{N}$.
+    solution:
+      - kind: given
+        text: >-
+          $s_m\to s$ ו-$e\le s$ (דוגמה 2 של שיעור 2.7); $e_n\to e$ (הגדרה 2.7.5); ו-$E(x)E(y)=E(x+y)$ (דוגמה 6 של
+          שיעור 3.10).
+      - kind: idea
+        text: >-
+          לפי הבינום, $e_n$ הוא סכום של $n+1$ מחוברים חיוביים. מקבעים $m$ ומשאירים רק את $m+1$ המחוברים הראשונים: מספר
+          **קבוע** של סדרות, שכל אחת שואפת ל-$\frac1{k!}$, ולכן הסכום שלהן שואף ל-$s_m$. שימור אי-שוויון חלש נותן
+          $s_m\le e$, ואז $s\le e$.
+      - kind: computation
+        text: >-
+          (א) עבור $k=0$: $\binom n0\frac1{n^0}=1=\frac1{0!}$ לכל $n$. עבור $k\ge1$ ו-$n\ge k$, לפי הגדרה 0.6.8:
+
+          $$\binom nk\frac1{n^k}=\frac1{k!}\cdot\frac{n(n-1)\cdots(n-k+1)}{n^k}=\frac1{k!}\prod_{j=0}^{k-1}\left(1-\frac jn\right).$$
+      - kind: step
+        text: >-
+          לכל $j$ קבוע, $\frac jn\to0$ (מסקנה 2.2.14 (א)), ולכן $1-\frac jn\to1$ (משפט 2.4.1). מכפלה של $k$ סדרות כאלה
+          ($k$ קבוע) שואפת ל-$1$, לפי משפט 2.4.2 ואינדוקציה על מספר הגורמים, ולכן $\binom nk\frac1{n^k}\to\frac1{k!}$
+          (משפט 2.4.1). הסדרה מוגדרת מ-$n=k$, ולפי טענה 2.2.11 זה לא משנה את הגבול.
+      - kind: step
+        text: >-
+          (ב) לפי הבינום של ניוטון (משפט 0.6.11, כמו בשלב 4 בהוכחה של משפט 2.7.4), $e_n=\sum_{k=0}^{n}\binom nk\frac1{n^k}$,
+          וכל המחוברים חיוביים. כש-$n\ge m$, השמטת המחוברים $k=m+1,\dots,n$ מקטינה את הסכום:
+          $e_n\ge T_n$, כאשר $T_n=\sum_{k=0}^{m}\binom nk\frac1{n^k}$.
+      - kind: step
+        text: >-
+          $m$ קבוע, ולכן $T_n$ הוא סכום של $m+1$ סדרות, ולפי (א) ומשפט 2.4.1 $T_n\to\sum_{k=0}^{m}\frac1{k!}=s_m$. כש-$n\to\infty$,
+          $e_n\to e$, ו-$T_n\le e_n$ לכל $n\ge m$; לפי משפט 2.5.1, $s_m\le e$.
+      - kind: step
+        text: >-
+          (ג) $s_m\le e$ לכל $m$ ו-$s_m\to s$, ולפי מסקנה 2.5.2 $s\le e$. יחד עם $e\le s$ מדוגמה 2 של שיעור 2.7,
+          $s=e$. לכן $E(1)=\sum_{n=0}^{\infty}\frac1{n!}=e$.
+      - kind: theorem
+        text: >-
+          לפי דוגמה 6 (ג) של שיעור 3.10 (שנשענת על מסקנה 3.10.4 ועל הבינום), $E(m)=E(1)^m=e^m$ לכל $m\in\mathbb{N}$, ו-
+          $E(-m)=\frac1{E(m)}=\frac1{e^m}$.
+      - kind: check
+        text: >-
+          בפקודה: $s_{10}\approx2.7182818011$ ו-$e\approx2.7182818285$. עם $m=3$ ו-$n=1000$: $T_{1000}\approx2.665667$,
+          $e_{1000}\approx2.716924$ ו-$s_3\approx2.666667$, ואכן $T_n\le e_n$ ו-$T_n$ קרוב ל-$s_3$. ב-(א), עם $k=2$ ו-$n=10$:
+          $\binom{10}2\frac1{100}=0.45=\frac12\left(1-\frac1{10}\right)$.
+      - kind: result
+        text: >-
+          $\sum_{k=0}^{\infty}\frac1{k!}=e$, ולכן $E(1)=e$, $E(m)=e^m$ ו-$E(-m)=\frac1{e^m}$ לכל $m\in\mathbb{N}$. הקשר
+          בין $E(x)$ ל-$e^x$ לכל $x$ ממשי מחכה לשיעור 5.6.
+
+  - id: W-3.10-09
+    level: exam
+    objectives: [OBJ-3.10-2]
+    prompt: >-
+      יהי $\sum_{n=0}^{\infty}b_n$ טור מתכנס בהחלט וסכומו $B$, ותהי $(x_n)_{n\ge0}$ סדרה מתכנסת, $x_n\to L$.
+
+      (א) הוכיחו: אם $L=0$, אז $\sum_{k=0}^{n}b_kx_{n-k}\to0$ כש-$n\to\infty$.
+
+      (ב) הוכיחו שבמקרה הכללי $\sum_{k=0}^{n}b_kx_{n-k}\to LB$.
+
+      (ג) הסיקו מ-(ב) את משפט מרטנס.
+
+      (ד) חשבו את $\displaystyle\lim_{n\to\infty}\sum_{k=0}^{n}\frac1{2^k}\cdot\frac{n-k+1}{n-k+2}$.
+    answer: >-
+      (ב) הגבול הוא $LB$. (ג) עם $x_n=$ הסכומים החלקיים של הטור השני. (ד) $2$.
+    solution:
+      - kind: given
+        text: >-
+          $\beta=\sum_{k=0}^{\infty}|b_k|<\infty$, $\sum b_k=B$, ו-$x_n\to L$. נסמן $y_n=\sum_{k=0}^{n}b_kx_{n-k}$.
+      - kind: idea
+        text: >-
+          $y_n$ הוא ממוצע משוקלל של $x_n,x_{n-1},\dots,x_0$ עם המשקלות $b_0,b_1,\dots$. כש-$k$ קטן, $x_{n-k}$ הוא איבר
+          רחוק של הסדרה, וקטן; כש-$k$ גדול, $x_{n-k}$ רק חסום, אבל $|b_k|$ שייך לזנב של $\sum|b_k|$, שהוא קטן.
+      - kind: step
+        text: >-
+          (א) לפי משפט 2.3.3 יש $K>0$ עם $|x_m|\le K$ לכל $m$. נסמן $\rho_m=\sum_{k=m}^{\infty}|b_k|$; לפי טענה 3.2.7
+          $\rho_m\to0$, ו-$\sum_{k=m}^{n}|b_k|\le\rho_m$ לכל $n\ge m$ (מסקנה 2.7.2 (א)). כמו כן $\sum_{k=0}^{n}|b_k|\le\beta$.
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$. יש $M\in\mathbb{N}$ עם $|x_m|<\varepsilon$ לכל $m>M$, ויש $N_1\in\mathbb{N}$ עם $\rho_m<\varepsilon$
+          לכל $m>N_1$. יהי $n>M+N_1$. מפצלים את $y_n$ ל-$k\le n-M-1$ ול-$k\ge n-M$, ולפי טענה 0.9.10:
+
+          $$|y_n|\le\sum_{k=0}^{n-M-1}|b_k|\,|x_{n-k}|+\sum_{k=n-M}^{n}|b_k|\,|x_{n-k}|\le\varepsilon\beta+K\rho_{n-M}<(\beta+K)\,\varepsilon .$$
+
+          בסכום הראשון $n-k\ge M+1$, ולכן $|x_{n-k}|<\varepsilon$; בשני $|x_{n-k}|\le K$, ו-$n-M>N_1$.
+      - kind: step
+        text: >-
+          הקבוע $\beta+K$ חיובי ואינו תלוי ב-$\varepsilon$, ולכן לפי טענה 2.2.5 $y_n\to0$.
+      - kind: step
+        text: >-
+          (ב) $y_n=L\sum_{k=0}^{n}b_k+\sum_{k=0}^{n}b_k\,(x_{n-k}-L)$. המחובר הראשון שואף ל-$LB$ (משפט 2.4.1). לפי טענה
+          2.2.10 $x_m-L\to0$, ולפי (א) עם הסדרה $(x_m-L)$ המחובר השני שואף ל-$0$. לפי משפט 2.4.1, $y_n\to LB$.
+      - kind: theorem
+        text: >-
+          (ג) יהיו $\sum a_n=A$ מתכנס בהחלט ו-$\sum b'_n=B'$ מתכנס, עם סכומים חלקיים $B'_m$. לפי למה 3.10.1א,
+          $C_N=\sum_{k=0}^{N}a_kB'_{N-k}$. זה $y_N$ של (ב) עם הטור $\sum a_k$ במקום $\sum b_k$ ועם $x_m=B'_m\to B'$.
+          לכן $C_N\to B'A$: זה משפט מרטנס.
+      - kind: computation
+        text: >-
+          (ד) $b_k=\frac1{2^k}$: מתכנס בהחלט, $B=2$ (טענה 3.2.2). $x_m=\frac{m+1}{m+2}\to1$ (מסקנה 2.4.7: מנה של שני פולינומים
+          מאותה מעלה, עם מקדמים מובילים $1$). לפי (ב) הגבול הוא $1\cdot2=2$.
+      - kind: check
+        text: >-
+          בפקודה: עם $n=10,\ 60,\ 200$ הסכום הוא בערך $1.8128,\ 1.9672,\ 1.9900$, ומתקרב ל-$2$ לאט. ההתכנסות בהחלט
+          נחוצה ב-(א): עם $b_k=\frac{(-1)^k}{\sqrt{k+1}}$ ו-$x_m=\frac{(-1)^m}{\sqrt{m+1}}\to0$, הסכום $y_n$ הוא $c_n$ של
+          טענה 3.10.5, ו-$|y_n|\ge1$.
+      - kind: result
+        text: >-
+          $\sum_{k=0}^{n}b_kx_{n-k}\to LB$; משפט מרטנס הוא המקרה $x_m=B'_m$; והגבול ב-(ד) הוא $2$.
+
+  - id: W-3.10-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.10-3]
+    prompt: >-
+      תהי $(u_n)_{n\ge0}$ סדרה של מספרים חיוביים שאינה עולה ($u_{n+1}\le u_n$ לכל $n$), ויהיו $a_n=b_n=(-1)^nu_n$.
+
+      (א) הוכיחו ש-$|c_n|\ge(n+1)u_n^2$ לכל $n\ge0$.
+
+      (ב) הסיקו: אם מכפלת קושי של $\sum(-1)^nu_n$ בעצמו מתכנסת, אז $(n+1)u_n^2\to0$.
+
+      (ג) הוכיחו שעבור $u_n=\frac1{\sqrt[3]{n+1}}$ הטור $\sum(-1)^nu_n$ מתכנס, ושמכפלת קושי שלו בעצמו מתבדרת, ואף
+      $|c_n|\to\infty$.
+
+      (ד) הוכיחו או הפריכו: אם $u_n\to0$ ו-$\sum u_n=\infty$, אז מכפלת קושי של $\sum(-1)^nu_n$ בעצמו מתבדרת.
+    answer: >-
+      (ב) $c_n\to0$ וסנדוויץ'. (ג) $|c_n|\ge\sqrt[3]{n+1}\to\infty$. (ד) לא נכון: $u_n=\frac1{n+1}$ (דוגמה 5 של
+      השיעור).
+    solution:
+      - kind: given
+        text: '$u_n>0$, $u_{n+1}\le u_n$, ו-$c_n=\sum_{k=0}^{n}(-1)^ku_k(-1)^{n-k}u_{n-k}$.'
+      - kind: idea
+        text: >-
+          כמו בטענה 3.10.5, לכל מחוברי $c_n$ אותו סימן. במקום אי-שוויון הממוצעים משתמשים במונוטוניות: שני הגורמים של
+          כל מחובר הם איברים של הסדרה במקומות שאינם אחרי $n$, ולכן כל אחד לפחות $u_n$.
+      - kind: step
+        text: >-
+          (א) $(-1)^k(-1)^{n-k}=(-1)^n$, ולכן $|c_n|=\sum_{k=0}^{n}u_ku_{n-k}$. לכל $0\le k\le n$: $k\le n$ ולכן $u_k\ge u_n$,
+          ו-$n-k\le n$ ולכן $u_{n-k}\ge u_n$ (סדרה שאינה עולה). כל הגורמים חיוביים, ולכן $u_ku_{n-k}\ge u_n^2$, ובסכום
+          של $n+1$ מחוברים $|c_n|\ge(n+1)u_n^2$.
+      - kind: step
+        text: >-
+          (ב) אם $\sum c_n$ מתכנס, אז $c_n\to0$ (משפט 3.2.4), ולכן $|c_n|\to0$ (טענה 2.2.10). $0<(n+1)u_n^2\le|c_n|$, ולפי
+          כלל הסנדוויץ' (משפט 2.5.3) $(n+1)u_n^2\to0$.
+      - kind: step
+        text: >-
+          (ג) השורש השלישי עולה ממש (טענה 1.7.5 (ג)), ולכן $u_n=\frac1{\sqrt[3]{n+1}}$ יורדת. $\sqrt[3]{n+1}\ge\sqrt[3]n$ (טענה 1.7.5 (ג)) ו-$\sqrt[3]n\to\infty$ (מסקנה
+          2.6.6 (ב)), ולכן לפי משפט 2.6.4 (ג) $\sqrt[3]{n+1}\to\infty$, ולכן $u_n\to0$ (טענה 2.6.3). לפי משפט לייבניץ (משפט 3.7.1, עם $m=n+1$) הטור מתכנס.
+      - kind: computation
+        text: >-
+          $(n+1)u_n^2=\frac{n+1}{\left(\sqrt[3]{n+1}\right)^2}=\sqrt[3]{n+1}$, כי $\left(\sqrt[3]{n+1}\right)^3=n+1$. לפי (א)
+          $|c_n|\ge\sqrt[3]{n+1}\ge1$.
+      - kind: step
+        text: >-
+          $\sqrt[3]{n+1}\to\infty$, ולפי משפט 2.6.4 (ג) גם $|c_n|\to\infty$. בפרט $(n+1)u_n^2$ אינה שואפת ל-$0$, ולפי (ב)
+          מכפלת קושי מתבדרת.
+      - kind: step
+        text: >-
+          (ד) לא נכון. $u_n=\frac1{n+1}$ חיובית, יורדת ושואפת ל-$0$, ו-$\sum u_n$ הוא הטור ההרמוני, שמתבדר (טענה 3.2.5).
+          אבל לפי דוגמה 5 של השיעור, מכפלת קושי של $\sum\frac{(-1)^n}{n+1}$ בעצמו מתכנסת. זה מתיישב עם (ב): כאן
+          $(n+1)u_n^2=\frac1{n+1}\to0$.
+      - kind: check
+        text: >-
+          בפקודה, עם $u_n=\frac1{\sqrt[3]{n+1}}$: $|c_7|\approx3.3298\ge\sqrt[3]8=2$ ו-$|c_{26}|\approx5.5930\ge\sqrt[3]{27}=3$.
+          עם $u_n=\frac1{\sqrt{n+1}}$, (א) נותן $|c_n|\ge1$, חלש מהחסם $\frac{2(n+1)}{n+2}$ של טענה 3.10.5.
+      - kind: result
+        text: >-
+          $|c_n|\ge(n+1)u_n^2$; לכן מכפלה מתכנסת מחייבת $(n+1)u_n^2\to0$; עם $u_n=\frac1{\sqrt[3]{n+1}}$, $|c_n|\to\infty$; ו-(ד)
+          לא נכון.
+
+challenge:
+  - id: W-3.10-c1
+    stars: 1
+    objectives: [OBJ-3.10-2, OBJ-3.10-3]
+    prompt: >-
+      (משפט אבל על מכפלת קושי.) כל הסדרות והטורים מתחילים ב-$0$.
+
+      (א) הוכיחו: אם $x_n\to x$ ו-$y_n\to y$, אז $\frac1{N+1}\sum_{k=0}^{N}x_ky_{N-k}\to xy$.
+
+      (ב) יהיו $\sum a_n$ ו-$\sum b_n$ טורים, $\sum c_n$ מכפלת קושי שלהם, ו-$A_N$, $B_N$, $C_N$ הסכומים החלקיים.
+      הוכיחו ש-$\sum_{n=0}^{N}C_n=\sum_{k=0}^{N}A_kB_{N-k}$ לכל $N$.
+
+      (ג) הוכיחו: אם שלושת הטורים $\sum a_n=A$, $\sum b_n=B$ ו-$\sum c_n=C$ מתכנסים, אז $C=AB$.
+
+      (ד) הסיקו ש-$\displaystyle\sum_{n=0}^{\infty}(-1)^n\frac{H_{n+1}}{n+2}=\frac{(\ln2)^2}{2}$, כאשר $H_m=1+\frac12+\dots+\frac1m$.
+    answer: >-
+      (ג) $C=AB$ בכל פעם ששלושת הטורים מתכנסים. (ד) מכפלת קושי של הטור ההרמוני המתחלף בעצמו היא
+      $\sum(-1)^n\frac{2H_{n+1}}{n+2}$, היא מתכנסת (דוגמה 5), ולכן סכומה $(\ln2)^2$.
+    solution:
+      - kind: given
+        text: >-
+          ב-(א) $x_n\to x$ ו-$y_n\to y$; ב-(ג) $A_N\to A$, $B_N\to B$ ו-$C_N\to C$.
+      - kind: idea
+        text: >-
+          את $C_N$ עצמו קשה להשוות ל-$A_NB_N$ בלי התכנסות בהחלט. אבל ממוצעי צ'זארו של סדרה מתכנסת שואפים לאותו גבול
+          (דוגמה 5 של שיעור 2.5), ולפי (ב) הממוצע של $C_0,\dots,C_N$ הוא "ממוצע של מכפלות" של סכומים חלקיים, ש-(א)
+          מטפל בו. שני גבולות של אותה סדרה שווים.
+      - kind: step
+        text: >-
+          (א) **1.** אם $z_n\to z$ ($n\ge0$), אז $\frac{z_0+\dots+z_N}{N+1}\to z$: זה ממוצע צ'זארו ה-$(N+1)$-י של הסדרה
+          $w_n=z_{n-1}$ ($n\ge1$), ש-$w_n\to z$ (טענה 2.2.11), ולכן לפי דוגמה 5 (א) של שיעור 2.5 ושוב טענה 2.2.11 הממוצע
+          שואף ל-$z$.
+      - kind: computation
+        text: >-
+          **2.** לכל $k$: $x_ky_{N-k}-xy=(x_k-x)\,y_{N-k}+x\,(y_{N-k}-y)$. לכן
+
+          $$\frac1{N+1}\sum_{k=0}^{N}x_ky_{N-k}-xy=\frac1{N+1}\sum_{k=0}^{N}(x_k-x)\,y_{N-k}+x\cdot\frac1{N+1}\sum_{j=0}^{N}(y_j-y),$$
+
+          כשבסכום השני הוחלף המשתנה ל-$j=N-k$.
+      - kind: step
+        text: >-
+          **3.** $(y_n)$ חסומה (משפט 2.3.3): $|y_n|\le K$ עם $K>0$. לכן הערך המוחלט של המחובר הראשון לכל היותר
+          $K\cdot\frac1{N+1}\sum_{k=0}^{N}|x_k-x|$, ולפי שלב 1 עם $z_k=|x_k-x|\to0$ (טענה 2.2.10) זה שואף ל-$0$. לפי טענה
+          2.2.13 המחובר הראשון שואף ל-$0$.
+      - kind: step
+        text: >-
+          **4.** לפי שלב 1 עם $z_j=y_j-y\to0$, המחובר השני שואף ל-$x\cdot0=0$ (משפט 2.4.1). לכן ההפרש שואף ל-$0$, ולפי
+          טענה 2.2.10 הממוצע שואף ל-$xy$.
+      - kind: computation
+        text: >-
+          (ב) לפי למה 3.10.1א, $C_n=\sum_{i=0}^{n}a_iB_{n-i}$. מחליפים את סדר הסכימה בסכום הסופי על הזוגות $0\le i\le n\le N$:
+
+          $$\sum_{n=0}^{N}C_n=\sum_{i=0}^{N}a_i\sum_{n=i}^{N}B_{n-i}=\sum_{i=0}^{N}a_i\,(B_0+B_1+\dots+B_{N-i}).$$
+
+          ובאגף ימין, לפי $A_k=\sum_{i=0}^{k}a_i$ ושוב החלפת סדר על $0\le i\le k\le N$:
+
+          $$\sum_{k=0}^{N}A_kB_{N-k}=\sum_{i=0}^{N}a_i\sum_{k=i}^{N}B_{N-k}=\sum_{i=0}^{N}a_i\,(B_{N-i}+\dots+B_1+B_0).$$
+
+          שני הביטויים שווים.
+      - kind: step
+        text: >-
+          (ג) $C_n\to C$, ולכן לפי שלב 1 $\frac1{N+1}\sum_{n=0}^{N}C_n\to C$. לפי (ב) זו הסדרה
+          $\frac1{N+1}\sum_{k=0}^{N}A_kB_{N-k}$, ולפי (א) עם $x_n=A_n$ ו-$y_n=B_n$ היא שואפת ל-$AB$. לפי יחידות הגבול
+          (משפט 2.3.1), $C=AB$.
+      - kind: theorem
+        text: >-
+          (ד) עם $a_n=b_n=\frac{(-1)^n}{n+1}$: $A=B=\ln2$ (מסקנה 3.7.5, עם $m=n+1$). לפי דוגמה 5 של שיעור 3.10,
+          $c_n=(-1)^n\frac{2H_{n+1}}{n+2}$ ו-$\sum c_n$ מתכנס. לפי (ג) $\sum c_n=(\ln2)^2$, ולפי הלינאריות (טענה 3.2.6, כפל
+          ב-$\frac12$) $\sum(-1)^n\frac{H_{n+1}}{n+2}=\frac{(\ln2)^2}2$.
+      - kind: check
+        text: >-
+          בפקודה: הסכומים החלקיים של הטור ב-(ד) עם $199999$ ו-$200000$ מחוברים הם $0.240258$ ו-$0.240195$, והממוצע שלהם
+          $0.2402265$; ו-$\frac{(\ln2)^2}2\approx0.2402265$. שימו לב שמשפט אבל לא מבטיח שהמכפלה מתכנסת: טענה 3.10.5
+          מראה שהיא יכולה להתבדר. הוא אומר רק לאיזה מספר היא מתכנסת, **אם** היא מתכנסת.
+      - kind: result
+        text: >-
+          אם $\sum a_n$, $\sum b_n$ ומכפלת קושי שלהם מתכנסים, אז סכום המכפלה הוא $AB$; בפרט
+          $\sum_{n=0}^{\infty}(-1)^n\frac{H_{n+1}}{n+2}=\frac{(\ln2)^2}2$.
+    source:
+      name: 'Brian S. Thomson, Judith B. Bruckner, Andrew M. Bruckner, Elementary Real Analysis, 2nd edition, Section 3.8 (Products of Series)'
+      year: 2008
+      problem: 'Exercise 3.8.3'
+      url: 'https://www.classicalrealanalysis.info/com/documents/TBB-AllChapters-Portrait.pdf'
+      verified: 2026-11-28
+      adapted: true
+
+  - id: W-3.10-c2
+    stars: 1
+    objectives: [OBJ-3.10-2, OBJ-3.10-3]
+    prompt: >-
+      יהיו $p,q>0$ מספרים רציונליים (חזקות רציונליות: שיעור 1.7), ותהי $\sum c_n$ מכפלת קושי של
+      $\sum_{n=0}^{\infty}\frac{(-1)^n}{(n+1)^p}$ ושל $\sum_{n=0}^{\infty}\frac{(-1)^n}{(n+1)^q}$.
+
+      (א) הוכיחו ששני הטורים מתכנסים.
+
+      (ב) הוכיחו: אם $p+q\le1$, אז $|c_n|\ge1$ לכל $n$, ומכפלת קושי מתבדרת.
+
+      (ג) הוכיחו: אם $p>1$ או $q>1$, מכפלת קושי מתכנסת למכפלת הסכומים.
+
+      (ד) הראו שעבור $p=q=1$ משפט מרטנס אינו חל, ובכל זאת מכפלת קושי מתכנסת. מהו סכומה?
+    answer: >-
+      (ב) $|c_n|\ge(n+1)^{1-(p+q)}\ge1$. (ג) משפט מרטנס. (ד) עם $p=q=1$ אף טור אינו מתכנס בהחלט, והמכפלה מתכנסת
+      (דוגמה 5), לסכום $(\ln2)^2$ (אתגר 1).
+    solution:
+      - kind: given
+        text: >-
+          $p,q\in\mathbb{Q}$ חיוביים. נשתמש בחוקי החזקות הרציונליות (משפט 1.7.8) ובמונוטוניות במעריך (טענה 1.7.9).
+      - kind: idea
+        text: >-
+          (א) הוא משפט לייבניץ. ב-(ב), כמו בטענה 3.10.5, לכל מחוברי $c_n$ אותו סימן, וכל מחובר לפחות
+          $\frac1{(n+1)^{p+q}}$. ב-(ג) אחד הטורים מתכנס בהחלט, וזה משפט מרטנס.
+      - kind: step
+        text: >-
+          (א) **מונוטוניות בבסיס.** יהי $r>0$ רציונלי ו-$0<x<y$. אז $\frac yx>1$, ולפי טענה 1.7.9 $\left(\frac yx\right)^r>\left(\frac yx\right)^0=1$,
+          ולפי משפט 1.7.8 $y^r=\left(\frac yx\right)^rx^r>x^r$. לכן $(n+1)^p$ עולה ממש, ו-$\frac1{(n+1)^p}$ יורדת ממש.
+      - kind: step
+        text: >-
+          **שאיפה לאפס.** יהי $\varepsilon>0$. לפי תכונת ארכימדס (מסקנה 1.6.2) יש $N$ כך ש-$N+1>\left(\frac1\varepsilon\right)^{1/p}$.
+          לכל $n\ge N$, לפי המונוטוניות בבסיס ומשפט 1.7.8, $(n+1)^p>\left(\left(\frac1\varepsilon\right)^{1/p}\right)^p=\frac1\varepsilon$,
+          כלומר $\frac1{(n+1)^p}<\varepsilon$. לפי משפט לייבניץ (משפט 3.7.1, עם $m=n+1$) הטור מתכנס; וכך גם עם $q$.
+      - kind: step
+        text: >-
+          (ב) $c_n=(-1)^n\sum_{k=0}^{n}\frac1{(k+1)^p\,(n-k+1)^q}$. לכל $0\le k\le n$: $k+1\le n+1$ ו-$n-k+1\le n+1$, ולפי
+          המונוטוניות בבסיס $(k+1)^p\le(n+1)^p$ ו-$(n-k+1)^q\le(n+1)^q$. לכן כל מחובר לפחות
+          $\frac1{(n+1)^p(n+1)^q}=(n+1)^{-(p+q)}$ (משפט 1.7.8), ו-$|c_n|\ge(n+1)\cdot(n+1)^{-(p+q)}=(n+1)^{1-(p+q)}$.
+      - kind: step
+        text: >-
+          אם $p+q\le1$, המעריך $r=1-(p+q)$ רציונלי ו-$r\ge0$. כש-$n=0$, $1^r=1$; כש-$n+1>1$, לפי טענה 1.7.9
+          $(n+1)^r\ge(n+1)^0=1$. לכן $|c_n|\ge1$ לכל $n$, $c_n$ אינו שואף ל-$0$, ולפי משפט 3.2.4 המכפלה מתבדרת.
+      - kind: theorem
+        text: >-
+          (ג) אם $p>1$, אז $\sum_{n=0}^{\infty}\frac1{(n+1)^p}=\sum_{m=1}^{\infty}\frac1{m^p}$ מתכנס (מסקנה 3.5.2), כלומר
+          הטור הראשון מתכנס בהחלט; השני מתכנס לפי (א); ולפי משפט מרטנס (משפט 3.10.3) המכפלה מתכנסת למכפלת הסכומים.
+          אם $q>1$ מחליפים את התפקידים: לפי ההערה אחרי הגדרה 3.10.1, הסדר בין שני הטורים לא משנה את מכפלת קושי.
+      - kind: step
+        text: >-
+          (ד) עם $p=q=1$, $\sum\frac1{n+1}$ הוא הטור ההרמוני, שמתבדר (טענה 3.2.5), ולכן שני הטורים מתכנסים רק בתנאי
+          ומשפט מרטנס אינו חל. לפי דוגמה 5 של השיעור המכפלה מתכנסת בכל זאת, ולפי אתגר 1 (ג), עם $A=B=\ln2$ (מסקנה
+          3.7.5), סכומה $(\ln2)^2$.
+      - kind: check
+        text: >-
+          בפקודה, עם $p=q=\frac14$: $|c_3|\approx2.6921\ge\sqrt4=2$ ו-$|c_{99}|\approx16.515\ge\sqrt{100}=10$. עם
+          $p=q=\frac12$ החסם של (ב) הוא $1$, חלש מ-$\frac{2(n+1)}{n+2}$ של טענה 3.10.5.
+      - kind: result
+        text: >-
+          $p+q\le1$: המכפלה מתבדרת; $p>1$ או $q>1$: היא מתכנסת ל-$AB$; $p=q=1$: מרטנס אינו חל, והיא מתכנסת ל-$(\ln2)^2$.
+    source:
+      name: 'Brian S. Thomson, Judith B. Bruckner, Andrew M. Bruckner, Elementary Real Analysis, 2nd edition, Section 3.8 (Products of Series)'
+      year: 2008
+      problem: 'Exercise 3.8.5'
+      url: 'https://www.classicalrealanalysis.info/com/documents/TBB-AllChapters-Portrait.pdf'
+      verified: 2026-11-28
+      adapted: true

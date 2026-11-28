@@ -1,0 +1,22 @@
+---
+/**
+ * Chapter 3 (lessons 3.2–3.4, 3.6–3.8, 3.10, 3.11): <Spread figure={PartialSums} figureProps={{…}}>. The API is in the
+ * header of PartialSums.tsx and in .claude/specs/ch3-partialsums-api.md. An unknown mode or preset id, or a preset
+ * that does not fit the mode, fails the build.
+ */
+import { DEFAULT_PRESET, MODES, fitsMode, isMode, isSeriesId, type Mode } from '~/math/series';
+import PartialSums, { type PartialSumsProps } from './PartialSums';
+
+type Props = PartialSumsProps;
+const props = Astro.props;
+if (props.mode !== undefined && !isMode(props.mode)) throw new Error(`PartialSums: unknown mode "${props.mode}" (${MODES.join(', ')})`);
+const mode: Mode = props.mode ?? 'sums';
+for (const id of [props.preset, props.preset2, ...(props.presets ?? []), ...(props.presets2 ?? [])]) {
+  if (id !== undefined && !isSeriesId(id)) throw new Error(`PartialSums: unknown preset "${id}" (src/math/series.ts)`);
+}
+for (const id of [props.preset, props.preset2]) {
+  if (id !== undefined && !fitsMode(mode, id)) throw new Error(`PartialSums: preset "${id}" does not fit mode "${mode}" (default ${DEFAULT_PRESET[mode]})`);
+}
+---
+
+<PartialSums client:visible {...props} />

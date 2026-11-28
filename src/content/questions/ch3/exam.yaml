@@ -47,7 +47,7 @@ questions:
               ההשוואה עם $\frac{1}{n\ln n}$, שהטור שלו מתבדר לפי מבחן העיבוי.
           - kind: step
             text: >-
-              $n^p$ עולה ב-$n$ (כי $p>0$) וחיובית, ו-$\ln n$ עולה וחיובית ל-$n\ge2$. מכפלה של שתי סדרות חיוביות עולות
+              $n^p$ עולה ב-$n$ (למה 3.5.1א (ג), כי $p>0$) וחיובית, ו-$\ln n$ עולה וחיובית ל-$n\ge2$. מכפלה של שתי סדרות חיוביות עולות
               עולה, ולכן $n^p\ln n$ עולה ו-$b_n$ יורדת.
           - kind: step
             text: >-
@@ -57,12 +57,12 @@ questions:
               לפי משפט לייבניץ, טור מתחלף שאיבריו יורדים לאפס מתכנס. לכן $\sum_{n=2}^{\infty}(-1)^nb_n$ מתכנס.
           - kind: step
             text: >-
-              כי $p\le1$, לכל $n\ge2$ מתקיים $n^p\le n$, ולכן $b_n=\frac{1}{n^p\ln n}\ge\frac{1}{n\ln n}>0$.
+              כי $p\le1$, לכל $n\ge2$ מתקיים $n^p\le n$ (טענה 1.7.13 (א)), ולכן $b_n=\frac{1}{n^p\ln n}\ge\frac{1}{n\ln n}>0$.
           - kind: computation
             text: >-
               $c_n=\frac1{n\ln n}$ חיובית ויורדת. הטור המעובה שלה (מ-$k=1$) הוא
               $\sum_{k=1}^{\infty}2^kc_{2^k}=\sum_{k=1}^{\infty}\frac{2^k}{2^k\cdot k\ln2}=\frac1{\ln2}\sum_{k=1}^{\infty}\frac1k$, שמתבדר.
-              לפי מבחן העיבוי $\sum_{n=2}^{\infty}\frac1{n\ln n}$ מתבדר.
+              לפי מבחן העיבוי (משפט 3.5.1 (ג), כי הטור מתחיל ב-$n=2$) $\sum_{n=2}^{\infty}\frac1{n\ln n}$ מתבדר; זו מסקנה 3.5.3 (ב) עם $p=1$.
           - kind: theorem
             text: >-
               לפי מבחן ההשוואה ($0<c_n\le b_n$, והטור של $c_n$ מתבדר) הטור $\sum_{n=2}^{\infty}b_n=\sum\left|\frac{(-1)^n}{n^p\ln n}\right|$
@@ -296,8 +296,8 @@ questions:
         answer: 1.03972077084
         tolerance: 0.001
         correctFeedback: >-
-          נכון, $\frac32\ln2$. אחרי $3k$ איברים הסכום $H_{4k}-\frac12H_{2k}-\frac12H_k$, ועם $H_n=\ln n+c+o(1)$ הוא שואף
-          ל-$\ln4-\frac12\ln2$.
+          נכון, $\frac32\ln2$ (טענה 3.9.5). אחרי $3k$ איברים הסכום $H_{4k}-\frac12H_{2k}-\frac12H_k=S_{4k}+\frac12S_{2k}$,
+          כאשר $S_N$ הסכומים החלקיים בסדר הרגיל, ושניהם שואפים ל-$\ln2$ (מסקנה 3.7.5).
         wrongFeedback: >-
           בטאו את הסכום אחרי $3k$ איברים בעזרת $H_n=1+\frac12+\dots+\frac1n$, והשתמשו בכך ש-$H_n-\ln n$ מתכנסת.
         commonWrong:

@@ -5,7 +5,10 @@
 #   OBJ-3.8-3  apply Dirichlet to series such as sin n / n
 # sin and cos are used as school functions: |sin x| <= 1 and the product-to-sum identities
 # 2 sin(1/2) sin k = cos(k-1/2) - cos(k+1/2), 2 sin(1/2) cos k = sin(k+1/2) - sin(k-1/2).
-# Keys recomputed in screens/tools/recompute-ch3.py.
+# Notation as in the lesson (and the spine): in sum a_n b_n, (a_n) is the monotone factor and
+# B_n = b_1 + ... + b_n are the partial sums that are bounded (Dirichlet 3.8.5) or converge (Abel 3.8.6).
+# Keys recomputed in screens/tools/recompute-ch3.py; 1/sin(1/2) = 2.085829643 and 1/(2 sin(1/2)) = 1.042914821
+# recomputed with npx tsx on 2026-11-27.
 chapter: 3
 questions:
   - id: Q-3.8-abs-implies
@@ -72,7 +75,7 @@ questions:
       - text: 'בהחלט כש-$p>1$; בתנאי כש-$0<p\le1$'
         correct: true
         feedback: >-
-          נכון. $\sum\frac1{n^p}$ מתכנס בדיוק כש-$p>1$ (שיעור 3.5), ולכל $p>0$ הסדרה $\frac1{n^p}$ יורדת לאפס ולכן הטור
+          נכון. $\sum\frac1{n^p}$ מתכנס בדיוק כש-$p>1$ (שיעור 3.5), ולכל $p>0$ הסדרה $\frac1{n^p}$ יורדת (למה 3.5.1א (ג)) ושואפת לאפס (משווים לחזקה רציונלית $0<r\le p$, טענה 1.7.13) ולכן הטור
           מתכנס לפי לייבניץ.
       - text: 'בהחלט לכל $p>0$'
         feedback: >-
@@ -91,17 +94,17 @@ questions:
     prompt: >-
       מהן ההנחות של מבחן דיריכלה, שמבטיח ש-$\sum a_nb_n$ מתכנס?
     choices:
-      - text: 'הסכומים החלקיים של $\sum a_n$ חסומים, ו-$(b_n)$ מונוטונית ושואפת ל-$0$'
+      - text: 'הסכומים החלקיים $B_n=b_1+\dots+b_n$ חסומים, ו-$(a_n)$ מונוטונית ושואפת ל-$0$'
         correct: true
         feedback: >-
-          נכון. לייבניץ הוא המקרה $a_n=(-1)^{n+1}$, שהסכומים החלקיים שלו $1,0,1,0,\dots$.
-      - text: '$\sum a_n$ מתכנס, ו-$b_n\to0$'
+          נכון (משפט 3.8.5). לייבניץ הוא המקרה $b_n=(-1)^{n+1}$, שהסכומים החלקיים שלו $1,0,1,0,\dots$.
+      - text: '$\sum b_n$ מתכנס, ו-$a_n\to0$'
         feedback: >-
           בלי מונוטוניות זה נכשל: $a_n=b_n=\frac{(-1)^n}{\sqrt n}$ נותן $\sum a_nb_n=\sum\frac1n$.
         misconception: MC-c3-dirichlet-hypotheses
-      - text: '$(a_n)$ חסומה, ו-$(b_n)$ מונוטונית ושואפת ל-$0$'
+      - text: '$(b_n)$ חסומה, ו-$(a_n)$ מונוטונית ושואפת ל-$0$'
         feedback: >-
-          צריך שהסכומים **החלקיים** יהיו חסומים, לא האיברים: $a_n=1$, $b_n=\frac1n$ נותן את הטור ההרמוני.
+          צריך שהסכומים **החלקיים** יהיו חסומים, לא האיברים: $b_n=1$, $a_n=\frac1n$ נותן את הטור ההרמוני.
         misconception: MC-c3-dirichlet-hypotheses
 
   - id: Q-3.8-classify-log
@@ -162,7 +165,8 @@ questions:
         correct: true
         feedback: >-
           נכון. $\frac{\ln n}{n}$ יורדת ל-$n\ge3$: $\frac{\ln(n+1)}{n+1}\le\frac{\ln n}{n}$ שקול ל-$\left(1+\frac1n\right)^n\le n$,
-          ו-$\left(1+\frac1n\right)^n<e<3$. היא שואפת ל-$0$ (שיעור 2.8). והערכים המוחלטים גדולים מ-$\frac1n$.
+          ו-$\left(1+\frac1n\right)^n<e<3$ (שיעור 2.7). היא שואפת ל-$0$ (שיעור 2.8). והערכים המוחלטים גדולים או שווים
+          ל-$\frac1n$, כי $\ln n\ge\ln3>\ln e=1$.
       - text: '$\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}$'
         feedback: >-
           $\sum\frac1{n^2}$ מתכנס: זה מתכנס **בהחלט**, לא בתנאי.
@@ -181,24 +185,25 @@ questions:
     objectives: [OBJ-3.8-2]
     level: mid
     prompt: >-
-      הוכחת מבחן דיריכלה: $|A_k|\le M$ לכל $k$, כאשר $A_k=a_1+\dots+a_k$, ו-$(b_n)$ יורדת ושואפת ל-$0$ (ולכן $b_n\ge0$).
+      הוכחת מבחן דיריכלה: $|B_k|\le M$ לכל $k$, כאשר $B_k=b_1+\dots+b_k$ ו-$B_0=0$, ו-$(a_n)$ יורדת ושואפת ל-$0$
+      (ולכן $a_n\ge0$).
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
       - id: abel
-        label: 'לפי נוסחת הסכימה בחלקים, לכל $m>n$: $\sum_{k=n+1}^{m}a_kb_k=A_mb_m-A_nb_{n+1}+\sum_{k=n+1}^{m-1}A_k(b_k-b_{k+1})$.'
+        label: 'לפי הסכימה בחלקים (למה 3.8.4), לכל $m>n\ge0$: $\sum_{k=n+1}^{m}a_kb_k=a_mB_m-a_{n+1}B_n+\sum_{k=n+1}^{m-1}(a_k-a_{k+1})B_k$.'
       - id: bound
-        label: 'כל $b_k-b_{k+1}\ge0$ ו-$|A_k|\le M$, ולכן הערך המוחלט לכל היותר $Mb_m+Mb_{n+1}+M\sum_{k=n+1}^{m-1}(b_k-b_{k+1})$.'
+        label: 'כל $a_k\ge0$, כל $a_k-a_{k+1}\ge0$ ו-$|B_k|\le M$, ולכן הערך המוחלט לכל היותר $Ma_m+Ma_{n+1}+M\sum_{k=n+1}^{m-1}(a_k-a_{k+1})$.'
       - id: tele
-        label: 'הסכום האחרון טלסקופי ושווה ל-$b_{n+1}-b_m$, ולכן הכול לכל היותר $2Mb_{n+1}$.'
+        label: 'הסכום האחרון טלסקופי ושווה ל-$a_{n+1}-a_m$, ולכן הכול לכל היותר $2Ma_{n+1}$.'
       - id: eps
-        label: 'יהי $\varepsilon>0$. כי $b_n\to0$, יש $N$ כך ש-$2Mb_{n+1}<\varepsilon$ לכל $n>N$.'
+        label: 'יהי $\varepsilon>0$. כי $a_n\to0$, יש $N$ כך ש-$2Ma_{n+1}<\varepsilon$ לכל $n\ge N$.'
       - id: cauchy
-        label: 'לכן $\left|\sum_{k=n+1}^{m}a_kb_k\right|<\varepsilon$ לכל $m>n>N$, ולפי קריטריון קושי לטורים הטור מתכנס.'
+        label: 'לכן $\left|\sum_{k=n+1}^{m}a_kb_k\right|<\varepsilon$ לכל $m>n>N$, ולפי קריטריון קושי לטורים (משפט 3.3.1) הטור מתכנס.'
     order: [abel, bound, tele, eps, cauchy]
     correctFeedback: >-
-      נכון. המונוטוניות נכנסת בדיוק בצעד השני: בזכותה כל $b_k-b_{k+1}$ חיובי, והסכום שלהם מצטמצם.
+      נכון. המונוטוניות נכנסת בדיוק בצעד השני: בזכותה כל $a_k-a_{k+1}$ אי-שלילי, והסכום שלהם מצטמצם.
     wrongFeedback: >-
-      מתחילים מנוסחת אבל, חוסמים איבר-איבר, מצמצמים את הסכום הטלסקופי, ורק אז בוחרים $N$ לקושי.
+      מתחילים מהסכימה בחלקים, חוסמים איבר-איבר, מצמצמים את הסכום הטלסקופי, ורק אז בוחרים $N$ לקושי.
 
   - id: Q-3.8-abel-test
     type: twotier
@@ -206,24 +211,24 @@ questions:
     qualitative: true
     level: mid
     prompt: >-
-      נכון או לא נכון: אם $\sum a_n$ מתכנס ו-$(b_n)$ חסומה, אז $\sum a_nb_n$ מתכנס.
+      נכון או לא נכון: אם $\sum b_n$ מתכנס ו-$(a_n)$ חסומה, אז $\sum a_nb_n$ מתכנס.
     choices:
       - text: לא נכון
         correct: true
         feedback: >-
-          נכון. מבחן אבל דורש ש-$(b_n)$ תהיה **מונוטונית** וחסומה.
+          נכון. מבחן אבל (משפט 3.8.6) דורש ש-$(a_n)$ תהיה **מונוטונית** וחסומה.
       - text: נכון
         feedback: >-
-          $a_n=\frac{(-1)^n}{n}$ ו-$b_n=(-1)^n$: $\sum a_n$ מתכנס, $b_n$ חסומה, ו-$\sum a_nb_n=\sum\frac1n$ מתבדר.
+          $b_n=\frac{(-1)^n}{n}$ ו-$a_n=(-1)^n$: $\sum b_n$ מתכנס, $(a_n)$ חסומה, ו-$\sum a_nb_n=\sum\frac1n$ מתבדר.
         misconception: MC-c3-dirichlet-hypotheses
     reasons:
-      - text: 'עם $a_n=\frac{(-1)^n}{n}$ ו-$b_n=(-1)^n$ מתקבל $\sum\frac1n$; הגורם החסום "מיישר" את הסימנים שמהם באה ההתכנסות'
+      - text: 'עם $b_n=\frac{(-1)^n}{n}$ ו-$a_n=(-1)^n$ מתקבל $\sum\frac1n$; הגורם החסום "מיישר" את הסימנים שמהם באה ההתכנסות'
         correct: true
         feedback: >-
-          בדיוק. מונוטוניות של $b_n$ מונעת את זה: היא לא יכולה להתחלף בסימן יחד עם $a_n$.
-      - text: 'אם $|b_n|\le M$ אז $|a_nb_n|\le M|a_n|$, ומבחן ההשוואה'
+          בדיוק. מונוטוניות של $(a_n)$ מונעת את זה: היא לא יכולה להתחלף בסימן יחד עם $b_n$.
+      - text: 'אם $|a_n|\le M$ אז $|a_nb_n|\le M|b_n|$, ומבחן ההשוואה'
         feedback: >-
-          זה עובד רק אם $\sum|a_n|$ מתכנס. כאן $\sum a_n$ מתכנס אולי רק בתנאי, ו-$\sum|a_n|$ יכול להתבדר.
+          זה עובד רק אם $\sum|b_n|$ מתכנס. כאן $\sum b_n$ מתכנס אולי רק בתנאי, ו-$\sum|b_n|$ יכול להתבדר.
         misconception: MC-c3-convergent-implies-absolute
 
   - id: Q-3.8-sin-bound
@@ -270,7 +275,8 @@ questions:
           בדיוק. החסם בא מהזהות הטלסקופית $2\sin\frac12\sin k=\cos\left(k-\frac12\right)-\cos\left(k+\frac12\right)$.
       - text: '$\left|\frac{\sin n}{n}\right|\le\frac1{n^2}$ ומבחן ההשוואה'
         feedback: >-
-          $|\sin n|$ אינו קטן מ-$\frac1n$: $|\sin n|\ge\sin^2n$, וזה לרוב לא קטן. הטור לא מתכנס בהחלט.
+          החסם הזה שקול ל-$|\sin n|\le\frac1n$, וזה לא נכון: למשל $\sin2\approx0.909>\frac12$. ובאמת הטור לא מתכנס בהחלט
+          (טענה 3.8.7 (ג)), ולכן שום חסם בטור מתכנס לא יציל אותו.
         misconception: MC-c3-comparison-wrong-direction
       - text: 'לייבניץ: $\sin n$ מחליף סימן'
         feedback: >-
@@ -308,19 +314,19 @@ questions:
     objectives: [OBJ-3.8-2]
     level: exam
     prompt: >-
-      איך מסיקים את מבחן אבל ($\sum a_n$ מתכנס, $(b_n)$ מונוטונית וחסומה) ממבחן דיריכלה?
+      איך מסיקים את מבחן אבל ($\sum b_n$ מתכנס, $(a_n)$ מונוטונית וחסומה) ממבחן דיריכלה?
     choices:
-      - text: '$b_n\to b$ (מונוטונית וחסומה), ו-$a_nb_n=a_n(b_n-b)+ba_n$: את המחובר הראשון מכריע דיריכלה, את השני הלינאריות'
+      - text: '$a_n\to a$ (מונוטונית וחסומה), ו-$a_nb_n=(a_n-a)b_n+ab_n$: את המחובר הראשון מכריע דיריכלה, את השני הלינאריות'
         correct: true
         feedback: >-
-          נכון. $b_n-b$ מונוטונית ושואפת ל-$0$; הסכומים החלקיים של $\sum a_n$ חסומים כי הטור מתכנס; ו-$\sum ba_n$ מתכנס.
-      - text: 'מפעילים את דיריכלה ישירות עם $b_n$: הסכומים החלקיים של $\sum a_n$ חסומים'
+          נכון. $a_n-a$ מונוטונית ושואפת ל-$0$; הסכומים החלקיים של $\sum b_n$ חסומים כי הטור מתכנס; ו-$\sum ab_n$ מתכנס.
+      - text: 'מפעילים את דיריכלה ישירות עם $a_n$: הסכומים החלקיים של $\sum b_n$ חסומים'
         feedback: >-
-          דיריכלה דורש $b_n\to0$, ופה $b_n$ שואפת לגבול $b$ שאולי אינו $0$. לכן מחסירים את $b$.
+          דיריכלה דורש $a_n\to0$, ופה $a_n$ שואפת לגבול $a$ שאולי אינו $0$. לכן מחסירים את $a$.
         misconception: MC-c3-dirichlet-hypotheses
-      - text: 'מפעילים את דיריכלה עם התפקידים מוחלפים: $b_n$ חסומה ו-$a_n\to0$'
+      - text: 'מפעילים את דיריכלה עם התפקידים מוחלפים: $(a_n)$ חסומה ו-$b_n\to0$'
         feedback: >-
-          דיריכלה דורש סכומים חלקיים חסומים לגורם אחד ומונוטוניות לשני. $(a_n)$ אינה בהכרח מונוטונית.
+          דיריכלה דורש סכומים חלקיים חסומים לגורם אחד ומונוטוניות לשני. $(b_n)$ אינה בהכרח מונוטונית.
         misconception: MC-c3-dirichlet-hypotheses
 
   - id: Q-3.8-abs-sin
@@ -344,7 +350,9 @@ questions:
         correct: true
         feedback: >-
           בדיוק: מתבדר פחות מתכנס מתבדר (שיעור 3.2), ומבחן ההשוואה לטור חיובי.
-      - text: 'דיריכלה עם $a_n=|\sin n|$ ו-$b_n=\frac1n$'
+      - text: 'דיריכלה עם $b_n=|\sin n|$ ו-$a_n=\frac1n$'
         feedback: >-
-          הסכומים החלקיים של $\sum|\sin n|$ אינם חסומים: כל האיברים אי-שליליים ואינם שואפים ל-$0$. דיריכלה לא חל.
+          הסכומים החלקיים של $\sum|\sin n|$ אינם חסומים: $|\sin k|\ge\sin^2k=\frac12-\frac{\cos2k}{2}$, ולפי טענה 3.8.7 (א)
+          עם $x=2$, $\left|\sum_{k=1}^{n}\cos2k\right|\le\frac1{\sin1}$; לכן $\sum_{k=1}^{n}|\sin k|\ge\frac n2-\frac1{2\sin1}$. דיריכלה
+          לא חל.
         misconception: MC-c3-dirichlet-hypotheses

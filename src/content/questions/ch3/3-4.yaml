@@ -3,7 +3,8 @@
 #   OBJ-3.4-1  a series with non-negative terms converges iff its partial sums are bounded
 #   OBJ-3.4-2  the comparison test and the limit comparison test; choosing the series to compare with
 #   OBJ-3.4-3  decide series of quotients of polynomials and of roots by the order of magnitude of the term
-# Before 3.5 the known comparison series are: geometric, 1/n (diverges), 1/n^2 (converges, below), 1/sqrt(n) (diverges).
+# Before 3.5 the known comparison series are: geometric, 1/n^p for p <= 1 (diverges, 3.4.4), 1/n^p for p >= 2 (3.4.4)
+# and for p >= 3/2 (lemma 3.4.4a, a telescoping bound). 1 < p < 3/2 waits for 3.5.2.
 # Keys recomputed in screens/tools/recompute-ch3.py.
 chapter: 3
 questions:
@@ -121,14 +122,15 @@ questions:
           מבחן ההשוואה הגבולי נותן "מתנהגים אותו דבר" רק כשהגבול חיובי וסופי. גבול $0$ אומר רק ש-$a_n$ קטן מ-$\frac1n$
           מאיזשהו מקום, וחסם מלעיל מתבדר לא אומר דבר.
         misconception: MC-c3-limit-comparison-zero
-      - text: 'מתבדר: $\frac{n+1}{n^3-2}\ge\frac{1}{n^3}$, ו-$\sum\frac1{n^3}$...'
+      - text: 'מתבדר, כי $\frac{n+1}{n^3-2}>\frac1{n^2}$ לכל $n\ge2$'
         feedback: >-
-          חסם מלרע בטור מתכנס לא אומר דבר: כדי להוכיח התבדרות צריך חסם מלרע בטור **מתבדר**.
+          אי-השוויון נכון ($n^3+n^2>n^3-2$), אבל חסם מלרע בטור מתכנס לא אומר דבר: כדי להוכיח התבדרות צריך חסם
+          מלרע בטור **מתבדר**. כאן המנה עם $\frac1{n^2}$ שואפת ל-$1$, והטור מתכנס.
         misconception: MC-c3-comparison-wrong-direction
       - text: 'אי אפשר להכריע במבחני ההשוואה, כי $n^3-2$ שלילי ב-$n=1$'
         feedback: >-
           הטור מתחיל ב-$n=2$, וממילא מספר סופי של איברים לא משפיע על ההתכנסות. מ-$n=2$ כל האיברים חיוביים.
-        misconception: MC-c3-drop-terms-keeps-sum
+        misconception: MC-c3-finite-terms-block-test
 
   - id: Q-3.4-degree
     type: mc
@@ -151,7 +153,7 @@ questions:
       - text: 'תמיד, כי מנת פולינומים חסומה'
         feedback: >-
           $\frac{n}{n+1}$ חסומה, והטור מתבדר: האיברים שואפים ל-$1$.
-        misconception: MC-c3-bounded-partial-sums-converge
+        misconception: MC-c3-sum-vs-terms
 
   - id: Q-3.4-where-positive
     type: mc
@@ -307,7 +309,7 @@ questions:
       - text: נכון
         correct: true
         feedback: >-
-          נכון. (ההנחה $a_n\ge0$ נחוצה; עם סימנים מתחלפים זה ייכשל, כפי שנראה בשיעור 3.8.)
+          נכון. (ההנחה $a_n\ge0$ נחוצה; עם סימנים מתחלפים זה ייכשל, כפי שנראה בשיעורים 3.7 ו-3.8.)
       - text: לא נכון
         feedback: >-
           ריבוע של מספר קטן מ-$1$ קטן ממנו, ומאיזשהו מקום כל האיברים קטנים מ-$1$: מבחן ההשוואה חל.
@@ -316,7 +318,8 @@ questions:
       - text: 'הטור מתכנס ולכן $a_n\to0$; מאיזשהו $N$ מתקיים $0\le a_n\le1$, ואז $0\le a_n^2\le a_n$; מבחן ההשוואה'
         correct: true
         feedback: >-
-          בדיוק. מספר סופי של איברים (עד $N$) לא משנה את ההתכנסות (שיעור 3.2).
+          בדיוק. מספר סופי של איברים (עד $N$) לא משנה את ההתכנסות (טענה 3.2.7), ומבחן ההשוואה (משפט 3.4.2) מסתפק
+          באי-שוויון החל ממקום מסוים.
       - text: '$a_n^2\le a_n$ לכל $n$, ומבחן ההשוואה'
         feedback: >-
           לא לכל $n$: עם $a_1=5$ מתקיים $a_1^2=25>5$. החסם נכון רק כש-$a_n\le1$, כלומר מאיזשהו מקום, וזה מה שהתנאי
@@ -347,3 +350,32 @@ questions:
       נכון. הטריק הוא לפרק את המכפלה $\sqrt{a_n}\cdot\frac1n$ לסכום של שני דברים שכל אחד מהם מתכנס.
     wrongFeedback: >-
       ההוכחה הולכת מאי-שוויון כללי, דרך הצבה, אל טור מתכנס שחוסם, ורק בסוף מבחן ההשוואה.
+
+  - id: Q-3.4-three-halves
+    type: mc
+    objectives: [OBJ-3.4-3, OBJ-3.4-2]
+    level: mid
+    prompt: >-
+      מה נכון לגבי $\sum_{n=1}^{\infty}\frac{1}{\sqrt{n^3+1}}$, ואיך מכריעים אותו בכלים של שיעור 3.4?
+    choices:
+      - text: 'מתכנס: $\frac{1}{\sqrt{n^3+1}}<\frac{1}{n^{3/2}}$, ו-$\sum\frac1{n^{3/2}}$ מתכנס לפי החסם הטלסקופי של למה 3.4.4א'
+        correct: true
+        feedback: >-
+          נכון. $n^3+1>n^3$ והשורש עולה, ולכן $\sqrt{n^3+1}>n^{3/2}$. לפי למה 3.4.4א,
+          $\frac1{n^{3/2}}<2\left(\frac1{\sqrt{n-1}}-\frac1{\sqrt n}\right)$ לכל $n\ge2$, והסכומים החלקיים של
+          $\sum\frac1{n^{3/2}}$ קטנים מ-$3$. מבחן ההשוואה (משפט 3.4.2) מסיים.
+      - text: 'מתכנס, כי $\frac{1}{\sqrt{n^3+1}}>\frac1{n^2}$ לכל $n\ge2$ ו-$\sum\frac1{n^2}$ מתכנס'
+        feedback: >-
+          המסקנה נכונה והנימוק לא. אי-השוויון נכון ($n^4>n^3+1$ לכל $n\ge2$), אבל זה חסם **מלרע** בטור מתכנס, והוא
+          לא אומר דבר: גם $\frac1n>\frac1{n^2}$, ו-$\sum\frac1n$ מתבדר.
+        misconception: MC-c3-comparison-wrong-direction
+      - text: 'מתבדר, כי $\frac{1}{\sqrt{n^3+1}}\le\frac1n$ ו-$\sum\frac1n$ מתבדר'
+        feedback: >-
+          חסם **מלעיל** בטור מתבדר לא אומר דבר: $\frac1{n^2}\le\frac1n$ ו-$\sum\frac1{n^2}$ מתכנס. כדי להוכיח
+          התבדרות צריך חסם מלרע בטור מתבדר.
+        misconception: MC-c3-comparison-wrong-direction
+      - text: 'מתכנס, כי האיברים שואפים ל-$0$'
+        feedback: >-
+          המסקנה נכונה והנימוק לא: גם האיברים של $\sum\frac1n$ שואפים ל-$0$, והוא מתבדר. שאיפה לאפס היא תנאי הכרחי
+          בלבד (משפט 3.2.4); ההתכנסות כאן באה מההשוואה ל-$\frac1{n^{3/2}}$.
+        misconception: MC-c3-terms-to-zero-enough
