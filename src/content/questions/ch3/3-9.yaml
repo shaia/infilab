@@ -144,11 +144,19 @@ questions:
       - id: eps
         label: 'יהי $\varepsilon>0$. נבחר $N$ כך ש-$\sum_{n>N}|a_n|<\frac{\varepsilon}{2}$; אז גם $|S-S_N|<\frac\varepsilon2$.'
       - id: m0
-        label: 'נבחר $M$ כך ש-$\{1,\dots,N\}\subseteq\{\sigma(1),\dots,\sigma(M)\}$ (קיים, כי $\sigma$ על).'
+        label: >-
+          נבחר $M$ כך שמתקיים
+          $$\begin{aligned}&\{1,\dots,N\}\subseteq{}\\&\{\sigma(1),\dots,\sigma(M)\}\end{aligned}$$
+          (קיים, כי $\sigma$ על).
       - id: diff
-        label: 'לכל $m\ge M$, $T_m-S_N$ הוא סכום של איברים $a_n$ עם $n>N$ בלבד, כל אחד פעם אחת, ולכן $|T_m-S_N|\le\sum_{n>N}|a_n|<\frac\varepsilon2$.'
+        label: >-
+          לכל $m\ge M$, $T_m-S_N$ הוא סכום של איברים $a_n$ עם $n>N$ בלבד, כל אחד פעם אחת, ולכן
+          $$\begin{aligned}&|T_m-S_N|\\&\le\sum_{n>N}|a_n|<\frac\varepsilon2.\end{aligned}$$
       - id: tri
-        label: 'לפי אי-שוויון המשולש, $|T_m-S|\le|T_m-S_N|+|S_N-S|<\varepsilon$ לכל $m\ge M$.'
+        label: >-
+          לפי אי-שוויון המשולש,
+          $$\begin{aligned}&|T_m-S|\\&\le|T_m-S_N|\\&\quad+|S_N-S|<\varepsilon\end{aligned}$$
+          לכל $m\ge M$.
     order: [eps, m0, diff, tri]
     correctFeedback: >-
       נכון. ההתכנסות בהחלט נכנסת בצעד השלישי: בלי ערכים מוחלטים, סכום של איברים מהזנב שנבחרו בסדר אחר יכול להיות
@@ -256,8 +264,9 @@ questions:
     objectives: [OBJ-3.9-3]
     level: mid
     prompt: >-
-      מהו הסכום של הסידור מחדש $1-\frac12-\frac14+\frac13-\frac16-\frac18+\frac15-\frac1{10}-\frac1{12}+\dots$ של הטור ההרמוני
-      המתחלף (חיובי אחד ואחריו שני שליליים)? תשובה מדויקת (אפשר לכתוב ln).
+      מהו הסכום של הסידור מחדש
+      $$\begin{aligned}&1-\frac12-\frac14+\frac13-\frac16-\frac18\\&+\frac15-\frac1{10}-\frac1{12}+\dots\end{aligned}$$
+      של הטור ההרמוני המתחלף (חיובי אחד ואחריו שני שליליים)? תשובה מדויקת (אפשר לכתוב ln).
     answer: 0.34657359028
     tolerance: 0.001
     correctFeedback: >-
@@ -308,7 +317,8 @@ questions:
     level: exam
     prompt: >-
       בסידור מחדש של $1-\frac12+\frac13-\dots$ לוקחים חיובי אחד ואחריו ארבעה שליליים:
-      $1-\frac12-\frac14-\frac16-\frac18+\frac13-\frac1{10}-\frac1{12}-\frac1{14}-\frac1{16}+\dots$. מהו הסכום? תשובה מדויקת.
+      $$\begin{aligned}&1-\frac12-\frac14-\frac16-\frac18\\&+\frac13-\frac1{10}-\frac1{12}-\frac1{14}-\frac1{16}+\dots.\end{aligned}$$
+      מהו הסכום? תשובה מדויקת.
     answer: 0
     tolerance: 0.001
     correctFeedback: >-
@@ -339,13 +349,22 @@ questions:
     help: 'סדרו את שלבי החישוב לפי הסדר הנכון.'
     items:
       - id: pos
-        label: 'אחרי $3k$ איברים נלקחו $2k$ חיוביים: $1+\frac13+\dots+\frac1{4k-1}=H_{4k}-\frac12H_{2k}$.'
+        label: >-
+          אחרי $3k$ איברים נלקחו $2k$ חיוביים:
+          $$\begin{aligned}&1+\frac13+\dots\\&\quad+\frac1{4k-1}\\&=H_{4k}-\frac12H_{2k}.\end{aligned}$$
       - id: neg
-        label: 'ו-$k$ שליליים: $\frac12+\frac14+\dots+\frac1{2k}=\frac12H_k$.'
+        label: >-
+          ו-$k$ שליליים:
+          $$\begin{aligned}&\frac12+\frac14+\dots+\frac1{2k}\\&=\frac12H_k.\end{aligned}$$
       - id: sub
-        label: 'מציבים $H_n=\ln n+\gamma_n$: $T_{3k}=\ln4k-\frac12\ln2k-\frac12\ln k+\left(\gamma_{4k}-\frac12\gamma_{2k}-\frac12\gamma_k\right)$.'
+        label: >-
+          מציבים $H_n=\ln n+\gamma_n$:
+          $$\begin{aligned}&T_{3k}=\ln4k\\&-\frac12\ln2k-\frac12\ln k\\&+\left(\gamma_{4k}-\frac12\gamma_{2k}\right.\\&\quad\left.-\frac12\gamma_k\right).\end{aligned}$$
       - id: lim
-        label: 'הסוגריים שואפים ל-$\gamma-\frac12\gamma-\frac12\gamma=0$, ו-$\ln4k-\frac12\ln2k-\frac12\ln k=\ln4-\frac12\ln2=\frac32\ln2$, ולכן $T_{3k}\to\frac32\ln2$.'
+        label: >-
+          הסוגריים שואפים ל-$\gamma-\frac12\gamma-\frac12\gamma=0$, וגם
+          $$\begin{aligned}&\ln4k-\frac12\ln2k\\&\quad-\frac12\ln k\\&=\ln4-\frac12\ln2\\&=\frac32\ln2,\end{aligned}$$
+          ולכן $T_{3k}\to\frac32\ln2$.
       - id: rest
         label: '$T_{3k+1}$ ו-$T_{3k+2}$ שונים מ-$T_{3k}$ באיברים ששואפים ל-$0$, ולכן כל הסדרה $T_m$ שואפת ל-$\frac32\ln2$.'
     order: [pos, neg, sub, lim, rest]

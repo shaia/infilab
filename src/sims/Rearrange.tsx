@@ -104,6 +104,8 @@ const MODE_LABEL: Record<Mode, string> = {
   'two-one': 'שניים ואחד',
   blocks: 'בלוקים',
 };
+/** a count with its noun in Hebrew: 1 → "חיובי אחד", k → "k חיוביים" */
+const countWord = (k: number, one: string, many: string) => (k === 1 ? `${one} אחד` : `${k} ${many}`);
 const SPECIAL_LABEL: Record<Special, string> = { inf: '∞', '-inf': '−∞', osc: 'מתנדנד' };
 const MODES_ALL: Mode[] = ['natural', 'greedy', 'two-one', 'blocks'];
 const SPECIALS: Special[] = ['inf', '-inf', 'osc'];
@@ -354,7 +356,7 @@ export default function Rearrange(props: RearrangeProps) {
       : s.mode === 'two-one'
         ? 'שני חיוביים ואחריהם שלילי אחד, וחוזר חלילה'
         : s.mode === 'blocks'
-          ? `${s.p} חיוביים ואחריהם ${s.q} שליליים, וחוזר חלילה`
+          ? `${countWord(s.p, 'חיובי', 'חיוביים')} ${s.p === 1 ? 'ואחריו' : 'ואחריהם'} ${countWord(s.q, 'שלילי', 'שליליים')}, וחוזר חלילה`
           : s.target === 'inf'
             ? 'הבנייה של רימן אל ∞: חיוביים עד שהסכום עובר את 1, שלילי אחד; עד שעובר את 2, שלילי אחד; וכן הלאה'
             : s.target === '-inf'
@@ -422,7 +424,7 @@ export default function Rearrange(props: RearrangeProps) {
   // ----- drawing -----
   const draw = ({ ctx, view, palette: c }: FrameInfo) => {
     const narrow = view.w < 420;
-    const box = insetBox({ x: 0, y: 0, w: view.w, h: view.h }, { l: narrow ? 40 : 50, r: narrow ? 52 : 70, t: 14, b: 44 });
+    const box = insetBox({ x: 0, y: 0, w: view.w, h: view.h }, { l: narrow ? 40 : 50, r: narrow ? 52 : 70, t: 46, b: 44 });
     const sums = run.sums.slice(0, n + 1);
     const ghost = S + (nextIdx % 2 === 1 ? 1 : -1) * P.b(nextIdx);
     const vals = [...sums, ghost];
@@ -626,8 +628,8 @@ export default function Rearrange(props: RearrangeProps) {
             האיבר הבא: <b class="q" data-next>{ltr(nextText)}</b> {nextReason}
           </span>
           <span data-readout="used">
-            נלקחו <b class="q" data-pos>{String(J)}</b> איברים חיוביים{J > 0 ? ` (עד ${ltr(P.bText(2 * J - 1))})` : ''} ו-
-            <b class="q" data-neg>{String(K)}</b> שליליים{K > 0 ? ` (עד ${ltr(P.bText(2 * K))})` : ''}, כל אחד מהם פעם אחת ובלי לדלג.
+            נלקחו <b class="q" data-pos>{String(J)}</b> {J === 1 ? 'איבר חיובי' : 'איברים חיוביים'}{J > 0 ? ` (עד ${ltr(P.bText(2 * J - 1))})` : ''} ו-
+            <b class="q" data-neg>{String(K)}</b> {K === 1 ? 'שלילי' : 'שליליים'}{K > 0 ? ` (עד ${ltr(P.bText(2 * K))})` : ''}, כל אחד מהם פעם אחת ובלי לדלג.
           </span>
           <span data-readout="limit" data-kind={limit.kind} data-limit={limit.text}>
             {limitText}

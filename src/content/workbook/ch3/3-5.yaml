@@ -102,8 +102,10 @@ practice:
       - kind: step
         text: >-
           החסם: הבלוקים $k=1,\dots,K$ מחלקים את $\{2,\dots,2^{K+1}-1\}$, ובבלוק $k$ כל איבר לכל היותר $a_{2^k}$. לכן
-          $\sum_{n=2}^{2^{K+1}-1}a_n\le\sum_{k=1}^{K}2^ka_{2^k}\le\frac{1}{(\ln2)^3}\cdot\frac43$, כי $\sum_{k\ge1}\frac1{k^3}\le\frac43$
-          (דוגמה 1). הסכומים החלקיים עולים, ולכן גם הסכום כולו לכל היותר $\frac{4}{3(\ln2)^3}$ (משפט 2.5.1).
+
+          $$\begin{aligned}\sum_{n=2}^{2^{K+1}-1}a_n&\le\sum_{k=1}^{K}2^ka_{2^k}\\&\le\frac{1}{(\ln2)^3}\cdot\frac43,\end{aligned}$$
+
+          כי $\sum_{k\ge1}\frac1{k^3}\le\frac43$ (דוגמה 1). הסכומים החלקיים עולים, ולכן גם הסכום כולו לכל היותר $\frac{4}{3(\ln2)^3}$ (משפט 2.5.1).
       - kind: computation
         text: >-
           לפי מסקנה 3.5.3 (א) $\ln2>\frac12$, ולכן $(\ln2)^3>\frac18$ ו-$\frac{4}{3(\ln2)^3}<\frac{32}{3}<11$.
@@ -171,7 +173,10 @@ practice:
           $p=\frac32>1$.
       - kind: computation
         text: >-
-          לכל $n\ge1$, $\sqrt{n+1}+\sqrt{n-1}>0$, ו-$\left(\sqrt{n+1}-\sqrt{n-1}\right)\left(\sqrt{n+1}+\sqrt{n-1}\right)=(n+1)-(n-1)=2$.
+          לכל $n\ge1$, $\sqrt{n+1}+\sqrt{n-1}>0$, וגם
+
+          $$\begin{aligned}&\left(\sqrt{n+1}-\sqrt{n-1}\right)\left(\sqrt{n+1}+\sqrt{n-1}\right)\\&\quad=(n+1)-(n-1)=2.\end{aligned}$$
+
           לכן האיבר הוא $\frac{2}{n\left(\sqrt{n+1}+\sqrt{n-1}\right)}>0$.
       - kind: step
         text: >-
@@ -208,19 +213,25 @@ practice:
           של מסקנה 3.5.3 במבחן ההשוואה.
       - kind: step
         text: >-
-          חסם תחתון: $n^2<n^2+1$ ו-$\ln$ עולה ממש, ולכן $\ln\left(n^2+1\right)>\ln\left(n^2\right)=2\ln n$ (מסקנה 3.5.3 (א)).
+          חסם תחתון: $n^2<n^2+1$ ו-$\ln$ עולה ממש, ולכן $\ln\left(n^2+1\right)>\ln\left(n^2\right)$, ו-$\ln\left(n^2\right)=2\ln n$ (מסקנה 3.5.3 (א)).
       - kind: step
         text: >-
-          חסם עליון: $n^2+1\le2n^2$ (כי $n\ge1$), ולכן $\ln\left(n^2+1\right)\le\ln\left(2n^2\right)=\ln2+2\ln n$. לכל $n\ge2$,
-          $\ln2\le\ln n$, ולכן $\ln\left(n^2+1\right)\le3\ln n$.
+          חסם עליון: $n^2+1\le2n^2$ (כי $n\ge1$), ולכן
+
+          $$\begin{aligned}\ln\left(n^2+1\right)&\le\ln\left(2n^2\right)\\&=\ln2+2\ln n.\end{aligned}$$
+
+          לכל $n\ge2$, $\ln2\le\ln n$, ולכן $\ln\left(n^2+1\right)\le3\ln n$.
       - kind: step
         text: >-
           (א) לכל $n\ge2$: $0<\frac{1}{3n\ln n}\le\frac{1}{n\ln\left(n^2+1\right)}$. הטור $\sum_{n\ge2}\frac1{n\ln n}$
           מתבדר (מסקנה 3.5.3 עם $p=1$), ולכן גם שליש ממנו (טענה 3.2.6); לפי מבחן ההשוואה (משפט 3.4.2) הטור מתבדר.
       - kind: step
         text: >-
-          (ב) לכל $n\ge2$, $\left(\ln\left(n^2+1\right)\right)^2>(2\ln n)^2=4(\ln n)^2>0$, ולכן
-          $0<\frac{1}{n\left(\ln\left(n^2+1\right)\right)^2}<\frac{1}{4n(\ln n)^2}$. $\sum\frac{1}{n(\ln n)^2}$ מתכנס
+          (ב) לכל $n\ge2$,
+
+          $$\begin{aligned}\left(\ln\left(n^2+1\right)\right)^2&>(2\ln n)^2\\&=4(\ln n)^2>0,\end{aligned}$$
+
+          ולכן $0<\frac{1}{n\left(\ln\left(n^2+1\right)\right)^2}<\frac{1}{4n(\ln n)^2}$. $\sum\frac{1}{n(\ln n)^2}$ מתכנס
           (מסקנה 3.5.3 עם $p=2$), ומבחן ההשוואה.
       - kind: check
         text: >-
@@ -247,15 +258,24 @@ practice:
           (א) $a_1=\frac15$ ו-$a_2=\frac28=\frac14>\frac15$: הסדרה אינה יורדת.
       - kind: computation
         text: >-
-          המכנים חיוביים, ולכן $a_{n+1}\le a_n$ שקול ל-$(n+1)\left(n^2+4\right)\le n\left((n+1)^2+4\right)$, כלומר
-          $n^3+n^2+4n+4\le n^3+2n^2+5n$, כלומר $4\le n^2+n$. עבור $n=1$: $2<4$, לא מתקיים; עבור $n\ge2$: $n^2+n\ge6\ge4$.
+          המכנים חיוביים, ולכן $a_{n+1}\le a_n$ שקול ל-
+
+          $$(n+1)\left(n^2+4\right)\le n\left((n+1)^2+4\right),$$
+
+          כלומר
+
+          $$n^3+n^2+4n+4\le n^3+2n^2+5n,$$
+
+          כלומר $4\le n^2+n$. עבור $n=1$: $2<4$, לא מתקיים; עבור $n\ge2$: $n^2+n\ge6\ge4$.
       - kind: idea
         text: >-
           (ב) מבחן העיבוי דורש מונוטוניות רק מאיזה מקום (משפט 3.5.1 (ג)). עם $n_0=2$ ו-$k_0=1$ מספיק לבדוק את הטור
           $\sum_{k\ge1}2^ka_{2^k}$.
       - kind: computation
         text: >-
-          $2^ka_{2^k}=\frac{2^k\cdot2^k}{4^k+4}=\frac{4^k}{4^k+4}=1-\frac{4}{4^k+4}$. כיוון ש-$4^k\to\infty$ (טענה 2.8.1),
+          $$\begin{aligned}2^ka_{2^k}&=\frac{2^k\cdot2^k}{4^k+4}=\frac{4^k}{4^k+4}\\&=1-\frac{4}{4^k+4}.\end{aligned}$$
+
+          כיוון ש-$4^k\to\infty$ (טענה 2.8.1),
           $\frac{4}{4^k+4}\to0$, והאיבר המעובה שואף ל-$1\ne0$.
       - kind: theorem
         text: >-
@@ -264,7 +284,10 @@ practice:
       - kind: check
         text: >-
           דרך שנייה: $\frac{a_n}{1/n}=\frac{n^2}{n^2+4}\to1$, ומבחן ההשוואה הגבולי עם הטור ההרמוני. בפקודה:
-          $a_3=\frac{3}{13}\approx0.231<a_2=0.25$ ו-$a_4=0.2$; האיברים המעובים $0.2,\ 0.5,\ 0.8,\ 0.941,\dots$
+
+          $$a_3=\frac{3}{13}\approx0.231<a_2=0.25,$$
+
+          וגם $a_4=0.2$; האיברים המעובים $0.2,\ 0.5,\ 0.8,\ 0.941,\dots$
       - kind: result
         text: '(א) יורדת מ-$n=2$ בלבד; (ב) הטור מתבדר.'
 
@@ -332,11 +355,16 @@ practice:
       - kind: step
         text: >-
           חסם עליון: הבלוקים $k=1,\dots,K$ מחלקים את $\{1,\dots,(K+1)^2-1\}$, ולכן
-          $S_{(K+1)^2-1}\le\sum_{k=1}^{K}(2k+1)a_{k^2}\le3\sum_{k=1}^{K}ka_{k^2}$, כי $2k+1\le3k$ ו-$a_{k^2}\ge0$.
+
+          $$\begin{aligned}S_{(K+1)^2-1}&\le\sum_{k=1}^{K}(2k+1)a_{k^2}\\&\le3\sum_{k=1}^{K}ka_{k^2},\end{aligned}$$
+
+          כי $2k+1\le3k$ ו-$a_{k^2}\ge0$.
       - kind: step
         text: >-
           חסם תחתון: הקבוצות $\{(k-1)^2+1,\dots,k^2\}$, $k=1,\dots,K$, מחלקות את $\{1,\dots,K^2\}$; בקבוצה $k$ יש
-          $k^2-(k-1)^2=2k-1$ איברים, כל אחד לפחות $a_{k^2}$ (הסדרה יורדת). לכן $S_{K^2}\ge\sum_{k=1}^{K}(2k-1)a_{k^2}\ge\sum_{k=1}^{K}ka_{k^2}$.
+          $k^2-(k-1)^2=2k-1$ איברים, כל אחד לפחות $a_{k^2}$ (הסדרה יורדת). לכן
+
+          $$\begin{aligned}S_{K^2}&\ge\sum_{k=1}^{K}(2k-1)a_{k^2}\\&\ge\sum_{k=1}^{K}ka_{k^2}.\end{aligned}$$
       - kind: theorem
         text: >-
           אם $\sum ka_{k^2}=U$, אז לכל $N$, $S_N\le S_{(N+1)^2-1}\le3U$ (כי $(N+1)^2-1\ge N$). אם $\sum a_n=S$, אז
@@ -410,7 +438,8 @@ challenge:
       - kind: step
         text: >-
           מקומות זוגיים: $0\le2nx_{2n}<2\varepsilon$. מקומות אי-זוגיים: $x_{2n+1}\le x_{2n}$ ו-$2n+1\le3n$, ולכן
-          $0\le(2n+1)x_{2n+1}\le3nx_{2n}<3\varepsilon$.
+
+          $$0\le(2n+1)x_{2n+1}\le3nx_{2n}<3\varepsilon.$$
       - kind: theorem
         text: >-
           לכן לכל $m>2N+2$ מתקיים $0\le mx_m<3\varepsilon$ ($m$ הוא $2n$ או $2n+1$ עם $n>N$). לפי טענה

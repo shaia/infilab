@@ -316,7 +316,9 @@ questions:
       - id: sub
         label: '$s_{n_k}$ היא תת-סדרה של $s_n$, ולכן גם היא שואפת ל-$L$.'
       - id: limit
-        label: 'גבולות שומרים על אי-שוויון חלש: $b = \lim a_{n_k} \le \lim s_{n_k} = L$.'
+        label: >-
+          גבולות שומרים על אי-שוויון חלש:
+          $$\begin{aligned}b &= \lim a_{n_k}\\ &\le \lim s_{n_k} = L.\end{aligned}$$
       - id: done
         label: 'מכיוון ש-$b$ היה גבול חלקי כלשהו, $L$ גדול מכל הגבולות החלקיים או שווה להם.'
     order: [take, bound, sub, limit, done]
@@ -336,7 +338,7 @@ questions:
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
       - id: given
-        label: 'נניח ש-$\limsup a_n=\liminf a_n=L$, כאשר $L$ מספר ממשי.'
+        label: 'נניח ש-$\limsup a_n=L$ ו-$\liminf a_n=L$, כאשר $L$ מספר ממשי.'
       - id: eps
         label: 'יהי $\varepsilon>0$ כלשהו.'
       - id: tails
@@ -345,7 +347,7 @@ questions:
           $a_n<L-\varepsilon$; לפי למה 2.2.6 יש $N_1$ ו-$N_2$ שאחריהם אין מקומות כאלה.
       - id: max
         label: >-
-          נגדיר $N=\max(N_1,N_2)$. לכל $n>N$ מתקיים $L-\varepsilon\le a_n\le L+\varepsilon$, כלומר
+          נגדיר $N=\max(N_1,N_2)$. לכל $n>N$ מתקיים $L-\varepsilon\le a_n$ ו-$a_n\le L+\varepsilon$, כלומר
           $|a_n-L|\le\varepsilon$.
       - id: def
         label: >-
@@ -367,21 +369,23 @@ questions:
     prompt: >-
       $a_n,b_n$ סדרות חסומות. מה תמיד נכון?
     choices:
-      - text: '$\limsup (a_n+b_n) \le \limsup a_n + \limsup b_n$, ויש דוגמאות עם אי-שוויון ממש'
+      - text: >-
+          $$\begin{aligned}&\limsup (a_n+b_n)\\ &\le \limsup a_n + \limsup b_n,\end{aligned}$$
+          ויש דוגמאות עם אי-שוויון ממש
         correct: true
         feedback: >-
           נכון. $\sup_{k\ge n}(a_k+b_k) \le \sup_{k\ge n}a_k + \sup_{k\ge n} b_k$, ועוברים לגבול. עם
           $a_n = (-1)^n$, $b_n = -(-1)^n$ האגף השמאלי $0$ והימני $2$.
-      - text: '$\limsup (a_n+b_n) = \limsup a_n + \limsup b_n$'
+      - text: '$$\begin{aligned}&\limsup (a_n+b_n)\\ &= \limsup a_n + \limsup b_n\end{aligned}$$'
         feedback: >-
           $a_n = (-1)^n$ ו-$b_n = -(-1)^n$: הסכום אפס בכל מקום, ולכן גבולו העליון $0$, ואילו
           $\limsup a_n + \limsup b_n = 2$. האיברים הגדולים של $a_n$ ושל $b_n$ לא מופיעים באותם אינדקסים.
         misconception: MC-limsup-additive
-      - text: '$\limsup (a_n+b_n) \ge \limsup a_n + \limsup b_n$'
+      - text: '$$\begin{aligned}&\limsup (a_n+b_n)\\ &\ge \limsup a_n + \limsup b_n\end{aligned}$$'
         feedback: >-
           הכיוון הפוך. באותה דוגמה, $0 \ge 2$ לא נכון.
         misconception: MC-limsup-additive
-      - text: '$\limsup (a_n+b_n) = \sup_n (a_n+b_n)$'
+      - text: '$$\begin{aligned}&\limsup (a_n+b_n)\\ &= \sup_n (a_n+b_n)\end{aligned}$$'
         feedback: >-
           גבול עליון אינו סופרמום: עם $a_n = \frac1n$ ו-$b_n=0$ הסופרמום $1$ והגבול העליון $0$.
         misconception: MC-limsup-is-sup

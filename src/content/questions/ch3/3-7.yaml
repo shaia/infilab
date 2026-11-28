@@ -108,13 +108,18 @@ questions:
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
       - id: even
-        label: '$S_{2k+2}-S_{2k}=b_{2k+1}-b_{2k+2}\ge0$, ולכן $(S_{2k})$ עולה.'
+        label: >-
+          $$\begin{aligned}&S_{2k+2}-S_{2k}\\&=b_{2k+1}-b_{2k+2}\\&\ge0,\end{aligned}$$
+          ולכן $(S_{2k})$ עולה.
       - id: bounded
-        label: '$S_{2k}=b_1-(b_2-b_3)-\dots-(b_{2k-2}-b_{2k-1})-b_{2k}\le b_1$, כי כל סוגריים אי-שליליים וגם $b_{2k}\ge0$; לכן הסדרה העולה $(S_{2k})$ חסומה מלעיל.'
+        label: >-
+          $$\begin{aligned}&S_{2k}=b_1\\&-(b_2-b_3)-\dots\\&-(b_{2k-2}-b_{2k-1})\\&-b_{2k}\le b_1,\end{aligned}$$
+          כי כל סוגריים אי-שליליים וגם $b_{2k}\ge0$; לכן הסדרה העולה $(S_{2k})$ חסומה מלעיל.
       - id: limit
         label: 'סדרה עולה וחסומה מתכנסת (שיעור 2.7): $S_{2k}\to S$.'
       - id: odd
-        label: '$S_{2k+1}=S_{2k}+b_{2k+1}\to S+0=S$.'
+        label: >-
+          $$\begin{aligned}&S_{2k+1}\\&=S_{2k}+b_{2k+1}\\&\to S+0=S.\end{aligned}$$
       - id: all
         label: 'הזוגיים והאי-זוגיים שואפים לאותו גבול, ולכן $S_n\to S$.'
     order: [even, bounded, limit, odd, all]
@@ -257,11 +262,18 @@ questions:
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
       - id: pair
-        label: '$S_{2K}=\sum_{k=1}^{K}\left(\frac1k-\frac1{k^2}\right)$.'
+        label: >-
+          $$\begin{aligned}&S_{2K}\\&=\sum_{k=1}^{K}\left(\frac1k-\frac1{k^2}\right)\end{aligned}$$
       - id: contra
-        label: 'נניח בשלילה שהסדרה $S_{2K}=\sum_{k\le K}\left(\frac1k-\frac1{k^2}\right)$ שבשלב הקודם מתכנסת.'
+        label: >-
+          נניח בשלילה שהסדרה
+          $$\begin{aligned}&S_{2K}\\&=\sum_{k\le K}\left(\frac1k-\frac1{k^2}\right)\end{aligned}$$
+          שבשלב הקודם מתכנסת.
       - id: lin
-        label: 'גם $\sum\frac1{k^2}$ מתכנס (שיעור 3.4), ולכן לפי הלינאריות $\sum\frac1k=\sum\left(\frac1k-\frac1{k^2}\right)+\sum\frac1{k^2}$ מתכנס.'
+        label: >-
+          גם $\sum\frac1{k^2}$ מתכנס (שיעור 3.4), ולכן לפי הלינאריות
+          $$\begin{aligned}&\sum\frac1k\\&=\sum\left(\frac1k-\frac1{k^2}\right)\\&\quad+\sum\frac1{k^2}\end{aligned}$$
+          מתכנס.
       - id: harm
         label: 'זו סתירה, כי הטור ההרמוני מתבדר; לכן $(S_{2K})$ מתבדרת.'
       - id: sub

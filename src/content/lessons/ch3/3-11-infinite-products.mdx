@@ -274,7 +274,13 @@ $$
 \left(1+\frac1{\sqrt{k+1}}\right)\left(1-\frac1{\sqrt{k+1}}\right)=1-\frac1{k+1}=\frac{k}{k+1},
 $$
 
-ולפי שלב 1 בהוכחת טענה 3.11.2, $P_{2K}=\prod_{k=1}^{K}\frac{k}{k+1}=\frac1{K+1}\to0$. במקומות האי-זוגיים, לכל $K\ge2$, $0<P_{2K-1}=P_{2K-2}\left(1+\frac1{\sqrt{K+1}}\right)\le2P_{2K-2}=\frac2K$, ולפי כלל הסנדוויץ' (משפט 2.5.3) גם $P_{2K-1}\to0$. לפי דוגמה 6 (ב) של שיעור 2.2, $P_N\to0$: הטור מתכנס, והמכפלה מתבדרת לאפס.
+ולפי שלב 1 בהוכחת טענה 3.11.2, $P_{2K}=\prod_{k=1}^{K}\frac{k}{k+1}=\frac1{K+1}\to0$. במקומות האי-זוגיים, לכל $K\ge2$,
+
+$$
+\begin{aligned}&0<P_{2K-1}\\&\quad=P_{2K-2}\left(1+\frac1{\sqrt{K+1}}\right)\\&\quad\le2P_{2K-2}=\frac2K,\end{aligned}
+$$
+
+ולפי כלל הסנדוויץ' (משפט 2.5.3) גם $P_{2K-1}\to0$. לפי דוגמה 6 (ב) של שיעור 2.2, $P_N\to0$: הטור מתכנס, והמכפלה מתבדרת לאפס.
 
 **מה קרה.** האיבר החיובי והאיבר השלילי מבטלים זה את זה בטור, אבל לא במכפלה: $(1+x)(1-x)=1-x^2<1$. מכל זוג נשאר חיסור של $x^2=\frac1{k+1}$, והמספרים האלה הם הטור ההרמוני בלי האיבר הראשון: הם שמושכים את המכפלה לאפס. בדוגמה 4 נראה שגם הכיוון ההפוך נשבר בלי ההנחה: מכפלה מתכנסת ש-$\sum a_n$ שלה מתבדר.
 
@@ -369,7 +375,11 @@ $$
 
 **הוכחה.** הרעיון: $\ln P_N$ הוא בדיוק הסכום החלקי של $\sum\ln p_n$. לכן צריך רק לדעת שהמעבר בין $P_N$ ל-$\ln P_N$ שומר על גבולות: זו למה 3.11.6א, שנוכיח מיד אחרי ההוכחה. בכיוון "מהטור למכפלה" צריך גם מועמד לגבול, $P$ עם $\ln P=\sum\ln p_n$, וזה מה שהעובדה ש-$\ln$ "על" נותנת.
 
-**1.** $P_N>0$ כמכפלה של חיוביים. נסמן $T_N=\sum_{n=1}^{N}\ln p_n$. באינדוקציה $\ln P_N=T_N$: $\ln P_1=\ln p_1$, ו-$\ln P_{N+1}=\ln(P_N\,p_{N+1})=\ln P_N+\ln p_{N+1}$.
+**1.** $P_N>0$ כמכפלה של חיוביים. נסמן $T_N=\sum_{n=1}^{N}\ln p_n$. באינדוקציה $\ln P_N=T_N$: $\ln P_1=\ln p_1$, וגם
+
+$$
+\begin{aligned}\ln P_{N+1}&=\ln(P_N\,p_{N+1})\\&=\ln P_N+\ln p_{N+1}.\end{aligned}
+$$
 
 **2. (א), מהמכפלה לטור.** נניח $P_N\to P$ עם $P\ne0$. לפי מסקנה 2.5.2 (א) $P\ge0$, ולכן $P>0$. לפי למה 3.11.6א (ג), $T_N=\ln P_N\to\ln P$: הטור מתכנס, וסכומו $\ln P$.
 
@@ -397,7 +407,13 @@ $$
 
 **3.** יהי $\varepsilon>0$. לפי תכונת ארכימדס יש $m\in\mathbb{N}$ עם $m>\frac3\varepsilon$, כלומר $\frac3m<\varepsilon$. כיוון ש-$t_n\to1$, יש $N$ כך ש-$|t_n-1|<\frac1{m+1}$ לכל $n>N$, ולפי שלב 2 $|\ln t_n|<\frac3m<\varepsilon$ לכל $n>N$.
 
-(ב) יהי $\varepsilon>0$; די להוכיח עבור $0<\varepsilon<1$, כי $N$ שמתאים ל-$\varepsilon$ מתאים לכל $\varepsilon$ גדול יותר (טענה 2.2.3 (ב)). $0<1-\varepsilon<1<1+\varepsilon$, ולכן $\ln(1-\varepsilon)<0<\ln(1+\varepsilon)$. נגדיר $\delta=\min\left(\ln(1+\varepsilon),\ -\ln(1-\varepsilon)\right)>0$, ויהי $N$ כך ש-$|\ln t_n|<\delta$ לכל $n>N$. אז $\ln(1-\varepsilon)\le-\delta<\ln t_n<\delta\le\ln(1+\varepsilon)$, ולפי העלייה הממש $1-\varepsilon<t_n<1+\varepsilon$.
+(ב) יהי $\varepsilon>0$; די להוכיח עבור $0<\varepsilon<1$, כי $N$ שמתאים ל-$\varepsilon$ מתאים לכל $\varepsilon$ גדול יותר (טענה 2.2.3 (ב)). $0<1-\varepsilon<1<1+\varepsilon$, ולכן $\ln(1-\varepsilon)<0<\ln(1+\varepsilon)$. נגדיר $\delta=\min\left(\ln(1+\varepsilon),\ -\ln(1-\varepsilon)\right)>0$, ויהי $N$ כך ש-$|\ln t_n|<\delta$ לכל $n>N$. אז
+
+$$
+\begin{aligned}\ln(1-\varepsilon)&\le-\delta<\ln t_n\\&<\delta\le\ln(1+\varepsilon),\end{aligned}
+$$
+
+ולפי העלייה הממש $1-\varepsilon<t_n<1+\varepsilon$.
 
 (ג) לפי משפט 2.4.4, $\frac{x_n}{x}\to\frac xx=1$, וכל האיברים חיוביים. לפי (א), $\ln\frac{x_n}{x}\to0$, כלומר $\ln x_n-\ln x\to0$, ולפי טענה 2.2.10 $\ln x_n\to\ln x$. $\blacksquare$
 
@@ -425,7 +441,13 @@ $$
 
 **רעיון:** לפרק את המונה לגורמים, ולכתוב כל גורם כמכפלה של שתי מנות שמצטמצמות, כמו בטענה 3.11.2 (א).
 
-**חישוב:** $1-\frac2{n(n+1)}=\frac{n^2+n-2}{n(n+1)}=\frac{(n-1)(n+2)}{n(n+1)}=\frac{n-1}{n}\cdot\frac{n+2}{n+1}$. כל הגורמים שונים מאפס כי $n\ge2$. לפי שלב 1 בהוכחת טענה 3.11.2 (עם $m=2$, פעם $b_n=\frac1{n-1}$ ופעם $b_n=n+1$):
+**חישוב:**
+
+$$
+\begin{aligned}1-\frac2{n(n+1)}&=\frac{n^2+n-2}{n(n+1)}\\&=\frac{(n-1)(n+2)}{n(n+1)}\\&=\frac{n-1}{n}\cdot\frac{n+2}{n+1}.\end{aligned}
+$$
+
+כל הגורמים שונים מאפס כי $n\ge2$. לפי שלב 1 בהוכחת טענה 3.11.2 (עם $m=2$, פעם $b_n=\frac1{n-1}$ ופעם $b_n=n+1$):
 
 $$
 P_N=\prod_{n=2}^{N}\frac{n-1}{n}\cdot\prod_{n=2}^{N}\frac{n+2}{n+1}=\frac1N\cdot\frac{N+2}{3}=\frac{N+2}{3N}.
@@ -575,7 +597,13 @@ $$
 x-y=\frac{\sqrt{2k+1}-\sqrt{2k}}{\sqrt{2k}\sqrt{2k+1}}=\frac{xy}{\sqrt{2k+1}+\sqrt{2k}}\le\frac{xy}2,
 $$
 
-כי $\left(\sqrt{2k+1}-\sqrt{2k}\right)\left(\sqrt{2k+1}+\sqrt{2k}\right)=1$, ו-$\sqrt{2k+1}+\sqrt{2k}\ge\sqrt3+\sqrt2>2$. לכן
+כי
+
+$$
+\begin{aligned}&\left(\sqrt{2k+1}-\sqrt{2k}\right)\\&\quad\left(\sqrt{2k+1}+\sqrt{2k}\right)=1,\end{aligned}
+$$
+
+ו-$\sqrt{2k+1}+\sqrt{2k}\ge\sqrt3+\sqrt2>2$. לכן
 
 $$
 (1+x)(1-y)=1+(x-y)-xy\le1-\frac{xy}2\le1-\frac1{2(2k+1)},
@@ -585,13 +613,31 @@ $$
 
 **2.** נסמן $b_k=\frac1{2(2k+1)}$. אז $0<b_k\le\frac16<1$, ו-$b_k\ge\frac1{6k}$ (כי $2(2k+1)\le6k$ לכל $k\ge1$). $\sum\frac1{6k}=\infty$ (טענה 3.2.5), ולפי מבחן ההשוואה (משפט 3.4.2) $\sum b_k=\infty$. לפי משפט 3.11.5 (ב), $\prod_{k=1}^{K}(1-b_k)\to0$.
 
-**3.** נסמן $Q_K=\prod_{k=1}^{K}(1+x_k)(1-y_k)=P_{2K+1}$ (המכפלה מתחילה ב-$n=2$). כל זוג חיובי, ולפי שלב 1 וכפל של אי-שוויונות בין חיוביים, $0<Q_K\le\prod_{k=1}^{K}(1-b_k)$. לפי כלל הסנדוויץ', $P_{2K+1}\to0$.
+**3.** נסמן
 
-**4.** במקומות הזוגיים, לכל $K\ge2$: $0<P_{2K}=P_{2K-1}\left(1+\frac1{\sqrt{2K}}\right)\le2P_{2K-1}\to0$. לפי דוגמה 6 (ב) של שיעור 2.2, $P_N\to0$: המכפלה מתבדרת לאפס.
+$$
+\begin{aligned}Q_K&=\prod_{k=1}^{K}(1+x_k)(1-y_k)\\&=P_{2K+1}\end{aligned}
+$$
+
+(המכפלה מתחילה ב-$n=2$). כל זוג חיובי, ולפי שלב 1 וכפל של אי-שוויונות בין חיוביים, $0<Q_K\le\prod_{k=1}^{K}(1-b_k)$. לפי כלל הסנדוויץ', $P_{2K+1}\to0$.
+
+**4.** במקומות הזוגיים, לכל $K\ge2$:
+
+$$
+\begin{aligned}0<P_{2K}&=P_{2K-1}\left(1+\frac1{\sqrt{2K}}\right)\\&\le2P_{2K-1}\to0.\end{aligned}
+$$
+
+לפי דוגמה 6 (ב) של שיעור 2.2, $P_N\to0$: המכפלה מתבדרת לאפס.
 
 **הוכחה (ג):** לפי טענה 3.11.6 (ב), $\sum_{n\ge2}\ln(1+a_n)=-\infty$: טור הלוגריתמים מתבדר, אף ש-$\sum a_n$ מתכנס.
 
-**בדיקה:** עבור $k=1$: $\left(1+\frac1{\sqrt2}\right)\left(1-\frac1{\sqrt3}\right)\approx0.7215\le\frac56\approx0.8333$. בחישוב (פקודה), $P_{200001}\approx0.0037$: המכפלות החלקיות יורדות לאפס, לאט. משפט 3.11.4 לא חל, כי $a_n$ מחליפים סימן.
+**בדיקה:** עבור $k=1$:
+
+$$
+\begin{aligned}&\left(1+\frac1{\sqrt2}\right)\left(1-\frac1{\sqrt3}\right)\\&\quad\approx0.7215\le\frac56\approx0.8333.\end{aligned}
+$$
+
+בחישוב (פקודה), $P_{200001}\approx0.0037$: המכפלות החלקיות יורדות לאפס, לאט. משפט 3.11.4 לא חל, כי $a_n$ מחליפים סימן.
 
 **מסקנה:** $\sum a_n$ מתכנס, $\prod(1+a_n)$ מתבדרת לאפס, ו-$\sum\ln(1+a_n)=-\infty$.
 
@@ -619,13 +665,25 @@ $$
 
 **רעיון:** (א) זוג גורמים עוקבים הוא $1+a_k$ עם $a_k\ge0$ קטן, ולכן משפט 3.11.4 חל על המכפלה של הזוגות. (ב) הלוגריתמים הם $\pm\ln\left(1+\frac1n\right)$, טור מתחלף.
 
-**הוכחה (א):** **1.** $p_{2k-1}p_{2k}=\frac{4k^2}{(2k-1)(2k+1)}=\frac{4k^2}{4k^2-1}=1+a_k$ עם $a_k=\frac1{4k^2-1}>0$.
+**הוכחה (א):** **1.**
+
+$$
+\begin{aligned}p_{2k-1}p_{2k}&=\frac{4k^2}{(2k-1)(2k+1)}\\&=\frac{4k^2}{4k^2-1}=1+a_k\end{aligned}
+$$
+
+עם $a_k=\frac1{4k^2-1}>0$.
 
 **2.** $a_k=\frac12\left(\frac1{2k-1}-\frac1{2k+1}\right)$, ולכן לפי טענה 3.2.3 (טור טלסקופי) וטענה 3.2.6, $\sum a_k=\frac12\left(1-0\right)=\frac12$.
 
 **3.** לפי משפט 3.11.4, $P_{2K}=\prod_{k=1}^{K}(1+a_k)\to P$, ולפי סעיף (ג) שלו עם $M=1$: $1+\frac12\le P\le e$.
 
-**4.** $P_{2K+1}=P_{2K}\left(1+\frac1{2K+1}\right)\to P\cdot1=P$ (משפט 2.4.2). לפי דוגמה 6 (ב) של שיעור 2.2, $P_N\to P$, ו-$P\ge\frac32>0$: המכפלה מתכנסת, ו-$\frac32\le P\le e$.
+**4.**
+
+$$
+\begin{aligned}P_{2K+1}&=P_{2K}\left(1+\frac1{2K+1}\right)\\&\to P\cdot1=P\end{aligned}
+$$
+
+(משפט 2.4.2). לפי דוגמה 6 (ב) של שיעור 2.2, $P_N\to P$, ו-$P\ge\frac32>0$: המכפלה מתכנסת, ו-$\frac32\le P\le e$.
 
 **הוכחה (ב):** **1.** לפי $\ln\frac1x=-\ln x$: $\ln p_n=(-1)^{n+1}c_n$ עם $c_n=\ln\left(1+\frac1n\right)$.
 

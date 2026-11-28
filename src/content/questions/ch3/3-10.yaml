@@ -121,7 +121,10 @@ questions:
           $a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$ מתכנסים לפי לייבניץ, ואיברי המכפלה אינם שואפים ל-$0$.
         misconception: MC-c3-cauchy-product-always-converges
     reasons:
-      - text: 'עם $a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$: $|c_n|=\sum_{k=0}^{n}\frac{1}{\sqrt{(k+1)(n-k+1)}}\ge\frac{2(n+1)}{n+2}$, ולכן $c_n\not\to0$'
+      - text: >-
+          עם $a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$:
+          $$\begin{aligned}&|c_n|\\&=\sum_{k=0}^{n}\frac{1}{\sqrt{(k+1)(n-k+1)}}\\&\ge\frac{2(n+1)}{n+2},\end{aligned}$$
+          ולכן $c_n\not\to0$
         correct: true
         feedback: >-
           בדיוק. לפי אי-שוויון הממוצעים $\sqrt{(k+1)(n-k+1)}\le\frac{n+2}{2}$, ויש $n+1$ מחוברים.
@@ -292,13 +295,19 @@ questions:
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
       - id: regroup
-        label: 'סידור הסכום הסופי לפי $a_k$ נותן $C_N=\sum_{k=0}^{N}a_kB_{N-k}$.'
+        label: >-
+          סידור הסכום הסופי לפי $a_k$ נותן
+          $$\begin{aligned}&C_N\\&=\sum_{k=0}^{N}a_kB_{N-k}.\end{aligned}$$
       - id: beta
-        label: 'נכתוב $B_m=B+\beta_m$ עם $\beta_m\to0$; אז $C_N=A_NB+\gamma_N$, כאשר $\gamma_N=\sum_{k=0}^{N}a_k\beta_{N-k}$.'
+        label: >-
+          נכתוב $B_m=B+\beta_m$ עם $\beta_m\to0$; אז $C_N=A_NB+\gamma_N$, כאשר
+          $$\gamma_N=\sum_{k=0}^{N}a_k\beta_{N-k}.$$
       - id: split
         label: 'יהי $\varepsilon>0$; יש $M$ עם $|\beta_m|<\varepsilon$ לכל $m>M$, ו-$|\beta_m|\le K$ לכל $m$. מפצלים את $\gamma_N$ ל-$k<N-M$ ול-$k\ge N-M$.'
       - id: bound
-        label: '$|\gamma_N|\le\varepsilon\sum_{k=0}^{\infty}|a_k|+K\sum_{k\ge N-M}|a_k|$, והמחובר השני שואף ל-$0$ כש-$N\to\infty$ (זנב של טור מתכנס).'
+        label: >-
+          $$\begin{aligned}&|\gamma_N|\le\varepsilon\sum_{k=0}^{\infty}|a_k|\\&+K\sum_{k\ge N-M}|a_k|,\end{aligned}$$
+          והמחובר השני שואף ל-$0$ כש-$N\to\infty$ (זנב של טור מתכנס).
       - id: done
         label: 'לכן $|\gamma_N|$ קטן מ-$\varepsilon\left(\sum|a_k|+1\right)$ לכל $N$ גדול מספיק, כלומר $\gamma_N\to0$, ו-$C_N\to AB$.'
     order: [regroup, beta, split, bound, done]
@@ -316,9 +325,12 @@ questions:
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
       - id: sign
-        label: '$c_n=\sum_{k=0}^{n}\frac{(-1)^k(-1)^{n-k}}{\sqrt{(k+1)(n-k+1)}}=(-1)^n\sum_{k=0}^{n}\frac{1}{\sqrt{(k+1)(n-k+1)}}$.'
+        label: >-
+          $$\begin{aligned}&c_n\\&=\sum_{k=0}^{n}\frac{(-1)^k(-1)^{n-k}}{\sqrt{(k+1)(n-k+1)}}\\&=(-1)^n\sum_{k=0}^{n}\frac{1}{\sqrt{(k+1)(n-k+1)}}.\end{aligned}$$
       - id: amgm
-        label: 'לפי אי-שוויון הממוצעים, $\sqrt{(k+1)(n-k+1)}\le\frac{(k+1)+(n-k+1)}{2}=\frac{n+2}{2}$.'
+        label: >-
+          לפי אי-שוויון הממוצעים,
+          $$\begin{aligned}&\sqrt{(k+1)(n-k+1)}\\&\le\frac{(k+1)+(n-k+1)}{2}\\&=\frac{n+2}{2}.\end{aligned}$$
       - id: sum
         label: 'לכן כל אחד מ-$n+1$ המחוברים לפחות $\frac{2}{n+2}$, ו-$|c_n|\ge\frac{2(n+1)}{n+2}\ge1$.'
       - id: done

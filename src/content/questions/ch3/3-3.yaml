@@ -147,9 +147,12 @@ questions:
       - id: choose
         label: 'נבחר $N$ כך ש-$\frac1{2^N}<\varepsilon$ (קיים, כי $\frac1{2^N}\to0$).'
       - id: tri
-        label: 'לכל $m>n>N$, לפי אי-שוויון המשולש: $\left|\sum_{k=n+1}^{m}\frac{\sigma_k}{2^k}\right|\le\sum_{k=n+1}^{m}\frac1{2^k}$.'
+        label: >-
+          לכל $m>n>N$, לפי אי-שוויון המשולש:
+          $$\begin{aligned}&\left|\sum_{k=n+1}^{m}\frac{\sigma_k}{2^k}\right|\\&\le\sum_{k=n+1}^{m}\frac1{2^k}.\end{aligned}$$
       - id: geo
-        label: '$\sum_{k=n+1}^{m}\frac1{2^k}=\frac1{2^n}-\frac1{2^m}<\frac1{2^n}<\frac1{2^N}<\varepsilon$.'
+        label: >-
+          $$\begin{aligned}&\sum_{k=n+1}^{m}\frac1{2^k}\\&=\frac1{2^n}-\frac1{2^m}\\&<\frac1{2^n}<\frac1{2^N}<\varepsilon.\end{aligned}$$
       - id: done
         label: 'הטור מקיים את קריטריון קושי, ולכן מתכנס.'
     order: [eps, choose, tri, geo, done]
@@ -164,11 +167,12 @@ questions:
     level: mid
     prompt: >-
       הוכחה שקיבוץ איברים של טור מתכנס לא משנה את הסכום. הטור המקובץ הוא
-      $(a_1+\dots+a_{n_1})+(a_{n_1+1}+\dots+a_{n_2})+\dots$ עם $n_1<n_2<\dots$.
+      $$\begin{aligned}&(a_1+\dots+a_{n_1})\\&+(a_{n_1+1}+\dots+a_{n_2})+\dots\end{aligned}$$
+      עם $n_1<n_2<\dots$.
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
       - id: given
-        label: 'נניח ש-$S_n=a_1+\dots+a_n\to S$.'
+        label: 'נניח ש-$S_n\to S$, כאשר $S_n$ הסכום $a_1+\dots+a_n$.'
       - id: partial
         label: 'הסכום החלקי ה-$k$-י של הטור המקובץ הוא $T_k=S_{n_k}$.'
       - id: sub
@@ -240,7 +244,7 @@ questions:
     prompt: >-
       איזה מהטורים הבאים הוא דוגמה לטור שהסכומים החלקיים שלו חסומים, האיברים שלו שואפים ל-$0$, והוא מתבדר?
     choices:
-      - text: '$1-1+\frac12+\frac12-\frac12-\frac12+\frac13+\frac13+\frac13-\frac13-\frac13-\frac13+\dots$'
+      - text: '$$\begin{aligned}&1-1+\frac12+\frac12-\frac12-\frac12\\&+\frac13+\frac13+\frac13\\&-\frac13-\frac13-\frac13+\dots\end{aligned}$$'
         correct: true
         feedback: >-
           נכון. בבלוק ה-$k$ יש $k$ איברים $\frac1k$ ואחריהם $k$ איברים $-\frac1k$: הסכומים החלקיים עולים ל-$1$ ויורדים
@@ -295,9 +299,14 @@ questions:
       - id: neg
         label: 'מספיק להראות שתנאי קושי נכשל: יש $\varepsilon_0>0$ כך שלכל $N$ יש $m>n>N$ עם $|S_m-S_n|\ge\varepsilon_0$.'
       - id: bound
-        label: 'לכל $k\le 2n$ מתקיים $k+\sqrt k\le 2n+\sqrt{2n}\le 4n$, ולכן $\frac1{k+\sqrt k}\ge\frac1{4n}$.'
+        label: >-
+          לכל $k\le 2n$ מתקיים
+          $$\begin{aligned}&k+\sqrt k\\&\le 2n+\sqrt{2n}\\&\le 4n,\end{aligned}$$
+          ולכן $\frac1{k+\sqrt k}\ge\frac1{4n}$.
       - id: sum
-        label: 'מכאן $S_{2n}-S_n=\sum_{k=n+1}^{2n}\frac1{k+\sqrt k}\ge n\cdot\frac{1}{4n}=\frac14$.'
+        label: >-
+          מכאן
+          $$\begin{aligned}&S_{2n}-S_n\\&=\sum_{k=n+1}^{2n}\frac1{k+\sqrt k}\\&\ge n\cdot\frac{1}{4n}=\frac14.\end{aligned}$$
       - id: any
         label: 'יהי $N$ כלשהו; ניקח $n=N+1$ ו-$m=2n$, ונקבל $|S_m-S_n|\ge\frac14$.'
       - id: done

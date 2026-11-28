@@ -29,7 +29,9 @@ questions:
           קושי עובר מהשני לראשון.
         misconception: MC-c3-convergent-implies-absolute
     reasons:
-      - text: '$\left|a_{n+1}+\dots+a_m\right|\le|a_{n+1}|+\dots+|a_m|$ (אי-שוויון המשולש), ולכן תנאי קושי של $\sum|a_n|$ גורר את זה של $\sum a_n$'
+      - text: >-
+          $$\begin{aligned}&\left|a_{n+1}+\dots+a_m\right|\\&\le|a_{n+1}|+\dots+|a_m|\end{aligned}$$
+          (אי-שוויון המשולש), ולכן תנאי קושי של $\sum|a_n|$ גורר את זה של $\sum a_n$
         correct: true
         feedback: >-
           בדיוק. הוכחה אחרת: $0\le a_n+|a_n|\le2|a_n|$, ולכן $\sum(a_n+|a_n|)$ מתכנס לפי מבחן ההשוואה, ו-$a_n=(a_n+|a_n|)-|a_n|$.
@@ -190,9 +192,13 @@ questions:
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
       - id: abel
-        label: 'לפי הסכימה בחלקים (למה 3.8.4), לכל $m>n\ge0$: $\sum_{k=n+1}^{m}a_kb_k=a_mB_m-a_{n+1}B_n+\sum_{k=n+1}^{m-1}(a_k-a_{k+1})B_k$.'
+        label: >-
+          לפי הסכימה בחלקים (למה 3.8.4), לכל $m>n\ge0$:
+          $$\begin{aligned}&\sum_{k=n+1}^{m}a_kb_k\\&=a_mB_m\\&-a_{n+1}B_n+{}\\&\sum_{k=n+1}^{m-1}(a_k-a_{k+1})B_k.\end{aligned}$$
       - id: bound
-        label: 'כל $a_k\ge0$, כל $a_k-a_{k+1}\ge0$ ו-$|B_k|\le M$, ולכן הערך המוחלט לכל היותר $Ma_m+Ma_{n+1}+M\sum_{k=n+1}^{m-1}(a_k-a_{k+1})$.'
+        label: >-
+          כל $a_k\ge0$, כל $a_k-a_{k+1}\ge0$ ו-$|B_k|\le M$, ולכן הערך המוחלט לכל היותר
+          $$\begin{aligned}&Ma_m+Ma_{n+1}+{}\\&M\sum_{k=n+1}^{m-1}(a_k-a_{k+1}).\end{aligned}$$
       - id: tele
         label: 'הסכום האחרון טלסקופי ושווה ל-$a_{n+1}-a_m$, ולכן הכול לכל היותר $2Ma_{n+1}$.'
       - id: eps
@@ -236,7 +242,9 @@ questions:
     objectives: [OBJ-3.8-3]
     level: mid
     prompt: >-
-      מהזהות $2\sin\frac12\sin k=\cos\left(k-\frac12\right)-\cos\left(k+\frac12\right)$ מקבלים חסם $M$ כך
+      מהזהות
+      $$\begin{aligned}2\sin\frac12\sin k&=\cos\left(k-\frac12\right)\\&\quad-\cos\left(k+\frac12\right)\end{aligned}$$
+      מקבלים חסם $M$ כך
       ש-$\left|\sum_{k=1}^{n}\sin k\right|\le M$ לכל $n$. מהו החסם $M$ שהזהות נותנת? תשובה מדויקת (אפשר לכתוב sin).
     answer: 2.085829642933
     tolerance: 0.001
@@ -272,7 +280,8 @@ questions:
       - text: 'הסכומים החלקיים של $\sum\sin n$ חסומים ב-$\frac{1}{\sin(1/2)}$, ו-$\frac1n$ יורדת לאפס: מבחן דיריכלה'
         correct: true
         feedback: >-
-          בדיוק. החסם בא מהזהות הטלסקופית $2\sin\frac12\sin k=\cos\left(k-\frac12\right)-\cos\left(k+\frac12\right)$.
+          בדיוק. החסם בא מהזהות הטלסקופית
+          $$\begin{aligned}2\sin\frac12\sin k&=\cos\left(k-\frac12\right)\\&\quad-\cos\left(k+\frac12\right).\end{aligned}$$
       - text: '$\left|\frac{\sin n}{n}\right|\le\frac1{n^2}$ ומבחן ההשוואה'
         feedback: >-
           החסם הזה שקול ל-$|\sin n|\le\frac1n$, וזה לא נכון: למשל $\sin2\approx0.909>\frac12$. ובאמת הטור לא מתכנס בהחלט

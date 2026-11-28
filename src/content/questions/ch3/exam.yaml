@@ -195,7 +195,9 @@ questions:
               $|c_n|=\sum_{k=0}^{n}\frac1{\sqrt{(k+1)(n-k+1)}}$.
           - kind: theorem
             text: >-
-              לפי אי-שוויון הממוצעים, $\sqrt{(k+1)(n-k+1)}\le\frac{(k+1)+(n-k+1)}{2}=\frac{n+2}{2}$ לכל $0\le k\le n$.
+              לפי אי-שוויון הממוצעים,
+              $$\begin{aligned}&\sqrt{(k+1)(n-k+1)}\\&\le\frac{(k+1)+(n-k+1)}{2}\\&=\frac{n+2}{2}\end{aligned}$$
+              לכל $0\le k\le n$.
           - kind: computation
             text: >-
               לכן כל אחד מ-$n+1$ המחוברים לפחות $\frac2{n+2}$, ו-$|c_n|\ge\frac{2(n+1)}{n+2}\ge1$ לכל $n\ge0$.
@@ -264,7 +266,7 @@ questions:
           - kind: step
             text: >-
               $\sigma$ על, ולכן לכל $j\in\{1,\dots,N\}$ יש $k_j$ עם $\sigma(k_j)=j$. נגדיר $M=\max(k_1,\dots,k_N)$; אז
-              $\{1,\dots,N\}\subseteq\{\sigma(1),\dots,\sigma(M)\}$.
+              $$\begin{aligned}&\{1,\dots,N\}\subseteq{}\\&\{\sigma(1),\dots,\sigma(M)\}.\end{aligned}$$
           - kind: step
             text: >-
               יהי $m\ge M$. הסכום $T_m$ כולל את $a_1,\dots,a_N$, כל אחד פעם אחת ($\sigma$ חד-חד-ערכית), ולכן
@@ -273,7 +275,7 @@ questions:
           - kind: computation
             text: >-
               לכן $|T_m-S_N|\le\sum_{k\in F}|a_{\sigma(k)}|\le\sum_{n>N}|a_n|<\frac\varepsilon2$, ולפי אי-שוויון המשולש
-              $|T_m-S|\le|T_m-S_N|+|S_N-S|<\varepsilon$.
+              $$\begin{aligned}&|T_m-S|\\&\le|T_m-S_N|\\&\quad+|S_N-S|<\varepsilon.\end{aligned}$$
           - kind: result
             text: 'לכל $\varepsilon>0$ יש $M$ כך ש-$|T_m-S|<\varepsilon$ לכל $m\ge M$: הסידור מחדש מתכנס ל-$S$.'
         rubric:

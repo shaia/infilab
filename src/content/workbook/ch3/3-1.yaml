@@ -79,7 +79,8 @@ practice:
       - kind: result
         text: >-
           (א) $\limsup a_n=\infty$, $\liminf a_n=-\infty$. (ב) $\limsup b_n=\infty$, $\liminf b_n=0$. (ג)
-          $\limsup c_n=\liminf c_n=-\infty$.
+
+          $$\limsup c_n=\liminf c_n=-\infty.$$
 
   - id: W-3.1-03
     level: basic
@@ -156,7 +157,9 @@ practice:
     prompt: >-
       תהי $(a_{n_k})$ תת-סדרה של $(a_n)$.
 
-      (א) הוכיחו: $\liminf a_n\le\liminf a_{n_k}\le\limsup a_{n_k}\le\limsup a_n$ (במובן הרחב).
+      (א) הוכיחו, במובן הרחב:
+
+      $$\begin{aligned}\liminf a_n&\le\liminf a_{n_k}\\&\le\limsup a_{n_k}\le\limsup a_n.\end{aligned}$$
 
       (ב) הפריכו: לכל תת-סדרה, $\limsup a_{n_k}=\limsup a_n$.
     answer: '(א) כל גבול חלקי של תת-סדרה הוא גבול חלקי של הסדרה, ומשפט 3.1.7. (ב) $(-1)^n$ ו-$a_{2k-1}$.'
@@ -226,7 +229,9 @@ practice:
     prompt: >-
       יהיו $(a_n)$ ו-$(b_n)$ סדרות חסומות.
 
-      (א) הוכיחו: $\limsup(a_n+b_n)\ge\limsup a_n+\liminf b_n$.
+      (א) הוכיחו:
+
+      $$\begin{aligned}&\limsup(a_n+b_n)\\&\quad\ge\limsup a_n+\liminf b_n.\end{aligned}$$
 
       (ב) מצאו דוגמה שבה האי-שוויון של (א) חזק, וחשבו בה את שני האגפים.
     answer: '(א) טענה 3.1.9 (א) על $(a_n+b_n)+(-b_n)$. (ב) $a_n=b_n=(-1)^n$: $2>0$.'
@@ -242,18 +247,27 @@ practice:
           $$\limsup a_n=\limsup\big((a_n+b_n)+(-b_n)\big)\le\limsup(a_n+b_n)+\limsup(-b_n).$$
       - kind: step
         text: >-
-          לפי טענה 3.1.4 (ג), $\limsup(-b_n)=-\liminf b_n$. לכן $\limsup a_n\le\limsup(a_n+b_n)-\liminf b_n$, ומעבירים
-          אגף.
+          לפי טענה 3.1.4 (ג), $\limsup(-b_n)=-\liminf b_n$. לכן
+
+          $$\begin{aligned}&\limsup a_n\\&\quad\le\limsup(a_n+b_n)-\liminf b_n,\end{aligned}$$
+
+          ומעבירים אגף.
       - kind: computation
         text: >-
           (ב) $a_n=b_n=(-1)^n$: $a_n+b_n=2(-1)^n$, ו-$\limsup(a_n+b_n)=2$ (טענה 3.1.9 (ג) עם $c=2$). האגף הימני:
-          $\limsup a_n+\liminf b_n=1+(-1)=0$. ואכן $2>0$.
+
+          $$\limsup a_n+\liminf b_n=1+(-1)=0.$$
+
+          ואכן $2>0$.
       - kind: check
         text: >-
           כש-$(b_n)$ מתכנסת ל-$b$, $\liminf b_n=\limsup b_n=b$, ו-(א) יחד עם טענה 3.1.9 (א) נותנים שוויון: זו
           טענה 3.1.9 (ב).
       - kind: result
-        text: '$\limsup a_n+\liminf b_n\le\limsup(a_n+b_n)$; עם $a_n=b_n=(-1)^n$ האגפים $0$ ו-$2$.'
+        text: >-
+          $$\begin{aligned}&\limsup a_n+\liminf b_n\\&\quad\le\limsup(a_n+b_n);\end{aligned}$$
+
+          עם $a_n=b_n=(-1)^n$ האגפים $0$ ו-$2$.
 
   - id: W-3.1-08
     level: exam
@@ -282,29 +296,51 @@ practice:
           (א) **1.** יהי $\varepsilon>0$. לפי משפט 3.1.6 (א) (תנאי (1)) ולמה 2.2.6 יש $N$ כך ש-$a_k\le L+\varepsilon$ לכל $k>N$.
       - kind: step
         text: >-
-          **2.** לכל $n>N$: $n\sigma_n=S_N+\sum_{k=N+1}^{n}a_k\le S_N+(n-N)(L+\varepsilon)$, ולכן
-          $\sigma_n\le c_n=\frac{S_N}{n}+\left(1-\frac Nn\right)(L+\varepsilon)$.
+          **2.** לכל $n>N$:
+
+          $$\begin{aligned}n\sigma_n&=S_N+\sum_{k=N+1}^{n}a_k\\&\le S_N+(n-N)(L+\varepsilon),\end{aligned}$$
+
+          ולכן
+
+          $$\begin{aligned}\sigma_n\le c_n&=\frac{S_N}{n}\\&\quad+\left(1-\frac Nn\right)(L+\varepsilon).\end{aligned}$$
       - kind: step
         text: >-
-          **3.** לפי מסקנה 2.2.14 (א) ומשפט 2.4.1, $c_n\to0+(1-0)(L+\varepsilon)=L+\varepsilon$, ולפי משפט 3.1.8 (א)
-          $\limsup c_n=L+\varepsilon$.
+          **3.** לפי מסקנה 2.2.14 (א) ומשפט 2.4.1,
+
+          $$c_n\to0+(1-0)(L+\varepsilon)=L+\varepsilon,$$
+
+          ולפי משפט 3.1.8 (א) $\limsup c_n=L+\varepsilon$.
       - kind: step
         text: >-
           **4.** האי-שוויון $\sigma_n\le c_n$ ידוע רק עבור $n>N$, ולכן נתקן את ההתחלה: נגדיר $\sigma'_n=c_n$ עבור
           $n\le N$ ו-$\sigma'_n=\sigma_n$ עבור $n>N$. אז $\sigma'_n\le c_n$ לכל $n$, ושתי הסדרות חסומות ($(c_n)$
           מתכנסת). לפי דוגמה 3 (ב) של השיעור ($a_n\le b_n$ לכל $n$ גורר $\limsup a_n\le\limsup b_n$),
-          $\limsup\sigma'_n\le\limsup c_n=L+\varepsilon$. $(\sigma'_n)$ שונה מ-$(\sigma_n)$ רק ב-$N$ מקומות, ולפי
-          טענה 3.1.4 (ד) $\limsup\sigma_n=\limsup\sigma'_n\le L+\varepsilon$.
+
+          $$\limsup\sigma'_n\le\limsup c_n=L+\varepsilon.$$
+
+          $(\sigma'_n)$ שונה מ-$(\sigma_n)$ רק ב-$N$ מקומות, ולפי טענה 3.1.4 (ד)
+
+          $$\limsup\sigma_n=\limsup\sigma'_n\le L+\varepsilon.$$
       - kind: step
         text: >-
           **5.** זה נכון לכל $\varepsilon>0$. אילו $\limsup\sigma_n>L$, עם $\varepsilon=\frac{\limsup\sigma_n-L}{2}$ היינו
-          מקבלים $\limsup\sigma_n\le L+\varepsilon<\limsup\sigma_n$. לכן $\limsup\sigma_n\le L$.
+          מקבלים
+
+          $$\limsup\sigma_n\le L+\varepsilon<\limsup\sigma_n.$$
+
+          לכן $\limsup\sigma_n\le L$.
       - kind: step
         text: >-
           (ב) ממוצעי צ'זארו של $(-a_n)$ הם $-\sigma_n$. לפי (א) עבורה ולפי טענה 3.1.4 (ג):
-          $-\liminf\sigma_n=\limsup(-\sigma_n)\le\limsup(-a_n)=-\liminf a_n$, כלומר $\liminf a_n\le\liminf\sigma_n$.
-          אם $a_n\to L$, לפי משפט 3.1.8 (א) $\liminf a_n=\limsup a_n=L$, ויחד עם טענה 3.1.4 (א):
-          $L\le\liminf\sigma_n\le\limsup\sigma_n\le L$. לפי משפט 3.1.8 (א), $\sigma_n\to L$.
+
+          $$\begin{aligned}-\liminf\sigma_n&=\limsup(-\sigma_n)\\&\le\limsup(-a_n)=-\liminf a_n,\end{aligned}$$
+
+          כלומר $\liminf a_n\le\liminf\sigma_n$. אם $a_n\to L$, לפי משפט 3.1.8 (א) $\liminf a_n=\limsup a_n=L$, ויחד
+          עם טענה 3.1.4 (א):
+
+          $$L\le\liminf\sigma_n\le\limsup\sigma_n\le L.$$
+
+          לפי משפט 3.1.8 (א), $\sigma_n\to L$.
       - kind: step
         text: >-
           (ג) $a_n=(-1)^n$: $S_n=0$ כש-$n$ זוגי ו-$S_n=-1$ כש-$n$ אי-זוגי, ולכן $|\sigma_n|\le\frac1n$ ו-$\sigma_n\to0$
@@ -315,8 +351,9 @@ practice:
           $-1\le0\le0\le1$, והממוצעים "מחליקים" את התנודה.
       - kind: result
         text: >-
-          $\liminf a_n\le\liminf\sigma_n\le\limsup\sigma_n\le\limsup a_n$; לכן $a_n\to L$ גורר $\sigma_n\to L$, וההפך
-          אינו נכון.
+          $$\begin{aligned}\liminf a_n&\le\liminf\sigma_n\\&\le\limsup\sigma_n\le\limsup a_n;\end{aligned}$$
+
+          לכן $a_n\to L$ גורר $\sigma_n\to L$, וההפך אינו נכון.
 
   - id: W-3.1-09
     level: exam
@@ -340,7 +377,10 @@ practice:
         text: >-
           (א) יהיו $\varepsilon>0$ ו-$N\in\mathbb{N}$. כיוון ש-$x_j\to x$, יש $j$ עם $|x_j-x|<\frac\varepsilon2$. $x_j\in A$,
           ולפי משפט 2.9.5 (ג) יש $n>N$ עם $|a_n-x_j|<\frac\varepsilon2$. לפי אי-שוויון המשולש (משפט 0.9.7),
-          $|a_n-x|\le|a_n-x_j|+|x_j-x|<\varepsilon$. לפי משפט 2.9.5 (ג), $x\in A$.
+
+          $$|a_n-x|\le|a_n-x_j|+|x_j-x|<\varepsilon.$$
+
+          לפי משפט 2.9.5 (ג), $x\in A$.
       - kind: step
         text: >-
           (ב) **1.** $A$ אינה ריקה לפי משפט בולצאנו-ויירשטראס (משפט 2.9.8). אם $|a_n|\le M$ לכל $n$, כל גבול חלקי $b$
@@ -489,14 +529,20 @@ challenge:
           $\frac{1+a_{n+1}}{n+1}<\frac{a_n}{n}$. עם $b_n=\frac{a_n}n$: $b_{n+1}<b_n-\frac1{n+1}$.
       - kind: step
         text: >-
-          **3.** באינדוקציה על $m>N+1$: $b_m<b_{N+1}-\sum_{k=N+2}^{m}\frac1k=b_{N+1}-(H_m-H_{N+1})$.
+          **3.** באינדוקציה על $m>N+1$:
+
+          $$\begin{aligned}b_m&<b_{N+1}-\sum_{k=N+2}^{m}\frac1k\\&=b_{N+1}-(H_m-H_{N+1}).\end{aligned}$$
       - kind: step
         text: >-
           **4.** לפי שיעור 2.10 $H_m\to\infty$, ולכן יש $m>N+1$ עם $H_m>H_{N+1}+b_{N+1}$, ובו $b_m<0$. אבל
           $b_m=\frac{a_m}m>0$: סתירה. לכן $\limsup c_n\ge1$.
       - kind: computation
         text: >-
-          (ב) $a_n=nH_n>0$, ו-$(n+1)H_{n+1}=(n+1)H_n+1$. לכן $1+a_{n+1}=(n+1)H_n+2$, ומכאן:
+          (ב) $a_n=nH_n>0$, וגם
+
+          $$(n+1)H_{n+1}=(n+1)H_n+1.$$
+
+          לכן $1+a_{n+1}=(n+1)H_n+2$, ומכאן:
 
           $$c_n=n\left(\frac{(n+1)H_n+2}{nH_n}-1\right)=n\left(\frac1n+\frac2{nH_n}\right)=1+\frac2{H_n}.$$
       - kind: step
@@ -506,7 +552,10 @@ challenge:
       - kind: check
         text: >-
           $n=1$: $H_1=1$, $c_1=3$. $n=2$: $H_2=\frac32$, $c_2=1+\frac43=\frac73$. $n=10$: $H_{10}\approx2.929$,
-          $c_{10}\approx1.683$. הירידה אל $1$ איטית, כמו $\frac2{H_n}$. בסדרה $a_n=n^2$ הביטוי $c_n=\frac{n^2+2n+2}{n}-n=2+\frac2n\to2$,
+          $c_{10}\approx1.683$. הירידה אל $1$ איטית, כמו $\frac2{H_n}$. בסדרה $a_n=n^2$ הביטוי
+
+          $$c_n=\frac{n^2+2n+2}{n}-n=2+\frac2n\to2,$$
+
           גדול מ-$1$, כמו שצריך.
       - kind: result
         text: '(א) הגבול העליון לפחות $1$ לכל סדרה חיובית; (ב) עם $a_n=nH_n$ הוא בדיוק $1$.'

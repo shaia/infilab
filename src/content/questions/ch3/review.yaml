@@ -371,7 +371,9 @@ questions:
           הדוגמה הנגדית משיעור 3.2 אינה יורדת. עם מונוטוניות קריטריון קושי נותן את הטענה.
         misconception: MC-c3-terms-to-zero-enough
     reasons:
-      - text: 'מקושי $a_{n+1}+\dots+a_{2n}\to0$, ומירידה זה לפחות $na_{2n}$; לכן $2na_{2n}\to0$, ו-$(2n+1)a_{2n+1}\le\frac{2n+1}{2n}\cdot2na_{2n}\to0$'
+      - text: >-
+          מקושי $a_{n+1}+\dots+a_{2n}\to0$, ומירידה זה לפחות $na_{2n}$; לכן $2na_{2n}\to0$, וגם
+          $$\begin{aligned}&(2n+1)a_{2n+1}\\&\le\frac{2n+1}{2n}\cdot2na_{2n}\to0\end{aligned}$$
         correct: true
         feedback: >-
           בדיוק: הזוגיים והאי-זוגיים של $na_n$ שואפים ל-$0$, ולכן כל הסדרה.

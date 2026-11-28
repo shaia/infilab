@@ -16,7 +16,9 @@ practice:
 
       (ג) מצאו את ה-$N$ הקטן ביותר שמתאים ל-$\varepsilon=0.001$ בקריטריון.
     answer: >-
-      (א) $\forall\varepsilon>0\ \exists N\in\mathbb{N}\ \forall m>n>N:\ \left|\frac1{3^{n+1}}+\dots+\frac1{3^m}\right|<\varepsilon$.
+      (א)
+
+      $$\begin{aligned}&\forall\varepsilon>0\ \exists N\in\mathbb{N}\ \forall m>n>N:\\&\quad\left|\frac1{3^{n+1}}+\dots+\frac1{3^m}\right|<\varepsilon.\end{aligned}$$
 
       (ב) $\frac12\left(\frac1{3^n}-\frac1{3^m}\right)$.
 
@@ -42,7 +44,10 @@ practice:
           $\frac1{2\cdot3^{N+1}}\le0.001$, כלומר $3^{N+1}\ge500$. $3^5=243<500\le729=3^6$, ולכן $N+1\ge6$.
       - kind: check
         text: >-
-          $N=4$ אינו מתאים: עבור $n=5$, $m=6$ הקטע הוא $\frac12\left(\frac1{243}-\frac1{729}\right)\approx0.00137\ge0.001$.
+          $N=4$ אינו מתאים: עבור $n=5$, $m=6$ הקטע הוא
+
+          $$\frac12\left(\frac1{243}-\frac1{729}\right)\approx0.00137\ge0.001.$$
+
           $N=5$ מתאים: לכל $m>n\ge6$, הקטע קטן מ-$\frac1{2\cdot729}\approx0.000686<0.001$.
       - kind: result
         text: >-
@@ -53,7 +58,11 @@ practice:
     qualitative: true
     objectives: [OBJ-3.3-2, OBJ-3.3-3]
     prompt: >-
-      סטודנט כתב: "נסמן $S=1-1+1-1+\cdots$. אז $1-S=1-(1-1+1-\cdots)=1-1+1-1+\cdots=S$, ולכן $S=\frac12$."
+      סטודנט כתב: "נסמן $S=1-1+1-1+\cdots$. אז
+
+      $$\begin{aligned}1-S&=1-(1-1+1-\cdots)\\&=1-1+1-1+\cdots=S,\end{aligned}$$
+
+      ולכן $S=\frac12$."
 
       (א) הוכיחו שהטור $\sum_{n=1}^{\infty}(-1)^{n+1}$ מתבדר.
 
@@ -72,13 +81,19 @@ practice:
           לפי הגדרה 3.2.1, לטור מתבדר אין סכום. "נסמן $S$" מניח שיש מספר כזה, וכל מה שנובע מההנחה הזו עלול להיות שקר.
       - kind: step
         text: >-
-          (ב) הצעד $1-(1-1+1-\cdots)=1-1+1-\cdots$ מכניס את המספר $1$ לתוך הטור ומחלק את המינוס בין איבריו. זה
-          חשבון של טורים מתכנסים (לינאריות, טענה 3.2.6, והוספת איבר בהתחלה, טענה 3.2.7): הוא חל רק כשהטורים מתכנסים.
+          (ב) הצעד
+
+          $$1-(1-1+1-\cdots)=1-1+1-\cdots$$
+
+          מכניס את המספר $1$ לתוך הטור ומחלק את המינוס בין איבריו. זה חשבון של טורים מתכנסים (לינאריות, טענה 3.2.6, והוספת איבר בהתחלה, טענה 3.2.7): הוא חל רק כשהטורים מתכנסים.
           כאן הטור מתבדר לפי (א), ולכן אין $S$ ואין מה להציב.
       - kind: computation
         text: >-
-          (ג) $T=1+2+4+\cdots=1+2(1+2+4+\cdots)=1+2T$, ולכן $T=-1$. התוצאה שלילית, אף שכל הסכומים החלקיים חיוביים,
-          והם $2^N-1\to\infty$: הטור הזה שווה $\infty$ (הגדרה 3.2.1), ושוב, הטיעון הניח מספר שאינו קיים.
+          (ג)
+
+          $$\begin{aligned}T&=1+2+4+\cdots\\&=1+2(1+2+4+\cdots)=1+2T,\end{aligned}$$
+
+          ולכן $T=-1$. התוצאה שלילית, אף שכל הסכומים החלקיים חיוביים, והם $2^N-1\to\infty$: הטור הזה שווה $\infty$ (הגדרה 3.2.1), ושוב, הטיעון הניח מספר שאינו קיים.
       - kind: check
         text: >-
           המספר $\frac12$ אינו מקרי: הוא הגבול של ממוצעי צ'זארו של הסכומים החלקיים $1,0,1,0,\dots$ (שיעור 2.5). אבל
@@ -121,8 +136,11 @@ practice:
           (ג) $\frac1n\to0$ (טענה 2.2.2 (ב)). הסכומים החלקיים אינם חסומים והטור מתבדר: טענה 3.3.5 (ג).
       - kind: computation
         text: >-
-          (ד) באינדוקציה $S_{2k}=k$ ו-$S_{2k-1}=-k$: $S_1=-1$, $S_2=1$, ואם $S_{2k}=k$ אז $S_{2k+1}=k-(2k+1)=-(k+1)$
-          ו-$S_{2k+2}=-(k+1)+(2k+2)=k+1$. לכן $(S_N)$ אינה חסומה (תכונת ארכימדס), $|a_n|=n\not\to0$, והטור מתבדר.
+          (ד) באינדוקציה $S_{2k}=k$ ו-$S_{2k-1}=-k$: $S_1=-1$, $S_2=1$, ואם $S_{2k}=k$ אז
+
+          $$\begin{gathered}S_{2k+1}=k-(2k+1)=-(k+1),\\S_{2k+2}=-(k+1)+(2k+2)=k+1.\end{gathered}$$
+
+          לכן $(S_N)$ אינה חסומה (תכונת ארכימדס), $|a_n|=n\not\to0$, והטור מתבדר.
       - kind: check
         text: >-
           רק (א) מתכנס, והוא היחיד ששלוש התכונות מתקיימות בו. אבל שלוש התכונות יחד אינן מספיקות להתכנסות: טור הבלוקים
@@ -140,11 +158,18 @@ practice:
       (ב) הוכיחו בעזרת קריטריון קושי שהטור $\sum_{n=1}^{\infty}\frac1{n!}$ מתכנס, ומצאו מהחסם של (א) מספר $N$
       שמתאים ל-$\varepsilon=10^{-6}$.
     answer: >-
-      (א) $(k+1)!=(k+1)\,k!\ge2\cdot2^{k-1}$. (ב) כל קטע אחרי $n$ קטן מ-$\frac1{2^{n-1}}$; $N=20$ מתאים.
+      (א)
+
+      $$(k+1)!=(k+1)\,k!\ge2\cdot2^{k-1}.$$
+
+      (ב) כל קטע אחרי $n$ קטן מ-$\frac1{2^{n-1}}$; $N=20$ מתאים.
     solution:
       - kind: step
         text: >-
-          (א) נוכיח $k!\ge2^{k-1}$. **בסיס:** $1!=1=2^0$. **צעד:** אם $k!\ge2^{k-1}$, אז $(k+1)!=(k+1)\cdot k!\ge2\cdot2^{k-1}=2^k$,
+          (א) נוכיח $k!\ge2^{k-1}$. **בסיס:** $1!=1=2^0$. **צעד:** אם $k!\ge2^{k-1}$, אז
+
+          $$(k+1)!=(k+1)\cdot k!\ge2\cdot2^{k-1}=2^k,$$
+
           כי $k+1\ge2$. היפוך של שני מספרים חיוביים הופך את אי-השוויון.
       - kind: idea
         text: >-
@@ -162,7 +187,11 @@ practice:
       - kind: computation
         text: >-
           עבור $\varepsilon=10^{-6}$ אפשר לחסוך: צריך $\frac1{2^{n-1}}\le10^{-6}$ לכל $n>N$, כלומר
-          $2^{N}\ge10^6$. $2^{19}=524288<10^6\le1048576=2^{20}$, ולכן $N=20$ מתאים.
+          $2^{N}\ge10^6$.
+
+          $$2^{19}=524288<10^6\le1048576=2^{20},$$
+
+          ולכן $N=20$ מתאים.
       - kind: check
         text: >-
           הנוסחה הכללית נותנת $N=10^6$, גם הוא מתאים: ההגדרה מבקשת $N$ מתאים, לא את הקטן ביותר. את הסכום עצמו לא
@@ -188,11 +217,16 @@ practice:
           כמו בטור ההרמוני (מסקנה 3.3.2 (ב)): הקטע מ-$n+1$ עד $2n$ מכיל $n$ איברים, וכל אחד גדול מקבוע חלקי $n$.
       - kind: step
         text: >-
-          יהי $n\in\mathbb{N}$ ויהי $n+1\le k\le2n$. אז $\alpha k+\beta\le2\alpha n+\beta\le2\alpha n+\beta n=(2\alpha+\beta)n$,
+          יהי $n\in\mathbb{N}$ ויהי $n+1\le k\le2n$. אז
+
+          $$\begin{aligned}\alpha k+\beta&\le2\alpha n+\beta\\&\le2\alpha n+\beta n=(2\alpha+\beta)n,\end{aligned}$$
+
           כי $\beta\ge0$ ו-$n\ge1$. המכנה חיובי, ולכן $\frac1{\alpha k+\beta}\ge\frac1{(2\alpha+\beta)n}$.
       - kind: computation
         text: >-
-          בקטע $n$ מחוברים, ולכן $S_{2n}-S_n=\sum_{k=n+1}^{2n}\frac1{\alpha k+\beta}\ge n\cdot\frac1{(2\alpha+\beta)n}=\frac1{2\alpha+\beta}$.
+          בקטע $n$ מחוברים, ולכן
+
+          $$\begin{aligned}S_{2n}-S_n&=\sum_{k=n+1}^{2n}\frac1{\alpha k+\beta}\\&\ge n\cdot\frac1{(2\alpha+\beta)n}=\frac1{2\alpha+\beta}.\end{aligned}$$
       - kind: step
         text: >-
           נבחר $\varepsilon_0=\frac1{2\alpha+\beta}>0$. יהי $N\in\mathbb{N}$, ו-$n=N+1$, $m=2n$. אז $m>n>N$, והקטע
@@ -232,8 +266,11 @@ practice:
       - kind: check
         text: >-
           ישירות: $S_{2k}=1-\frac1{2^k}$ ו-$S_{2k-1}=S_{2k-2}+\frac1{2^{k-1}}=1$ (עם $S_0=0$). שתי התת-סדרות שואפות
-          ל-$1$. קיבוץ אחר, $1+\left(-\frac12+\frac12\right)+\left(-\frac14+\frac14\right)+\cdots$, נותן $1+0+0+\cdots=1$,
-          כמו שמשפט 3.3.3 מבטיח לטור מתכנס.
+          ל-$1$. קיבוץ אחר,
+
+          $$1+\left(-\frac12+\frac12\right)+\left(-\frac14+\frac14\right)+\cdots,$$
+
+          נותן $1+0+0+\cdots=1$, כמו שמשפט 3.3.3 מבטיח לטור מתכנס.
       - kind: result
         text: >-
           $\sum a_n=1$.
@@ -351,7 +388,10 @@ practice:
         text: >-
           יהי $\varepsilon>0$. יש $K_1$ כך ש-$|S_{k^2}-T|<\frac\varepsilon2$ לכל $k>K_1$, ויש $K_2\in\mathbb{N}$ עם
           $K_2>\frac6\varepsilon$ (תכונת ארכימדס). נגדיר $K=\max(K_1,K_2)+1$, ויהי $n>K^2$. אז ה-$k$ של $n$ מקיים
-          $(k+1)^2\ge n>K^2$, ולכן $k\ge K>K_1$ ו-$k>K_2$, ו-$|S_n-T|\le|S_{k^2}-T|+\frac3k<\frac\varepsilon2+\frac\varepsilon2$.
+          $(k+1)^2\ge n>K^2$, ולכן $k\ge K>K_1$ ו-$k>K_2$, ומכאן
+
+          $$\begin{aligned}|S_n-T|&\le|S_{k^2}-T|+\frac3k\\&<\frac\varepsilon2+\frac\varepsilon2.\end{aligned}$$
+
           לכן $S_n\to T$.
       - kind: step
         text: >-
@@ -398,8 +438,11 @@ practice:
           $p_k\in\mathbb{N}$.
       - kind: step
         text: >-
-          $(p_k)_{k\ge2}$ עולה ממש: $p_k\le k(k-1)+k=k^2<k^2+k=(k+1)k\le p_{k+1}$. לכן $(S_{p_k})$ היא תת-סדרה של $(S_N)$
-          (הגדרה 2.9.1, אחרי מספור מחדש מ-$1$).
+          $(p_k)_{k\ge2}$ עולה ממש:
+
+          $$\begin{aligned}p_k&\le k(k-1)+k=k^2\\&<k^2+k=(k+1)k\le p_{k+1}.\end{aligned}$$
+
+          לכן $(S_{p_k})$ היא תת-סדרה של $(S_N)$ (הגדרה 2.9.1, אחרי מספור מחדש מ-$1$).
       - kind: step
         text: >-
           $|S_{p_k}-x|\le\frac1k$, ולפי טענה 2.2.13 $S_{p_k}\to x$. לכן $x$ גבול חלקי.
@@ -443,7 +486,11 @@ challenge:
         text: >-
           יהי $\varepsilon>0$. יש $K$ כך ש-$|S_{mk}-T|<\frac\varepsilon2$ לכל $k>K$, ויש $M$ כך ש-$|a_j|<\frac{\varepsilon}{2m}$
           לכל $j>M$. יהי $n\ge m(K+M+1)$. אז $k\ge K+M+1$, ולכן $k>K$, וכל $j$ בסכום מקיים $j>mk\ge k>M$.
-          לפי טענה 0.9.10, $|S_n-T|<\frac\varepsilon2+(m-1)\cdot\frac{\varepsilon}{2m}<\varepsilon$. לכן $S_n\to T$.
+          לפי טענה 0.9.10,
+
+          $$|S_n-T|<\frac\varepsilon2+(m-1)\cdot\frac{\varepsilon}{2m}<\varepsilon.$$
+
+          לכן $S_n\to T$.
       - kind: step
         text: >-
           (ב) $a_n=(-1)^{n+1}$: $S_{2k}=0\to0$, והטור מתבדר כי $a_n\not\to0$ (מסקנה 3.3.2 (א)). כאן (א) לא חל, כי
@@ -492,7 +539,8 @@ challenge:
         text: >-
           כש-$j$ עובר על $2^k,\dots,2^{k+1}-1$, המספרים $2j$ ו-$2j+1$ עוברים על $2^{k+1},\dots,2^{k+2}-1$, כל אחד פעם אחת
           בדיוק (כל מספר בקטע הזה הוא זוגי או אי-זוגי, וכותבים אותו $2j$ או $2j+1$ עם $j$ יחיד). לכן
-          $B_{k+1}=\sum_{j=2^k}^{2^{k+1}-1}(a_{2j}+a_{2j+1})\ge\sum_{j=2^k}^{2^{k+1}-1}a_j=B_k$.
+
+          $$\begin{aligned}B_{k+1}&=\sum_{j=2^k}^{2^{k+1}-1}(a_{2j}+a_{2j+1})\\&\ge\sum_{j=2^k}^{2^{k+1}-1}a_j=B_k.\end{aligned}$$
       - kind: step
         text: >-
           באינדוקציה $B_k\ge B_0=a_1>0$ לכל $k\ge0$.

@@ -37,11 +37,16 @@ practice:
       - kind: computation
         text: >-
           (ב) דוגמה נגדית: $a_n=\frac5{2^n}\ge0$. הסכום החלקי של טור הנדסי:
-          $S_N=5\left(\frac12+\dots+\frac1{2^N}\right)=5\left(1-\frac1{2^N}\right)<5$ לכל $N$. אבל
+
+          $$\begin{aligned}S_N&=5\left(\frac12+\dots+\frac1{2^N}\right)\\&=5\left(1-\frac1{2^N}\right)<5\end{aligned}$$
+
+          לכל $N$. אבל
           $\frac1{2^N}\to0$ (טענה 2.8.1), ולכן $S_N\to5$: הסכום הוא בדיוק $5$, ולא קטן ממנו.
       - kind: check
         text: >-
-          $S_{10}=5\left(1-2^{-10}\right)\approx4.9951<5$. אותו דבר קורה בסדרות: $1-\frac1n<1$ לכל $n$, והגבול $1$.
+          $$S_{10}=5\left(1-2^{-10}\right)\approx4.9951<5.$$
+
+          אותו דבר קורה בסדרות: $1-\frac1n<1$ לכל $n$, והגבול $1$.
       - kind: result
         text: >-
           (א) ו-(ג) נכונים; (ב) לא נכון. חסם על הסכומים החלקיים חוסם את סכום הטור באי-שוויון חלש בלבד.
@@ -109,8 +114,11 @@ practice:
           חיוביים. $d=3-1=2$.
       - kind: computation
         text: >-
-          ההשוואה המפורשת: $\frac{(3n+1)/(n^3-n^2+2)}{1/n^2}=\frac{3n^3+n^2}{n^3-n^2+2}\to3$ (מסקנה 2.4.7 (ב)). גבול
-          חיובי סופי, ו-$\sum\frac1{n^2}$ מתכנס (טענה 3.4.4 (א)): לפי משפט 3.4.3 (א), מתכנס.
+          ההשוואה המפורשת:
+
+          $$\begin{aligned}&\frac{(3n+1)/(n^3-n^2+2)}{1/n^2}\\&\quad=\frac{3n^3+n^2}{n^3-n^2+2}\to3\end{aligned}$$
+
+          (מסקנה 2.4.7 (ב)). גבול חיובי סופי, ו-$\sum\frac1{n^2}$ מתכנס (טענה 3.4.4 (א)): לפי משפט 3.4.3 (א), מתכנס.
       - kind: computation
         text: >-
           (ב) $\frac{n^2}{n^3+4n}=\frac{n}{n^2+4}$, $d=1$. $\frac{n/(n^2+4)}{1/n}=\frac{n^2}{n^2+4}\to1$, ו-$\sum\frac1n=\infty$:
@@ -306,8 +314,11 @@ practice:
 
       (ד) הפריכו: אם $\sum a_n^2$ מתכנס, אז $\sum a_n$ מתכנס.
     answer: >-
-      (א) $a_nb_n\le\frac{a_n^2+b_n^2}2$. (ב) $(a_n+b_n)^2=a_n^2+2a_nb_n+b_n^2$. (ג) (א) עם $b_n=\frac1n$.
-      (ד) $a_n=\frac1n$.
+      (א) $a_nb_n\le\frac{a_n^2+b_n^2}2$. (ב)
+
+      $$(a_n+b_n)^2=a_n^2+2a_nb_n+b_n^2.$$
+
+      (ג) (א) עם $b_n=\frac1n$. (ד) $a_n=\frac1n$.
     solution:
       - kind: idea
         text: >-
@@ -315,15 +326,22 @@ practice:
           ש"ריבועם מתכנס" נשלטת על ידי טור מתכנס.
       - kind: theorem
         text: >-
-          (א) לכל $x,y\ge0$: $0\le(x-y)^2=x^2-2xy+y^2$, ולכן $xy\le\frac{x^2+y^2}2$ (זה אי-שוויון הממוצעים, משפט 0.9.13,
-          עם $x^2$ ו-$y^2$).
+          (א) לכל $x,y\ge0$:
+
+          $$0\le(x-y)^2=x^2-2xy+y^2,$$
+
+          ולכן $xy\le\frac{x^2+y^2}2$ (זה אי-שוויון הממוצעים, משפט 0.9.13, עם $x^2$ ו-$y^2$).
       - kind: step
         text: >-
           עם $x=a_n$, $y=b_n$: $0\le a_nb_n\le\frac{a_n^2+b_n^2}2$. לפי טענה 3.2.6 $\sum\frac{a_n^2+b_n^2}2$ מתכנס, ולפי
           משפט 3.4.2 (א) $\sum a_nb_n$ מתכנס.
       - kind: step
         text: >-
-          (ב) $(a_n+b_n)^2=a_n^2+2a_nb_n+b_n^2$. שלושת הטורים $\sum a_n^2$, $\sum2a_nb_n$ (לפי (א) ו-3.2.6) ו-$\sum b_n^2$
+          (ב)
+
+          $$(a_n+b_n)^2=a_n^2+2a_nb_n+b_n^2.$$
+
+          שלושת הטורים $\sum a_n^2$, $\sum2a_nb_n$ (לפי (א) ו-3.2.6) ו-$\sum b_n^2$
           מתכנסים, ולפי טענה 3.2.6 גם הסכום שלהם.
       - kind: step
         text: >-
@@ -363,11 +381,16 @@ practice:
           ולכן $d=m$. לפי מסקנה 3.4.5 הטור מתכנס אם ורק אם $m\ge2$.
       - kind: computation
         text: >-
-          ההשוואה המפורשת: $\frac{(n^m+1)/(n^{2m}+n+1)}{1/n^m}=\frac{n^{2m}+n^m}{n^{2m}+n+1}\to1$ (מסקנה 2.4.7 (ב)). כש-$m=1$
-          זה $\frac1n$, מתבדר; כש-$m\ge2$, $\sum\frac1{n^m}$ מתכנס (טענה 3.4.4 (ב)).
+          ההשוואה המפורשת:
+
+          $$\begin{aligned}&\frac{(n^m+1)/(n^{2m}+n+1)}{1/n^m}\\&\quad=\frac{n^{2m}+n^m}{n^{2m}+n+1}\to1\end{aligned}$$
+
+          (מסקנה 2.4.7 (ב)). כש-$m=1$ זה $\frac1n$, מתבדר; כש-$m\ge2$, $\sum\frac1{n^m}$ מתכנס (טענה 3.4.4 (ב)).
       - kind: computation
         text: >-
-          (ב) כפל בצמוד: $n-\sqrt{n^2-1}=\frac{n^2-(n^2-1)}{n+\sqrt{n^2-1}}=\frac1{n+\sqrt{n^2-1}}$.
+          (ב) כפל בצמוד:
+
+          $$\begin{aligned}n-\sqrt{n^2-1}&=\frac{n^2-(n^2-1)}{n+\sqrt{n^2-1}}\\&=\frac1{n+\sqrt{n^2-1}}.\end{aligned}$$
       - kind: step
         text: >-
           $0\le\sqrt{n^2-1}\le n$ (השורש עולה, מסקנה 0.1.11), ולכן $n\le n+\sqrt{n^2-1}\le2n$, ומכאן
@@ -396,7 +419,8 @@ practice:
       (ב) הוכיחו: אם בנוסף $(a_n)$ יורדת, אז $na_n\to0$.
     answer: >-
       (א) $a_n=\frac1n$ כש-$n$ ריבוע של טבעי, ו-$a_n=0$ אחרת. (ב) לפי קריטריון קושי,
-      $na_{2n}\le a_{n+1}+\dots+a_{2n}\to0$.
+
+      $$na_{2n}\le a_{n+1}+\dots+a_{2n}\to0.$$
     solution:
       - kind: idea
         text: >-
@@ -418,11 +442,17 @@ practice:
           $a_{n+1}+\dots+a_m<\varepsilon$.
       - kind: step
         text: >-
-          יהי $n\ge N$. הסדרה יורדת, ולכן כל אחד מ-$n$ המחוברים $a_{n+1},\dots,a_{2n}$ גדול או שווה ל-$a_{2n}$, ו-
-          $0\le na_{2n}\le a_{n+1}+\dots+a_{2n}<\varepsilon$. לכן $0\le2n\,a_{2n}<2\varepsilon$.
+          יהי $n\ge N$. הסדרה יורדת, ולכן כל אחד מ-$n$ המחוברים $a_{n+1},\dots,a_{2n}$ גדול או שווה ל-$a_{2n}$, ומכאן
+
+          $$0\le na_{2n}\le a_{n+1}+\dots+a_{2n}<\varepsilon.$$
+
+          לכן $0\le2n\,a_{2n}<2\varepsilon$.
       - kind: step
         text: >-
-          במקום אי-זוגי: $a_{2n+1}\le a_{2n}$, ולכן $0\le(2n+1)a_{2n+1}\le(2n+1)a_{2n}=\frac{2n+1}{n}\cdot na_{2n}<3\varepsilon$
+          במקום אי-זוגי: $a_{2n+1}\le a_{2n}$, ולכן
+
+          $$\begin{aligned}0\le(2n+1)a_{2n+1}&\le(2n+1)a_{2n}\\&=\frac{2n+1}{n}\cdot na_{2n}<3\varepsilon\end{aligned}$$
+
           (כי $\frac{2n+1}n\le3$).
       - kind: step
         text: >-
@@ -466,8 +496,10 @@ challenge:
       - kind: computation
         text: >-
           (א) לכל $n\ge1$:
-          $b_{n+1}=\frac{A_{n+1}-A_n}{\sqrt{A_{n+1}}+\sqrt{A_n}}=\frac{a_{n+1}}{\sqrt{A_{n+1}}+\sqrt{A_n}}$, ולכן
-          $0<\frac{b_{n+1}}{a_{n+1}}=\frac1{\sqrt{A_{n+1}}+\sqrt{A_n}}<\frac1{\sqrt{A_n}}$.
+
+          $$\begin{aligned}b_{n+1}&=\frac{A_{n+1}-A_n}{\sqrt{A_{n+1}}+\sqrt{A_n}}\\&=\frac{a_{n+1}}{\sqrt{A_{n+1}}+\sqrt{A_n}},\end{aligned}$$
+
+          ולכן $0<\frac{b_{n+1}}{a_{n+1}}=\frac1{\sqrt{A_{n+1}}+\sqrt{A_n}}<\frac1{\sqrt{A_n}}$.
       - kind: step
         text: >-
           $A_n\to\infty$ גורר $\sqrt{A_n}\to\infty$: לכל $M>0$, מאיזה מקום $A_n>M^2$, ואז $\sqrt{A_n}>M$. לפי טענה 2.6.3 (א)
@@ -475,7 +507,9 @@ challenge:
           2.2.11) $\frac{b_n}{a_n}\to0$.
       - kind: computation
         text: >-
-          (ב) הסכום טלסקופי: $\sum_{k=1}^Nb_k=\sqrt{A_1}+\sum_{n=1}^{N-1}\left(\sqrt{A_{n+1}}-\sqrt{A_n}\right)=\sqrt{A_N}\to\infty$.
+          (ב) הסכום טלסקופי:
+
+          $$\begin{aligned}\sum_{k=1}^Nb_k&=\sqrt{A_1}+\sum_{n=1}^{N-1}\left(\sqrt{A_{n+1}}-\sqrt{A_n}\right)\\&=\sqrt{A_N}\to\infty.\end{aligned}$$
       - kind: step
         text: >-
           (ג) נניח שיש טור חיובי מתבדר $\sum c_n$ כך שלכל טור חיובי מתבדר $\sum a_n$ מתקיים $\frac{a_n}{c_n}\not\to0$. ניקח
@@ -484,7 +518,11 @@ challenge:
           מול $\sum b_n$ הגבול הוא $0$, ומשפט 3.4.3 (ב) אינו נותן ממנו שום מסקנה על התבדרות.
       - kind: check
         text: >-
-          עם $a_n=1$: $A_n=n$ ו-$b_n=\sqrt n-\sqrt{n-1}=\frac1{\sqrt n+\sqrt{n-1}}$, כך ש-$\frac{b_n}{a_n}\le\frac1{\sqrt n}\to0$,
+          עם $a_n=1$: $A_n=n$, וגם
+
+          $$b_n=\sqrt n-\sqrt{n-1}=\frac1{\sqrt n+\sqrt{n-1}},$$
+
+          כך ש-$\frac{b_n}{a_n}\le\frac1{\sqrt n}\to0$,
           ו-$\sum_{k\le N}b_k=\sqrt N\to\infty$, כמו בדוגמה 4 של השיעור.
       - kind: result
         text: >-

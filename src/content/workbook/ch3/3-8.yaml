@@ -69,7 +69,9 @@ practice:
     prompt: >-
       השתמשו בסכימה בחלקים (למה 3.8.4 (ב)) כדי לחשב סכומים סופיים. לכל $n\in\mathbb{N}$:
 
-      (א) הוכיחו ש-$\sum_{k=1}^{n}k\,2^k=(n-1)2^{n+1}+2$.
+      (א) הוכיחו:
+
+      $$\sum_{k=1}^{n}k\,2^k=(n-1)2^{n+1}+2.$$
 
       (ב) מצאו נוסחה ל-$\sum_{k=1}^{n}(-1)^{k+1}k$, בנפרד ל-$n$ זוגי ול-$n$ אי-זוגי.
     answer: >-
@@ -79,16 +81,28 @@ practice:
         text: >-
           ב-$\sum a_kb_k$ בוחרים את $b_k$ כגורם שאת הסכומים החלקיים שלו קל לחשב, ואת $a_k=k$, שההפרשים שלו
           $a_{k+1}-a_k=1$. אז למה 3.8.4 (ב) נותנת
-          $\sum_{k=1}^{n}k\,b_k=nB_n-\sum_{k=1}^{n-1}B_k$.
-      - kind: computation
-        text: >-
-          (א) $b_k=2^k$, ו-$B_k=2+4+\dots+2^k=2^{k+1}-2$ (באינדוקציה: $B_1=2=2^2-2$,
-          ו-$B_{k+1}=2^{k+1}-2+2^{k+1}=2^{k+2}-2$). אז
 
-          $$\sum_{k=1}^{n}k\,2^k=n\left(2^{n+1}-2\right)-\sum_{k=1}^{n-1}\left(2^{k+1}-2\right)=n\,2^{n+1}-2n-\left(2^{n+1}-4\right)+2(n-1) .$$
+          $$\sum_{k=1}^{n}k\,b_k=nB_n-\sum_{k=1}^{n-1}B_k.$$
       - kind: computation
         text: >-
-          (א) בסכום האחרון $\sum_{k=1}^{n-1}2^{k+1}=4+8+\dots+2^n=2^{n+1}-4$ ו-$\sum_{k=1}^{n-1}2=2(n-1)$. מכנסים:
+          (א) $b_k=2^k$, ולכן
+
+          $$B_k=2+4+\dots+2^k=2^{k+1}-2.$$
+
+          באינדוקציה: $B_1=2=2^2-2$, וגם
+
+          $$B_{k+1}=2^{k+1}-2+2^{k+1}=2^{k+2}-2.$$
+
+          אז
+
+          $$\begin{aligned}\sum_{k=1}^{n}k\,2^k&=n\left(2^{n+1}-2\right)\\&\quad-\sum_{k=1}^{n-1}\left(2^{k+1}-2\right)\\&=n\,2^{n+1}-2n\\&\quad-\left(2^{n+1}-4\right)+2(n-1) .\end{aligned}$$
+      - kind: computation
+        text: >-
+          (א) בסכום האחרון
+
+          $$\begin{aligned}\sum_{k=1}^{n-1}2^{k+1}&=4+8+\dots+2^n\\&=2^{n+1}-4,\\\sum_{k=1}^{n-1}2&=2(n-1).\end{aligned}$$
+
+          מכנסים:
 
           $$\begin{aligned}&n\,2^{n+1}-2^{n+1}-2n+4+2n-2\\&\quad=(n-1)2^{n+1}+2.\end{aligned}$$
       - kind: computation
@@ -98,11 +112,18 @@ practice:
           הסכום $0-\frac n2=-\frac n2$. ל-$n$ אי-זוגי יש $\frac{n-1}2$ כאלה ו-$B_n=1$: הסכום $n-\frac{n-1}2=\frac{n+1}2$.
       - kind: check
         text: >-
-          (א) $n=1$: $2=0+2$; $n=2$: $2+8=10=1\cdot8+2$; $n=5$: $2+8+24+64+160=258=4\cdot64+2$. (ב) $n=2$: $1-2=-1$;
-          $n=3$: $1-2+3=2$. הנוסחאות נבדקו בפקודה לכל $n\le10$.
+          (א) $n=1$: $2=0+2$; $n=2$: $2+8=10=1\cdot8+2$; $n=5$:
+
+          $$\begin{aligned}2+8+24+64+160&=258\\&=4\cdot64+2.\end{aligned}$$
+
+          (ב) $n=2$: $1-2=-1$; $n=3$: $1-2+3=2$. הנוסחאות נבדקו בפקודה לכל $n\le10$.
       - kind: result
         text: >-
-          (א) $\sum_{k=1}^{n}k\,2^k=(n-1)2^{n+1}+2$. (ב) $\sum_{k=1}^{n}(-1)^{k+1}k=-\frac n2$ ל-$n$ זוגי,
+          (א)
+
+          $$\sum_{k=1}^{n}k\,2^k=(n-1)2^{n+1}+2.$$
+
+          (ב) $\sum_{k=1}^{n}(-1)^{k+1}k=-\frac n2$ ל-$n$ זוגי,
           ו-$\frac{n+1}2$ ל-$n$ אי-זוגי.
 
   - id: W-3.8-03
@@ -246,8 +267,15 @@ practice:
           $\sum b_n$ מתכנס.
       - kind: computation
         text: >-
-          (ב) $\left|\frac{b_n}{n}\right|=\frac1{n\ln(n+1)}\ge\frac1{(n+1)\ln(n+1)}>0$. הטור
-          $\sum_{n\ge1}\frac1{(n+1)\ln(n+1)}=\sum_{m\ge2}\frac1{m\ln m}$ מתבדר לפי מסקנה 3.5.3 עם $p=1$ (וטענה 3.2.7 על
+          (ב)
+
+          $$\begin{aligned}\left|\frac{b_n}{n}\right|&=\frac1{n\ln(n+1)}\\&\ge\frac1{(n+1)\ln(n+1)}>0.\end{aligned}$$
+
+          הטור
+
+          $$\begin{aligned}&\sum_{n\ge1}\frac1{(n+1)\ln(n+1)}\\&\quad=\sum_{m\ge2}\frac1{m\ln m}\end{aligned}$$
+
+          מתבדר לפי מסקנה 3.5.3 עם $p=1$ (וטענה 3.2.7 על
           הזזת האינדקס). לפי מבחן ההשוואה (משפט 3.4.2) $\sum\left|\frac{b_n}{n}\right|=\infty$.
       - kind: check
         text: >-
@@ -366,8 +394,11 @@ practice:
           לפי טענה 3.8.7 (ב) $\sum\frac{\cos n}{n^p}$ מתכנס.
       - kind: computation
         text: >-
-          $0<p\le1$, לא בהחלט: לפי (ס1) $0\le|\cos n|\le1$, ולכן $|\cos n|\ge\cos^2n=1-\sin^2n=\frac{1+\cos2n}{2}$ (הזהות
-          $\sin^2y=\frac{1-\cos2y}2$ מהשיעור). לכן
+          $0<p\le1$, לא בהחלט: לפי (ס1) $0\le|\cos n|\le1$, ולכן
+
+          $$\begin{aligned}|\cos n|&\ge\cos^2n=1-\sin^2n\\&=\frac{1+\cos2n}{2}\end{aligned}$$
+
+          (הזהות $\sin^2y=\frac{1-\cos2y}2$ מהשיעור). לכן
 
           $$\frac{|\cos n|}{n^p}-\frac{\cos(2n)}{2n^p}\ge\frac1{2n^p}>0 .$$
       - kind: step
@@ -378,12 +409,20 @@ practice:
       - kind: step
         text: >-
           $p\le0$: נראה קודם ש-$\cos n\not\to0$. נניח בשלילה ש-$\cos n\to0$. אז תת-הסדרה $\cos(2n)$ שואפת ל-$0$ (משפט 2.9.3).
-          מצד שני, לפי (ס1) ו-(ס2), $\cos2n=\cos^2n-\sin^2n=2\cos^2n-1$, ולפי משפטים 2.4.1 ו-2.4.2 $2\cos^2n-1\to-1$. לפי
+          מצד שני, לפי (ס1) ו-(ס2),
+
+          $$\begin{aligned}\cos2n&=\cos^2n-\sin^2n\\&=2\cos^2n-1,\end{aligned}$$
+
+          ולפי משפטים 2.4.1 ו-2.4.2 $2\cos^2n-1\to-1$. לפי
           יחידות הגבול (משפט 2.3.1) $0=-1$, סתירה.
       - kind: step
         text: >-
           $p\le0$, סיום: $-p\ge0$ רציונלי, ולכן $n^{-p}\ge1$ (שורש של מספר $\ge1$ הוא $\ge1$, ומכפלה של גורמים $\ge1$ היא
-          $\ge1$). לכן $\left|\frac{\cos n}{n^p}\right|=|\cos n|\,n^{-p}\ge|\cos n|$. אילו $\frac{\cos n}{n^p}\to0$, לפי טענה 2.3.6
+          $\ge1$). לכן
+
+          $$\left|\frac{\cos n}{n^p}\right|=|\cos n|\,n^{-p}\ge|\cos n|.$$
+
+          אילו $\frac{\cos n}{n^p}\to0$, לפי טענה 2.3.6
           ומשפט 2.5.3 גם $|\cos n|\to0$, ולפי טענה 2.2.10 $\cos n\to0$: סתירה. לפי משפט 3.2.4 הטור מתבדר.
       - kind: check
         text: >-
@@ -401,8 +440,11 @@ practice:
 
       (ב) הסיקו: אם $\sum\frac{c_n}{n}$ מתכנס, אז $\frac{c_1+c_2+\dots+c_n}{n}\to0$.
     answer: >-
-      (א) לפי למה 3.8.4 (ב) עם $a_k=k$: $\frac1n\sum_{k=1}^nk\,b_k=B_n-\frac1n\sum_{k=1}^{n-1}B_k$, ושני המחוברים שואפים ל-$B$
-      (הממוצעים של סדרה מתכנסת שואפים לגבולה). (ב) (א) עם $b_k=\frac{c_k}k$.
+      (א) לפי למה 3.8.4 (ב) עם $a_k=k$:
+
+      $$\frac1n\sum_{k=1}^nk\,b_k=B_n-\frac1n\sum_{k=1}^{n-1}B_k,$$
+
+      ושני המחוברים שואפים ל-$B$ (הממוצעים של סדרה מתכנסת שואפים לגבולה). (ב) (א) עם $b_k=\frac{c_k}k$.
     solution:
       - kind: idea
         text: >-
@@ -412,13 +454,17 @@ practice:
         text: >-
           (א) $a_k=k$, $a_{k+1}-a_k=1$. לפי למה 3.8.4 (ב), לכל $n\ge2$:
 
-          $$\frac1n\sum_{k=1}^{n}k\,b_k=\frac1n\left(nB_n-\sum_{k=1}^{n-1}B_k\right)=B_n-\frac{n-1}{n}\cdot\frac{B_1+\dots+B_{n-1}}{n-1} .$$
+          $$\begin{aligned}\frac1n\sum_{k=1}^{n}k\,b_k&=\frac1n\left(nB_n-\sum_{k=1}^{n-1}B_k\right)\\&=B_n-\frac{n-1}{n}\cdot\frac{B_1+\dots+B_{n-1}}{n-1} .\end{aligned}$$
       - kind: step
         text: >-
           למה (ממוצעים): אם $B_n\to B$, אז $M_n=\frac{B_1+\dots+B_n}{n}\to B$. הוכחה: יהי $\varepsilon>0$. יש $K$ כך
-          ש-$|B_k-B|<\frac\varepsilon2$ לכל $k>K$. נסמן $D=|B_1-B|+\dots+|B_K-B|$. לפי טענה 0.9.10, לכל $n>K$:
+          ש-$|B_k-B|<\frac\varepsilon2$ לכל $k>K$. נסמן
 
-          $$|M_n-B|=\left|\frac1n\sum_{k=1}^{n}(B_k-B)\right|\le\frac Dn+\frac1n\sum_{k=K+1}^{n}|B_k-B|<\frac Dn+\frac{n-K}{n}\cdot\frac\varepsilon2\le\frac Dn+\frac\varepsilon2 .$$
+          $$D=|B_1-B|+\dots+|B_K-B|.$$
+
+          לפי טענה 0.9.10, לכל $n>K$:
+
+          $$\begin{aligned}|M_n-B|&=\left|\frac1n\sum_{k=1}^{n}(B_k-B)\right|\\&\le\frac Dn+\frac1n\sum_{k=K+1}^{n}|B_k-B|\\&<\frac Dn+\frac{n-K}{n}\cdot\frac\varepsilon2\\&\le\frac Dn+\frac\varepsilon2 .\end{aligned}$$
 
           לפי ארכימדס יש $N\ge K$ עם $\frac DN<\frac\varepsilon2$, ולכל $n>N$, $|M_n-B|<\varepsilon$.
       - kind: step
@@ -432,7 +478,11 @@ practice:
           (ב) $b_k=\frac{c_k}{k}$: $\sum b_k$ מתכנס לפי ההנחה, ו-$k\,b_k=c_k$. לפי (א), $\frac1n\sum_{k=1}^{n}c_k\to0$.
       - kind: check
         text: >-
-          $b_k=\frac{(-1)^{k+1}}{k}$ (מתכנס לפי לייבניץ): $\frac1n\sum_{k\le n}k\,b_k=\frac1n\sum_{k\le n}(-1)^{k+1}$, שהוא $0$
+          $b_k=\frac{(-1)^{k+1}}{k}$ (מתכנס לפי לייבניץ):
+
+          $$\frac1n\sum_{k\le n}k\,b_k=\frac1n\sum_{k\le n}(-1)^{k+1},$$
+
+          שהוא $0$
           ל-$n$ זוגי ו-$\frac1n$ ל-$n$ אי-זוגי, ושואף ל-$0$. ההנחה נחוצה: עם $b_k=1$ מקבלים $\frac{n+1}2\to\infty$.
       - kind: result
         text: >-
@@ -442,7 +492,11 @@ practice:
     level: exam
     objectives: [OBJ-3.8-3, OBJ-3.8-2]
     prompt: >-
-      (א) הוכיחו שלכל $n\in\mathbb{N}$, $\sum_{k=1}^{n}\sin k\,\sin\left(k^2\right)=\frac{1-\cos\big(n(n+1)\big)}{2}$, ולכן הסכום בקטע $[0,1]$.
+      (א) הוכיחו שלכל $n\in\mathbb{N}$,
+
+      $$\begin{aligned}&\sum_{k=1}^{n}\sin k\,\sin\left(k^2\right)\\&\quad=\frac{1-\cos\big(n(n+1)\big)}{2},\end{aligned}$$
+
+      ולכן הסכום בקטע $[0,1]$.
 
       (ב) הוכיחו ש-$\sum_{n=1}^{\infty}\frac{\sin n\,\sin\left(n^2\right)}{\sqrt n}$ מתכנס, וחסמו את $|S-S_{99}|$.
     answer: >-
@@ -459,7 +513,12 @@ practice:
           הופכת אותה להפרש של שני קוסינוסים, ו-$n^2+n=(n+1)^2-(n+1)$ עושה את ההפרש טלסקופי. אחר כך מבחן דיריכלה.
       - kind: computation
         text: >-
-          (א) לפי הזהות $2\sin u\sin v=\cos(u-v)-\cos(u+v)$ (מהשיעור, לפני טענה 3.8.7) עם $u=k^2$, $v=k$:
+          (א) לפי הזהות
+
+          $$\begin{aligned}2\sin u\sin v&=\cos(u-v)\\&\quad-\cos(u+v)\end{aligned}$$
+
+          (מהשיעור, לפני טענה 3.8.7) עם $u=k^2$, $v=k$:
+
           $$\begin{aligned}2\sin k\sin\left(k^2\right)&=\cos\left(k^2-k\right)\\&\quad-\cos\left(k^2+k\right).\end{aligned}$$
 
           נסמן $d_k=\cos\big(k(k-1)\big)$. אז
@@ -483,7 +542,11 @@ practice:
           אינו נגיש בכלים שלנו: רק המכפלה עם $\sin n$ טלסקופית.
       - kind: result
         text: >-
-          (א) $\sum_{k=1}^{n}\sin k\sin\left(k^2\right)=\frac{1-\cos(n(n+1))}{2}\in[0,1]$. (ב) הטור מתכנס לפי דיריכלה,
+          (א)
+
+          $$\begin{aligned}&\sum_{k=1}^{n}\sin k\sin\left(k^2\right)\\&\quad=\frac{1-\cos(n(n+1))}{2}\in[0,1].\end{aligned}$$
+
+          (ב) הטור מתכנס לפי דיריכלה,
           ו-$|S-S_{99}|\le0.2$.
 
 challenge:
@@ -499,7 +562,10 @@ challenge:
       (ב) הראו שמבחן דיריכלה (משפט 3.8.5) הוא מקרה פרטי, ומצאו $(\lambda_n)$ שאינה מונוטונית ובכל זאת מקיימת את ההנחות,
       כך ש-$\sum\lambda_n\sin n$ מתכנס.
     answer: >-
-      (א) סכימה בחלקים בצורת החלון וקריטריון קושי: סכום של חלון חסום ב-$M\big(|\lambda_m|+|\lambda_{n+1}|+\sum_{k=n+1}^{m-1}|\lambda_{k+1}-\lambda_k|\big)$.
+      (א) סכימה בחלקים בצורת החלון וקריטריון קושי: סכום של חלון חסום על ידי
+
+      $$\begin{aligned}&M\big(|\lambda_m|+|\lambda_{n+1}|\\&\quad+\sum_{k=n+1}^{m-1}|\lambda_{k+1}-\lambda_k|\big).\end{aligned}$$
+
       (ב) למונוטונית ששואפת ל-$0$ הטור $\sum|\lambda_{n+1}-\lambda_n|$ טלסקופי; דוגמה: $\lambda_n=\frac1n+\frac{(-1)^n}{n^2}$.
     solution:
       - kind: idea
@@ -524,7 +590,10 @@ challenge:
       - kind: step
         text: >-
           (ב) אם $(\lambda_n)$ מונוטונית ו-$\lambda_n\to0$, כל ההפרשים מאותו סימן, ולכן
-          $\sum_{k=1}^{m-1}|\lambda_{k+1}-\lambda_k|=|\lambda_m-\lambda_1|\le|\lambda_1|$ (שלבים 1–2 בהוכחה של משפט 3.8.5). אלה
+
+          $$\begin{aligned}\sum_{k=1}^{m-1}|\lambda_{k+1}-\lambda_k|&=|\lambda_m-\lambda_1|\\&\le|\lambda_1|\end{aligned}$$
+
+          (שלבים 1–2 בהוכחה של משפט 3.8.5). אלה
           סכומים חלקיים חסומים של טור אי-שלילי, ולפי משפט 3.4.1 הוא מתכנס: ההנחות של (א) מתקיימות, ו-(א) נותן את משפט 3.8.5 (א).
       - kind: computation
         text: >-
@@ -573,9 +642,16 @@ challenge:
           החלקיים שלו $A_N$ ואת סכומו $A$. נסמן ב-$S_N$ את הסכומים החלקיים של $\sum(-1)^nb_n$.
       - kind: step
         text: >-
-          **2.** יהי $m\ge0$. לכל $j\in\{3m+1,3m+2,3m+3\}$ גם $a_j$ וגם $b_j$ הם מבין $a_{3m+1},a_{3m+2},a_{3m+3}$, ולכן שניהם
+          **2.** יהי $m\ge0$. לכל
+
+          $$j\in\{3m+1,3m+2,3m+3\}$$
+
+          גם $a_j$ וגם $b_j$ הם מבין $a_{3m+1},a_{3m+2},a_{3m+3}$, ולכן שניהם
           בקטע $[a_{3m+3},a_{3m+1}]$ (הסדרה יורדת), ו-$|b_j-a_j|\le a_{3m+1}-a_{3m+3}$. נסמן
-          $d_m=\sum_{j=3m+1}^{3m+3}(-1)^j\left(b_j-a_j\right)$. לפי טענה 0.9.10 ו-$a_{3m+3}\ge a_{3m+4}$:
+
+          $$d_m=\sum_{j=3m+1}^{3m+3}(-1)^j\left(b_j-a_j\right).$$
+
+          לפי טענה 0.9.10 ו-$a_{3m+3}\ge a_{3m+4}$:
 
           $$|d_m|\le3\left(a_{3m+1}-a_{3m+3}\right)\le3\left(a_{3m+1}-a_{3m+4}\right) .$$
       - kind: step
@@ -595,8 +671,14 @@ challenge:
       - kind: check
         text: >-
           הסכום יכול להשתנות: עם $a_n=\frac1n$ והסידור של הדוגמה ($a_2,a_1,a_3$ בכל בלוק), בפקודה $S_{3\cdot10^6}\approx0.23105$,
-          בזמן ש-$\sum\frac{(-1)^n}{n}=-\ln2\approx-0.69315$ (מסקנה 3.7.5); $d_0=1$, ו-$|d_m|$ עמד בחסם של שלב 2 לכל
-          $m<1000$. פתרון אחר (של המקור): $\sum(-1)^nb_n$ בשלשות הוא סכום של שלושה טורי לייבניץ, כי $b_{3m+1}\ge a_{3m+3}\ge a_{3m+4}\ge b_{3m+4}$.
+          ולעומת זאת (מסקנה 3.7.5)
+
+          $$\sum\frac{(-1)^n}{n}=-\ln2\approx-0.69315;$$
+
+          $d_0=1$, ו-$|d_m|$ עמד בחסם של שלב 2 לכל
+          $m<1000$. פתרון אחר (של המקור): $\sum(-1)^nb_n$ בשלשות הוא סכום של שלושה טורי לייבניץ, כי
+
+          $$b_{3m+1}\ge a_{3m+3}\ge a_{3m+4}\ge b_{3m+4}.$$
       - kind: result
         text: 'נכון: $\sum(-1)^nb_n$ מתכנס, אם כי לא בהכרח לאותו סכום כמו $\sum(-1)^na_n$.'
     source:

@@ -33,8 +33,12 @@ practice:
           לפי משפט 3.6.1 (ג) עם $L=\infty$, $\sum\frac{n!}{5^n}=\infty$.
       - kind: check
         text: >-
-          האיברים של הטור השני: $\frac15, \frac2{25}, \frac6{125}, \frac{24}{625}=0.0384, \frac{120}{3125}=0.0384,
-          \frac{720}{15625}\approx0.046$: הם יורדים עד $n=4$ ואחר כך עולים, כי $\frac{n+1}5\ge1$ בדיוק כש-$n\ge4$. בהתחלה
+          האיברים של הטור השני:
+
+          $$\begin{gathered}\frac15, \frac2{25}, \frac6{125},\\ \frac{24}{625}=0.0384, \frac{120}{3125}=0.0384,\\
+          \frac{720}{15625}\approx0.046.\end{gathered}$$
+
+          הם יורדים עד $n=4$ ואחר כך עולים, כי $\frac{n+1}5\ge1$ בדיוק כש-$n\ge4$. בהתחלה
           הם נראים כמו איברים של טור מתכנס; רק הזנב קובע.
       - kind: result
         text: >-
@@ -54,16 +58,20 @@ practice:
           כל איבר הוא חזקה $n$-ית של מספר חיובי, והשורש ה-$n$-י פשוט מוריד את החזקה. מבחן השורש בגרסת הגבול, משפט 3.6.2 (ג).
       - kind: computation
         text: >-
-          לכל $n\in\mathbb{N}$, $4n-1>0$ ו-$\frac{3n+1}{4n-1}>0$. לפי יחידות השורש (משפט 1.7.2),
-          $\sqrt[n]{\left(\frac{3n+1}{4n-1}\right)^n}=\frac{3n+1}{4n-1}=\frac{3+\frac1n}{4-\frac1n}\to\frac34$ (משפטים 2.4.1
-          ו-2.4.4).
+          לכל $n\in\mathbb{N}$, $4n-1>0$ ו-$\frac{3n+1}{4n-1}>0$. לפי יחידות השורש (משפט 1.7.2) ולפי משפטים 2.4.1
+          ו-2.4.4,
+
+          $$\begin{aligned}\sqrt[n]{\left(\frac{3n+1}{4n-1}\right)^n}&=\frac{3n+1}{4n-1}\\&=\frac{3+\frac1n}{4-\frac1n}\to\frac34.\end{aligned}$$
       - kind: theorem
         text: >-
           $\frac34<1$, ולפי משפט 3.6.2 (ג) הטור הראשון מתכנס.
       - kind: computation
         text: >-
-          באותו אופן $\sqrt[n]{\left(\frac{2n+1}{n+3}\right)^n}=\frac{2n+1}{n+3}=\frac{2+\frac1n}{1+\frac3n}\to2>1$, ולפי משפט
-          3.6.2 (ג) הטור השני שווה ל-$\infty$.
+          באותו אופן
+
+          $$\begin{aligned}\sqrt[n]{\left(\frac{2n+1}{n+3}\right)^n}&=\frac{2n+1}{n+3}\\&=\frac{2+\frac1n}{1+\frac3n}\to2>1,\end{aligned}$$
+
+          ולפי משפט 3.6.2 (ג) הטור השני שווה ל-$\infty$.
       - kind: check
         text: >-
           בטור הראשון האיבר הראשון הוא $\frac43>1$ והשני $\left(\frac77\right)^2=1$; מ-$n=2$ הבסיס לכל היותר $1$ (כי
@@ -139,10 +147,15 @@ practice:
           $0.8<1$, ולפי משפט 3.6.2 (ב) הטור מתכנס.
       - kind: computation
         text: >-
-          (ב) כש-$n$ זוגי: $\frac{a_{n+1}}{a_n}=\frac{(n+1)(0.2)^{n+1}}{n(0.8)^n}=0.2\left(1+\frac1n\right)\left(\frac14\right)^n\to0$
-          (טענה 2.8.1 (א), משפט 2.4.2). כש-$n$ אי-זוגי:
-          $\frac{a_{n+1}}{a_n}=\frac{(n+1)(0.8)^{n+1}}{n(0.2)^n}=0.8\left(1+\frac1n\right)4^n\ge0.8\cdot4^n\to\infty$
-          (טענה 2.8.1 (ב), משפט 2.6.4). לפי למה 3.1.7ב, $\limsup\frac{a_{n+1}}{a_n}=\infty$ ו-$\liminf\frac{a_{n+1}}{a_n}=0$.
+          (ב) כש-$n$ זוגי (טענה 2.8.1 (א), משפט 2.4.2):
+
+          $$\begin{aligned}\frac{a_{n+1}}{a_n}&=\frac{(n+1)(0.2)^{n+1}}{n(0.8)^n}\\&=0.2\left(1+\frac1n\right)\left(\frac14\right)^n\to0.\end{aligned}$$
+
+          כש-$n$ אי-זוגי (טענה 2.8.1 (ב), משפט 2.6.4):
+
+          $$\begin{aligned}\frac{a_{n+1}}{a_n}&=\frac{(n+1)(0.8)^{n+1}}{n(0.2)^n}\\&=0.8\left(1+\frac1n\right)4^n\\&\ge0.8\cdot4^n\to\infty.\end{aligned}$$
+
+          לפי למה 3.1.7ב, $\limsup\frac{a_{n+1}}{a_n}=\infty$ ו-$\liminf\frac{a_{n+1}}{a_n}=0$.
       - kind: step
         text: >-
           משפט 3.6.1 (ב) דורש $\limsup<1$ להתכנסות או $\liminf>1$ להתבדרות; אף אחד מהם לא מתקיים. גם צורת אי-השוויון (א)
@@ -150,7 +163,11 @@ practice:
           שואפות ל-$0$, ולכן אינן גדולות או שוות ל-$1$ מאיזה מקום.
       - kind: check
         text: >-
-          האיברים הראשונים: $0.2, 1.28, 0.024, 1.6384, 0.0016, 1.572864$; המנה הראשונה $\frac{1.28}{0.2}=6.4$. השרשרת של משפט
+          האיברים הראשונים:
+
+          $$\begin{gathered}0.2, 1.28, 0.024,\\ 1.6384, 0.0016, 1.572864;\end{gathered}$$
+
+          המנה הראשונה $\frac{1.28}{0.2}=6.4$. השרשרת של משפט
           3.6.4: $0\le0.2\le0.8\le\infty$.
       - kind: result
         text: >-
@@ -170,8 +187,10 @@ practice:
           העצרת מצטמצמת במנה, והחזקות $n^n$ נותנות את $e_n=\left(1+\frac1n\right)^n$. גבול המנה הוא גם גבול השורש.
       - kind: computation
         text: >-
-          $a_n=\frac{n^nx^n}{n!}>0$, ו-
-          $\frac{a_{n+1}}{a_n}=\frac{(n+1)^{n+1}x^{n+1}}{(n+1)!}\cdot\frac{n!}{n^nx^n}=x\cdot\frac{(n+1)^n}{n^n}=x\,e_n$
+          $a_n=\frac{n^nx^n}{n!}>0$, וגם
+
+          $$\begin{aligned}\frac{a_{n+1}}{a_n}&=\frac{(n+1)^{n+1}x^{n+1}}{(n+1)!}\cdot\frac{n!}{n^nx^n}\\&=x\cdot\frac{(n+1)^n}{n^n}=x\,e_n\end{aligned}$$
+
           (כי $\frac{(n+1)^{n+1}}{(n+1)!}=\frac{(n+1)^n}{n!}$).
       - kind: theorem
         text: >-
@@ -251,9 +270,13 @@ practice:
           $\sqrt[n]{n!}\to\infty$.
       - kind: computation
         text: >-
-          (ב) $c_n=\frac{(2n)!}{(n!)^2}>0$. $(2n+2)!=(2n+2)(2n+1)\cdot(2n)!$ ו-$((n+1)!)^2=(n+1)^2(n!)^2$, ולכן
-          $\frac{c_{n+1}}{c_n}=\frac{(2n+2)(2n+1)}{(n+1)^2}=\frac{2(2n+1)}{n+1}=\frac{4+\frac2n}{1+\frac1n}\to4$ (משפטים 2.4.1,
-          2.4.4).
+          (ב) $c_n=\frac{(2n)!}{(n!)^2}>0$. מתקיים
+
+          $$\begin{gathered}(2n+2)!=(2n+2)(2n+1)\cdot(2n)!,\\((n+1)!)^2=(n+1)^2(n!)^2,\end{gathered}$$
+
+          ולכן, לפי משפטים 2.4.1 ו-2.4.4,
+
+          $$\begin{aligned}\frac{c_{n+1}}{c_n}&=\frac{(2n+2)(2n+1)}{(n+1)^2}\\&=\frac{2(2n+1)}{n+1}=\frac{4+\frac2n}{1+\frac1n}\to4.\end{aligned}$$
       - kind: theorem
         text: >-
           לפי מסקנה 3.6.4א, $\sqrt[n]{c_n}\to4$.
@@ -307,7 +330,11 @@ practice:
       - kind: check
         text: >-
           (ג) $\frac12\le\frac1{\sqrt2}\le\frac1{\sqrt2}\le1$, ו-$\frac1{\sqrt2}\approx0.707$. גם ישירות: הסכומים החלקיים
-          הזוגיים הם $S_{2K}=2\sum_{k=1}^{K}2^{-k}=2-2^{1-K}<2$, והטור חיובי, ולכן מתכנס (משפט 3.4.1).
+          הזוגיים הם
+
+          $$S_{2K}=2\sum_{k=1}^{K}2^{-k}=2-2^{1-K}<2,$$
+
+          והטור חיובי, ולכן מתכנס (משפט 3.4.1).
       - kind: result
         text: >-
           (א) המנות: $\limsup=1$, $\liminf=\frac12$, ומבחן המנה אינו מכריע. (ב) $\sqrt[n]{a_n}\to\frac1{\sqrt2}$: מתכנס.
@@ -408,8 +435,10 @@ challenge:
     objectives: [OBJ-3.6-1, OBJ-3.6-3]
     prompt: >-
       יהיו $\alpha,\beta>0$. נתבונן בטור
-      $\alpha+\alpha\beta+\alpha^2\beta+\alpha^2\beta^2+\alpha^3\beta^2+\alpha^3\beta^3+\cdots$, כלומר
-      $a_{2k-1}=\alpha^k\beta^{k-1}$ ו-$a_{2k}=\alpha^k\beta^k$.
+
+      $$\begin{aligned}&\alpha+\alpha\beta+\alpha^2\beta+\alpha^2\beta^2\\&\quad+\alpha^3\beta^2+\alpha^3\beta^3+\cdots,\end{aligned}$$
+
+      כלומר $a_{2k-1}=\alpha^k\beta^{k-1}$ ו-$a_{2k}=\alpha^k\beta^k$.
 
       (א) הפעילו את מבחן המנה: לאילו $\alpha,\beta$ הוא מכריע, ומה הוא מכריע?
 
@@ -455,10 +484,23 @@ challenge:
           ו-$\liminf\frac{a_{n+1}}{a_n}=\frac14<1$: מבחן המנה אינו מכריע.
       - kind: check
         text: >-
-          השרשרת של משפט 3.6.4 היא $\min(\alpha,\beta)\le\sqrt{\alpha\beta}\le\max(\alpha,\beta)$: הממוצע הגיאומטרי בין
-          המינימום למקסימום. בדוגמה של (ג) הטור הוא $\frac14+\frac12+\frac18+\frac14+\frac1{16}+\frac18+\cdots$; כל זוג
-          $a_{2k-1}+a_{2k}=\alpha^k\beta^{k-1}(1+\beta)=\frac32\left(\frac12\right)^k$, ולכן הסכומים החלקיים הזוגיים
-          $S_{2K}=\frac32\sum_{k=1}^{K}\left(\frac12\right)^k=\frac32\left(1-2^{-K}\right)$ שואפים ל-$\frac32$.
+          השרשרת של משפט 3.6.4 היא
+
+          $$\min(\alpha,\beta)\le\sqrt{\alpha\beta}\le\max(\alpha,\beta),$$
+
+          כלומר הממוצע הגיאומטרי בין המינימום למקסימום. בדוגמה של (ג) הטור הוא
+
+          $$\frac14+\frac12+\frac18+\frac14+\frac1{16}+\frac18+\cdots;$$
+
+          כל זוג
+
+          $$\begin{aligned}a_{2k-1}+a_{2k}&=\alpha^k\beta^{k-1}(1+\beta)\\&=\frac32\left(\frac12\right)^k,\end{aligned}$$
+
+          ולכן הסכומים החלקיים הזוגיים
+
+          $$\begin{aligned}S_{2K}&=\frac32\sum_{k=1}^{K}\left(\frac12\right)^k\\&=\frac32\left(1-2^{-K}\right)\end{aligned}$$
+
+          שואפים ל-$\frac32$.
       - kind: result
         text: >-
           מבחן המנה מכריע רק כש-$\max(\alpha,\beta)<1$ או $\min(\alpha,\beta)\ge1$; מבחן השורש נותן $\sqrt{\alpha\beta}$, והטור
@@ -511,8 +553,11 @@ challenge:
           $\sum_{k=N+1}^{N+M}\frac1k<\frac{c_N}{a_1}$ לכל $M$.
       - kind: theorem
         text: >-
-          **5.** לכן הסכומים החלקיים של הטור ההרמוני חסומים: $H_{N+M}=H_N+\sum_{k=N+1}^{N+M}\frac1k<H_N+\frac{c_N}{a_1}$ לכל
-          $M$, ו-$(H_m)$ עולה. לפי משפט 3.4.1 הטור ההרמוני היה מתכנס, בסתירה לטענה 3.2.5. לכן $t_n\ge1+\frac1n$ באינסוף
+          **5.** לכן הסכומים החלקיים של הטור ההרמוני חסומים:
+
+          $$\begin{aligned}H_{N+M}&=H_N+\sum_{k=N+1}^{N+M}\frac1k\\&<H_N+\frac{c_N}{a_1}\end{aligned}$$
+
+          לכל $M$, ו-$(H_m)$ עולה. לפי משפט 3.4.1 הטור ההרמוני היה מתכנס, בסתירה לטענה 3.2.5. לכן $t_n\ge1+\frac1n$ באינסוף
           מקומות, ולפי שלב 1 הגבול העליון לפחות $e$.
       - kind: check
         text: >-

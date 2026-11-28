@@ -16,7 +16,10 @@ practice:
       בגרסה עם זנב הטור מתכנס.
     solution:
       - kind: given
-        text: '$a_n=\frac{n}{n^2+4}>0$, והטור הוא $\sum(-1)^na_n=-a_1+a_2-a_3+\cdots$.'
+        text: >-
+          $a_n=\frac{n}{n^2+4}>0$, והטור הוא
+
+          $$\sum(-1)^na_n=-a_1+a_2-a_3+\cdots.$$
       - kind: idea
         text: >-
           לבדוק את שתי ההנחות של משפט לייבניץ: ירידה ושאיפה לאפס. הירידה נכשלת בצעד הראשון, ולכן משתמשים בגרסה שבה
@@ -29,13 +32,20 @@ practice:
       - kind: step
         text: >-
           עבור $n=1$: $1+1-4=-2<0$, ולכן $a_2>a_1$ (אכן $a_1=\frac15$, $a_2=\frac14$). לכל $n\ge2$:
-          $n^2+n-4\ge4+2-4=2>0$, ולכן $(a_n)$ יורדת ממש החל מ-$n=2$.
+
+          $$n^2+n-4\ge4+2-4=2>0,$$
+
+          ולכן $(a_n)$ יורדת ממש החל מ-$n=2$.
       - kind: step
         text: >-
           שאיפה לאפס: $0<a_n<\frac{n}{n^2}=\frac1n$, ולפי טענה 2.2.13, $a_n\to0$.
       - kind: theorem
         text: >-
-          לפי משפט 3.7.1 הזנב $\sum_{n\ge2}(-1)^na_n=a_2-a_3+a_4-\cdots$ הוא טור לייבניץ, ולכן מתכנס. לפי טענה 3.2.7
+          לפי משפט 3.7.1 הזנב
+
+          $$\sum_{n\ge2}(-1)^na_n=a_2-a_3+a_4-\cdots$$
+
+          הוא טור לייבניץ, ולכן מתכנס. לפי טענה 3.2.7
           (הוספת האיבר $-a_1$ אינה משנה התכנסות) גם הטור כולו מתכנס.
       - kind: check
         text: >-
@@ -74,7 +84,9 @@ practice:
           $N=7$ אי-זוגי, ולכן לפי מסקנה 3.7.2 (ג) $0<(-1)^7(S-S_7)<a_8$, כלומר $S_7-\frac1{2048}<S<S_7$.
       - kind: check
         text: >-
-          $S_8=S_7-\frac1{2048}=\frac{29053}{71680}\approx0.405315$, ולפי משפט 3.7.1 $S_8<S<S_7$: אותו קטע.
+          $$\begin{aligned}S_8&=S_7-\frac1{2048}\\&=\frac{29053}{71680}\approx0.405315,\end{aligned}$$
+
+          ולפי משפט 3.7.1 $S_8<S<S_7$: אותו קטע.
       - kind: result
         text: '(א) $N=7$. (ב) $S_7=\frac{909}{2240}$, ו-$S$ קטן ממנו, אבל ביותר מ-$\frac1{2048}$ לא.'
 
@@ -123,7 +135,9 @@ practice:
     prompt: >-
       נתבונן בטור $\sum_{n=1}^{\infty}(-1)^{n+1}\left(\sqrt{n+1}-\sqrt n\right)$.
 
-      (א) הוכיחו שהוא מתכנס, ושסכומו $S$ מקיים $2\sqrt2-1-\sqrt3<S<\sqrt2-1$.
+      (א) הוכיחו שהוא מתכנס, ושסכומו $S$ מקיים
+
+      $$2\sqrt2-1-\sqrt3<S<\sqrt2-1.$$
 
       (ב) מצאו את ה-$N$ הקטן ביותר שעבורו הערכת השגיאה של לייבניץ מבטיחה $|S-S_N|<0.01$.
     answer: >-
@@ -131,29 +145,44 @@ practice:
     solution:
       - kind: idea
         text: >-
-          בכפל בצמוד, $a_n=\sqrt{n+1}-\sqrt n=\frac1{\sqrt{n+1}+\sqrt n}$: המכנה עולה לאינסוף, ולכן האיבר יורד לאפס. אחר
-          כך משפט 3.7.1 (ד) ומסקנה 3.7.2.
+          בכפל בצמוד,
+
+          $$a_n=\sqrt{n+1}-\sqrt n=\frac1{\sqrt{n+1}+\sqrt n}.$$
+
+          המכנה עולה לאינסוף, ולכן האיבר יורד לאפס. אחר כך משפט 3.7.1 (ד) ומסקנה 3.7.2.
       - kind: computation
         text: >-
-          $\left(\sqrt{n+1}-\sqrt n\right)\left(\sqrt{n+1}+\sqrt n\right)=(n+1)-n=1$, ולכן
-          $a_n=\frac1{\sqrt{n+1}+\sqrt n}$.
+          $$\begin{aligned}&\left(\sqrt{n+1}-\sqrt n\right)\left(\sqrt{n+1}+\sqrt n\right)\\&\quad=(n+1)-n=1,\end{aligned}$$
+
+          ולכן $a_n=\frac1{\sqrt{n+1}+\sqrt n}$.
       - kind: step
         text: >-
-          ירידה: השורש עולה ממש (מסקנה 0.1.11), ולכן $\sqrt{n+2}+\sqrt{n+1}>\sqrt{n+1}+\sqrt n$, ו-$a_{n+1}<a_n$. שאיפה
-          לאפס: $0<a_n<\frac1{\sqrt n}$, ולפי מסקנה 2.2.14 (ג) וטענה 2.2.13, $a_n\to0$.
+          ירידה: השורש עולה ממש (מסקנה 0.1.11), ולכן
+
+          $$\sqrt{n+2}+\sqrt{n+1}>\sqrt{n+1}+\sqrt n,$$
+
+          ולכן $a_{n+1}<a_n$. שאיפה לאפס: $0<a_n<\frac1{\sqrt n}$, ולפי מסקנה 2.2.14 (ג) וטענה 2.2.13, $a_n\to0$.
       - kind: theorem
         text: >-
-          (א) לפי משפט 3.7.1 הטור מתכנס, ולפי (ד) $S_2<S<S_1$. כאן $S_1=a_1=\sqrt2-1$ ו-$S_2=a_1-a_2=(\sqrt2-1)-(\sqrt3-\sqrt2)=2\sqrt2-1-\sqrt3$.
+          (א) לפי משפט 3.7.1 הטור מתכנס, ולפי (ד) $S_2<S<S_1$. כאן $S_1=a_1=\sqrt2-1$, וגם
+
+          $$\begin{aligned}S_2&=a_1-a_2\\&=(\sqrt2-1)-(\sqrt3-\sqrt2)\\&=2\sqrt2-1-\sqrt3.\end{aligned}$$
       - kind: computation
         text: >-
           (ב) צריך $a_{N+1}=\frac1{\sqrt{N+2}+\sqrt{N+1}}<0.01$, כלומר $\sqrt{N+2}+\sqrt{N+1}>100$. אגף שמאל עולה עם $N$.
-          עבור $N=2499$: $\sqrt{2501}+\sqrt{2500}>50+50=100$. עבור $N=2498$: $\sqrt{2500}+\sqrt{2499}<50+50=100$.
+          עבור $N=2499$:
+
+          $$\sqrt{2501}+\sqrt{2500}>50+50=100.$$
+
+          עבור $N=2498$:
+
+          $$\sqrt{2500}+\sqrt{2499}<50+50=100.$$
       - kind: check
         text: >-
           $S_2\approx0.0964$ ו-$S_1\approx0.4142$. עבור $N=2498$ אגף שמאל הוא $\approx99.990$, ועבור $N=2499$ הוא
           $\approx100.010$, בהתאם לחישוב.
       - kind: result
-        text: '(א) הטור מתכנס, ו-$2\sqrt2-1-\sqrt3<S<\sqrt2-1$. (ב) $N=2499$.'
+        text: '(א) הטור מתכנס, ו-$2\sqrt2-1-\sqrt3<S$ וגם $S<\sqrt2-1$. (ב) $N=2499$.'
 
   - id: W-3.7-05
     level: mid
@@ -190,7 +219,9 @@ practice:
           $$S_7=S_6+\frac1{\sqrt7}<\left(1-0.7071+0.5774-0.5+0.4473-0.4082\right)+0.378=0.4094+0.378=0.7874 .$$
       - kind: theorem
         text: >-
-          לפי משפט 3.7.1 (ד) עם $N=6$: $S_6<S<S_7$. לכן $0.4<0.4090<S<0.7874<0.79$.
+          לפי משפט 3.7.1 (ד) עם $N=6$: $S_6<S<S_7$. לכן
+
+          $$0.4<0.4090<S<0.7874<0.79.$$
       - kind: check
         text: >-
           בחישוב מדויק יותר $S_6\approx0.40921$ ו-$S_7\approx0.78717$. ההערכה של (א) גסה: היא מבטיחה דיוק $0.01$ רק אחרי
@@ -268,8 +299,9 @@ practice:
           $$\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n(n+1)}=\ln2-(1-\ln2)=2\ln2-1 .$$
       - kind: check
         text: >-
-          $S_4=\frac12-\frac16+\frac1{12}-\frac1{20}=\frac{11}{30}\approx0.3667$, ו-$2\ln2-1\approx0.3863$. זה גם טור לייבניץ
-          ($\frac1{n(n+1)}$ יורדת לאפס), ולכן $S_4<2\ln2-1<S_5=\frac{11}{30}+\frac1{30}=0.4$, בהתאם.
+          $S_4=\frac12-\frac16+\frac1{12}-\frac1{20}$, כלומר $S_4=\frac{11}{30}\approx0.3667$, ו-$2\ln2-1\approx0.3863$. זה
+          גם טור לייבניץ ($\frac1{n(n+1)}$ יורדת לאפס), ולכן $S_4<2\ln2-1<S_5$, כאשר $S_5=\frac{11}{30}+\frac1{30}=0.4$,
+          בהתאם.
       - kind: result
         text: '$\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n(n+1)}=2\ln2-1$.'
 
@@ -279,13 +311,18 @@ practice:
     prompt: >-
       תהי $(a_n)$ יורדת עם $a_n\to0$, ויהי $S=\sum_{n=1}^{\infty}(-1)^{n+1}a_n$.
 
-      (א) הוכיחו שלכל $N\ge0$: $a_{N+1}-a_{N+2}\le|S-S_N|\le a_{N+1}$.
+      (א) הוכיחו שלכל $N\ge0$:
+
+      $$a_{N+1}-a_{N+2}\le|S-S_N|\le a_{N+1}.$$
 
       (ב) עבור הטור ההרמוני המתחלף, הוכיחו שאף $N\le998$ אינו נותן $|\ln2-S_N|<10^{-6}$. איזה $N$ נותנת מסקנה 3.7.2
       לדיוק הזה?
     answer: >-
-      (א) $S-S_N=(-1)^NT$, כאשר $T$ הוא הזנב, טור לייבניץ בעצמו, ו-$T_2\le T\le T_1$. (ב) $|\ln2-S_N|\ge\frac1{(N+1)(N+2)}>10^{-6}$
-      לכל $N\le998$; מסקנה 3.7.2 נותנת $N=10^6$.
+      (א) $S-S_N=(-1)^NT$, כאשר $T$ הוא הזנב, טור לייבניץ בעצמו, ו-$T_2\le T\le T_1$. (ב) לכל $N\le998$:
+
+      $$|\ln2-S_N|\ge\frac1{(N+1)(N+2)}>10^{-6};$$
+
+      מסקנה 3.7.2 נותנת $N=10^6$.
     solution:
       - kind: idea
         text: >-
@@ -293,12 +330,19 @@ practice:
           החלקי הראשון שלו, $a_{N+1}$, לשני, $a_{N+1}-a_{N+2}$.
       - kind: step
         text: >-
-          (א) נסמן $T=\sum_{k=1}^{\infty}(-1)^{k+1}a_{N+k}=a_{N+1}-a_{N+2}+a_{N+3}-\cdots$. הסדרה $(a_{N+k})_{k\ge1}$ יורדת
+          (א) נסמן
+
+          $$\begin{aligned}T&=\sum_{k=1}^{\infty}(-1)^{k+1}a_{N+k}\\&=a_{N+1}-a_{N+2}+a_{N+3}-\cdots.\end{aligned}$$
+
+          הסדרה $(a_{N+k})_{k\ge1}$ יורדת
           ושואפת ל-$0$, ולכן לפי משפט 3.7.1 $T$ מתכנס, ו-$T_2\le T\le T_1$, כלומר $a_{N+1}-a_{N+2}\le T\le a_{N+1}$.
       - kind: step
         text: >-
-          לכל $M>N$: $S_M-S_N=\sum_{n=N+1}^{M}(-1)^{n+1}a_n=(-1)^N\sum_{k=1}^{M-N}(-1)^{k+1}a_{N+k}=(-1)^NT_{M-N}$, כי
-          $(-1)^{N+k+1}=(-1)^N(-1)^{k+1}$. כש-$M\to\infty$, אגף שמאל שואף ל-$S-S_N$ ואגף ימין ל-$(-1)^NT$ (משפט 2.4.1
+          לכל $M>N$:
+
+          $$\begin{aligned}S_M-S_N&=\sum_{n=N+1}^{M}(-1)^{n+1}a_n\\&=(-1)^N\sum_{k=1}^{M-N}(-1)^{k+1}a_{N+k}\\&=(-1)^NT_{M-N},\end{aligned}$$
+
+          כי $(-1)^{N+k+1}=(-1)^N(-1)^{k+1}$. כש-$M\to\infty$, אגף שמאל שואף ל-$S-S_N$ ואגף ימין ל-$(-1)^NT$ (משפט 2.4.1
           וטענה 2.2.11). לפי יחידות הגבול, $S-S_N=(-1)^NT$.
       - kind: step
         text: >-
@@ -306,7 +350,13 @@ practice:
       - kind: computation
         text: >-
           (ב) כאן $a_n=\frac1n$ ו-$S=\ln2$ (מסקנה 3.7.5). לפי (א),
-          $|\ln2-S_N|\ge\frac1{N+1}-\frac1{N+2}=\frac1{(N+1)(N+2)}$. אם $N\le998$, אז $(N+1)(N+2)\le999\cdot1000=999000<10^6$,
+
+          $$\begin{aligned}|\ln2-S_N|&\ge\frac1{N+1}-\frac1{N+2}\\&=\frac1{(N+1)(N+2)}.\end{aligned}$$
+
+          אם $N\le998$, אז
+
+          $$\begin{aligned}(N+1)(N+2)&\le999\cdot1000\\&=999000<10^6,\end{aligned}$$
+
           ולכן $|\ln2-S_N|>10^{-6}$.
       - kind: computation
         text: >-
@@ -314,11 +364,15 @@ practice:
           שגיאה קטנה ממש מ-$10^{-6}$).
       - kind: check
         text: >-
-          $1000\cdot1001=1001000>10^6$, ולכן החסם מלרע אינו פוסל את $N=999$. בין החסם מלרע לחסם מלעיל יש פער גדול:
+          $1000\cdot1001=1001000$ ו-$1001000>10^6$, ולכן החסם מלרע אינו פוסל את $N=999$. בין החסם מלרע לחסם מלעיל יש פער גדול:
           השגיאה האמיתית בטור הזה היא בערך חצי מ-$\frac1{N+1}$ (ראו דוגמה 6 בשיעור), ו-(א) אינו טוען יותר מזה.
       - kind: result
         text: >-
-          (א) $a_{N+1}-a_{N+2}\le|S-S_N|\le a_{N+1}$. (ב) אף $N\le998$ לא מספיק; מסקנה 3.7.2 מבטיחה את הדיוק עם $N=10^6$.
+          (א)
+
+          $$a_{N+1}-a_{N+2}\le|S-S_N|\le a_{N+1}.$$
+
+          (ב) אף $N\le998$ לא מספיק; מסקנה 3.7.2 מבטיחה את הדיוק עם $N=10^6$.
 
   - id: W-3.7-09
     level: exam
@@ -341,12 +395,20 @@ practice:
           להתכנס.
       - kind: step
         text: >-
-          (א) לכל $n\ge2$, $\sqrt n<n$, ולכן $n+(-1)^n\sqrt n\ge n-\sqrt n>0$ ו-$b_n>0$. לכל $n\ge4$, $\sqrt n\le\frac n2$
+          (א) לכל $n\ge2$, $\sqrt n<n$, ולכן
+
+          $$n+(-1)^n\sqrt n\ge n-\sqrt n>0,$$
+
+          ולכן $b_n>0$. לכל $n\ge4$, $\sqrt n\le\frac n2$
           (שקול ל-$4n\le n^2$), ולכן $n-\sqrt n\ge\frac n2$ ו-$0<b_n\le\frac2n$. לפי טענה 2.2.13 ומסקנה 2.2.12, $b_n\to0$.
       - kind: step
         text: >-
           אי-ירידה: לכל $k\in\mathbb{N}$, $b_{2k}=\frac1{2k+\sqrt{2k}}$ ו-$b_{2k+1}=\frac1{2k+1-\sqrt{2k+1}}$. המכנה השני קטן
-          מהראשון, כי $2k+1-\sqrt{2k+1}<2k+\sqrt{2k}$ שקול ל-$1<\sqrt{2k+1}+\sqrt{2k}$, שנכון. לכן $b_{2k+1}>b_{2k}$, ולכל
+          מהראשון, כי
+
+          $$2k+1-\sqrt{2k+1}<2k+\sqrt{2k}$$
+
+          שקול ל-$1<\sqrt{2k+1}+\sqrt{2k}$, שנכון. לכן $b_{2k+1}>b_{2k}$, ולכל
           $n_0$ יש $k$ עם $2k\ge n_0$ שבו הסדרה עולה.
       - kind: computation
         text: >-
@@ -383,7 +445,10 @@ practice:
       $$\sum_{n=1}^{\infty}a_n=1+\frac12-\frac23+\frac14+\frac15-\frac26+\frac17+\frac18-\frac29+\cdots$$
 
       הוכיחו שהטור מתכנס ושסכומו $\ln3$. (רמז: הדרך של מסקנה 3.7.5.)
-    answer: '$S_{3K}=H_{3K}-H_K=\ln3+\gamma_{3K}-\gamma_K\to\ln3$, ו-$S_{3K+1}$, $S_{3K+2}$ שונים ממנו באיברים ששואפים לאפס.'
+    answer: >-
+      $$\begin{aligned}S_{3K}&=H_{3K}-H_K\\&=\ln3+\gamma_{3K}-\gamma_K\to\ln3,\end{aligned}$$
+
+      ו-$S_{3K+1}$, $S_{3K+2}$ שונים ממנו באיברים ששואפים לאפס.
     solution:
       - kind: idea
         text: >-
@@ -401,13 +466,21 @@ practice:
           ש-$\gamma_m\to\gamma$ ו-$(\gamma_{3K})$ תת-סדרה שלה (משפט 2.9.3), לפי משפט 2.4.1 $S_{3K}\to\ln3$.
       - kind: step
         text: >-
-          $S_{3K+1}=S_{3K}+\frac1{3K+1}$ ו-$S_{3K+2}=S_{3K}+\frac1{3K+1}+\frac1{3K+2}$. המחוברים הנוספים שואפים ל-$0$
+          $$\begin{gathered}S_{3K+1}=S_{3K}+\frac1{3K+1},\\S_{3K+2}=S_{3K}+\frac1{3K+1}+\frac1{3K+2}.\end{gathered}$$
+
+          המחוברים הנוספים שואפים ל-$0$
           (טענה 2.2.13), ולכן לפי משפט 2.4.1 גם $S_{3K+1}\to\ln3$ ו-$S_{3K+2}\to\ln3$.
       - kind: step
         text: >-
           יהי $\varepsilon>0$, ויהיו $K_0,K_1,K_2$ כך ש-$|S_{3K+r}-\ln3|<\varepsilon$ לכל $K>K_r$ ($r=0,1,2$). נגדיר
-          $N_0=3\max(K_0,K_1,K_2)+2$, ויהי $N>N_0$. נכתוב $N=3K+r$ עם $r\in\{0,1,2\}$ (חלוקה עם שארית). אז
-          $3K\ge N-2>3\max(K_0,K_1,K_2)$, ולכן $K>K_r$ ו-$|S_N-\ln3|<\varepsilon$. לכן $S_N\to\ln3$.
+
+          $$N_0=3\max(K_0,K_1,K_2)+2,$$
+
+          ויהי $N>N_0$. נכתוב $N=3K+r$ עם $r\in\{0,1,2\}$ (חלוקה עם שארית). אז
+
+          $$3K\ge N-2>3\max(K_0,K_1,K_2),$$
+
+          ולכן $K>K_r$ ו-$|S_N-\ln3|<\varepsilon$. לכן $S_N\to\ln3$.
       - kind: check
         text: >-
           הסכום החלקי עד $n=300000$ הוא בערך $1.098609$, ו-$\ln3\approx1.098612$. שימו לב שהאיבר הכללי שואף לאפס
@@ -483,7 +556,8 @@ challenge:
       (א) מצאו את $\lim_{n\to\infty}\sin\left(2\pi\sqrt{n^2+1}\right)$.
 
       (ב) הוכיחו שהטור $\sum_{n=1}^{\infty}\sin\left(\pi\sqrt{n^2+1}\right)$ מתכנס, ושסכומו נמצא בין $-\sin\left(\pi(\sqrt2-1)\right)$ לבין
-      $\sin\left(\pi(\sqrt5-2)\right)-\sin\left(\pi(\sqrt2-1)\right)$.
+
+      $$\sin\left(\pi(\sqrt5-2)\right)-\sin\left(\pi(\sqrt2-1)\right).$$
 
       (ג) הוכיחו שהטור $\sum_{n=1}^{\infty}\left|\sin\left(\pi\sqrt{n^2+1}\right)\right|$ מתבדר.
 
@@ -491,21 +565,34 @@ challenge:
       הסינוס של סכום; $\sin$ עולה ממש על $\left[0,\frac\pi2\right]$; $0\le\sin x\le x$ ל-$0\le x\le\pi$;
       $\sin x\ge\frac2\pi x$ ל-$0\le x\le\frac\pi2$ (את האחרונה מוכיחים בשיעור 6.9).
     answer: >-
-      (א) $0$. (ב) $\sin\left(\pi\sqrt{n^2+1}\right)=(-1)^n\sin(\pi d_n)$ עם $d_n=\sqrt{n^2+1}-n$ יורדת לאפס: טור לייבניץ,
-      וסכומו בין $S_2$ ל-$S_1$. (ג) $|\cdot|\ge2d_n\ge\frac2{3n}$.
+      (א) $0$. (ב)
+
+      $$\sin\left(\pi\sqrt{n^2+1}\right)=(-1)^n\sin(\pi d_n)$$
+
+      עם $d_n=\sqrt{n^2+1}-n$ יורדת לאפס: טור לייבניץ, וסכומו בין $S_2$ ל-$S_1$. (ג) $|\cdot|\ge2d_n\ge\frac2{3n}$.
     solution:
       - kind: idea
         text: >-
-          $\sqrt{n^2+1}$ קרוב מאוד ל-$n$: ההפרש $d_n=\sqrt{n^2+1}-n=\frac1{\sqrt{n^2+1}+n}$ שואף לאפס. הזזה של הזווית
+          $\sqrt{n^2+1}$ קרוב מאוד ל-$n$: ההפרש $d_n=\sqrt{n^2+1}-n$, כלומר $d_n=\frac1{\sqrt{n^2+1}+n}$, שואף לאפס. הזזה של הזווית
           בכפולה שלמה של $\pi$ רק משנה סימן, ולכן האיבר הוא $(-1)^n\sin(\pi d_n)$: טור מתחלף, והחלק החיובי יורד לאפס.
       - kind: computation
         text: >-
-          בכפל בצמוד, $d_n=\sqrt{n^2+1}-n=\frac{(n^2+1)-n^2}{\sqrt{n^2+1}+n}=\frac1{\sqrt{n^2+1}+n}$. המכנה עולה ממש עם $n$,
-          ולכן $(d_n)$ יורדת ממש; $\sqrt{n^2+1}>n$ נותן $0<d_n<\frac1{2n}$; ו-$d_n\le d_1=\frac1{\sqrt2+1}=\sqrt2-1<\frac12$.
+          בכפל בצמוד,
+
+          $$\begin{aligned}d_n&=\sqrt{n^2+1}-n\\&=\frac{(n^2+1)-n^2}{\sqrt{n^2+1}+n}\\&=\frac1{\sqrt{n^2+1}+n}.\end{aligned}$$
+
+          המכנה עולה ממש עם $n$, ולכן $(d_n)$ יורדת ממש; $\sqrt{n^2+1}>n$ נותן $0<d_n<\frac1{2n}$; וגם
+
+          $$d_n\le d_1=\frac1{\sqrt2+1}=\sqrt2-1<\frac12.$$
       - kind: step
         text: >-
-          לכל שלם $k$ ולכל $x$, לפי נוסחת הסינוס של סכום, $\sin(x+k\pi)=\sin x\cos(k\pi)+\cos x\sin(k\pi)=(-1)^k\sin x$.
-          לכן $\sin\left(\pi\sqrt{n^2+1}\right)=\sin(\pi d_n+n\pi)=(-1)^n\sin(\pi d_n)$, ו-$\sin\left(2\pi\sqrt{n^2+1}\right)=\sin(2\pi d_n+2n\pi)=\sin(2\pi d_n)$.
+          לכל שלם $k$ ולכל $x$, לפי נוסחת הסינוס של סכום,
+
+          $$\begin{aligned}\sin(x+k\pi)&=\sin x\cos(k\pi)\\&\quad+\cos x\sin(k\pi)\\&=(-1)^k\sin x.\end{aligned}$$
+
+          לכן
+
+          $$\begin{aligned}\sin\left(\pi\sqrt{n^2+1}\right)&=\sin(\pi d_n+n\pi)\\&=(-1)^n\sin(\pi d_n),\\\sin\left(2\pi\sqrt{n^2+1}\right)&=\sin(2\pi d_n+2n\pi)\\&=\sin(2\pi d_n).\end{aligned}$$
       - kind: step
         text: >-
           (א) $0<2\pi d_n<\frac\pi n\le\pi$, ולכן $0\le\sin(2\pi d_n)\le2\pi d_n<\frac\pi n$. לפי כלל הסנדוויץ' (משפט 2.5.3)
@@ -513,11 +600,17 @@ challenge:
       - kind: step
         text: >-
           (ב) נסמן $b_n=\sin(\pi d_n)$. $0<\pi d_n\le\pi(\sqrt2-1)<\frac\pi2$, ו-$(\pi d_n)$ יורדת ממש; $\sin$ עולה ממש על
-          $\left[0,\frac\pi2\right]$, ולכן $(b_n)$ יורדת ממש. וגם $0<\frac2\pi\cdot\pi d_n\le b_n\le\pi d_n<\frac{\pi}{2n}$,
+          $\left[0,\frac\pi2\right]$, ולכן $(b_n)$ יורדת ממש. וגם
+
+          $$0<\frac2\pi\cdot\pi d_n\le b_n\le\pi d_n<\frac{\pi}{2n},$$
+
           ולפי טענה 2.2.13 $b_n\to0$.
       - kind: theorem
         text: >-
-          לפי משפט 3.7.1, $\sum(-1)^{n+1}b_n$ מתכנס, ולכן לפי טענה 3.2.6 גם $\sum(-1)^nb_n=\sum\sin\left(\pi\sqrt{n^2+1}\right)$,
+          לפי משפט 3.7.1, $\sum(-1)^{n+1}b_n$ מתכנס, ולכן לפי טענה 3.2.6 גם
+
+          $$\sum(-1)^nb_n=\sum\sin\left(\pi\sqrt{n^2+1}\right),$$
+
           וסכומו $-T$, כאשר $T=\sum(-1)^{n+1}b_n$. לפי משפט 3.7.1 (ד), $b_1-b_2<T<b_1$, ולכן
           $-b_1<-T<b_2-b_1<0$. כאן $b_1=\sin(\pi(\sqrt2-1))$ ו-$b_2=\sin(\pi(\sqrt5-2))$, כי $d_2=\sqrt5-2$.
       - kind: step
@@ -531,7 +624,10 @@ challenge:
           הסכום החלקי עד $n=200000$ הוא בערך $-0.5666$, בתוך הקטע $(S_1,S_2)$, כמו שמשפט 3.7.1 מבטיח.
       - kind: result
         text: >-
-          (א) $0$. (ב) הטור מתכנס, וסכומו בין $-\sin(\pi(\sqrt2-1))\approx-0.964$ ל-$\sin(\pi(\sqrt5-2))-\sin(\pi(\sqrt2-1))\approx-0.288$.
+          (א) $0$. (ב) הטור מתכנס, וסכומו בין $-\sin(\pi(\sqrt2-1))\approx-0.964$ לבין
+
+          $$\sin(\pi(\sqrt5-2))-\sin(\pi(\sqrt2-1))\approx-0.288.$$
+
           (ג) הטור של הערכים המוחלטים מתבדר.
     source:
       name: 'University of Pittsburgh, Math 1530 (P. Hajłasz), Fall 2023, Homework 3'

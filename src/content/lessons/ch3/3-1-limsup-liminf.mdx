@@ -228,7 +228,13 @@ $$
 
 **2.** אם $(a_n)$ אינה חסומה מלרע, כל $i_n=-\infty$, $\liminf a_n=-\infty$, ו-$(-a_n)$ אינה חסומה מלעיל, ולכן $\limsup(-a_n)=\infty=-\liminf a_n$. אחרת $i_n$ ממשיים, $i_n\to\ell$ במובן הרחב, ו-$\ell\ne-\infty$: $(i_n)$ עולה, ולפי טענה 3.1.1א (א) $\ell=\sup_n i_n\ge i_1$. אם $\ell\in\mathbb{R}$, לפי משפט 2.4.1 (כפל בקבוע) $-i_n\to-\ell$; אם $\ell=\infty$, לפי טענה 2.6.2 (א) (היפוך סימן הופך שאיפה ל-$\infty$ לשאיפה למינוס אינסוף) $-i_n$ שואפת למינוס אינסוף. בשני המקרים $\limsup(-a_n)=\lim(-i_n)=-\ell$.
 
-**3.** השוויון השני: נפעיל את הראשון על $(-a_n)$: $\limsup a_n=\limsup\big(-(-a_n)\big)=-\liminf(-a_n)$, ונכפול במינוס אחד.
+**3.** השוויון השני: נפעיל את הראשון על $(-a_n)$:
+
+$$
+\begin{aligned}\limsup a_n&=\limsup\big(-(-a_n)\big)\\&=-\liminf(-a_n),\end{aligned}
+$$
+
+ונכפול במינוס אחד.
 
 (ד) **1.** במקרה הראשון, לפי למה 2.2.6 (קבוצה סופית של טבעיים חסומה) יש $M\in\mathbb{N}$ כך ש-$a_n=b_n$ לכל $n>M$. לכן לכל $n>M$ הזנבות מ-$n$ של שתי הסדרות הם אותה קבוצה, ו-$s_n(b)=s_n(a)$, $i_n(b)=i_n(a)$.
 
@@ -453,7 +459,13 @@ $$
 
 **ומה עם מסקנה 2.9.10?** המסקנה אומרת שסדרה חסומה מתכנסת אם ורק אם יש לה גבול חלקי אחד בדיוק, ומשפט 3.1.8 נותן לכיוון הקשה שלה הוכחה חדשה. אם $(a_n)$ חסומה ויש לה גבול חלקי אחד בדיוק, $L$: לפי טענה 3.1.4 (ב) הגבול העליון והתחתון ממשיים, ואין לסדרה חסומה גבול חלקי $\pm\infty$ (טענה 2.6.2 (ב)); לפי משפט 3.1.7 שניהם גבולות חלקיים, ולכן שניהם $L$, ולפי (א) $a_n\to L$.
 
-**ערך מוחלט.** אם $\limsup|a_n|=0$, אז $(|a_n|)$ חסומה מלעיל (משפט 3.1.6 (ב)) ומלרע (על ידי $0$), ולפי טענה 3.1.4 (ב), $0\le\inf_n|a_n|\le\liminf|a_n|\le\limsup|a_n|=0$, ולפי (א) $|a_n|\to0$, ולכן $a_n\to0$ (טענה 2.2.10: $a_n\to L$ אם ורק אם $|a_n-L|\to0$).
+**ערך מוחלט.** אם $\limsup|a_n|=0$, אז $(|a_n|)$ חסומה מלעיל (משפט 3.1.6 (ב)) ומלרע (על ידי $0$), ולפי טענה 3.1.4 (ב),
+
+$$
+\begin{aligned}0&\le\inf_n|a_n|\le\liminf|a_n|\\&\le\limsup|a_n|=0,\end{aligned}
+$$
+
+ולפי (א) $|a_n|\to0$, ולכן $a_n\to0$ (טענה 2.2.10: $a_n\to L$ אם ורק אם $|a_n-L|\to0$).
 
 </Step>
 
@@ -461,7 +473,11 @@ $$
 
 **טענה 3.1.9 (חשבון).** יהיו $(a_n)$ ו-$(b_n)$ סדרות **חסומות** (כך כל הגבולות העליונים והתחתונים כאן ממשיים, לפי טענה 3.1.4 (ב); בשיעור הזה מוכיחים רק את המקרה הזה).
 
-(א) $\limsup(a_n+b_n)\le\limsup a_n+\limsup b_n$.
+(א)
+
+$$
+\begin{aligned}\limsup(a_n+b_n)&\le\limsup a_n\\&\quad+\limsup b_n.\end{aligned}
+$$
 
 (ב) אם $b_n\to b\in\mathbb{R}$, אז $\limsup(a_n+b_n)=\limsup a_n+b$.
 
@@ -473,11 +489,27 @@ $$
 
 **2.** יהי $n\in\mathbb{N}$ ו-$k\ge n$. אז $a_k\le s_n(a)$ ו-$b_k\le s_n(b)$, ולכן $a_k+b_k\le s_n(a)+s_n(b)$. כלומר $s_n(a)+s_n(b)$ חסם מלעיל של הזנב של $(a_n+b_n)$ מ-$n$, ולפי תנאי (2) של הגדרה 1.4.5, $s_n(a+b)\le s_n(a)+s_n(b)$.
 
-**3.** לפי משפט 2.4.1, $s_n(a)+s_n(b)\to\limsup a_n+\limsup b_n$, ולפי משפט 2.5.1 (א) $\limsup(a_n+b_n)\le\limsup a_n+\limsup b_n$.
+**3.** לפי משפט 2.4.1,
+
+$$
+\begin{aligned}s_n(a)+s_n(b)&\to\limsup a_n\\&\quad+\limsup b_n,\end{aligned}
+$$
+
+ולפי משפט 2.5.1 (א)
+
+$$
+\begin{aligned}\limsup(a_n+b_n)&\le\limsup a_n\\&\quad+\limsup b_n.\end{aligned}
+$$
 
 (ב) **1.** $(b_n)$ מתכנסת, ולפי משפט 3.1.8 (א) $\limsup b_n=b$. לפי (א), $\limsup(a_n+b_n)\le\limsup a_n+b$.
 
-**2.** $a_n=(a_n+b_n)+(-b_n)$, ו-$-b_n\to-b$ (משפט 2.4.1); שתי הסדרות חסומות. לפי משפט 3.1.8 (א), $\limsup(-b_n)=-b$. לפי (א), עם $(a_n+b_n)$ ו-$(-b_n)$ במקום $(a_n)$ ו-$(b_n)$: $\limsup a_n\le\limsup(a_n+b_n)+\limsup(-b_n)=\limsup(a_n+b_n)-b$, כלומר $\limsup a_n+b\le\limsup(a_n+b_n)$. יחד עם שלב 1, שוויון.
+**2.** $a_n=(a_n+b_n)+(-b_n)$, ו-$-b_n\to-b$ (משפט 2.4.1); שתי הסדרות חסומות. לפי משפט 3.1.8 (א), $\limsup(-b_n)=-b$. לפי (א), עם $(a_n+b_n)$ ו-$(-b_n)$ במקום $(a_n)$ ו-$(b_n)$:
+
+$$
+\begin{aligned}\limsup a_n&\le\limsup(a_n+b_n)\\&\quad+\limsup(-b_n)\\&=\limsup(a_n+b_n)-b,\end{aligned}
+$$
+
+כלומר $\limsup a_n+b\le\limsup(a_n+b_n)$. יחד עם שלב 1, שוויון.
 
 (ג) הזנב של $(c\,a_n)$ מ-$n$ הוא $cT_n=\{c\,a_k:\ k\ge n\}$, ולפי משפט 1.5.8 (א) (כפל בקבוע חיובי כופל את הסופרמום) $\sup(cT_n)=c\,s_n$. לפי משפט 2.4.1, $c\,s_n\to c\limsup a_n$. $\blacksquare$
 
@@ -525,7 +557,13 @@ $$
 
 <Solution>
 
-**נתון:** במקום זוגי $a_n=\frac{n}{n+1}+\frac1n=1-\frac1{n+1}+\frac1n=1+\frac1{n(n+1)}$; במקום אי-זוגי $a_n=-\frac{n}{n+1}+\frac1n=-1+\frac1{n+1}+\frac1n$.
+**נתון:** במקום זוגי
+
+$$
+\begin{aligned}a_n&=\frac{n}{n+1}+\frac1n=1-\frac1{n+1}+\frac1n\\&=1+\frac1{n(n+1)};\end{aligned}
+$$
+
+במקום אי-זוגי $a_n=-\frac{n}{n+1}+\frac1n=-1+\frac1{n+1}+\frac1n$.
 
 **צריך להוכיח:** ערכים מפורשים, והוכחה של כל אחד.
 
@@ -535,7 +573,13 @@ $$
 
 **2.** $s_n$: יהי $m$ הזוגי הקטן ביותר שגדול או שווה ל-$n$. $a_m\in T_n$, וכל איבר של $T_n$ קטן או שווה ל-$a_m$: זוגי $k\ge m$ נותן $a_k\le a_m$, ואי-זוגי נותן $a_k\le\frac12<1<a_m$. לכן $s_n=a_m=1+\frac1{m(m+1)}$. למשל $s_1=s_2=\frac76$ ו-$s_3=s_4=\frac{21}{20}$.
 
-**3.** $i_n$: כל איבר גדול מ-$(-1)$ (זוגי גדול מ-$1$, אי-זוגי $-1+\frac1k+\frac1{k+1}>-1$), ולכן $-1$ חסם מלרע של $T_n$. יהי $\varepsilon>0$. לפי תכונת ארכימדס יש $j\in\mathbb{N}$ עם $j>\frac2\varepsilon$ ו-$j\ge n$; יהי $k$ האי-זוגי הראשון שגדול או שווה ל-$j$. אז $a_k=-1+\frac1k+\frac1{k+1}<-1+\frac2k\le-1+\frac2j<-1+\varepsilon$. לפי משפט 1.4.8 (ב) $i_n=-1$ לכל $n$.
+**3.** $i_n$: כל איבר גדול מ-$(-1)$ (זוגי גדול מ-$1$, אי-זוגי $-1+\frac1k+\frac1{k+1}>-1$), ולכן $-1$ חסם מלרע של $T_n$. יהי $\varepsilon>0$. לפי תכונת ארכימדס יש $j\in\mathbb{N}$ עם $j>\frac2\varepsilon$ ו-$j\ge n$; יהי $k$ האי-זוגי הראשון שגדול או שווה ל-$j$. אז
+
+$$
+\begin{aligned}a_k&=-1+\frac1k+\frac1{k+1}<-1+\frac2k\\&\le-1+\frac2j<-1+\varepsilon.\end{aligned}
+$$
+
+לפי משפט 1.4.8 (ב) $i_n=-1$ לכל $n$.
 
 **4.** $1<s_n\le1+\frac1{n(n+1)}\le1+\frac1n$ (כי $m\ge n$), ולפי כלל הסנדוויץ' $s_n\to1$. $i_n=-1$ קבועה. לכן $\limsup a_n=1$ ו-$\liminf a_n=-1$.
 
@@ -553,7 +597,11 @@ $$
 
 יהיו $(a_n)$ ו-$(b_n)$ סדרות חסומות. הוכיחו או הפריכו:
 
-(א) $\limsup(a_nb_n)=\limsup a_n\cdot\limsup b_n$.
+(א)
+
+$$
+\limsup(a_nb_n)=\limsup a_n\cdot\limsup b_n.
+$$
 
 (ב) אם $a_n\le b_n$ לכל $n$, אז $\limsup a_n\le\limsup b_n$.
 
@@ -705,12 +753,24 @@ $$
 - **הגדרה 3.1.1:** $\sup A=\infty$ לקבוצה לא ריקה שאינה חסומה מלעיל, $\inf A=-\infty$ לקבוצה שאינה חסומה מלרע: כתיב, לא מספר. גבול במובן הרחב: ממשי או $\pm\infty$. **טענה 3.1.1א:** לסדרה עולה הגבול הוא $\sup$ ערכיה, וליורדת $\inf$ ערכיה, במובן הרחב.
 - **הגדרה וטענה 3.1.2:** $s_n=\sup_{k\ge n}a_k$, $i_n=\inf_{k\ge n}a_k$; $i_n\le a_n\le s_n$; $(s_n)$ יורדת ו-$(i_n)$ עולה; אם הסדרה אינה חסומה מלעיל, כל $s_n=\infty$.
 - **הגדרה 3.1.3:** $\limsup a_n=\lim s_n$ ו-$\liminf a_n=\lim i_n$, במובן הרחב. שניהם קיימים לכל סדרה.
-- **טענה 3.1.4:** $\liminf\le\limsup$; לסדרה חסומה $\inf a_n\le\liminf\le\limsup\le\sup a_n$; $\limsup(-a_n)=-\liminf a_n$; שינוי סופי לא משנה אותם. הגבול העליון אינו הסופרמום.
+- **טענה 3.1.4:** $\liminf\le\limsup$; לסדרה חסומה
+
+  $$
+  \begin{aligned}\inf a_n&\le\liminf\le\limsup\\&\le\sup a_n;\end{aligned}
+  $$
+
+  $\limsup(-a_n)=-\liminf a_n$; שינוי סופי לא משנה אותם. הגבול העליון אינו הסופרמום.
 - **הגדרה 3.1.5:** $\pm\infty$ גבול חלקי במובן הרחב אם יש תת-סדרה ששואפת אליו; זו ההרחבה שהובטחה בשיעור 2.9. $\infty$ גבול חלקי אם ורק אם הסדרה אינה חסומה מלעיל.
 - **משפט 3.1.6:** $L=\limsup a_n\in\mathbb{R}$ אם ורק אם לכל $\varepsilon>0$ רק מספר סופי של מקומות עם $a_n>L+\varepsilon$ ואינסוף מקומות עם $a_n>L-\varepsilon$; $\limsup=\infty$ אם ורק אם הסדרה אינה חסומה מלעיל; $\limsup=-\infty$ אם ורק אם $a_n$ שואפת למינוס אינסוף.
 - **משפט 3.1.7:** $\limsup a_n$ הוא הגבול החלקי הגדול ביותר במובן הרחב, ו-$\liminf a_n$ הקטן ביותר. **מסקנה 3.1.7א:** הוכחה שלישית של בולצאנו-ויירשטראס. **למה 3.1.7ב:** אם תת-סדרות שמכסות את כל המקומות שואפות ל-$L_1,\dots,L_r$, אלה כל הגבולות החלקיים.
 - **משפט 3.1.8:** $a_n\to L\in\mathbb{R}$ אם ורק אם $\limsup a_n=\liminf a_n=L$; $a_n\to\infty$ אם ורק אם $\liminf a_n=\infty$. שוויון ב-$\infty$ אינו התכנסות.
-- **טענה 3.1.9:** לסדרות חסומות, $\limsup(a_n+b_n)\le\limsup a_n+\limsup b_n$, לפעמים ממש (בלי שוויון); שוויון כש-$(b_n)$ מתכנסת; $\limsup(c\,a_n)=c\limsup a_n$ כש-$c>0$.
+- **טענה 3.1.9:** לסדרות חסומות,
+
+  $$
+  \begin{aligned}\limsup(a_n+b_n)&\le\limsup a_n\\&\quad+\limsup b_n,\end{aligned}
+  $$
+
+  לפעמים ממש (בלי שוויון); שוויון כש-$(b_n)$ מתכנסת; $\limsup(c\,a_n)=c\limsup a_n$ כש-$c>0$.
 
 <Formula tex="\limsup_{n\to\infty}a_n=\lim_{n\to\infty}\ \sup_{k\ge n}a_k,\qquad \liminf_{n\to\infty}a_n=\lim_{n\to\infty}\ \inf_{k\ge n}a_k" label="הגדרה 3.1.3" />
 

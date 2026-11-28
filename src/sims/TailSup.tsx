@@ -215,7 +215,7 @@ export default function TailSup(props: TailSupProps) {
 
   const draw = ({ ctx, view, palette: c }: FrameInfo) => {
     const narrow = view.w < 420;
-    const box = insetBox({ x: 0, y: 0, w: view.w, h: view.h }, { l: narrow ? 40 : 50, r: narrow ? 46 : 60, t: 22, b: 44 });
+    const box = insetBox({ x: 0, y: 0, w: view.w, h: view.h }, { l: narrow ? 40 : 50, r: narrow ? 46 : 60, t: 46, b: 44 });
     const [yLo, yHi] = p.y;
     const plot = makePlot(box, { min: 0, max: s.N + 1, label: 'n' }, { min: yLo, max: yHi, label: 'aₙ' });
     const { px, py } = plot;

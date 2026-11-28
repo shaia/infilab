@@ -119,8 +119,9 @@ practice:
     solution:
       - kind: idea
         text: >-
-          $\ln\left(1+\frac1n\right)=\ln(n+1)-\ln n$: טור טלסקופי עם $b_n=-\ln n$. הסכום החלקי הוא $\ln(N+1)$, וצריך להראות
-          שהוא גדל בלי חסם. בדרך מתקבלת עוד דוגמה נגדית להפך של משפט 3.2.4.
+          $$\ln\left(1+\frac1n\right)=\ln(n+1)-\ln n:$$
+
+          טור טלסקופי עם $b_n=-\ln n$. הסכום החלקי הוא $\ln(N+1)$, וצריך להראות שהוא גדל בלי חסם. בדרך מתקבלת עוד דוגמה נגדית להפך של משפט 3.2.4.
       - kind: step
         text: >-
           (א) $1+\frac1n>1$, ו-$\ln$ עולה ממש, ולכן $\ln\left(1+\frac1n\right)>\ln1=0$.
@@ -133,8 +134,17 @@ practice:
           $0<\ln\left(1+\frac1n\right)<\frac1n$, ו-$\frac1n\to0$; לפי כלל הסנדוויץ' (משפט 2.5.3) $\ln\left(1+\frac1n\right)\to0$.
       - kind: computation
         text: >-
-          (ב) $\ln\left(1+\frac1n\right)=\ln\frac{n+1}n=\ln(n+1)-\ln n$ (כי $\ln(n+1)=\ln\left(\frac{n+1}n\cdot n\right)=\ln\frac{n+1}n+\ln n$).
-          לפי טענה 3.2.3 (א) עם $b_n=-\ln n$: $S_N=-\ln1+\ln(N+1)=\ln(N+1)$.
+          (ב)
+
+          $$\begin{aligned}\ln\left(1+\frac1n\right)&=\ln\frac{n+1}n\\&=\ln(n+1)-\ln n,\end{aligned}$$
+
+          כי
+
+          $$\begin{aligned}\ln(n+1)&=\ln\left(\frac{n+1}n\cdot n\right)\\&=\ln\frac{n+1}n+\ln n.\end{aligned}$$
+
+          לפי טענה 3.2.3 (א) עם $b_n=-\ln n$:
+
+          $$S_N=-\ln1+\ln(N+1)=\ln(N+1).$$
       - kind: step
         text: >-
           $(S_N)$ עולה, כי כל מחובר חיובי לפי (א). היא אינה חסומה מלעיל: $\ln2>\ln1=0$, ו-$\ln(2^k)=k\ln2$. לכל $M$ יש
@@ -165,12 +175,16 @@ practice:
           $j=n-1$ (הגדרה 0.5.5 (ג)): הטור הוא $\sum_{j=1}^{\infty}\frac12\left(\frac1j-\frac1{j+2}\right)$.
       - kind: theorem
         text: >-
-          לפי טענה 3.2.3 (ב) עם $p=2$ ו-$b_j=\frac1j\to0$, $\sum_{j=1}^{\infty}\left(\frac1j-\frac1{j+2}\right)=1+\frac12-2\cdot0=\frac32$,
+          לפי טענה 3.2.3 (ב) עם $p=2$ ו-$b_j=\frac1j\to0$,
+
+          $$\begin{aligned}&\sum_{j=1}^{\infty}\left(\frac1j-\frac1{j+2}\right)\\&\quad=1+\frac12-2\cdot0=\frac32,\end{aligned}$$
+
           ולפי טענה 3.2.6 (א) הסכום המבוקש הוא $\frac12\cdot\frac32=\frac34$.
       - kind: computation
         text: >-
           (ב) לפי טענה 3.2.7 (א), הסכום מ-$n=5$ הוא הסכום מ-$n=2$ פחות שלושת האיברים $n=2,3,4$:
-          $\frac34-\left(\frac13+\frac18+\frac1{15}\right)=\frac{90}{120}-\frac{63}{120}=\frac{27}{120}=\frac9{40}$.
+
+          $$\begin{aligned}&\frac34-\left(\frac13+\frac18+\frac1{15}\right)\\&\quad=\frac{90}{120}-\frac{63}{120}=\frac{27}{120}=\frac9{40}.\end{aligned}$$
       - kind: computation
         text: >-
           ישירות: מ-$n=5$, כלומר מ-$j=4$, הסכום החלקי הטלסקופי משאיר את $\frac12\left(\frac14+\frac15\right)=\frac12\cdot\frac9{20}=\frac9{40}$
@@ -233,8 +247,11 @@ practice:
 
       (ג) הפריכו: אם $a_n\to0$, אז $a_{n+1}+a_{n+2}+\dots+a_{2n}\to0$.
     answer: >-
-      (א) $a_{n+1}+\dots+a_{2n}=S_{2n}-S_n\to S-S=0$. (ב) בטור הזה הגוש גדול מ-$\frac14$ לכל $n$. (ג) $a_n=\frac1n$: הגוש
-      לפחות $\frac12$.
+      (א)
+
+      $$\begin{aligned}a_{n+1}+\dots+a_{2n}&=S_{2n}-S_n\\&\to S-S=0.\end{aligned}$$
+
+      (ב) בטור הזה הגוש גדול מ-$\frac14$ לכל $n$. (ג) $a_n=\frac1n$: הגוש לפחות $\frac12$.
     solution:
       - kind: idea
         text: >-
@@ -276,8 +293,9 @@ practice:
     solution:
       - kind: idea
         text: >-
-          $1-\frac1{n^2}=\frac{(n-1)(n+1)}{n^2}=\frac{n-1}{n}\cdot\frac{n+1}{n}$. הלוגריתם הופך את המכפלה לסכום, ומתקבל הפרש
-          של שני איברים עוקבים של סדרה אחת: טור טלסקופי. את הגבול של הסדרה מוצאים בלי רציפות, מהחסם של שיעור 2.7.
+          $$\begin{aligned}1-\frac1{n^2}&=\frac{(n-1)(n+1)}{n^2}\\&=\frac{n-1}{n}\cdot\frac{n+1}{n}.\end{aligned}$$
+
+          הלוגריתם הופך את המכפלה לסכום, ומתקבל הפרש של שני איברים עוקבים של סדרה אחת: טור טלסקופי. את הגבול של הסדרה מוצאים בלי רציפות, מהחסם של שיעור 2.7.
       - kind: computation
         text: >-
           לכל $n\ge2$ נגדיר $b_n=\ln\frac{n-1}{n}$. לפי $\ln(xy)=\ln x+\ln y$:
@@ -297,7 +315,9 @@ practice:
           ולכן $c_j\to0$.
       - kind: theorem
         text: >-
-          לפי טענה 3.2.3 (א) הטור מתכנס, וסכומו $c_1-\lim c_j=-\ln2-0=-\ln2$.
+          לפי טענה 3.2.3 (א) הטור מתכנס, וסכומו
+
+          $$c_1-\lim c_j=-\ln2-0=-\ln2.$$
       - kind: check
         text: >-
           סכום ישיר מ-$n=2$ עד $10^6$ נותן $-0.693146$, ו-$-\ln2\approx-0.693147$. סימן: כל האיברים שליליים, כי
@@ -341,8 +361,11 @@ practice:
           לאפס, וזו בדיוק ההנחה שחסרה.
       - kind: computation
         text: >-
-          (ג) $S_{2k}=\sum_{j=1}^{k}\left(\frac1j-\frac1{j+1}\right)=1-\frac1{k+1}$ (טענה 3.2.3 (א)), ולכן $S_{2k}\to1$.
-          והאיברים: $|a_n|\le\frac1k$ כאשר $n\in\{2k-1,2k\}$, כלומר $|a_n|\le\frac{2}{n}$, ולפי טענה 2.2.13 $a_n\to0$.
+          (ג) לפי טענה 3.2.3 (א),
+
+          $$\begin{aligned}S_{2k}&=\sum_{j=1}^{k}\left(\frac1j-\frac1{j+1}\right)\\&=1-\frac1{k+1},\end{aligned}$$
+
+          ולכן $S_{2k}\to1$. והאיברים: $|a_n|\le\frac1k$ כאשר $n\in\{2k-1,2k\}$, כלומר $|a_n|\le\frac{2}{n}$, ולפי טענה 2.2.13 $a_n\to0$.
       - kind: theorem
         text: 'לפי (א) הטור מתכנס, וסכומו $1$.'
       - kind: check
@@ -382,8 +405,11 @@ practice:
           הוא הטור ההרמוני בלי האיבר הראשון, ולפי טענות 3.2.5 ו-3.2.7 (א) הוא שווה לאינסוף.
       - kind: computation
         text: >-
-          (ג) לפי טענה 3.2.2 (ב), $r_N=\sum_{n=N+1}^{\infty}\frac1{2^n}=\frac{(1/2)^{N+1}}{1/2}=\frac1{2^N}$ לכל $N\ge0$ (ו-$r_0=1=S$).
-          לכן $\sum_{N=0}^{\infty}r_N=\sum_{N=0}^{\infty}\frac1{2^N}=2$.
+          (ג) לפי טענה 3.2.2 (ב), לכל $N\ge0$
+
+          $$\begin{aligned}r_N&=\sum_{n=N+1}^{\infty}\frac1{2^n}\\&=\frac{(1/2)^{N+1}}{1/2}=\frac1{2^N}\end{aligned}$$
+
+          (ו-$r_0=1=S$). לכן $\sum_{N=0}^{\infty}r_N=\sum_{N=0}^{\infty}\frac1{2^N}=2$.
       - kind: check
         text: >-
           $r_0=1$, $r_1=0.5$, $r_2=0.25$, $r_3=0.125$, כמו שחישוב ישיר של הזנבות נותן. בדיקה נוספת, שאינה הוכחה (היא
@@ -420,8 +446,13 @@ challenge:
         text: >-
           **צעד:** נניח את הטענה ל-$k$, ויהיו $k+1$ טורים מתכנסים. לפי ההנחה, הטור $\sum_{n}\left(\sum_{i=1}^{k}x_{i,n}\right)$
           מתכנס, וסכומו $\sum_{i=1}^{k}\sum_{n}x_{i,n}$. הטור $\sum_{n}x_{k+1,n}$ מתכנס. לפי טענה 3.2.6 (א) עם $\alpha=\beta=1$,
-          הטור $\sum_n\left(\sum_{i=1}^{k}x_{i,n}+x_{k+1,n}\right)=\sum_n\sum_{i=1}^{k+1}x_{i,n}$ מתכנס (הגדרה 0.5.5 (א)), וסכומו
-          $\sum_{i=1}^{k}\sum_nx_{i,n}+\sum_nx_{k+1,n}=\sum_{i=1}^{k+1}\sum_nx_{i,n}$.
+          הטור
+
+          $$\begin{aligned}&\sum_n\left(\sum_{i=1}^{k}x_{i,n}+x_{k+1,n}\right)\\&\quad=\sum_n\sum_{i=1}^{k+1}x_{i,n}\end{aligned}$$
+
+          מתכנס (הגדרה 0.5.5 (א)), וסכומו
+
+          $$\begin{aligned}&\sum_{i=1}^{k}\sum_nx_{i,n}+\sum_nx_{k+1,n}\\&\quad=\sum_{i=1}^{k+1}\sum_nx_{i,n}.\end{aligned}$$
       - kind: computation
         text: >-
           (ב) נגדיר $x_{i,i}=1$, $x_{i,i+1}=-1$, ו-$x_{i,n}=0$ בכל מקום אחר. בשורה $i$ יש רק שני איברים שאינם אפס, $1$ ו-$(-1)$:
@@ -429,7 +460,8 @@ challenge:
       - kind: computation
         text: >-
           בעמודה $n=1$ יש רק $x_{1,1}=1$, ולכן סכומה $1$. בעמודה $n\ge2$ יש $x_{n,n}=1$ ו-$x_{n-1,n}=-1$, וסכומה $0$. לכן
-          $\sum_n\sum_ix_{i,n}=1+0+0+\dots=1$.
+
+          $$\sum_n\sum_ix_{i,n}=1+0+0+\dots=1.$$
       - kind: check
         text: >-
           כל הטורים בשאלה מתכנסים, כי בכל שורה ובכל עמודה יש לכל היותר שני איברים שאינם אפס (טענה 3.2.7 (ג) עם הטור
@@ -467,14 +499,20 @@ challenge:
           $$b_k-b_{k+1}=\frac{2^k\left(3^{k+1}-2^{k+1}\right)-2^{k+1}\left(3^k-2^k\right)}{\left(3^{k+1}-2^{k+1}\right)\left(3^k-2^k\right)}.$$
       - kind: computation
         text: >-
-          המונה: $2^k3^{k+1}-2^{2k+1}-2^{k+1}3^k+2^{2k+1}=2^k3^k(3-2)=6^k$. לכן $b_k-b_{k+1}$ הוא בדיוק האיבר הכללי.
+          המונה:
+
+          $$\begin{aligned}&2^k3^{k+1}-2^{2k+1}-2^{k+1}3^k+2^{2k+1}\\&\quad=2^k3^k(3-2)=6^k.\end{aligned}$$
+
+          לכן $b_k-b_{k+1}$ הוא בדיוק האיבר הכללי.
       - kind: step
         text: >-
           $b_1=\frac{2}{3-2}=2$. ו-$b_k\to0$: חלוקה ב-$3^k>0$ נותנת $b_k=\frac{(2/3)^k}{1-(2/3)^k}$; לפי טענה 2.8.1 (א)
           $\left(\frac23\right)^k\to0$, ולפי משפט 2.4.4 $b_k\to\frac{0}{1-0}=0$.
       - kind: theorem
         text: >-
-          לפי טענה 3.2.3 (א) הטור מתכנס, וסכומו $b_1-\lim b_k=2-0=2$. הסכום החלקי הוא $S_n=2-\frac{2^{n+1}}{3^{n+1}-2^{n+1}}=\frac{6\left(3^n-2^n\right)}{3^{n+1}-2^{n+1}}$.
+          לפי טענה 3.2.3 (א) הטור מתכנס, וסכומו $b_1-\lim b_k=2-0=2$. הסכום החלקי הוא
+
+          $$\begin{aligned}S_n&=2-\frac{2^{n+1}}{3^{n+1}-2^{n+1}}\\&=\frac{6\left(3^n-2^n\right)}{3^{n+1}-2^{n+1}}.\end{aligned}$$
       - kind: check
         text: >-
           $S_1=\frac65=1.2$, ובנוסחה $\frac{6\cdot1}{5}=1.2$. $S_2=1.2+\frac{36}{95}\approx1.5789$, ובנוסחה

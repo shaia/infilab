@@ -282,7 +282,7 @@ export default function Condensation(props: CondensationProps) {
     const lm = narrow ? 44 : 54;
 
     // ---------- top: the terms in dyadic blocks ----------
-    const topBox = insetBox({ x: 0, y: 0, w: view.w, h: split }, { l: lm, r: 12, t: 24, b: 44 });
+    const topBox = insetBox({ x: 0, y: 0, w: view.w, h: split }, { l: lm, r: 12, t: 46, b: 44 });
     const xMin = pr.n0 - 0.5;
     const xMax = 2 ** (pr.k0 + s.K) - 0.5;
     const yMax = (s.zoom ? term(s.preset, s.ph, 2 ** k) * 1.15 : term(s.preset, s.ph, pr.n0) * 1.08) || 1;

@@ -25,11 +25,15 @@ title: 'סיכום פרק 3: גבול עליון וטורים של מספרים'
 
 הפרק מספר שלושה סיפורים. **טורים עם איברים אי-שליליים** (שיעורים 3.4–3.6): הסכומים החלקיים עולים, ולכן יש רק שתי אפשרויות, מתכנס או סכום אינסופי (משפט 3.4.1), וכל ההכרעה היא השוואה לטור ידוע. הסולם שמשווים אליו: הטורים האלה מתכנסים,
 
-$$\begin{gathered}\sum q^n\ \ (|q|<1),\qquad \sum\frac1{n^p}\ \ (p>1),\\ \sum_{n\ge2}\frac1{n(\ln n)^p}\ \ (p>1),\end{gathered}$$
+$$
+\begin{gathered}\sum q^n\ \ (|q|<1),\qquad \sum\frac1{n^p}\ \ (p>1),\\ \sum_{n\ge2}\frac1{n(\ln n)^p}\ \ (p>1),\end{gathered}
+$$
 
 והטורים האלה מתבדרים:
 
-$$\sum\frac1n,\qquad \sum_{n\ge2}\frac1{n\ln n}.$$
+$$
+\sum\frac1n,\qquad \sum_{n\ge2}\frac1{n\ln n}.
+$$
 
 **טורים עם סימנים מעורבים** (שיעורים 3.7–3.8): אם $\sum|a_n|$ מתכנס, חזרנו לסיפור הראשון (משפט 3.8.2); אחרת ההתכנסות באה מביטולים, ונוכחת בעזרת לייבניץ או דיריכלה. **המחיר של ביטולים** (שיעורים 3.9–3.10): טור שמתכנס בהחלט מתנהג כמו סכום סופי, אפשר לסדר אותו מחדש (משפט 3.9.3) ולכפול אותו (משפט 3.10.3); טור שמתכנס בתנאי אפשר לסדר לכל סכום (משפט 3.9.4), ומכפלת קושי של שניים כאלה יכולה להתבדר (טענה 3.10.5).
 
@@ -50,9 +54,17 @@ $$\sum\frac1n,\qquad \sum_{n\ge2}\frac1{n\ln n}.$$
 - **משפט 3.1.8 (התכנסות):** (א) עבור $L\in\mathbb{R}$, $a_n\to L$ אם ורק אם $\limsup a_n=\liminf a_n=L$. (ב) $a_n\to\infty$ אם ורק אם $\liminf a_n=\infty$, ו-$a_n$ שואפת למינוס אינסוף אם ורק אם הגבול העליון הוא מינוס אינסוף. שוויון ב-$\infty$ אינו התכנסות (<LessonLink id="3.1" anchor="convergence">התכנסות</LessonLink>).
 - **טענה 3.1.9 (חשבון, לסדרות חסומות):** (א)
 
-  $$\limsup(a_n+b_n)\le\limsup a_n+\limsup b_n,$$
+  $$
+  \begin{aligned}&\limsup(a_n+b_n)\\&\quad\le\limsup a_n+\limsup b_n,\end{aligned}
+  $$
 
-  ולפעמים ממש: עם $a_n=(-1)^n$ ו-$b_n=-(-1)^n$, אגף שמאל $0$ ואגף ימין $2$; (ב) אם $b_n\to b\in\mathbb{R}$, יש שוויון: $\limsup(a_n+b_n)=\limsup a_n+b$; (ג) $\limsup(c\,a_n)=c\limsup a_n$ כש-$c>0$ (<LessonLink id="3.1" anchor="arithmetic">חשבון</LessonLink>).
+  ולפעמים ממש: עם $a_n=(-1)^n$ ו-$b_n=-(-1)^n$, אגף שמאל $0$ ואגף ימין $2$; (ב) אם $b_n\to b\in\mathbb{R}$, יש שוויון:
+
+  $$
+  \begin{aligned}&\limsup(a_n+b_n)\\&\quad=\limsup a_n+b;\end{aligned}
+  $$
+
+  (ג) $\limsup(c\,a_n)=c\limsup a_n$ כש-$c>0$ (<LessonLink id="3.1" anchor="arithmetic">חשבון</LessonLink>).
 
 <Formula tex="\limsup_{n\to\infty}a_n=\lim_{n\to\infty}\ \sup_{k\ge n}a_k,\qquad \liminf_{n\to\infty}a_n=\lim_{n\to\infty}\ \inf_{k\ge n}a_k" label="הגדרה 3.1.3" />
 
@@ -66,7 +78,9 @@ $$\sum\frac1n,\qquad \sum_{n\ge2}\frac1{n\ln n}.$$
 - **טענה 3.2.2 (הטור ההנדסי):** (א) $\sum_{n=0}^{\infty}q^n$ מתכנס אם ורק אם $|q|<1$, ואז סכומו $\frac1{1-q}$; אם $q\ge1$ הסכום אינסוף, ואם $q\le-1$ הטור מתבדר בלי לשאוף ל-$\pm\infty$. (ב) אם $|q|<1$ ו-$k\ge0$ שלם, $\sum_{n=k}^{\infty}q^n=\frac{q^k}{1-q}$: **האיבר הראשון** חלקי $1-q$ (<LessonLink id="3.2" anchor="geometric">הטור ההנדסי</LessonLink>).
 - **טענה 3.2.3 (טור טלסקופי):** (א) $\sum_{n=1}^{N}(b_n-b_{n+1})=b_1-b_{N+1}$, ולכן $\sum(b_n-b_{n+1})$ מתכנס אם ורק אם $(b_n)$ מתכנסת, וסכומו $b_1-\lim b_n$; אם $b_n\to\infty$ הסכום מינוס אינסוף, ואם $b_n$ שואפת למינוס אינסוף, הסכום אינסוף. (ב) הפרש של איברים שרחוקים $p$ מקומות: נשארים $p$ איברים מההתחלה, ואם $b_n\to L\in\mathbb{R}$ (<LessonLink id="3.2" anchor="telescoping">הטור הטלסקופי</LessonLink>):
 
-  $$\sum_{n=1}^{\infty}(b_n-b_{n+p})=(b_1+\dots+b_p)-pL$$
+  $$
+  \begin{aligned}&\sum_{n=1}^{\infty}(b_n-b_{n+p})\\&\quad=(b_1+\dots+b_p)-pL\end{aligned}
+  $$
 
 - **משפט 3.2.4 (תנאי הכרחי):** אם $\sum a_n$ מתכנס, אז $a_n\to0$. בניסוח השקול: אם $a_n$ אינה שואפת לאפס, הטור מתבדר. כש-$a_n\to0$ המשפט לא אומר כלום (<LessonLink id="3.2" anchor="necessary">התנאי ההכרחי</LessonLink>).
 - **טענה 3.2.5 (הטור ההרמוני):** $\sum\frac1n=\infty$: (א) $S_{2N}-S_N\ge\frac12$ לכל $N$; (ב) $S_{2^k}\ge1+\frac k2$ לכל שלם $k\ge0$. לכן **ההפך של משפט 3.2.4 אינו נכון** (<LessonLink id="3.2" anchor="harmonic">הטור ההרמוני</LessonLink>).
@@ -142,14 +156,22 @@ $$\sum\frac1n,\qquad \sum_{n\ge2}\frac1{n\ln n}.$$
 
 ### טורים מתחלפים ומשפט לייבניץ (<LessonLink id="3.7">שיעור 3.7</LessonLink>)
 
-- **טור מתחלף:** $\sum(-1)^{n+1}a_n$ עם $a_n\ge0$; $S_N=a_1-a_2+\dots+(-1)^{N+1}a_N$, ו-$S_0=0$ (<LessonLink id="3.7" anchor="alternating-def">טור מתחלף</LessonLink>).
+- **טור מתחלף:** $\sum(-1)^{n+1}a_n$ עם $a_n\ge0$;
+
+  $$
+  \begin{aligned}S_N&=a_1-a_2+\dots\\&\quad+(-1)^{N+1}a_N,\end{aligned}
+  $$
+
+  ו-$S_0=0$ (<LessonLink id="3.7" anchor="alternating-def">טור מתחלף</LessonLink>).
 - **משפט 3.7.1 (לייבניץ):** תהי $(a_n)$ יורדת עם $a_n\to0$. אז (א) $a_n\ge0$ לכל $n$; (ב) $(S_{2n})$ עולה, $(S_{2n-1})$ יורדת, ו-$S_{2n}\le S_{2n-1}$; (ג) הטור מתכנס, וסכומו מקיים $S_{2n}\le S\le S_{2n-1}$, ובפרט $S$ בין $S_N$ ל-$S_{N+1}$ לכל $N\ge0$; (ד) אם $(a_n)$ יורדת **ממש**, כל אי-השוויונות ב-(ג) חזקים. טור כזה נקרא **טור לייבניץ**. מספיקה ירידה החל ממקום מסוים, ו-$a_n\to0$ נחוצה: $a_n=1+\frac1n$ (<LessonLink id="3.7" anchor="leibniz-theorem">משפט לייבניץ</LessonLink>, <LessonLink id="3.7" anchor="leibniz-hypotheses">ההנחות</LessonLink>).
 - **מסקנה 3.7.2 (הערכת השגיאה):** לכל $N\ge0$: (א) $|S-S_N|\le a_{N+1}$, **האיבר הראשון שהושמט**; (ב) $S-S_N$ בסימן של האיבר הזה: $(-1)^N(S-S_N)\ge0$, כלומר אחרי מספר זוגי של איברים $S_N\le S$, ואחרי מספר אי-זוגי $S_N\ge S$; (ג) עם ירידה ממש, $0<(-1)^N(S-S_N)<a_{N+1}$ (<LessonLink id="3.7" anchor="error-estimate">הערכת השגיאה</LessonLink>).
 - **טענה 3.7.3 (המונוטוניות נחוצה):** עם $a_{2k-1}=\frac1k$ ו-$a_{2k}=\frac1{k^2}$: (א) $a_n>0$ ו-$a_n\to0$; (ב) $(a_n)$ אינה יורדת החל מאף מקום; (ג) $S_N\to\infty$. לכן אי אפשר לוותר על הירידה (<LessonLink id="3.7" anchor="monotone-needed">בלי ירידה המשפט נשבר</LessonLink>).
 - **למה 3.7.4 (קבוע אוילר):** עם $H_N=\sum_{n=1}^{N}\frac1n$, המספר ההרמוני: (א) $\frac1{n+1}<\ln\left(1+\frac1n\right)<\frac1n$ לכל $n$ (הלוגריתם של $e_n<e<f_n$); (ב) $\gamma_N=H_N-\ln N$ יורדת ממש, $0<\gamma_N\le1$, ולכן מתכנסת לקבוע אוילר $\gamma$, עם $0\le\gamma<1$; (ג) $\ln N<H_N\le\ln N+1$ (<LessonLink id="3.7" anchor="euler-lemma">קבוע אוילר</LessonLink>).
 - **מסקנה 3.7.5:** $1-\frac12+\frac13-\frac14+\cdots=\ln2$, ולכל $N$ (<LessonLink id="3.7" anchor="ln2">הסכום ln 2</LessonLink>):
 
-  $$S_{2N}=H_{2N}-H_N=\frac1{N+1}+\dots+\frac1{2N}.$$
+  $$
+  \begin{aligned}S_{2N}&=H_{2N}-H_N\\&=\frac1{N+1}+\dots+\frac1{2N}.\end{aligned}
+  $$
 
 <Formula tex="a_n\searrow0\ \Longrightarrow\ \sum_{n=1}^{\infty}(-1)^{n+1}a_n=S\in\mathbb{R},\qquad S_{2n}\le S\le S_{2n-1}" label="משפט 3.7.1" />
 
@@ -164,7 +186,9 @@ $$\sum\frac1n,\qquad \sum_{n\ge2}\frac1{n\ln n}.$$
 - **טענה 3.8.3 (החלק החיובי והחלק השלילי):** $a_n^+=\max(a_n,0)$, $a_n^-=\max(-a_n,0)$. (א) שניהם אי-שליליים, $a_n=a_n^+-a_n^-$, $|a_n|=a_n^++a_n^-$, ושניהם לכל היותר $|a_n|$; (ב) $\sum a_n$ מתכנס בהחלט אם ורק אם $\sum a_n^+$ ו-$\sum a_n^-$ מתכנסים, ואז $\sum a_n=\sum a_n^+-\sum a_n^-$; (ג) אם $\sum a_n$ מתכנס בתנאי, אז $\sum a_n^+=\infty$ וגם $\sum a_n^-=\infty$ (<LessonLink id="3.8" anchor="parts">החלק החיובי והשלילי</LessonLink>).
 - **למה 3.8.4 (סכימה בחלקים של אבל):** עם $B_k=b_1+\dots+b_k$ ו-$B_0=0$, לכל $m>n\ge0$ שלמים (צורת החלון; עם $n=0$ זו הצורה הרגילה) (<LessonLink id="3.8" anchor="summation-by-parts">סכימה בחלקים</LessonLink>):
 
-  $$\begin{aligned}\sum_{k=n+1}^{m}a_kb_k&=a_mB_m-a_{n+1}B_n\\&\quad-\sum_{k=n+1}^{m-1}\left(a_{k+1}-a_k\right)B_k\end{aligned}$$
+  $$
+  \begin{aligned}&\sum_{k=n+1}^{m}a_kb_k=a_mB_m-a_{n+1}B_n\\&\qquad-\sum_{k=n+1}^{m-1}\left(a_{k+1}-a_k\right)B_k\end{aligned}
+  $$
 
 - **משפט 3.8.5 (מבחן דיריכלה):** אם $|B_n|\le M$ לכל $n$, ו-$(a_n)$ מונוטונית ושואפת ל-$0$, אז (א) $\sum a_nb_n$ מתכנס; (ב) לכל $m>n\ge0$, $\left|\sum_{k=n+1}^{m}a_kb_k\right|\le2M|a_{n+1}|$, ולכן $|S-S_n|\le2M|a_{n+1}|$. לייבניץ הוא המקרה $b_n=(-1)^{n+1}$. כל אחת משלוש ההנחות נחוצה (<LessonLink id="3.8" anchor="dirichlet-theorem">מבחן דיריכלה</LessonLink>, <LessonLink id="3.8" anchor="leibniz-case">לייבניץ כמקרה פרטי</LessonLink>, <LessonLink id="3.8" anchor="dirichlet-needs">ההנחות נחוצות</LessonLink>).
 - **משפט 3.8.6 (מבחן אבל):** אם $\sum b_n$ מתכנס ו-$(a_n)$ מונוטונית וחסומה, אז $\sum a_nb_n$ מתכנס (<LessonLink id="3.8" anchor="abel-theorem">מבחן אבל</LessonLink>).
@@ -183,7 +207,9 @@ $$\sum\frac1n,\qquad \sum_{n\ge2}\frac1{n\ln n}.$$
 - **למה 3.9.1ב (מה $\sigma$ עושה):** עם $F_m=\{\sigma(1),\dots,\sigma(m)\}$: (א) $T_m=\sum_{n\in F_m}a_n$; (ב) לכל $N$ יש $M$ כך ש-$\{1,\dots,N\}\subseteq F_m$ לכל $m\ge M$, ואז $\sigma(k)>N$ לכל $k>M$; (ג) אם $a_n\to L\in\mathbb{R}$, אז $a_{\sigma(n)}\to L$; (ד) $\sum a_n$ הוא סידור מחדש של $\sum a_{\sigma(n)}$; (ה) אם $\sigma(n)=n$ לכל $n>K$, אז $T_m=S_m$ לכל $m\ge K$ (<LessonLink id="3.9" anchor="bijection-facts">מה הסידור עושה</LessonLink>).
 - **למה 3.9.1ג (שזירה של שתי רשימות):** יהיו $I,J$ זרות ואינסופיות עם $I\cup J=\mathbb{N}$, ואיבריהן לפי הסדר $p_1<p_2<\cdots$ ו-$q_1<q_2<\cdots$. סדרת סימנים שבה כל סימן מופיע אינסוף פעמים קובעת סידור מחדש: ב-$m$ הראשונים נלקחו $i(m)$ איברים מ-$I$ ו-$j(m)=m-i(m)$ מ-$J$, כל אחד לפי הסדר שלו (<LessonLink id="3.9" anchor="merge">שזירה</LessonLink>):
 
-  $$T_m=\sum_{k=1}^{i(m)}a_{p_k}+\sum_{k=1}^{j(m)}a_{q_k}$$
+  $$
+  T_m=\sum_{k=1}^{i(m)}a_{p_k}+\sum_{k=1}^{j(m)}a_{q_k}
+  $$
 
 - **משפט 3.9.2 (טורים אי-שליליים):** אם $a_n\ge0$ לכל $n$, לכל סידור מחדש אותו סכום במובן הרחב: שניהם מתכנסים לאותו מספר, או ששניהם שואפים ל-$\infty$ (<LessonLink id="3.9" anchor="nonnegative">טורים אי-שליליים</LessonLink>).
 - **משפט 3.9.3 (דיריכלה):** אם $\sum a_n$ מתכנס בהחלט וסכומו $S$, כל סידור מחדש מתכנס בהחלט, וסכומו $S$ (<LessonLink id="3.9" anchor="dirichlet">סידור של טור שמתכנס בהחלט</LessonLink>).
@@ -202,7 +228,9 @@ $$\sum\frac1n,\qquad \sum_{n\ge2}\frac1{n\ln n}.$$
 - **הגדרה 3.10.1 (מכפלת קושי):** לטורים $\sum_{n\ge0}a_n$ ו-$\sum_{n\ge0}b_n$, $c_n=\sum_{k=0}^{n}a_kb_{n-k}$: סכום האלכסון $k+l=n$ בטבלת המכפלות. הטור $\sum_{n\ge0}c_n$ הוא מכפלת קושי. היא **אינה** $\sum a_nb_n$: עם $a_n=b_n=\frac1{2^n}$, $\sum a_nb_n=\frac43$ ואילו מכפלת הסכומים $4$. הסדר בין שני הטורים לא משנה אותה (<LessonLink id="3.10" anchor="def">ההגדרה</LessonLink>).
 - **למה 3.10.1א (הסכום החלקי לפי שורות):** עם $A_N=\sum_{n=0}^{N}a_n$, ו-$B_N$, $C_N$ באותו אופן, לכל $N\ge0$ (<LessonLink id="3.10" anchor="regroup">לפי שורות</LessonLink>):
 
-  $$C_N=\sum_{k=0}^{N}a_kB_{N-k}=\sum_{j=0}^{N}b_jA_{N-j}$$
+  $$
+  \begin{aligned}C_N&=\sum_{k=0}^{N}a_kB_{N-k}\\&=\sum_{j=0}^{N}b_jA_{N-j}\end{aligned}
+  $$
 
 - **טענה 3.10.2 (טורים הנדסיים):** מכפלת קושי של $\sum p^n$ ו-$\sum q^n$: (א) $c_n=(n+1)q^n$ כש-$p=q$, ו-$c_n=\frac{p^{n+1}-q^{n+1}}{p-q}$ כש-$p\ne q$; (ב) אם $|q|<1$, $\sum_{n\ge0}(n+1)q^n=\frac1{(1-q)^2}$; (ג) אם $|p|,|q|<1$ ו-$p\ne q$, $\sum c_n=\frac1{(1-p)(1-q)}$ (<LessonLink id="3.10" anchor="geometric-claim">טורים הנדסיים</LessonLink>).
 - **טענה 3.10.2א (טורים אי-שליליים):** אם $a_n,b_n\ge0$, $\sum a_n=A$ ו-$\sum b_n=B$, אז $\sum c_n=AB$, כי $C_N\le A_NB_N\le C_{2N}$ (<LessonLink id="3.10" anchor="nonnegative">טורים אי-שליליים</LessonLink>).

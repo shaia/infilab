@@ -18,7 +18,8 @@ practice:
           לכתוב את הגורם כשבר אחד, לפרק מונה ומכנה, ולזהות שתי מכפלות טלסקופיות, כמו בטענה 3.11.2.
       - kind: computation
         text: >-
-          $1+\frac1{n(n+2)}=\frac{n^2+2n+1}{n(n+2)}=\frac{(n+1)^2}{n(n+2)}=\frac{n+1}{n}\cdot\frac{n+1}{n+2}$.
+          $$\begin{aligned}&1+\frac1{n(n+2)}\\&\quad=\frac{n^2+2n+1}{n(n+2)}\\&\quad=\frac{(n+1)^2}{n(n+2)}\\&\quad=\frac{n+1}{n}\cdot\frac{n+1}{n+2}.\end{aligned}$$
+
           כל הגורמים חיוביים.
       - kind: step
         text: >-
@@ -26,7 +27,11 @@ practice:
           (עם $b_n=\frac1{n+1}$, שעבורה $\frac{b_{n+1}}{b_n}=\frac{n+1}{n+2}$, ו-$\frac{b_{N+1}}{b_1}=\frac{1/(N+2)}{1/2}$).
       - kind: computation
         text: >-
-          לכן $P_N=(N+1)\cdot\frac2{N+2}=\frac{2(N+1)}{N+2}$, ולפי מסקנה 2.4.7 $P_N\to2$.
+          לכן
+
+          $$\begin{aligned}P_N&=(N+1)\cdot\frac2{N+2}\\&=\frac{2(N+1)}{N+2},\end{aligned}$$
+
+          ולפי מסקנה 2.4.7 $P_N\to2$.
       - kind: check
         text: >-
           $P_1=1+\frac13=\frac43$, והנוסחה נותנת $\frac{2\cdot2}{3}=\frac43$. $P_2=\frac43\cdot\frac98=\frac32$, והנוסחה
@@ -128,11 +133,13 @@ practice:
       - kind: theorem
         text: >-
           משפט 3.11.4 (ג): אם $a_n\ge0$, $\sum a_n$ מתכנס ו-$\sum a_n\le M\in\mathbb{N}$, אז
-          $1+\sum a_n\le\prod(1+a_n)\le e^M$.
+
+          $$\begin{aligned}1+\sum a_n&\le\prod(1+a_n)\\&\le e^M.\end{aligned}$$
       - kind: step
         text: >-
-          (2) עם $a_n=\frac1{n^2}$ ו-$M=2$, המכפלה מתכנסת ו-$P\le e^2$. מאחורי החסם: $P_N\le\left(1+\frac{S_N}{N}\right)^N\le\left(1+\frac2N\right)^N\le\left(\left(1+\frac1N\right)^N\right)^2<e^2$
-          (ממוצעים, ברנולי, ו-$e_N<e$).
+          (2) עם $a_n=\frac1{n^2}$ ו-$M=2$, המכפלה מתכנסת ו-$P\le e^2$. מאחורי החסם (ממוצעים, ברנולי, ו-$e_N<e$):
+
+          $$\begin{aligned}P_N&\le\left(1+\frac{S_N}{N}\right)^N\\&\le\left(1+\frac2N\right)^N\\&\le\left(\left(1+\frac1N\right)^N\right)^2\\&<e^2.\end{aligned}$$
       - kind: step
         text: >-
           (3) המכפלות החלקיות עולות (כל גורם גדול מ-$1$), ולכן $P\ge P_2=2\cdot\frac54=\frac52$ (מסקנה 2.7.2 (א)). החסם
@@ -223,8 +230,11 @@ practice:
     solution:
       - kind: step
         text: >-
-          (א) לפי משפט 1.7.8 (חוקי החזקות, מעריך רציונלי) $P_N=2^{s_N}$ עם $s_N=\sum_{n=1}^{N}\frac1{n(n+1)}=1-\frac1{N+1}$
-          (טענה 3.2.3). לכן $P_N=\frac{2}{2^{1/(N+1)}}$.
+          (א) לפי משפט 1.7.8 (חוקי החזקות, מעריך רציונלי) $P_N=2^{s_N}$, כאשר לפי טענה 3.2.3
+
+          $$\begin{aligned}s_N&=\sum_{n=1}^{N}\frac1{n(n+1)}\\&=1-\frac1{N+1}.\end{aligned}$$
+
+          לכן $P_N=\frac{2}{2^{1/(N+1)}}$.
       - kind: step
         text: >-
           $2^{1/(N+1)}=\sqrt[N+1]{2}$, ולפי טענה 2.8.2 $\sqrt[n]2\to1$; הסדרה $\sqrt[N+1]2$ היא הזזה שלה (טענה 2.2.11). לפי
@@ -265,10 +275,14 @@ practice:
       - kind: step
         text: >-
           $a_n\le S<1$ לכל $n$ (כל איבר קטן או שווה לסכום של טור אי-שלילי). לכן $1+a_n\le\frac1{1-a_n}$, כי
-          $(1+a_n)(1-a_n)=1-a_n^2\le1$ ו-$1-a_n>0$.
+          $(1+a_n)(1-a_n)=1-a_n^2$, $1-a_n^2\le1$ ו-$1-a_n>0$.
       - kind: step
         text: >-
-          לפי שלב 2 בהוכחת משפט 3.11.5, $\prod_{n=1}^{N}(1-a_n)\ge1-S_N\ge1-S>0$. כופלים את אי-השוויונות בין חיוביים:
+          לפי שלב 2 בהוכחת משפט 3.11.5,
+
+          $$\begin{aligned}\prod_{n=1}^{N}(1-a_n)&\ge1-S_N\\&\ge1-S>0.\end{aligned}$$
+
+          כופלים את אי-השוויונות בין חיוביים:
           $P_N\le\frac1{\prod_{n\le N}(1-a_n)}\le\frac1{1-S}$. לפי מסקנה 2.5.2 (ב), $P\le\frac1{1-S}$.
       - kind: computation
         text: >-
@@ -293,11 +307,18 @@ practice:
     solution:
       - kind: idea
         text: >-
-          להצמיד את הגורם במקום הזוגי $2k$ לגורם שאחריו, במקום $2k+1$: $\left(1+\frac1{2k}\right)\left(1-\frac1{2k+1}\right)=\frac{2k+1}{2k}\cdot\frac{2k}{2k+1}=1$.
+          להצמיד את הגורם במקום הזוגי $2k$ לגורם שאחריו, במקום $2k+1$:
+
+          $$\begin{aligned}&\left(1+\frac1{2k}\right)\left(1-\frac1{2k+1}\right)\\&\quad=\frac{2k+1}{2k}\cdot\frac{2k}{2k+1}=1.\end{aligned}$$
       - kind: computation
         text: >-
-          (א) המכפלה מתחילה ב-$n=2$, וכל הגורמים חיוביים. באינדוקציה, $P_{2K+1}=\prod_{k=1}^{K}\left(1+\frac1{2k}\right)\left(1-\frac1{2k+1}\right)=1$
-          לכל $K\ge1$, ו-$P_{2K}=P_{2K-1}\left(1+\frac1{2K}\right)=1+\frac1{2K}$ לכל $K\ge2$ (וגם $P_2=\frac32$).
+          (א) המכפלה מתחילה ב-$n=2$, וכל הגורמים חיוביים. באינדוקציה, לכל $K\ge1$ המכפלה החלקית $P_{2K+1}$ היא
+
+          $$\begin{aligned}&\prod_{k=1}^{K}\left(1+\frac1{2k}\right)\left(1-\frac1{2k+1}\right)\\&\quad=1,\end{aligned}$$
+
+          ולכל $K\ge2$ (וגם $P_2=\frac32$)
+
+          $$\begin{aligned}P_{2K}&=P_{2K-1}\left(1+\frac1{2K}\right)\\&=1+\frac1{2K}.\end{aligned}$$
       - kind: step
         text: >-
           $P_{2K+1}\to1$ ו-$P_{2K}\to1$, ולפי דוגמה 6 (ב) של שיעור 2.2 $P_N\to1\ne0$. המכפלה מתכנסת, וערכה $1$.
@@ -336,7 +357,11 @@ practice:
       - kind: step
         text: >-
           (א) נסמן $A_N=\prod_{n\le N,\ a_n\ge0}(1+a_n)$ ו-$B_N=\prod_{n\le N,\ a_n<0}(1-|a_n|)$ (מכפלה ריקה היא $1$). אז
-          $P_N=A_NB_N$. $(A_N)$ עולה, ו-$1\le A_N\le\prod_{n\le N}(1+|a_n|)\le e^M$ לכל $N$, כאשר $M\in\mathbb{N}$ עם
+          $P_N=A_NB_N$. $(A_N)$ עולה, ולכל $N$
+
+          $$\begin{aligned}1\le A_N&\le\prod_{n\le N}(1+|a_n|)\\&\le e^M,\end{aligned}$$
+
+          כאשר $M\in\mathbb{N}$ עם
           $\sum|a_n|\le M$ (משפט 3.11.4, שלבים 4–6). לכן $A_N\to A\ge1$.
       - kind: step
         text: >-
@@ -380,8 +405,11 @@ challenge:
           $a_k=\frac1{2k}\in[0,1)$, ו-$\sum\frac1{2k}=\infty$; לפי משפט 3.11.5 (ב) $P_N\to0$, והמכפלה מתבדרת לאפס.
       - kind: step
         text: >-
-          (ב), החסם העליון. לכל $k$: $\frac{2k-1}{2k}<\frac{2k}{2k+1}$, כי $(2k-1)(2k+1)=4k^2-1<4k^2$. כופלים את שני
-          האגפים ב-$\frac{2k-1}{2k}>0$, ומקבלים $\left(\frac{2k-1}{2k}\right)^2<\frac{2k-1}{2k+1}$.
+          (ב), החסם העליון. לכל $k$: $\frac{2k-1}{2k}<\frac{2k}{2k+1}$, כי
+
+          $$\begin{aligned}&(2k-1)(2k+1)\\&\quad=4k^2-1<4k^2.\end{aligned}$$
+
+          כופלים את שני האגפים ב-$\frac{2k-1}{2k}>0$, ומקבלים $\left(\frac{2k-1}{2k}\right)^2<\frac{2k-1}{2k+1}$.
       - kind: computation
         text: >-
           כופלים עבור $k=1,\dots,N$ (מכפלה של אי-שוויונות בין חיוביים): $P_N^2<\prod_{k=1}^{N}\frac{2k-1}{2k+1}=\frac1{2N+1}$,
@@ -390,11 +418,17 @@ challenge:
       - kind: step
         text: >-
           (ב), החסם התחתון. עבור $N=1$: $P_1=\frac12=\frac1{2\sqrt1}$. לכל $k\ge2$: $\frac{2k-1}{2k}>\frac{2k-2}{2k-1}$, כי
-          $(2k-1)^2=4k^2-4k+1>4k^2-4k=2k(2k-2)$. כופלים ב-$\frac{2k-1}{2k}>0$:
+
+          $$\begin{aligned}(2k-1)^2&=4k^2-4k+1\\&>4k^2-4k\\&=2k(2k-2).\end{aligned}$$
+
+          כופלים ב-$\frac{2k-1}{2k}>0$:
           $\left(\frac{2k-1}{2k}\right)^2>\frac{2k-2}{2k}=\frac{k-1}{k}$.
       - kind: computation
         text: >-
-          לכל $N\ge2$: $P_N^2=\frac14\prod_{k=2}^{N}\left(\frac{2k-1}{2k}\right)^2>\frac14\prod_{k=2}^{N}\frac{k-1}{k}=\frac14\cdot\frac1N$,
+          לכל $N\ge2$:
+
+          $$\begin{aligned}P_N^2&=\frac14\prod_{k=2}^{N}\left(\frac{2k-1}{2k}\right)^2\\&>\frac14\prod_{k=2}^{N}\frac{k-1}{k}=\frac14\cdot\frac1N,\end{aligned}$$
+
           ולכן $P_N>\frac1{2\sqrt N}$: אילו היה $0<P_N\le\frac1{2\sqrt N}$, לפי למה 1.7.1 (א) היה $P_N^2\le\frac1{4N}$.
       - kind: step
         text: >-
@@ -429,33 +463,57 @@ challenge:
       - kind: step
         text: >-
           באינדוקציה: $a_0=2+\frac12=x_0+\frac1{x_0}$. אם $a_k=x_k+\frac1{x_k}$, אז
-          $a_{k+1}=a_k^2-2=x_k^2+\frac1{x_k^2}=x_{k+1}+\frac1{x_{k+1}}$, כי $x_{k+1}=2^{2^{k+1}}=\left(2^{2^k}\right)^2=x_k^2$.
+
+          $$\begin{aligned}a_{k+1}&=a_k^2-2=x_k^2+\frac1{x_k^2}\\&=x_{k+1}+\frac1{x_{k+1}},\end{aligned}$$
+
+          כי $x_{k+1}=2^{2^{k+1}}=\left(2^{2^k}\right)^2=x_k^2$.
           בפרט $a_k>2$, ולכן כל גורם $1-\frac1{a_k}$ חיובי.
       - kind: step
         text: >-
-          זהות לגורם: $1-\frac1{a_k}=\frac{a_k-1}{a_k}$, ו-$(a_k-1)(a_k+1)=a_k^2-1=a_{k+1}+1$. לכן
+          זהות לגורם: $1-\frac1{a_k}=\frac{a_k-1}{a_k}$, וכן
+
+          $$\begin{aligned}(a_k-1)(a_k+1)&=a_k^2-1\\&=a_{k+1}+1.\end{aligned}$$
+
+          לכן
           $1-\frac1{a_k}=\frac{a_{k+1}+1}{a_k+1}\cdot\frac1{a_k}$.
       - kind: computation
         text: >-
           המכפלה החלקית: לפי הצמצום של טענה 3.11.2,
-          $P_K=\prod_{k=0}^{K}\left(1-\frac1{a_k}\right)=\frac{a_{K+1}+1}{a_0+1}\cdot\frac1{a_0a_1\cdots a_K}=\frac27\cdot\frac{a_{K+1}+1}{a_0\cdots a_K}$.
+
+          $$\begin{aligned}P_K&=\prod_{k=0}^{K}\left(1-\frac1{a_k}\right)\\&=\frac{a_{K+1}+1}{a_0+1}\cdot\frac1{a_0a_1\cdots a_K}\\&=\frac27\cdot\frac{a_{K+1}+1}{a_0\cdots a_K}.\end{aligned}$$
       - kind: computation
         text: >-
-          המכפלה $a_0\cdots a_K$: $\left(x_k-\frac1{x_k}\right)\left(x_k+\frac1{x_k}\right)=x_{k+1}-\frac1{x_{k+1}}$, ולכן,
-          שוב בצמצום, $\left(x_0-\frac1{x_0}\right)a_0\cdots a_K=x_{K+1}-\frac1{x_{K+1}}$. עם $x_0-\frac1{x_0}=\frac32$:
+          המכפלה $a_0\cdots a_K$:
+
+          $$\begin{aligned}&\left(x_k-\frac1{x_k}\right)\left(x_k+\frac1{x_k}\right)\\&\quad=x_{k+1}-\frac1{x_{k+1}},\end{aligned}$$
+
+          ולכן, שוב בצמצום,
+
+          $$\begin{aligned}&\left(x_0-\frac1{x_0}\right)a_0\cdots a_K\\&\quad=x_{K+1}-\frac1{x_{K+1}}.\end{aligned}$$
+
+          עם $x_0-\frac1{x_0}=\frac32$:
           $a_0\cdots a_K=\frac23\left(x_{K+1}-\frac1{x_{K+1}}\right)$.
       - kind: computation
         text: >-
           נסמן $y=x_{K+1}$. אז
-          $P_K=\frac27\cdot\frac32\cdot\frac{y+1+\frac1y}{y-\frac1y}=\frac37\cdot\frac{1+\frac1y+\frac1{y^2}}{1-\frac1{y^2}}$.
+
+          $$\begin{aligned}P_K&=\frac27\cdot\frac32\cdot\frac{y+1+\frac1y}{y-\frac1y}\\&=\frac37\cdot\frac{1+\frac1y+\frac1{y^2}}{1-\frac1{y^2}}.\end{aligned}$$
       - kind: step
         text: >-
-          $y=x_{K+1}=2^{2^{K+1}}\ge2^{K+1}\to\infty$, ולכן $\frac1y\to0$ (טענה 2.6.3), ולפי חשבון הגבולות
+          $$\begin{aligned}y=x_{K+1}&=2^{2^{K+1}}\\&\ge2^{K+1}\to\infty,\end{aligned}$$
+
+          ולכן $\frac1y\to0$ (טענה 2.6.3), ולפי חשבון הגבולות
           $P_K\to\frac37\cdot\frac{1}{1}=\frac37\ne0$. המכפלה מתכנסת, וערכה $\frac37$.
       - kind: check
         text: >-
-          בחישוב: $P_0=1-\frac25=\frac35=0.6$, $P_1=0.6\cdot\left(1-\frac4{17}\right)\approx0.45882$, $P_2\approx0.43026$,
-          $P_3\approx0.428578$, ו-$\frac37\approx0.428571$. הנוסחה עבור $K=0$: $y=x_1=4$, ו-$\frac37\cdot\frac{1+\frac14+\frac1{16}}{1-\frac1{16}}=\frac37\cdot\frac{21}{15}=\frac35=0.6$;
+          בחישוב: $P_0=1-\frac25=\frac35=0.6$,
+
+          $$\begin{aligned}P_1&=0.6\cdot\left(1-\frac4{17}\right)\\&\approx0.45882,\end{aligned}$$
+
+          $P_2\approx0.43026$, $P_3\approx0.428578$, ו-$\frac37\approx0.428571$. הנוסחה עבור $K=0$: $y=x_1=4$, ואז
+
+          $$\begin{aligned}&\frac37\cdot\frac{1+\frac14+\frac1{16}}{1-\frac1{16}}\\&\quad=\frac37\cdot\frac{21}{15}=\frac35=0.6;\end{aligned}$$
+
           עבור $K=1$: $y=x_2=16$, ו-$\frac37\cdot\frac{273}{255}=\frac{39}{85}\approx0.45882$.
       - kind: result
         text: >-

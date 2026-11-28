@@ -158,11 +158,18 @@ questions:
       - id: tail
         label: 'נבחר $N$ כך ש-$\sum_{k>N}a_k\le\frac12$; בפרט $0\le a_k\le\frac12$ לכל $k>N$.'
       - id: ineq
-        label: 'לכל $0\le a<1$: $1+a\le\frac{1}{1-a}$; ובאינדוקציה $\prod_{k=N+1}^{n}(1-a_k)\ge1-\sum_{k=N+1}^{n}a_k\ge\frac12$.'
+        label: >-
+          לכל $0\le a<1$: $1+a\le\frac{1}{1-a}$; ובאינדוקציה
+          $$\begin{aligned}&\prod_{k=N+1}^{n}(1-a_k)\\&\ge1-\sum_{k=N+1}^{n}a_k\\&\ge\frac12.\end{aligned}$$
       - id: bound
-        label: 'לכן לכל $n>N$: $P_n\le P_N\prod_{k=N+1}^{n}\frac{1}{1-a_k}\le2P_N$.'
+        label: >-
+          לכן לכל $n>N$:
+          $$\begin{aligned}&P_n\le{}\\&P_N\prod_{k=N+1}^{n}\frac{1}{1-a_k}\\&\le2P_N.\end{aligned}$$
       - id: done
-        label: '$P_{n+1}=P_n(1+a_{n+1})\ge P_n\ge1$: הסדרה עולה, וחסומה לפי השלב הקודם; סדרה עולה וחסומה מתכנסת (שיעור 2.7), והגבול לפחות $1$, כלומר שונה מ-$0$.'
+        label: >-
+          $$\begin{aligned}&P_{n+1}\\&=P_n(1+a_{n+1})\\&\ge P_n\ge1,\end{aligned}$$
+          ולכן הסדרה עולה, וחסומה לפי השלב הקודם; סדרה עולה וחסומה מתכנסת (שיעור 2.7), והגבול לפחות $1$, כלומר
+          שונה מ-$0$.
     order: [tail, ineq, bound, done]
     correctFeedback: >-
       נכון. החסם $\prod(1-a_k)\ge1-\sum a_k$ מוכח באינדוקציה: $(1-s)(1-a)\ge1-s-a$ כש-$s,a\ge0$.

@@ -430,14 +430,15 @@ function upChevron(ctx: CanvasRenderingContext2D, x: number, top: number, color:
   ctx.restore();
 }
 
-function text(ctx: CanvasRenderingContext2D, c: Palette, t: string, x: number, y: number, color: string, align: CanvasTextAlign = 'left', size = 11) {
+function text(ctx: CanvasRenderingContext2D, c: Palette, t: string, x: number, y: number, color: string, align: CanvasTextAlign = 'left', size = 11, maxWidth?: number) {
   ctx.save();
   ctx.font = `600 ${size}px ${c.fontUi}`;
   ctx.direction = 'ltr';
   ctx.textAlign = align;
   ctx.textBaseline = 'middle';
   ctx.fillStyle = color;
-  ctx.fillText(t, x, y);
+  if (maxWidth !== undefined) ctx.fillText(t, x, y, maxWidth);
+  else ctx.fillText(t, x, y);
   ctx.restore();
 }
 
@@ -516,7 +517,8 @@ export function drawFrame({ ctx, view, palette: c }: FrameInfo, s: State) {
   const ends = s.mode === 'group' ? groupEnds(s.preset, N, s.g) : [];
   const narrow = view.w < 420;
   const outer: Box = { x: 0, y: 0, w: view.w, h: view.h };
-  const margins = { l: narrow ? 42 : 50, r: 12, t: 18, b: 40 };
+  // t clears the ↺/⛶ tools (SimShell: 8 px + 34 px), which otherwise hide the top-right data
+  const margins = { l: narrow ? 42 : 50, r: 12, t: 46, b: 40 };
   const x0 = st - 0.8;
   // alternating also draws S_{N+1}
   const x1 = N + (s.mode === 'alternating' ? 1.8 : 0.8);
@@ -898,7 +900,9 @@ export default function PartialSums(props: PartialSumsProps) {
           {ltr(`a${sub(s.n + 1)} + … + a${sub(s.m)} = `)}
           <span data-block dir="ltr">{fmt(blockV)}</span>
         </b>
-        ; הערך המוחלט <b class="q" data-verdict>{lt ? '<' : '≥'}</b> <b class="q">{ltr(`ε = ${epsText(s.ei)}`)}</b>. הגדול ביותר בחלון:{' '}
+        {/* the verdict sits between Hebrew and ε: an RTL isolate mirrors the glyph, so it opens towards the larger
+            side on screen; inside an LTR .q it would read "ε < |sum|" */}
+        ; הערך המוחלט <b data-verdict dir="rtl">{lt ? '<' : '≥'}</b> <b class="q">{ltr(`ε = ${epsText(s.ei)}`)}</b>. הגדול ביותר בחלון:{' '}
         <b class="q">
           {ltr(`max |S_k − S${sub(s.n)}| = `)}
           <span data-worst dir="ltr">{fmt(worstV)}</span>
@@ -1176,6 +1180,8 @@ export default function PartialSums(props: PartialSumsProps) {
         <>
           {offered.length > 1 && (
             <div class="group" role="group" aria-label={s.mode === 'products' ? 'המכפלה' : s.mode === 'compare' ? 'הטור aₙ' : 'הטור'}>
+              {/* two chip rows (compare, product): say which row is which */}
+              {(s.mode === 'compare' || s.mode === 'product') && offered2.length > 1 && <span class="group-label">{s.mode === 'compare' ? 'הטור aₙ:' : 'הטור הראשון:'}</span>}
               {offered.map((id) => (
                 <Toggle key={id} label={SERIES[id].name} on={s.preset === id} onChange={() => id !== s.preset && userSet({ preset: id })} />
               ))}
@@ -1183,6 +1189,7 @@ export default function PartialSums(props: PartialSumsProps) {
           )}
           {offered2.length > 1 && (s.mode === 'compare' || s.mode === 'product') && (
             <div class="group" role="group" aria-label={s.mode === 'compare' ? 'הטור bₙ' : 'הטור השני'}>
+              <span class="group-label">{s.mode === 'compare' ? 'הטור bₙ:' : 'הטור השני:'}</span>
               {offered2.map((id) => (
                 <Toggle key={id} label={SERIES[id].name} on={s.preset2 === id} onChange={() => id !== s.preset2 && userSet({ preset2: id })} />
               ))}
@@ -1264,7 +1271,8 @@ function drawGrid(ctx: CanvasRenderingContext2D, c: Palette, area: Box, grid: nu
       ctx.strokeStyle = on ? c.curve : withAlpha(c.ink3, 0.5);
       ctx.lineWidth = on ? 1.8 : 0.8;
       ctx.strokeRect(x + 1, y + 1, cell - 2, cell - 2);
-      text(ctx, c, short(grid[k][l]), x + cell / 2, y + cell / 2, on ? c.ink : c.ink2, 'center', font);
+      // at 390 px a cell is ~18 px wide: squeeze the number into it rather than overprint the neighbours
+      text(ctx, c, short(grid[k][l]), x + cell / 2, y + cell / 2, on ? c.ink : c.ink2, 'center', font, cell - 3);
     }
   }
   ctx.restore();

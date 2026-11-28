@@ -269,7 +269,9 @@ questions:
       - id: block
         label: 'לכל $j\ge0$: הבלוק $2^j\le n\le2^{j+1}-1$ מכיל $2^j$ איברים, וכל אחד מהם לכל היותר $a_{2^j}$, כי הסדרה יורדת.'
       - id: sumblock
-        label: 'לכן $S_{2^{k+1}-1}=\sum_{j=0}^{k}\sum_{n=2^j}^{2^{j+1}-1}a_n\le\sum_{j=0}^{k}2^ja_{2^j}\le T$.'
+        label: >-
+          לכן
+          $$\begin{aligned}&S_{2^{k+1}-1}\\&=\sum_{j=0}^{k}\sum_{n=2^j}^{2^{j+1}-1}a_n\\&\le\sum_{j=0}^{k}2^ja_{2^j}\le T.\end{aligned}$$
       - id: anyn
         label: 'לכל $n$ יש $k$ עם $n\le2^{k+1}-1$, ו-$(S_n)$ עולה כי $a_n\ge0$; לכן $S_n\le S_{2^{k+1}-1}\le T$.'
       - id: done

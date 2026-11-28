@@ -32,7 +32,9 @@ practice:
           איבר באיבר היא שוב טור הנדסי.
       - kind: computation
         text: >-
-          (א) $c_0=a_0b_0=1$. $c_1=a_0b_1+a_1b_0=-\frac23+\frac13=-\frac13$. $c_2=a_0b_2+a_1b_1+a_2b_0=\frac49-\frac29+\frac19=\frac39=\frac13$.
+          (א)
+
+          $$\begin{aligned}c_0&=a_0b_0=1,\\c_1&=a_0b_1+a_1b_0\\&=-\frac23+\frac13=-\frac13,\\c_2&=a_0b_2+a_1b_1+a_2b_0\\&=\frac49-\frac29+\frac19\\&=\frac39=\frac13.\end{aligned}$$
       - kind: theorem
         text: >-
           (ב) לפי טענה 3.10.2 (א), כיוון ש-$p-q=\frac13+\frac23=1$:
@@ -45,8 +47,11 @@ practice:
           $$\sum_{n=0}^{\infty}c_n=\frac1{(1-p)(1-q)}=\frac1{\frac23\cdot\frac53}=\frac9{10} .$$
       - kind: computation
         text: >-
-          (ג) $a_nb_n=\left(\frac13\cdot\left(-\frac23\right)\right)^n=\left(-\frac29\right)^n$, ולפי טענה 3.2.2
-          $\sum_{n=0}^{\infty}a_nb_n=\frac1{1+\frac29}=\frac9{11}$.
+          (ג)
+
+          $$\begin{aligned}a_nb_n&=\left(\frac13\cdot\left(-\frac23\right)\right)^n\\&=\left(-\frac29\right)^n,\end{aligned}$$
+
+          ולפי טענה 3.2.2 $\sum_{n=0}^{\infty}a_nb_n=\frac1{1+\frac29}=\frac9{11}$.
       - kind: check
         text: >-
           הנוסחה של (ב) עם $n=0,1,2$: $\frac{1+2}3=1$, $\frac{1-4}9=-\frac13$, $\frac{1+8}{27}=\frac13$, כמו ב-(א). $A=\frac32$
@@ -88,7 +93,9 @@ practice:
           $0\le k\le n$. לכן $c_n=a_{n-1}b_1=a_{n-1}$.
       - kind: computation
         text: >-
-          לכל $N\ge1$: $C_N=c_0+c_1+\dots+c_N=0+a_0+a_1+\dots+a_{N-1}=A_{N-1}$.
+          לכל $N\ge1$:
+
+          $$\begin{aligned}C_N&=c_0+c_1+\dots+c_N\\&=0+a_0+a_1+\dots\\&\quad+a_{N-1}=A_{N-1}.\end{aligned}$$
       - kind: theorem
         text: >-
           הסדרה $(C_N)$ היא הסדרה $(A_N)$ מוזזת במקום אחד. לפי טענה 2.2.11, $(C_N)$ מתכנסת אם ורק אם $(A_N)$ מתכנסת,
@@ -119,19 +126,23 @@ practice:
           טלסקופי (טענה 3.2.3) וההרמוני המתחלף (מסקנה 3.7.5).
       - kind: step
         text: >-
-          עם $m=n+1$, $\sum_{n=0}^{\infty}a_n=\sum_{m=1}^{\infty}\frac1{m(m+1)}=1$ (טענה 3.2.3). כל $a_n$ חיובי, ולכן
-          $\sum|a_n|=\sum a_n$ מתכנס: $\sum a_n$ מתכנס בהחלט, ו-$A=1$.
+          עם $m=n+1$ (טענה 3.2.3):
+
+          $$\begin{aligned}\sum_{n=0}^{\infty}a_n&=\sum_{m=1}^{\infty}\frac1{m(m+1)}\\&=1.\end{aligned}$$
+
+          כל $a_n$ חיובי, ולכן $\sum|a_n|=\sum a_n$ מתכנס: $\sum a_n$ מתכנס בהחלט, ו-$A=1$.
       - kind: step
         text: >-
           עם $m=n+1$, $\sum_{n=0}^{\infty}b_n=\sum_{m=1}^{\infty}\frac{(-1)^{m+1}}{m}$, שמתכנס לפי משפט לייבניץ (משפט
           3.7.1), וסכומו $B=\ln2$ (מסקנה 3.7.5).
       - kind: theorem
         text: >-
-          לפי משפט מרטנס (משפט 3.10.3) מכפלת קושי מתכנסת, ו-$\sum_{n=0}^{\infty}c_n=AB=1\cdot\ln2=\ln2$.
+          לפי משפט מרטנס (משפט 3.10.3) מכפלת קושי מתכנסת, וסכומה
+
+          $$\begin{aligned}\sum_{n=0}^{\infty}c_n&=AB=1\cdot\ln2\\&=\ln2.\end{aligned}$$
       - kind: computation
         text: >-
-          $c_0=a_0b_0=\frac12$. $c_1=a_0b_1+a_1b_0=\frac12\cdot\left(-\frac12\right)+\frac16\cdot1=-\frac1{12}$.
-          $c_2=a_0b_2+a_1b_1+a_2b_0=\frac12\cdot\frac13+\frac16\cdot\left(-\frac12\right)+\frac1{12}\cdot1=\frac16$.
+          $$\begin{aligned}c_0&=a_0b_0=\frac12,\\c_1&=a_0b_1+a_1b_0\\&=\frac12\cdot\left(-\frac12\right)+\frac16\cdot1\\&=-\frac1{12},\\c_2&=a_0b_2+a_1b_1+a_2b_0\\&=\frac12\cdot\frac13+\frac16\cdot\left(-\frac12\right)\\&\quad+\frac1{12}\cdot1=\frac16.\end{aligned}$$
       - kind: check
         text: >-
           $\sum b_n$ מתכנס רק בתנאי (טענה 3.2.5), ולכן מסקנה 3.10.4 אינה חלה; מרטנס צריך התכנסות בהחלט רק מטור אחד.
@@ -172,8 +183,9 @@ practice:
           $\frac1{(1+\frac13)^2}=\frac1{16/9}=\frac9{16}$.
       - kind: check
         text: >-
-          עם $q=0$ שני האגפים של (א) הם $0$. בפקודה: $\sum_{n=1}^{199}n\left(\frac25\right)^n\approx1.111111$ ו-
-          $\sum_{n=0}^{199}(n+1)\left(-\frac13\right)^n\approx0.5625$.
+          עם $q=0$ שני האגפים של (א) הם $0$. בפקודה:
+
+          $$\begin{gathered}\sum_{n=1}^{199}n\left(\frac25\right)^n\approx1.111111,\\\sum_{n=0}^{199}(n+1)\left(-\frac13\right)^n\approx0.5625.\end{gathered}$$
       - kind: result
         text: >-
           $\sum_{n=1}^{\infty}nq^n=\frac{q}{(1-q)^2}$; הסכומים המבוקשים הם $\frac{10}9$ ו-$\frac9{16}$.
@@ -193,7 +205,11 @@ practice:
         text: 'להוכיח את הטענה, או למצוא זוג טורים שמקיים את ההנחות ומכפלת קושי שלו מתכנסת.'
       - kind: idea
         text: >-
-          בפולינומים, $(1-2x)\left(1+2x+(2x)^2+\dots+(2x)^n\right)=1-(2x)^{n+1}$: כל המקדמים באמצע מתבטלים. לכן ננסה
+          בפולינומים,
+
+          $$\begin{aligned}&(1-2x)\big(1+2x+(2x)^2\\&\qquad+\dots+(2x)^n\big)\\&\quad=1-(2x)^{n+1}:\end{aligned}$$
+
+          כל המקדמים באמצע מתבטלים. לכן ננסה
           את $1-2x$ כגורם הראשון ואת $\sum(2x)^n$ עם $x=1$ כגורם השני: בכל אלכסון שני תאים שמבטלים זה את זה.
       - kind: step
         text: >-
@@ -243,10 +259,17 @@ practice:
         text: >-
           (א) $|c_n|=\sum_{k=0}^{n}\frac1{\sqrt{(k+1)(n-k+1)}}$, והסימן $(-1)^n$. $n=0$: $1$. $n=1$: $\frac1{\sqrt2}+\frac1{\sqrt2}=\sqrt2$,
           ולכן $c_1=-\sqrt2$. $n=2$: $\frac1{\sqrt3}+\frac1{\sqrt4}+\frac1{\sqrt3}=\frac2{\sqrt3}+\frac12$. $n=3$:
-          $\frac1{\sqrt4}+\frac1{\sqrt6}+\frac1{\sqrt6}+\frac1{\sqrt4}=1+\frac2{\sqrt6}$, ולכן $c_3=-\left(1+\frac2{\sqrt6}\right)$.
+
+          $$\begin{aligned}&\frac1{\sqrt4}+\frac1{\sqrt6}+\frac1{\sqrt6}+\frac1{\sqrt4}\\&\quad=1+\frac2{\sqrt6},\end{aligned}$$
+
+          ולכן $c_3=-\left(1+\frac2{\sqrt6}\right)$.
       - kind: check
         text: >-
-          בפקודה: $|c_0|,\dots,|c_3|\approx1,\ 1.4142,\ 1.6547,\ 1.8165$, והחסמים $\frac{2(n+1)}{n+2}$ הם $1,\ \frac43\approx1.3333,\ \frac32,\ \frac85=1.6$.
+          בפקודה:
+
+          $$\begin{aligned}&|c_0|,\dots,|c_3|\approx1,\ 1.4142,\\&\qquad1.6547,\ 1.8165,\end{aligned}$$
+
+          והחסמים $\frac{2(n+1)}{n+2}$ הם $1,\ \frac43\approx1.3333,\ \frac32,\ \frac85=1.6$.
           בכל ארבעת המקרים החסם מתקיים, ושוויון רק ב-$n=0$.
       - kind: step
         text: >-
@@ -301,8 +324,11 @@ practice:
       - kind: check
         text: >-
           $c_1=-\frac12+1=\frac12$ ו-$c_2=\frac13-\frac12=-\frac16$, כמו בנוסחה. ישירות: $\sum_{n\ge1}\frac{(-1)^{n+1}}n=\ln2$ ו-
-          $\sum_{n\ge1}\frac{(-1)^{n+1}}{n+1}=1-\ln2$, ולכן $\sum c_n=1+\ln2-(1-\ln2)=2\ln2\approx1.386294$ (בפקודה, גם הסכום
-          החלקי עם $10^5$ מחוברים).
+          $\sum_{n\ge1}\frac{(-1)^{n+1}}{n+1}=1-\ln2$, ולכן
+
+          $$\begin{aligned}\sum c_n&=1+\ln2\\&\quad-(1-\ln2)\\&=2\ln2\approx1.386294\end{aligned}$$
+
+          (בפקודה, גם הסכום החלקי עם $10^5$ מחוברים).
       - kind: result
         text: >-
           לא נכון: כשרק טור אחד מתכנס בהחלט, המכפלה יכולה להתכנס בתנאי (דוגמה 2 (ג)) ויכולה להתכנס בהחלט (כאן).
@@ -409,7 +435,11 @@ practice:
           הקבוע $\beta+K$ חיובי ואינו תלוי ב-$\varepsilon$, ולכן לפי טענה 2.2.5 $y_n\to0$.
       - kind: step
         text: >-
-          (ב) $y_n=L\sum_{k=0}^{n}b_k+\sum_{k=0}^{n}b_k\,(x_{n-k}-L)$. המחובר הראשון שואף ל-$LB$ (משפט 2.4.1). לפי טענה
+          (ב)
+
+          $$\begin{aligned}y_n&=L\sum_{k=0}^{n}b_k\\&\quad+\sum_{k=0}^{n}b_k\,(x_{n-k}-L).\end{aligned}$$
+
+          המחובר הראשון שואף ל-$LB$ (משפט 2.4.1). לפי טענה
           2.2.10 $x_m-L\to0$, ולפי (א) עם הסדרה $(x_m-L)$ המחובר השני שואף ל-$0$. לפי משפט 2.4.1, $y_n\to LB$.
       - kind: theorem
         text: >-
@@ -449,7 +479,10 @@ practice:
       השיעור).
     solution:
       - kind: given
-        text: '$u_n>0$, $u_{n+1}\le u_n$, ו-$c_n=\sum_{k=0}^{n}(-1)^ku_k(-1)^{n-k}u_{n-k}$.'
+        text: >-
+          $u_n>0$, $u_{n+1}\le u_n$, ו-$c_n$ הוא הסכום
+
+          $$\sum_{k=0}^{n}(-1)^ku_k(-1)^{n-k}u_{n-k}.$$
       - kind: idea
         text: >-
           כמו בטענה 3.10.5, לכל מחוברי $c_n$ אותו סימן. במקום אי-שוויון הממוצעים משתמשים במונוטוניות: שני הגורמים של
@@ -469,7 +502,9 @@ practice:
           2.6.6 (ב)), ולכן לפי משפט 2.6.4 (ג) $\sqrt[3]{n+1}\to\infty$, ולכן $u_n\to0$ (טענה 2.6.3). לפי משפט לייבניץ (משפט 3.7.1, עם $m=n+1$) הטור מתכנס.
       - kind: computation
         text: >-
-          $(n+1)u_n^2=\frac{n+1}{\left(\sqrt[3]{n+1}\right)^2}=\sqrt[3]{n+1}$, כי $\left(\sqrt[3]{n+1}\right)^3=n+1$. לפי (א)
+          $$\begin{aligned}(n+1)u_n^2&=\frac{n+1}{\left(\sqrt[3]{n+1}\right)^2}\\&=\sqrt[3]{n+1},\end{aligned}$$
+
+          כי $\left(\sqrt[3]{n+1}\right)^3=n+1$. לפי (א)
           $|c_n|\ge\sqrt[3]{n+1}\ge1$.
       - kind: step
         text: >-
@@ -523,7 +558,11 @@ challenge:
           שואף ל-$z$.
       - kind: computation
         text: >-
-          **2.** לכל $k$: $x_ky_{N-k}-xy=(x_k-x)\,y_{N-k}+x\,(y_{N-k}-y)$. לכן
+          **2.** לכל $k$:
+
+          $$\begin{aligned}&x_ky_{N-k}-xy\\&\quad=(x_k-x)\,y_{N-k}\\&\qquad+x\,(y_{N-k}-y).\end{aligned}$$
+
+          לכן
 
           $$\frac1{N+1}\sum_{k=0}^{N}x_ky_{N-k}-xy=\frac1{N+1}\sum_{k=0}^{N}(x_k-x)\,y_{N-k}+x\cdot\frac1{N+1}\sum_{j=0}^{N}(y_j-y),$$
 
@@ -611,9 +650,11 @@ challenge:
           כלומר $\frac1{(n+1)^p}<\varepsilon$. לפי משפט לייבניץ (משפט 3.7.1, עם $m=n+1$) הטור מתכנס; וכך גם עם $q$.
       - kind: step
         text: >-
-          (ב) $c_n=(-1)^n\sum_{k=0}^{n}\frac1{(k+1)^p\,(n-k+1)^q}$. לכל $0\le k\le n$: $k+1\le n+1$ ו-$n-k+1\le n+1$, ולפי
+          (ב) $c_n$ הוא $(-1)^n$ כפול $\sum_{k=0}^{n}\frac1{(k+1)^p\,(n-k+1)^q}$. לכל $0\le k\le n$: $k+1\le n+1$ ו-$n-k+1\le n+1$, ולפי
           המונוטוניות בבסיס $(k+1)^p\le(n+1)^p$ ו-$(n-k+1)^q\le(n+1)^q$. לכן כל מחובר לפחות
-          $\frac1{(n+1)^p(n+1)^q}=(n+1)^{-(p+q)}$ (משפט 1.7.8), ו-$|c_n|\ge(n+1)\cdot(n+1)^{-(p+q)}=(n+1)^{1-(p+q)}$.
+          $\frac1{(n+1)^p(n+1)^q}=(n+1)^{-(p+q)}$ (משפט 1.7.8), ולכן
+
+          $$\begin{aligned}|c_n|&\ge(n+1)\\&\quad\cdot(n+1)^{-(p+q)}\\&=(n+1)^{1-(p+q)}.\end{aligned}$$
       - kind: step
         text: >-
           אם $p+q\le1$, המעריך $r=1-(p+q)$ רציונלי ו-$r\ge0$. כש-$n=0$, $1^r=1$; כש-$n+1>1$, לפי טענה 1.7.9

@@ -51,7 +51,9 @@
   belief: >-
     $\limsup (a_n+b_n) = \limsup a_n + \limsup b_n$ לכל שתי סדרות חסומות.
   truth: >-
-    מתקיים רק אי-שוויון: $\limsup (a_n+b_n) \le \limsup a_n + \limsup b_n$. עם $a_n=(-1)^n$
+    מתקיים רק אי-שוויון:
+    $$\begin{aligned}&\limsup (a_n+b_n)\\ &\le \limsup a_n + \limsup b_n.\end{aligned}$$
+    עם $a_n=(-1)^n$
     ו-$b_n=-(-1)^n$ האגף השמאלי $0$ והימני $2$. שוויון מובטח כשאחת הסדרות מתכנסת.
   remedy: { lesson: '3.1', anchor: arithmetic, label: 'גבול עליון של סכום' }
 

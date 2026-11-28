@@ -93,7 +93,7 @@ questions:
           הטור ההרמוני $\sum\frac1n$ הוא דוגמה נגדית: $\frac1n\to0$, והטור מתבדר.
         misconception: MC-c3-terms-to-zero-enough
     reasons:
-      - text: 'בטור ההרמוני $\frac1n\to0$, ו-$S_{2n}-S_n=\frac1{n+1}+\dots+\frac1{2n}\ge n\cdot\frac1{2n}=\frac12$ לכל $n$'
+      - text: 'בטור ההרמוני $\frac1n\to0$, ו-$S_{2n}-S_n=\frac1{n+1}+\dots+\frac1{2n}$, וגם $\frac1{n+1}+\dots+\frac1{2n}\ge n\cdot\frac1{2n}=\frac12$ לכל $n$'
         correct: true
         feedback: >-
           בדיוק. אילו $S_n\to S$, גם התת-סדרה $S_{2n}\to S$ (שיעור 2.9), ואז $S_{2n}-S_n\to0$, בסתירה לחסם
@@ -262,13 +262,15 @@ questions:
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
       - id: given
-        label: 'נניח ש-$S_n=a_1+\dots+a_n\to S$, כאשר $S$ מספר ממשי.'
+        label: 'נניח ש-$S_n\to S$, כאשר $S$ מספר ממשי ו-$S_n$ הסכום $a_1+\dots+a_n$.'
       - id: shift
         label: 'גם הסדרה המוזזת $(S_{n-1})_{n\ge2}$ שואפת ל-$S$: יש לה אותם איברים, עם אינדקס מוזז באחד.'
       - id: diff
         label: 'לכל $n\ge2$ מתקיים $a_n=S_n-S_{n-1}$.'
       - id: arith
-        label: 'לפי חשבון הגבולות (שיעור 2.4), $a_n=S_n-S_{n-1}\to S-S=0$.'
+        label: >-
+          לפי חשבון הגבולות (שיעור 2.4),
+          $$\begin{aligned}a_n&=S_n-S_{n-1}\\&\to S-S=0.\end{aligned}$$
     order: [given, shift, diff, arith]
     correctFeedback: >-
       נכון. שימו לב איפה נכנס ש-$S$ סופי: $S-S=0$ הוא חשבון של מספרים ממשיים. ובטור ההרמוני הסכומים החלקיים

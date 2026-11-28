@@ -42,7 +42,8 @@ practice:
       - kind: step
         text: >-
           לפי מסקנה 3.7.5, $U_N\to\ln2$, ולפי מסקנה 2.2.12 (א) גם $U_{N+1}\to\ln2$. לפי משפט 2.4.1,
-          $S_N\to\ln2-1+\ln2=2\ln2-1$.
+
+          $$\begin{aligned}S_N&\to\ln2-1+\ln2\\&=2\ln2-1.\end{aligned}$$
       - kind: theorem
         text: >-
           **(ב).** הסידור בנוי משזירה: $I$ המקומות האי-זוגיים (שבהם $a_n>0$), $J$ הזוגיים, והסימנים $+,+,-$ חוזרים,
@@ -119,12 +120,18 @@ practice:
           שונים באיבר אחד, ששואף לאפס.
       - kind: step
         text: >-
-          **(א)** $\sigma(\sigma(2k-1))=\sigma(2k)=2k-1$ ו-$\sigma(\sigma(2k))=\sigma(2k-1)=2k$, כלומר $\sigma\circ\sigma$ היא
-          הזהות. לכן ל-$\sigma$ יש הפוכה, $\sigma$ עצמה, ולפי משפט 0.8.13 (א) היא חד-חד-ערכית ועל.
+          **(א)**
+
+          $$\begin{aligned}\sigma(\sigma(2k-1))&=\sigma(2k)=2k-1,\\\sigma(\sigma(2k))&=\sigma(2k-1)=2k,\end{aligned}$$
+
+          כלומר $\sigma\circ\sigma$ היא הזהות. לכן ל-$\sigma$ יש הפוכה, $\sigma$ עצמה, ולפי משפט 0.8.13 (א) היא חד-חד-ערכית ועל.
       - kind: computation
         text: >-
-          **(ב)** $F_{2k}=\{\sigma(1),\dots,\sigma(2k)\}=\{2,1,4,3,\dots,2k,2k-1\}=[2k]$, ולפי למה 3.9.1ב (א),
-          $T_{2k}=S_{2k}$. ו-$T_{2k-1}=T_{2k}-a_{\sigma(2k)}=S_{2k}-a_{2k-1}$.
+          **(ב)**
+
+          $$\begin{aligned}F_{2k}&=\{\sigma(1),\dots,\sigma(2k)\}\\&=\{2,1,4,3,\dots,\\&\qquad2k,2k-1\}=[2k],\end{aligned}$$
+
+          ולפי למה 3.9.1ב (א), $T_{2k}=S_{2k}$. ו-$T_{2k-1}=T_{2k}-a_{\sigma(2k)}$, כלומר $T_{2k-1}=S_{2k}-a_{2k-1}$.
       - kind: step
         text: >-
           נניח $S_N\to S$. לפי משפט 2.9.3, $S_{2k}\to S$. לפי משפט 3.2.4, $a_n\to0$, ולכן (משפט 2.9.3) $a_{2k-1}\to0$.
@@ -197,7 +204,9 @@ practice:
           על הגבול; מה שמשפיע הוא כמה חיוביים וכמה שליליים נלקחו עד כה.
       - kind: check
         text: >-
-          $T_6=1-\frac12+\frac13-\frac14-\frac16-\frac18=\frac7{24}$, ו-$\frac12S_4=\frac12\cdot\frac7{12}=\frac7{24}$. במחשב,
+          $$\begin{aligned}T_6&=1-\frac12+\frac13-\frac14\\&\quad-\frac16-\frac18=\frac7{24},\end{aligned}$$
+
+          ו-$\frac12S_4=\frac12\cdot\frac7{12}=\frac7{24}$. במחשב,
           אחרי $600000$ איברים הסכום החלקי $\approx0.346573$, ו-$\frac12\ln2\approx0.346574$.
       - kind: result
         text: '(א) הסכום $\frac12\ln2$. (ב) בסופי התקופות שני הסידורים לקחו אותם איברים, ולכן יש להם אותו גבול.'
@@ -233,7 +242,11 @@ practice:
       - kind: computation
         text: >-
           **(ב)** $a_n\to0$: $|a_n|\le\frac1n$ (כי $2k-1\le2k\le4k$), ולפי מסקנה 2.2.14 (א) וכלל הסנדוויץ', $a_n\to0$.
-          החלק החיובי: $\sum_{k\le K}\frac1{2k-1}\ge\sum_{k\le K}\frac1{2k}=\frac12H_K\to\infty$ (טענה 3.2.5). החלק השלילי:
+          החלק החיובי (טענה 3.2.5):
+
+          $$\begin{aligned}\sum_{k\le K}\frac1{2k-1}&\ge\sum_{k\le K}\frac1{2k}\\&=\frac12H_K\to\infty.\end{aligned}$$
+
+          החלק השלילי:
           $\sum_{k\le K}\frac1{4k}=\frac14H_K\to\infty$. לפי (א) יש סידור שסכומו $0$.
       - kind: computation
         text: >-
@@ -281,7 +294,11 @@ practice:
       - kind: step
         text: >-
           **(ב)** $\sum a_n=\ln2$ (מסקנה 3.7.5), ו-$\sum a_{\sigma(n)}=\frac32\ln2$ (טענה 3.9.5). שני הטורים מתכנסים, ולפי
-          טענה 3.2.6 (א), $\sum(a_{\sigma(n)}-a_n)=\frac32\ln2-\ln2=\frac12\ln2$. כיוון ש-$\ln2>\ln1=0$ ($\ln$ עולה ממש;
+          טענה 3.2.6 (א),
+
+          $$\begin{aligned}&\sum(a_{\sigma(n)}-a_n)\\&\quad=\frac32\ln2-\ln2=\frac12\ln2.\end{aligned}$$
+
+          כיוון ש-$\ln2>\ln1=0$ ($\ln$ עולה ממש;
           עובדה מבית הספר, מוכח בשיעור 5.6), הסכום אינו $0$.
       - kind: check
         text: >-
@@ -313,7 +330,10 @@ practice:
       - kind: step
         text: >-
           **1. החלק הסופי.** לפי למה 3.9.1ב (ב) יש $M$ כך ש-$[K]\subseteq F_m$ לכל $m\ge M$. לכל $m\ge M$, לפי למה 3.9.1ב (א)
-          ולמה 3.9.1א (ג), $\sum_{k=1}^{m}c_{\sigma(k)}=\sum_{n\in F_m}c_n=\sum_{n\in[K]}c_n+\sum_{n\in F_m\setminus[K]}c_n=C+0=C$.
+          ולמה 3.9.1א (ג),
+
+          $$\begin{aligned}&\sum_{k=1}^{m}c_{\sigma(k)}=\sum_{n\in F_m}c_n\\&\quad=\sum_{n\in[K]}c_n+\sum_{n\in F_m\setminus[K]}c_n\\&\quad=C+0=C.\end{aligned}$$
+
           לכן הסכומים החלקיים של $\sum c_{\sigma(n)}$ שווים ל-$C$ מ-$M$ והלאה, והטור מתכנס ל-$C$. אותו נימוק עם
           $\sigma(n)=n$ נותן $\sum c_n=C$.
       - kind: step
@@ -362,7 +382,11 @@ practice:
           (שלב 2 בהוכחת טענה 3.9.5).
       - kind: step
         text: >-
-          **(א) 1.** $K_k=1+2+\dots+k=\frac{k(k+1)}2$ (שיעור 0.5). החיוביים של הבלוק ה-$k$ הם $\frac1{2t-1}$ עם
+          **(א) 1.** לפי שיעור 0.5,
+
+          $$\begin{aligned}K_k&=1+2+\dots+k\\&=\frac{k(k+1)}2.\end{aligned}$$
+
+          החיוביים של הבלוק ה-$k$ הם $\frac1{2t-1}$ עם
           $t>K_{k-1}$, וכל אחד מהם לכל היותר $\frac1{2K_{k-1}+1}=\frac1{k^2-k+1}$. לכן, ל-$k\ge2$, סכום של לכל היותר $k$
           מהם הוא לכל היותר $\frac{k}{k^2-k+1}\le\frac{k}{k(k-1)}=\frac1{k-1}$.
       - kind: step
@@ -379,7 +403,11 @@ practice:
           ולפי 2: $\ln2-\varepsilon<T_m<\ln2+\varepsilon$. לכן $T_m\to\ln2$.
       - kind: step
         text: >-
-          **(ב) 1.** $K_k=1+2+\dots+2^{k-1}=2^k-1$ (טור הנדסי סופי). בסוף הבלוק ה-$k$, $T_{2K_k}=S_{2K_k}\to\ln2$ (משפט 2.9.3).
+          **(ב) 1.** מטור הנדסי סופי,
+
+          $$\begin{aligned}K_k&=1+2+\dots+2^{k-1}\\&=2^k-1.\end{aligned}$$
+
+          בסוף הבלוק ה-$k$, $T_{2K_k}=S_{2K_k}\to\ln2$ (משפט 2.9.3).
       - kind: computation
         text: >-
           **(ב) 2.** יהי $m_k=2K_{k-1}+2^{k-1}$, הצעד שבו נגמרים החיוביים של הבלוק ה-$k$. נלקחו בו $2^{k-1}$ החיוביים
@@ -389,8 +417,11 @@ practice:
       - kind: step
         text: >-
           **(ב) 3.** נניח בשלילה ש-$T_m\to T$, מספר ממשי או $\pm\infty$. לפי משפט 2.9.3 גם $T_{2K_k}\to T$, ולכן $T=\ln2$
-          (יחידות הגבול, משפט 2.3.1, ו-2.6.2 (ב) לאינסוף). לפי משפט 2.9.3 גם $T_{m_k}\to\ln2$, וגם
-          $T_{m_k}-S_{2K_{k-1}}\to\ln2-\ln2=0$ (משפט 2.4.1). אבל לפי 2, $T_{m_k}-S_{2K_{k-1}}\ge\frac14$ לכל $k$, ולפי מסקנה
+          (יחידות הגבול, משפט 2.3.1, ו-2.6.2 (ב) לאינסוף). לפי משפט 2.9.3 גם $T_{m_k}\to\ln2$, וגם (משפט 2.4.1)
+
+          $$\begin{aligned}T_{m_k}-S_{2K_{k-1}}&\to\ln2-\ln2\\&=0.\end{aligned}$$
+
+          אבל לפי 2, $T_{m_k}-S_{2K_{k-1}}\ge\frac14$ לכל $k$, ולפי מסקנה
           2.5.2 הגבול לפחות $\frac14$: סתירה.
       - kind: check
         text: >-
@@ -477,13 +508,23 @@ practice:
       - kind: step
         text: >-
           **(ב)** יהי $k\le m$ הצעד האחרון עד $m$ שבו נלקח איבר שלילי, $q=a_{\sigma(k)}<0$. לפי כלל הבנייה $T_{k-1}>L$, ולכן
-          $T_k=T_{k-1}+q>L+q=L-|q|$. בצעדים $k+1,\dots,m$ נלקחו רק איברים אי-שליליים, ולכן $T_m\ge T_k>L-|q|$, כלומר
+
+          $$\begin{aligned}T_k=T_{k-1}+q&>L+q\\&=L-|q|.\end{aligned}$$
+
+          בצעדים $k+1,\dots,m$ נלקחו רק איברים אי-שליליים, ולכן $T_m\ge T_k>L-|q|$, כלומר
           $0\le L-T_m<|q|$.
       - kind: computation
         text: >-
           **(ג)** בדוגמה 3 ($a_n=\frac{(-1)^{n+1}}n$, $L=0$) הסכום עבר את $0$ כבר בצעד $1$, ו-$T_6=\frac7{24}$. בצעד $7$
-          נלקח $-\frac1{10}$, ו-$T_7=\frac7{24}-\frac1{10}=\frac{35-12}{120}=\frac{23}{120}\approx0.192$. אז
-          $|T_7-0|=\frac{23}{120}>\frac{12}{120}=\frac1{10}=|a_{\sigma(7)}|$, ומה שנכון הוא החסם של (א): $\frac{23}{120}\le\frac13$,
+          נלקח $-\frac1{10}$, ולכן
+
+          $$\begin{aligned}T_7&=\frac7{24}-\frac1{10}\\&=\frac{35-12}{120}=\frac{23}{120}\approx0.192.\end{aligned}$$
+
+          אז
+
+          $$\begin{aligned}&|T_7-0|=\frac{23}{120}>\frac{12}{120}\\&\quad=\frac1{10}=|a_{\sigma(7)}|,\end{aligned}$$
+
+          ומה שנכון הוא החסם של (א): $\frac{23}{120}\le\frac13$,
           האיבר החיובי האחרון.
       - kind: step
         text: >-
@@ -542,7 +583,8 @@ challenge:
           אחרי $M_0$ ו-$k-1>\max(|x|,|y|)$. הוא מתחיל בצעד $m_s>M_0$ שבו $T_{m_s-1}<-(k-1)<x$ (כך נגמר הסבב היורד הקודם,
           עם הרמה $k-1$), ונגמר כש-$T>k>y$. יהי $m^*\ge m_s$ הצעד הראשון בסבב עם $T_{m^*}>x$ (קיים, כי בסוף הסבב $T>y>x$).
           אז $T_{m^*-1}\le x$ (אם $m^*=m_s$, כי $T_{m_s-1}<x$; אחרת לפי המינימליות), והצעד $m^*$ חיובי, ולכן
-          $x<T_{m^*}=T_{m^*-1}+a_{\sigma(m^*)}<x+(y-x)=y$.
+
+          $$\begin{aligned}&x<T_{m^*}=T_{m^*-1}+a_{\sigma(m^*)}\\&\quad<x+(y-x)=y.\end{aligned}$$
       - kind: step
         text: >-
           **4. (ב)** לפי 3 עם הקטעים $(1,2)$ ו-$(-2,-1)$, ומכיוון שהנימוק של 3 נותן צעד כזה בכל סבב מאוחר מספיק, יש אינסוף
@@ -593,8 +635,11 @@ challenge:
       - kind: step
         text: >-
           **החיוביים מתבדרים.** $a_{2j-1}=\frac{c}{2j\ln(2j)}$. כיוון ש-$n\ln n$ עולה, ל-$n\in\{2j,2j+1\}$:
-          $\frac1{n\ln n}\le\frac1{2j\ln(2j)}$. לכן $\sum_{n=2}^{2J+1}\frac1{n\ln n}\le2\sum_{j=1}^{J}\frac1{2j\ln(2j)}$. האגף
-          השמאלי שואף לאינסוף לפי מסקנה 3.5.3 (ב) עם $p=1$, ולכן (משפט 2.6.4 (ג)) $\sum_j a_{2j-1}=\infty$.
+          $\frac1{n\ln n}\le\frac1{2j\ln(2j)}$. לכן
+
+          $$\begin{aligned}&\sum_{n=2}^{2J+1}\frac1{n\ln n}\\&\quad\le2\sum_{j=1}^{J}\frac1{2j\ln(2j)}.\end{aligned}$$
+
+          האגף השמאלי שואף לאינסוף לפי מסקנה 3.5.3 (ב) עם $p=1$, ולכן (משפט 2.6.4 (ג)) $\sum_j a_{2j-1}=\infty$.
       - kind: definition
         text: >-
           **הבלוקים.** $N_0=0$; בהינתן $N_{k-1}$, לפי הפסקה הקודמת יש $N_k>N_{k-1}$ עם
@@ -603,18 +648,32 @@ challenge:
           לפי למה 3.9.1ג, $f=\sigma$ חד-חד-ערכית ועל.
       - kind: computation
         text: >-
-          **$|f(m)-m|<m$.** בבלוק ה-$k$, במקום $m=2N_{k-1}+t$ עם $1\le t\le \ell_k$ (חלק ה-$+$): $i(m)=N_{k-1}+t$, ו-$f(m)=2(N_{k-1}+t)-1=m+t-1$,
-          ולכן $0\le f(m)-m=t-1<m$. במקום $m=2N_{k-1}+\ell_k+t$ עם $1\le t\le \ell_k$ (חלק ה-$-$): $j(m)=N_{k-1}+t$, ו-$f(m)=2N_{k-1}+2t=m-(\ell_k-t)$,
-          ולכן $0\le m-f(m)=\ell_k-t<m$.
+          **$|f(m)-m|<m$.** בבלוק ה-$k$, במקום $m=2N_{k-1}+t$ עם $1\le t\le \ell_k$ (חלק ה-$+$): $i(m)=N_{k-1}+t$, ומכאן
+
+          $$\begin{aligned}f(m)&=2(N_{k-1}+t)-1\\&=m+t-1,\end{aligned}$$
+
+          ולכן $0\le f(m)-m=t-1<m$. במקום $m=2N_{k-1}+\ell_k+t$ עם $1\le t\le \ell_k$ (חלק ה-$-$): $j(m)=N_{k-1}+t$, ומכאן
+
+          $$\begin{aligned}f(m)&=2N_{k-1}+2t\\&=m-(\ell_k-t),\end{aligned}$$
+
+          ולכן
+
+          $$\begin{aligned}0\le m-f(m)&=\ell_k-t\\&<m.\end{aligned}$$
       - kind: step
         text: >-
-          **התנאי מתקיים.** $|f(m)-m|\cdot|a_m|<m\cdot\frac{c}{(m+1)\ln(m+1)}<\frac{c}{\ln(m+1)}$. לפי מסקנה 3.5.3 (א),
-          $\ln n\to\infty$, ולכן $\frac{c}{\ln(m+1)}\to0$ (משפט 2.6.4 (ד)), ולפי כלל הסנדוויץ' $|f(m)-m|\cdot|a_m|\to0$.
+          **התנאי מתקיים.**
+
+          $$\begin{aligned}&|f(m)-m|\cdot|a_m|\\&<m\cdot\frac{c}{(m+1)\ln(m+1)}\\&<\frac{c}{\ln(m+1)}.\end{aligned}$$
+
+          לפי מסקנה 3.5.3 (א), $\ln n\to\infty$, ולכן $\frac{c}{\ln(m+1)}\to0$ (משפט 2.6.4 (ד)), ולפי כלל הסנדוויץ' $|f(m)-m|\cdot|a_m|\to0$.
       - kind: step
         text: >-
           **הסכומים החלקיים.** בסוף הבלוק ה-$k$ נלקחו בדיוק $a_1,\dots,a_{2N_k}$, ולכן $T_{2N_k}=S_{2N_k}\to1$ (משפט 2.9.3).
           בסוף חלק ה-$+$ של הבלוק ה-$k$:
-          $T_{2N_{k-1}+\ell_k}=S_{2N_{k-1}}+\sum_{j=N_{k-1}+1}^{N_k}a_{2j-1}\ge S_{2N_{k-1}}+2$. כיוון ש-$S_{2N_{k-1}}\to1$, מאיזה
+
+          $$\begin{aligned}&T_{2N_{k-1}+\ell_k}\\&\quad=S_{2N_{k-1}}+\sum_{j=N_{k-1}+1}^{N_k}a_{2j-1}\\&\quad\ge S_{2N_{k-1}}+2.\end{aligned}$$
+
+          כיוון ש-$S_{2N_{k-1}}\to1$, מאיזה
           $k$ והלאה $S_{2N_{k-1}}>\frac12$, ואז $T_{2N_{k-1}+\ell_k}>\frac52$.
       - kind: step
         text: >-

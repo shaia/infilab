@@ -234,6 +234,17 @@
   min-height: 34px;
   padding: 2px 10px;
 }
+/* on a phone the ▲▼ column left a label only ~135 px, narrower than a proof step's formula: give the buttons a row */
+@media (max-width: 480px) {
+  .q-rank-item {
+    grid-template-columns: 28px minmax(0, 1fr);
+    row-gap: 4px;
+  }
+  .q-rank-moves {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
 .q-rank-rel {
   display: block;
   margin: 4px auto;

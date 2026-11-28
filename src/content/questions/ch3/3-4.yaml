@@ -187,11 +187,11 @@ questions:
       - id: given
         label: 'נניח $a_n\ge0$ לכל $n$, וקיים $M$ כך ש-$S_n\le M$ לכל $n$.'
       - id: mono
-        label: '$S_{n+1}-S_n=a_{n+1}\ge0$, ולכן $(S_n)$ עולה.'
+        label: '$S_{n+1}-S_n=a_{n+1}$ ו-$a_{n+1}\ge0$, ולכן $(S_n)$ עולה.'
       - id: mct
         label: 'סדרה עולה וחסומה מלעיל מתכנסת לסופרמום שלה (שיעור 2.7).'
       - id: done
-        label: 'לכן $S_n\to\sup_n S_n\le M$, כלומר הטור מתכנס וסכומו לכל היותר $M$.'
+        label: 'לכן $S_n\to\sup_n S_n$ ו-$\sup_n S_n\le M$, כלומר הטור מתכנס וסכומו לכל היותר $M$.'
     order: [given, mono, mct, done]
     correctFeedback: >-
       נכון. ההוכחה נותנת יותר מהתכנסות: הסכום הוא הסופרמום של הסכומים החלקיים, וכל חסם עליהם חוסם גם אותו.
@@ -340,7 +340,7 @@ questions:
       - id: amgm
         label: 'לפי אי-שוויון הממוצעים (שיעור 0.9), $\sqrt{xy}\le\frac{x+y}{2}$ לכל $x,y\ge0$.'
       - id: apply
-        label: 'עם $x=a_n$ ו-$y=\frac1{n^2}$: $0\le\frac{\sqrt{a_n}}{n}\le\frac12\left(a_n+\frac1{n^2}\right)$.'
+        label: 'עם $x=a_n$ ו-$y=\frac1{n^2}$: $0\le\frac{\sqrt{a_n}}{n}$ ו-$\frac{\sqrt{a_n}}{n}\le\frac12\left(a_n+\frac1{n^2}\right)$.'
       - id: sum
         label: '$\sum a_n$ ו-$\sum\frac1{n^2}$ מתכנסים, ולכן לפי הלינאריות גם $\sum\frac12\left(a_n+\frac1{n^2}\right)$ מתכנס.'
       - id: compare
