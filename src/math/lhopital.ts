@@ -1,12 +1,12 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        lesson 7.2's figure (CauchyCurve): two functions f, g near a point a, drawn as the parametric curve
+ * System:        lesson 6.11's figure (CauchyCurve): two functions f, g near a point a, drawn as the parametric curve
  *                t ↦ (g(t), f(t)). For a point x near a: the ray from the origin to (g(x), f(x)), whose slope is
  *                f(x)/g(x); the chord from the start point (g(a), f(a)) to (g(x), f(x)); and the point cₓ ∈ (a, x) of
  *                Cauchy's mean value theorem (משפט 6.6.2), where the tangent direction (g′(c), f′(c)) is parallel to
  *                that chord: (f(x) − f(a))·g′(c) = (g(x) − g(a))·f′(c). When f(a) = g(a) = 0 the chord is the ray,
- *                and f(x)/g(x) = f′(cₓ)/g′(cₓ): the heart of the proof of משפט 7.2.1.
+ *                and f(x)/g(x) = f′(cₓ)/g′(cₓ): the heart of the proof of משפט 6.11.1.
  * Dynamics:      none.
  * Boundary:      each preset carries f, g, f′, g′ in closed form (never numerical differentiation), the value of
  *                f′/g′ in a form that is stable near a, the exact limits of f/g and of f′/g′ (null when f′/g′ has no

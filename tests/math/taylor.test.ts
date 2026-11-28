@@ -1,4 +1,4 @@
-/** The Taylor polynomials, remainders and Lagrange bounds behind TaylorFit (lessons 7.3, 7.4), by accuracy category. */
+/** The Taylor polynomials, remainders and Lagrange bounds behind TaylorFit (lessons 7.1, 7.2), by accuracy category. */
 
 import { describe, expect, it } from 'vitest';
 import { centralDiff, factorial, relativeError, secondDiff } from '~/math/analysis';
@@ -66,7 +66,7 @@ describe('exact identities (closed-form coefficients)', () => {
     ]);
   });
 
-  it('e^(−1/x²): every coefficient at 0 is 0, so Tₙ ≡ 0 and the error at x is f(x) itself, for every n (טענה 7.4.6א)', () => {
+  it('e^(−1/x²): every coefficient at 0 is 0, so Tₙ ≡ 0 and the error at x is f(x) itself, for every n (טענה 7.2.6א)', () => {
     expect(coefficients('flat', 0, 12).every((c) => c === 0)).toBe(true);
     const errs = [0, 3, 6, 12].map((n) => trueError('flat', 0, n, 0.5));
     expect(errs.every((e) => e === Math.exp(-4))).toBe(true);
@@ -171,7 +171,7 @@ describe('the bank’s numbers (recomputed)', () => {
 });
 
 describe('inequalities (the theorems, at sampled points)', () => {
-  it('the Lagrange bound is at least the true error for every preset, centre, n ≤ 12 and 41 points x₁ (מסקנה 7.4.2)', () => {
+  it('the Lagrange bound is at least the true error for every preset, centre, n ≤ 12 and 41 points x₁ (מסקנה 7.2.2)', () => {
     let worst = Infinity;
     for (const [id, a] of pairs) {
       const P = PRESETS[id];

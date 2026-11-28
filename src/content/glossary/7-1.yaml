@@ -1,17 +1,34 @@
 # Terms first defined in lesson 7.1.
-- id: uniform-continuity
-  term: רציפות במידה שווה
-  en: uniform continuity
+- id: taylor-polynomial
+  term: פולינום טיילור
+  en: Taylor polynomial
+  symbol: 'T_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x-a)^k'
   definition: >-
-    $f$ רציפה במידה שווה בקבוצה $D$ אם לכל $\varepsilon>0$ קיים $\delta>0$ כך שלכל $x,y\in D$ עם
-    $|x-y|<\delta$ מתקיים $|f(x)-f(y)|<\varepsilon$. ההבדל מרציפות בכל נקודה: אותו $\delta$ מתאים לכל
-    הנקודות.
-  reject: [רציפה במידה אחידה, רציפות אחידה, רציפה בשווה]
+    פולינום טיילור מסדר $n$ של $f$ סביב $a$ הוא הפולינום ממעלה $n$ לכל היותר שערכו ו-$n$ הנגזרות הראשונות
+    שלו ב-$a$ שווים לאלה של $f$. סביב $a=0$ קוראים לו גם פולינום מקלורן.
+  reject: [פולינום טיילר]
   lesson: '7.1'
-- id: cantor-uniform-continuity
-  term: משפט קנטור
-  en: Heine–Cantor theorem
+- id: little-o
+  term: o קטן
+  en: little-o notation
+  symbol: 'g(x) = o\left((x-a)^n\right)'
   definition: >-
-    פונקציה רציפה בקטע סגור וחסום $[a,b]$ רציפה בו במידה שווה. ההוכחה בדרך השלילה, בעזרת משפט
-    בולצאנו-ויירשטראס.
+    $g(x) = o\left((x-a)^n\right)$ כש-$x\to a$ אם $\frac{g(x)}{(x-a)^n}\to 0$: $g$ זניחה לעומת $(x-a)^n$
+    ליד $a$.
+  lesson: '7.1'
+- id: peano-remainder
+  term: שארית פאנו
+  en: Peano form of the remainder
+  definition: >-
+    אם $f$ גזירה $n$ פעמים ב-$a$, אז $f(x) - T_n(x) = o\left((x-a)^n\right)$ כש-$x\to a$. השארית קטנה ליד
+    $a$, אבל הצורה הזו אינה נותנת חסם מספרי בנקודה נתונה.
+  lesson: '7.1'
+- id: generalized-binomial-coefficient
+  term: מקדם בינומי מוכלל
+  en: generalized binomial coefficient
+  symbol: '\binom{\alpha}{k} = \frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}'
+  definition: >-
+    לכל $\alpha\in\mathbb{R}$ ולכל $k\ge0$ שלם, $\binom{\alpha}{k} = \frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}$, ו-$\binom{\alpha}{0}=1$.
+    כש-$\alpha$ טבעי זה המקדם הבינומי הרגיל, והוא מתאפס לכל $k>\alpha$. אלה המקדמים של פולינום טיילור של
+    $(1+x)^\alpha$ סביב $0$.
   lesson: '7.1'

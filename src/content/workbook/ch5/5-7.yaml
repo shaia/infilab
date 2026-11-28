@@ -1,0 +1,509 @@
+# Workbook of lesson 5.7 — uniform continuity.
+# Objectives (src/course.ts):
+#   OBJ-5.7-1  define uniform continuity and explain how it differs from continuity at every point
+#   OBJ-5.7-2  prove that a function is or is not uniformly continuous, e.g. x² on ℝ
+#   OBJ-5.7-3  state and prove Cantor's theorem: continuous on a closed interval ⇒ uniformly continuous there
+# Every number below was recomputed (npx tsx with src/math/uniform.ts, and python for the pairs).
+lesson: '5.7'
+practice:
+  - id: W-5.7-01
+    level: basic
+    objectives: [OBJ-5.7-1, OBJ-5.7-2]
+    prompt: >-
+      נגדיר $f(x)=5x-2$ על $\mathbb{R}$.
+
+      (א) הוכיחו מההגדרה ש-$f$ רציפה במידה שווה ב-$\mathbb{R}$, עם $\delta$ מפורש לכל $\varepsilon>0$.
+
+      (ב) עבור $\varepsilon=0.01$, מצאו את ה-$\delta$ הגדול ביותר שמתאים לכל שתי נקודות של הישר, והוכיחו שאין
+      גדול ממנו.
+    answer: >-
+      (א) $\delta=\frac\varepsilon5$. (ב) $\delta=0.002$; כל $\delta>0.002$ נכשל בזוג $x=0.002$, $y=0$.
+    solution:
+      - kind: idea
+        text: >-
+          המרחק בין הערכים הוא בדיוק פי $5$ מהמרחק בין הנקודות, בכל מקום על הישר. לכן $\delta$ תלוי רק ב-$\varepsilon$.
+      - kind: computation
+        text: '$|f(x)-f(y)|=|5x-2-5y+2|=5|x-y|$ לכל $x,y\in\mathbb{R}$.'
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$ ו-$\delta=\frac\varepsilon5$. לכל $x,y$ עם $|x-y|<\delta$: $|f(x)-f(y)|=5|x-y|<5\cdot\frac\varepsilon5=\varepsilon$.
+          ה-$\delta$ לא תלוי ב-$x$ או ב-$y$, וזו הגדרה 5.7.1.
+      - kind: step
+        text: >-
+          (ב) $\delta=0.002$ מתאים לפי (א). יהי $\delta>0.002$. הנקודות $x=0.002$ ו-$y=0$ מקיימות $|x-y|=0.002<\delta$,
+          ו-$|f(x)-f(y)|=5\cdot0.002=0.01$, שאינו קטן ממש מ-$\varepsilon=0.01$. לכן $\delta$ כזה אינו מתאים.
+      - kind: check
+        text: >-
+          כל זוג במרחק $0.002$ בדיוק נותן פער $0.01$ בדיוק, ולכן ה-$\delta$ הגדול ביותר הוא $0.002$ בכל נקודה של הישר:
+          האינפימום של ה-$\delta$-ים על פני הנקודות הוא $0.002$, והוא חיובי.
+      - kind: result
+        text: '(א) $\delta=\frac\varepsilon5$; (ב) $\delta=0.002$, ואין גדול ממנו.'
+
+  - id: W-5.7-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.7-1, OBJ-5.7-3]
+    prompt: >-
+      נכון או לא נכון? הוכיחו כל טענה נכונה בעזרת טענה מהשיעור, והפריכו כל טענה שגויה בדוגמה נגדית.
+
+      (א) אם $f$ רציפה במידה שווה ב-$D$, אז $f$ רציפה בכל נקודה של $D$.
+
+      (ב) אם $f$ רציפה בקטע $[-3,7]$, אז היא רציפה בו במידה שווה.
+
+      (ג) אם $f$ רציפה וחסומה בקטע $[0,1)$, אז היא רציפה בו במידה שווה.
+
+      (ד) אם $f$ רציפה במידה שווה בקטע $(0,1)$, אז $f$ חסומה בו.
+    answer: >-
+      (א) נכון (טענה 5.7.2). (ב) נכון (משפט קנטור). (ג) לא נכון: $\sin\frac1{1-x}$. (ד) נכון (מסקנה 5.7.9ב).
+    solution:
+      - kind: idea
+        text: >-
+          (א), (ב) ו-(ד) הם בדיוק טענות מהשיעור. ב-(ג) חסימות אינה מספיקה: לפי משפט 5.7.9 (ב) צריך גבול משמאל ב-$1$,
+          ופונקציה שמתנודדת ליד $1$ חסומה ואין לה גבול שם.
+      - kind: theorem
+        text: >-
+          (א) נכון: זו טענה 5.7.2. (ב) נכון: $[-3,7]$ קטע סגור וחסום, וזה משפט קנטור (משפט 5.7.8). (ד) נכון: $(0,1)$
+          קטע חסום, וזו מסקנה 5.7.9ב.
+      - kind: definition
+        text: >-
+          (ג) נגדיר $f(x)=\sin\frac1{1-x}$ על $[0,1)$. היא רציפה שם (משפטים 5.1.6, 5.1.7, 5.1.10) וחסומה,
+          $|f|\le1$ (טענה 4.2.4א).
+      - kind: step
+        text: >-
+          לכל $n\in\mathbb{N}$ נגדיר $x_n=1-\frac1{\frac\pi2+2\pi n}$ ו-$z_n=1-\frac1{n\pi}$. שתיהן ב-$[0,1)$, כי
+          המכנים גדולים מ-$1$, ושתיהן שואפות ל-$1$ משמאל. $f(x_n)=\sin\left(\frac\pi2+2\pi n\right)=1$ ו-$f(z_n)=\sin(n\pi)=0$
+          (שיעור 4.2, (ט6)).
+      - kind: step
+        text: >-
+          אילו היה קיים $L=\lim_{x\to1^-}f(x)$, לפי טענה 4.6.2 (בצורה משמאל) $f(x_n)\to L$ ו-$f(z_n)\to L$, ולכן
+          $L=1$ וגם $L=0$, סתירה. לפי משפט 5.7.9 (ב), $f$ אינה רציפה במידה שווה ב-$[0,1)$.
+      - kind: check
+        text: >-
+          המרחק בין הנקודות $x_n$ ו-$z_n$ שואף ל-$0$ ופער הערכים בהן $1$: זה גם זוג סדרות רע ישיר לפי משפט 5.7.4 (ב).
+      - kind: result
+        text: '(א) נכון; (ב) נכון; (ג) לא נכון, $\sin\frac1{1-x}$; (ד) נכון.'
+
+  - id: W-5.7-03
+    level: basic
+    objectives: [OBJ-5.7-2]
+    prompt: >-
+      (א) הוכיחו ש-$f(x)=\frac1x$ מקיימת תנאי ליפשיץ בקרן $[1,\infty)$ עם הקבוע $M=1$, והסיקו שהיא רציפה בה במידה
+      שווה.
+
+      (ב) יהי $c>0$. הוכיחו ש-$\frac1x$ רציפה במידה שווה ב-$[c,\infty)$, עם $\delta$ מפורש.
+    answer: >-
+      (א) $\left|\frac1x-\frac1y\right|=\frac{|x-y|}{xy}\le|x-y|$, ו-$\delta=\varepsilon$. (ב) $M=\frac1{c^2}$ ו-$\delta=c^2\varepsilon$.
+    solution:
+      - kind: idea
+        text: >-
+          $\frac1x-\frac1y=\frac{y-x}{xy}$, והמכנה $xy$ חסום מלמטה כשהנקודות רחוקות מ-$0$. ליד $0$ הוא לא חסום מלמטה,
+          ולכן ב-$(0,1]$ זה נכשל (טענה 5.7.5 (ג)).
+      - kind: computation
+        text: '$\left|\frac1x-\frac1y\right|=\frac{|y-x|}{xy}$ לכל $x,y>0$.'
+      - kind: step
+        text: >-
+          (א) לכל $x,y\ge1$: $xy\ge1$, ולכן $\frac{|x-y|}{xy}\le|x-y|$. זה תנאי ליפשיץ עם $M=1$, ולפי טענה 5.7.6 (א)
+          $\frac1x$ רציפה במידה שווה ב-$[1,\infty)$, עם $\delta=\varepsilon$.
+      - kind: step
+        text: >-
+          (ב) לכל $x,y\ge c$: $xy\ge c^2>0$, ולכן $\left|\frac1x-\frac1y\right|\le\frac{|x-y|}{c^2}$. תנאי ליפשיץ עם
+          $M=\frac1{c^2}$, ולפי טענה 5.7.6 (א) $\delta=\frac{\varepsilon}{M}=c^2\varepsilon$.
+      - kind: check
+        text: >-
+          כש-$c\to0^+$, $\delta=c^2\varepsilon\to0$: אין $\delta$ אחד לכל $(0,\infty)$, בהתאם לטענה 5.7.5 (ג). וה-$\delta$
+          של ליפשיץ אינו בהכרח הגדול ביותר: עם $c=1$ ו-$\varepsilon=\frac12$ גם $\delta=1$ מתאים, כי לכל $1\le x\le y<x+1$,
+          $\frac1x-\frac1y<\frac1x-\frac1{x+1}=\frac1{x(x+1)}\le\frac12$; והזוג $1$, $2$ (במרחק $1$ בדיוק) נותן פער $\frac12$
+          בדיוק, ולכן אין גדול ממנו.
+      - kind: result
+        text: '(א) ליפשיץ עם $M=1$, $\delta=\varepsilon$; (ב) $\delta=c^2\varepsilon$.'
+
+  - id: W-5.7-04
+    level: mid
+    objectives: [OBJ-5.7-1, OBJ-5.7-2]
+    prompt: >-
+      נגדיר $f(x)=x^2$ על הקטע $[-3,5]$.
+
+      (א) הוכיחו ש-$\delta=\frac\varepsilon{10}$ מתאים לכל $\varepsilon>0$ ולכל שתי נקודות של הקטע.
+
+      (ב) יהי $\varepsilon=1$. הוכיחו שה-$\delta$ הגדול ביותר שמתאים לכל הקטע הוא $d=5-\sqrt{24}\approx0.10102$:
+      ש-$d$ מתאים, ושכל $\delta>d$ אינו מתאים.
+    answer: >-
+      (א) $|x^2-y^2|\le10|x-y|$ בקטע. (ב) $d=5-\sqrt{24}$: $d(10-d)=1$; כל $\delta>d$ נכשל בזוג $x=5$, $y=5-t$ עם
+      $d<t<\delta$.
+    solution:
+      - kind: idea
+        text: >-
+          $|x^2-y^2|=|x-y|\,|x+y|$, ובקטע $|x+y|\le10$. ב-(ב) עובדים עם הערכים המוחלטים $u=|x|$, $v=|y|$: הפער הגדול
+          ביותר מתקבל כשהנקודה הגדולה היא $5$, הקצה התלול ביותר.
+      - kind: step
+        text: >-
+          (א) לכל $x,y\in[-3,5]$: $|x|\le5$ ו-$|y|\le5$, ולכן $|x+y|\le10$ ו-$|x^2-y^2|\le10|x-y|$. אם $|x-y|<\frac\varepsilon{10}$,
+          אז $|x^2-y^2|<\varepsilon$.
+      - kind: computation
+        text: '(ב) $d=5-\sqrt{24}$ מקיים $10-d=5+\sqrt{24}$, ולכן $d(10-d)=25-24=1$.'
+      - kind: step
+        text: >-
+          **$d$ מתאים.** יהיו $x,y\in[-3,5]$ עם $|x-y|<d$, ונסמן $u=|x|$, $v=|y|$; בלי הגבלת הכלליות $u\ge v$. אז
+          $0\le u\le5$, $x^2-y^2$ שווה בערכו המוחלט ל-$u^2-v^2\ge0$, ולפי מסקנה 0.9.9 $u-v\le|x-y|<d$.
+      - kind: step
+        text: >-
+          אם $u-d<0$: $u^2-v^2\le u^2<d^2<1$. אחרת $v>u-d\ge0$, ולכן $v^2>(u-d)^2$ (למה 0.9.3), ו-$u^2-v^2<u^2-(u-d)^2=2ud-d^2\le10d-d^2=1$.
+          בשני המקרים $|x^2-y^2|<1$.
+      - kind: step
+        text: >-
+          **אין גדול ממנו.** יהי $\delta>d$, ונבחר $t$ עם $d<t<\min(\delta,5)$. הנקודות $x=5$ ו-$y=5-t$ בקטע, $|x-y|=t<\delta$,
+          ו-$x^2-y^2=10t-t^2$. הפונקציה $t\mapsto10t-t^2=25-(5-t)^2$ עולה ממש ב-$[0,5]$, ולכן $10t-t^2>10d-d^2=1$.
+      - kind: check
+        text: >-
+          $\delta=0.1<d$ מתאים, ו-$\delta=0.11$ לא: $x=5$, $y=4.895$ במרחק $0.105<0.11$, ו-$25-23.961025=1.038975\ge1$.
+          והנוסחה של האיור לקטע $[0,R]$, $R-\sqrt{R^2-\varepsilon}$, נותנת עם $R=5$ אותו $d$: הקצה השמאלי, $(-3)$, פחות תלול.
+      - kind: result
+        text: '(א) $\delta=\frac\varepsilon{10}$; (ב) עבור $\varepsilon=1$ ה-$\delta$ הגדול ביותר הוא $5-\sqrt{24}\approx0.10102$.'
+
+  - id: W-5.7-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.7-2]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) אם $f$ רציפה במידה שווה ב-$[0,1]$ וגם ב-$[1,2]$, אז היא רציפה במידה שווה ב-$[0,2]$.
+
+      (ב) אם $f$ רציפה במידה שווה ב-$(0,1)$ וגם ב-$(1,2)$, אז היא רציפה במידה שווה ב-$(0,1)\cup(1,2)$.
+    answer: >-
+      (א) נכון, דרך הנקודה המשותפת $1$. (ב) לא נכון: $f=0$ ב-$(0,1)$ ו-$f=1$ ב-$(1,2)$.
+    solution:
+      - kind: idea
+        text: >-
+          טענה 5.7.7 (ב) דורשת שהחיתוך יכיל קטע, וכאן ב-(א) החיתוך הוא נקודה אחת. אבל הנקודה המשותפת $1$ מספיקה: זוג
+          נקודות משני צדדיה נבדק דרכה, עם $\frac\varepsilon2$ לכל צד. ב-(ב) אין נקודה משותפת, והפונקציה יכולה לקפוץ.
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$, $\delta_1$ שמתאים ל-$\frac\varepsilon2$ ב-$[0,1]$ ו-$\delta_2$ ל-$\frac\varepsilon2$
+          ב-$[1,2]$, ו-$\delta=\min(\delta_1,\delta_2)$. יהיו $x,y\in[0,2]$ עם $|x-y|<\delta$. אם שתיהן באותו קטע, סיימנו.
+      - kind: step
+        text: >-
+          אחרת, בלי הגבלת הכלליות $x\in[0,1)$ ו-$y\in(1,2]$. אז $x<1<y$, ולכן $|x-1|<|x-y|<\delta_1$ ו-$|1-y|<|x-y|<\delta_2$.
+          לפי אי-שוויון המשולש $|f(x)-f(y)|\le|f(x)-f(1)|+|f(1)-f(y)|<\frac\varepsilon2+\frac\varepsilon2=\varepsilon$.
+      - kind: definition
+        text: '(ב) $D=(0,1)\cup(1,2)$, $f(x)=0$ ל-$x\in(0,1)$ ו-$f(x)=1$ ל-$x\in(1,2)$.'
+      - kind: step
+        text: >-
+          $f$ קבועה בכל אחד מהקטעים, ולכן רציפה בו במידה שווה. הסדרות $x_n=1-\frac1{n+1}\in(0,1)$ ו-$y_n=1+\frac1{n+1}\in(1,2)$
+          מקיימות $y_n-x_n=\frac2{n+1}\to0$ ו-$f(y_n)-f(x_n)=1$ לכל $n$. לפי משפט 5.7.4 (ב), $f$ אינה רציפה במידה שווה ב-$D$.
+      - kind: check
+        text: >-
+          ב-(ב) $f$ דווקא רציפה בכל נקודה של $D$: כל נקודה של $D$ נמצאת בקטע פתוח שבו $f$ קבועה. זו עוד דוגמה לכך
+          שרציפות בכל נקודה אינה גוררת רציפות במידה שווה; הבעיה היא ה"חור" ב-$1$.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון.'
+
+  - id: W-5.7-06
+    level: mid
+    objectives: [OBJ-5.7-2]
+    prompt: >-
+      הוכיחו ש-$f(x)=\sin\left(x^2\right)$ רציפה וחסומה ב-$\mathbb{R}$, ואינה רציפה בו במידה שווה.
+    answer: >-
+      זוג הסדרות $x_n=\sqrt{2\pi n+\frac\pi2}$, $y_n=\sqrt{2\pi n}$: המרחק שואף ל-$0$, והערכים $1$ ו-$0$.
+    solution:
+      - kind: idea
+        text: >-
+          ככל ש-$x$ גדל, $x^2$ עובר מחזור שלם של הסינוס בקטע קצר יותר ויותר. לכן יש נקודות קרובות כרצוננו שבאחת הערך
+          $1$ ובשנייה $0$. בוחרים אותן כשורשים של נקודות שבהן הסינוס ידוע.
+      - kind: step
+        text: >-
+          $f$ רציפה: הרכבה של $\sin$ עם $x^2$ (משפטים 5.1.7, 5.1.10). חסומה: $|f(x)|\le1$ (טענה 4.2.4א).
+      - kind: definition
+        text: '$x_n=\sqrt{2\pi n+\frac\pi2}$ ו-$y_n=\sqrt{2\pi n}$ לכל $n\in\mathbb{N}$.'
+      - kind: computation
+        text: >-
+          $f(x_n)=\sin\left(2\pi n+\frac\pi2\right)=1$ ו-$f(y_n)=\sin(2\pi n)=0$ (שיעור 4.2, (ט6)), ולכן
+          $|f(x_n)-f(y_n)|=1$ לכל $n$.
+      - kind: step
+        text: >-
+          המרחק: $x_n-y_n=\frac{x_n^2-y_n^2}{x_n+y_n}=\frac{\pi/2}{x_n+y_n}$. כיוון ש-$x_n>y_n=\sqrt{2\pi n}\ge\sqrt n$
+          (מונוטוניות השורש, $2\pi n\ge n$), $0<x_n-y_n<\frac{\pi/2}{2\sqrt n}=\frac\pi4\cdot\frac1{\sqrt n}$.
+      - kind: step
+        text: >-
+          $\frac1{\sqrt n}\to0$ (מסקנה 2.2.14 (ג)), ולפי טענה 2.2.13 $x_n-y_n\to0$. לפי משפט 5.7.4 (ב) עם $\varepsilon_0=1$,
+          $f$ אינה רציפה במידה שווה ב-$\mathbb{R}$.
+      - kind: check
+        text: >-
+          $n=1$: $x_1-y_1\approx0.2959$; $n=2$: $\approx0.2150$; $n=10$: $\approx0.0985$, ובכל פעם הפער בערכים $1$.
+          לעומתה $\sin x$ רציפה במידה שווה ב-$\mathbb{R}$ (טענה 5.7.6 (ב)): החסימות לא הבדילה ביניהן, התלילות הגדלה כן.
+      - kind: result
+        text: '$\sin\left(x^2\right)$ רציפה וחסומה ב-$\mathbb{R}$, ואינה רציפה בו במידה שווה.'
+
+  - id: W-5.7-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.7-3]
+    prompt: >-
+      לכל סעיף מצאו דוגמה, והוכיחו שהיא מקיימת את הדרוש. אל תשתמשו בדוגמאות של השיעור ($\frac1x$, $\sin\frac1x$,
+      $x^2$, $x^3$).
+
+      (א) פונקציה רציפה בקטע חסום שאינו סגור, שאינה רציפה בו במידה שווה.
+
+      (ב) פונקציה רציפה ב-$[0,\infty)$, קבוצה שמכילה את נקודת הקצה שלה ואינה חסומה, שאינה רציפה בה במידה שווה.
+
+      (ג) פונקציה רציפה במידה שווה בקטע פתוח ולא חסום. מה הדוגמה הזו אומרת על ההפך של משפט קנטור?
+    answer: >-
+      (א) $\frac1{1-x^2}$ על $(-1,1)$. (ב) $e^x$ על $[0,\infty)$. (ג) $\sqrt{x+1}$ על $(-1,\infty)$: ההפך של
+      קנטור אינו נכון.
+    solution:
+      - kind: idea
+        text: >-
+          כל דוגמה שוברת הנחה אחת של קנטור. ב-(א) פונקציה שאינה חסומה ליד קצה פתוח (מסקנה 5.7.9ב); ב-(ב) פונקציה
+          שהולכת ונעשית תלולה, עם זוגות סדרות; ב-(ג) פונקציה שמקיימת אי-שוויון כמו של השורש.
+      - kind: step
+        text: >-
+          (א) $g(x)=\frac1{1-x^2}$ רציפה ב-$(-1,1)$ (משפט 5.1.10 (א)). לכל $n\in\mathbb{N}$, $x_n=\sqrt{1-\frac1n}\in[0,1)$ נותן
+          $g(x_n)=n$, ולכן $g$ אינה חסומה. לפי מסקנה 5.7.9ב היא אינה רציפה במידה שווה ב-$(-1,1)$.
+      - kind: step
+        text: >-
+          (ב) $x_n=n+\frac1n$, $y_n=n$, ו-$x_n-y_n=\frac1n\to0$. לפי משפט 5.6.8 (ב), $e^t\ge1+t$ לכל $t$. עם
+          $t=\frac1n$: $e^{1/n}-1\ge\frac1n$; ועם $t=n$: $e^n\ge1+n$. לכן
+          $e^{x_n}-e^{y_n}=e^n\left(e^{1/n}-1\right)\ge\frac{e^n}n\ge\frac{1+n}n>1$. לפי משפט 5.7.4 (ב) עם $\varepsilon_0=1$,
+          $e^x$ אינה רציפה במידה שווה ב-$[0,\infty)$, אף שהיא רציפה שם (משפט 5.6.3).
+      - kind: step
+        text: >-
+          (ג) לכל $x,y>-1$: $x+1,\ y+1>0$, ולפי טענה 5.7.5 (ה) עם $x+1$ ו-$y+1$,
+          $\left|\sqrt{x+1}-\sqrt{y+1}\right|\le\sqrt{|x-y|}$. לכן $\delta=\varepsilon^2$ מתאים לכל הנקודות של $(-1,\infty)$.
+      - kind: step
+        text: >-
+          הקטע $(-1,\infty)$ אינו סגור ואינו חסום, ובכל זאת הפונקציה רציפה בו במידה שווה. לכן ההפך של משפט קנטור אינו
+          נכון: כשקנטור אינו חל, אי אפשר להסיק ממנו דבר.
+      - kind: check
+        text: >-
+          ב-(ב) עם $n=1$: $e^2-e\approx4.67\ge1$. ב-(א) $g\left(\sqrt{1-\frac12}\right)=2$. ב-(ג) $\varepsilon^2$ הוא
+          ה-$\delta$ הגדול ביותר: לכל $\delta>\varepsilon^2$ ו-$t$ עם $\varepsilon^2<t<\delta$, הזוג $y=-1+s$, $x=y+t$ נותן
+          $\sqrt{s+t}-\sqrt s$, שקרוב ל-$\sqrt t>\varepsilon$ כש-$s>0$ קטן.
+      - kind: result
+        text: '(א) $\frac1{1-x^2}$ על $(-1,1)$; (ב) $e^x$ על $[0,\infty)$; (ג) $\sqrt{x+1}$ על $(-1,\infty)$.'
+
+  - id: W-5.7-08
+    level: exam
+    objectives: [OBJ-5.7-2, OBJ-5.7-3]
+    prompt: >-
+      תהי $f$ רציפה בקרן $[0,\infty)$, ונניח שקיים הגבול הסופי $L=\lim_{x\to\infty}f(x)$.
+
+      (א) הוכיחו ש-$f$ רציפה במידה שווה ב-$[0,\infty)$.
+
+      (ב) הראו שההפך אינו נכון: פונקציה רציפה במידה שווה ב-$[0,\infty)$ שאין לה גבול סופי באינסוף.
+    answer: >-
+      (א) מחלקים את הקרן ל-$[0,K+1]$ (קנטור) ול-$(K,\infty)$, שם כל הערכים קרובים ל-$L$; $\delta=\min(\delta_1,1)$.
+      (ב) $f(x)=x$.
+    solution:
+      - kind: idea
+        text: >-
+          רחוק מספיק, כל הערכים קרובים ל-$L$ עד $\frac\varepsilon2$, ולכן קרובים זה לזה עד $\varepsilon$, בלי קשר למרחק
+          בין הנקודות. בחלק החסום שנשאר, קנטור נותן $\delta$. דרישה ש-$\delta\le1$ מבטיחה ששתי נקודות קרובות לא נמצאות
+          אחת עמוק בחלק החסום והשנייה רחוק.
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$. לפי הגדרה 4.6.4 (א) יש $K$ כך ש-$|f(x)-L|<\frac\varepsilon2$ לכל $x>K$; נחליף אותו
+          ב-$\max(K,0)$, כך ש-$K\ge0$.
+      - kind: theorem
+        text: >-
+          $f$ רציפה בקטע הסגור והחסום $[0,K+1]$, ולפי משפט קנטור יש $\delta_1>0$ כך ש-$|x-y|<\delta_1$ גורר
+          $|f(x)-f(y)|<\varepsilon$ לכל $x,y\in[0,K+1]$.
+      - kind: step
+        text: >-
+          נגדיר $\delta=\min(\delta_1,1)$, ויהיו $x,y\ge0$ עם $|x-y|<\delta$. אם $x,y\le K+1$, אז $|f(x)-f(y)|<\varepsilon$
+          לפי $\delta_1$.
+      - kind: step
+        text: >-
+          אחרת אחת מהן, נאמר $x$, גדולה מ-$K+1$. כיוון ש-$|x-y|<1$, $y>x-1>K$. שתיהן גדולות מ-$K$, ולפי אי-שוויון
+          המשולש $|f(x)-f(y)|\le|f(x)-L|+|L-f(y)|<\frac\varepsilon2+\frac\varepsilon2=\varepsilon$.
+      - kind: step
+        text: >-
+          (ב) $f(x)=x$ מקיימת תנאי ליפשיץ עם $M=1$, ולכן רציפה במידה שווה ב-$[0,\infty)$ (טענה 5.7.6 (א)). לכל $K$ ולכל
+          $L$, הנקודה $x=\max(K,|L|)+2$ מקיימת $x>K$ ו-$|f(x)-L|\ge x-|L|\ge2$, ולכן אין לה גבול סופי באינסוף.
+      - kind: check
+        text: >-
+          דוגמה: $\frac1{1+x^2}$ רציפה ב-$[0,\infty)$ ושואפת ל-$0$, ולכן רציפה בה במידה שווה. ההוכחה לא נתנה $\delta$
+          מפורש, כי $\delta_1$ בא מקנטור; היא כן מראה ש-$\delta\le1$ הוא המחיר של ההדבקה.
+      - kind: result
+        text: '(א) $f$ רציפה במידה שווה ב-$[0,\infty)$; (ב) $f(x)=x$.'
+
+  - id: W-5.7-09
+    level: exam
+    objectives: [OBJ-5.7-2]
+    prompt: >-
+      תהי $f$ רציפה במידה שווה ב-$\mathbb{R}$.
+
+      (א) הוכיחו שיש קבועים $A,B\ge0$ כך ש-$|f(x)|\le A|x|+B$ לכל $x\in\mathbb{R}$: פונקציה רציפה במידה שווה גדלה לכל
+      היותר כמו פונקציה לינארית.
+
+      (ב) הסיקו הוכחה שנייה לכך ש-$x^2$ אינה רציפה במידה שווה ב-$\mathbb{R}$.
+    answer: >-
+      (א) עם $\delta$ של $\varepsilon=1$: $A=\frac2\delta$, $B=|f(0)|+1$. (ב) $x=A+B+1$ נותן $x^2>Ax+B$.
+    solution:
+      - kind: idea
+        text: >-
+          $\delta$ אחד, של $\varepsilon=1$, מתאים לכל הישר. מ-$0$ עד $x$ הולכים בצעדים קטנים מ-$\delta$, וכל צעד משנה את
+          הערך בפחות מ-$1$. מספר הצעדים הוא בערך $\frac{|x|}{\delta}$, וזה החסם הלינארי.
+      - kind: step
+        text: >-
+          (א) לפי הגדרה 5.7.1 עם $\varepsilon=1$ יש $\delta>0$ כך ש-$|u-v|<\delta$ גורר $|f(u)-f(v)|<1$. יהי $x\in\mathbb{R}$,
+          ונגדיר $n=\left\lfloor\frac{2|x|}{\delta}\right\rfloor+1\in\mathbb{N}$ (הגדרה 1.6.5); אז $n>\frac{2|x|}\delta$ ו-$n\le\frac{2|x|}\delta+1$.
+      - kind: step
+        text: >-
+          נגדיר $h=\frac xn$ ו-$t_k=kh$ עבור $k=0,1,\dots,n$; אז $t_0=0$ ו-$t_n=x$. לכל $k$, $|t_{k+1}-t_k|=|h|=\frac{|x|}n<\frac\delta2<\delta$,
+          ולכן $|f(t_{k+1})-f(t_k)|<1$.
+      - kind: step
+        text: >-
+          לפי סכום טלסקופי ואי-שוויון המשולש ל-$n$ מחוברים (טענה 0.9.10):
+          $|f(x)-f(0)|=\left|\sum_{k=0}^{n-1}\big(f(t_{k+1})-f(t_k)\big)\right|\le\sum_{k=0}^{n-1}|f(t_{k+1})-f(t_k)|<n\le\frac{2|x|}\delta+1$.
+      - kind: step
+        text: >-
+          לכן $|f(x)|\le|f(0)|+|f(x)-f(0)|\le\frac2\delta|x|+|f(0)|+1$. הקבועים $A=\frac2\delta$ ו-$B=|f(0)|+1$ לא
+          תלויים ב-$x$.
+      - kind: step
+        text: >-
+          (ב) נניח בשלילה ש-$x^2$ רציפה במידה שווה ב-$\mathbb{R}$. לפי (א) יש $A,B\ge0$ עם $x^2\le A|x|+B$ לכל $x$. נבחר
+          $x=A+B+1\ge1$. אז $x^2=x\cdot x=Ax+Bx+x\ge Ax+B+x>Ax+B$, סתירה.
+      - kind: check
+        text: >-
+          $\sin x$ ו-$\sqrt{|x|}$ אכן מקיימות חסם כזה ($|\sin x|\le1$; $\sqrt{|x|}\le|x|+1$). ההפך אינו נכון: $\sin\left(x^2\right)$
+          חסומה, ולכן מקיימת את החסם עם $A=0$, $B=1$, ואינה רציפה במידה שווה (תרגיל 6).
+      - kind: result
+        text: '(א) $|f(x)|\le\frac2\delta|x|+|f(0)|+1$, עם $\delta$ של $\varepsilon=1$; (ב) $x^2$ גדלה מהר מדי, ולכן אינה רציפה במידה שווה.'
+
+  - id: W-5.7-10
+    level: exam
+    objectives: [OBJ-5.7-2, OBJ-5.7-3]
+    prompt: >-
+      יהי $a>0$, ונגדיר $f(x)=x^a$ ל-$x>0$ ו-$f(0)=0$. הוכיחו ש-$f$ רציפה במידה שווה ב-$[0,\infty)$ אם ורק אם $a\le1$.
+
+      הדרכה: הוכיחו קודם שלכל $t\ge1$ ולכל $0<b\le1$ מתקיים $t^b\le t$.
+    answer: >-
+      $a\le1$: קנטור ב-$[0,2]$, ליפשיץ עם $M=1$ ב-$[1,\infty)$, והדבקה. $a>1$: $x_n=(n+1)^{1/a}$, $y_n=n^{1/a}$, פער
+      ערכים $1$ ומרחק לכל היותר $n^{\frac1a-1}\to0$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי ההדרכה, חזקה $b\le1$ לא מגדילה מספרים שגדולים מ-$1$. כש-$a\le1$ זה נותן תנאי ליפשיץ רחוק מ-$0$, וליד $0$
+          קנטור עושה את העבודה. כש-$a>1$ ההפוכה $x^{1/a}$ היא חזקה קטנה מ-$1$, ונקודות שהערכים בהן הם $n$ ו-$n+1$
+          מתקרבות זו לזו.
+      - kind: step
+        text: >-
+          **ההדרכה.** לפי חוקי החזקות (משפט 5.6.2), $t=t^b\cdot t^{1-b}$. כש-$b<1$, $x^{1-b}$ עולה (טענה 5.6.6 (ג)),
+          ולכן $t^{1-b}\ge1^{1-b}=1$; כש-$b=1$, $t^0=1$. כיוון ש-$t^b>0$, $t=t^b\cdot t^{1-b}\ge t^b$.
+      - kind: step
+        text: >-
+          **$a\le1$, רציפות.** $f$ רציפה ב-$(0,\infty)$ (טענה 5.6.6 (ב)). ב-$0$: $\lim_{x\to0^+}x^a=0=f(0)$ (טענה 5.6.6 (ד)),
+          ולפי טענה 5.1.5 (ב) $f$ רציפה ב-$0$. לפי משפט קנטור, $f$ רציפה במידה שווה ב-$[0,2]$.
+      - kind: step
+        text: >-
+          **$a\le1$, ליפשיץ ב-$[1,\infty)$.** יהיו $x\ge y\ge1$. לפי ההדרכה עם $t=\frac xy\ge1$ ו-$b=a$:
+          $0\le x^a-y^a=y^a\left(\left(\frac xy\right)^a-1\right)\le y^a\left(\frac xy-1\right)=y^{a-1}(x-y)\le x-y$, כי
+          $y^{a-1}=\frac1{y^{1-a}}\le1$. תנאי ליפשיץ עם $M=1$, ולפי טענה 5.7.6 (א) $f$ רציפה במידה שווה ב-$[1,\infty)$.
+      - kind: theorem
+        text: >-
+          $[0,2]\cap[1,\infty)=[1,2]$, ולפי טענה 5.7.7 (ב) $f$ רציפה במידה שווה ב-$[0,\infty)$.
+      - kind: step
+        text: >-
+          **$a>1$.** נסמן $b=\frac1a\in(0,1)$, $x_n=(n+1)^b$ ו-$y_n=n^b$. לפי משפט 5.6.2, $f(x_n)=(n+1)^{ab}=n+1$ ו-$f(y_n)=n$:
+          פער הערכים $1$ לכל $n$.
+      - kind: step
+        text: >-
+          לפי ההדרכה עם $t=1+\frac1n$: $0<x_n-y_n=n^b\left(\left(1+\frac1n\right)^b-1\right)\le n^b\cdot\frac1n=\frac1{n^{1-b}}$.
+          לפי טענה 5.6.6 (ד) והיינה לגבול אינסופי (למה 4.6.7א), $n^{1-b}\to\infty$, ולכן $\frac1{n^{1-b}}\to0$ (טענה 2.6.3 (א)). לפי
+          כלל הסנדוויץ', $x_n-y_n\to0$, ולפי משפט 5.7.4 (ב) עם $\varepsilon_0=1$, $f$ אינה רציפה במידה שווה.
+      - kind: check
+        text: >-
+          $a=2$: $x_n-y_n=\sqrt{n+1}-\sqrt n$ הוא $0.414$, $0.154$, $0.0499$ עבור $n=1,10,100$, מתחת לחסם $\frac1{\sqrt n}$
+          ($1$, $0.316$, $0.1$). $a=\frac12$ הוא השורש של טענה 5.7.5 (ה), ו-$a=1$ היא $f(x)=x$.
+      - kind: result
+        text: '$x^a$ רציפה במידה שווה ב-$[0,\infty)$ בדיוק כש-$0<a\le1$.'
+
+challenge:
+  - id: W-5.7-c1
+    stars: 1
+    objectives: [OBJ-5.7-2, OBJ-5.7-3]
+    prompt: >-
+      תהי $f$ רציפה וחסומה בקטע $(0,1)$, ונגדיר $g(x)=x(1-x)f(x)$. הוכיחו ש-$g$ רציפה במידה שווה ב-$(0,1)$, גם כש-$f$
+      עצמה אינה כזו. האם ההנחה ש-$f$ חסומה נחוצה?
+    answer: >-
+      $|g(x)|\le Kx$ ו-$|g(x)|\le K(1-x)$, ולכן $g\to0$ בשני הקצוות, ומשפט 5.7.9 (א). ההנחה נחוצה: $f=\frac1{x^2}$
+      נותנת $g=\frac{1-x}x$, שאינה חסומה.
+    solution:
+      - kind: idea
+        text: >-
+          לפי משפט 5.7.9 (א) מספיק שלפונקציה הרציפה $g$ יהיו גבולות סופיים בשני הקצוות. הגורמים $x$ ו-$1-x$ מתאפסים
+          בקצוות ו"מכבים" את $f$, כי היא חסומה: אפסה כפול חסומה.
+      - kind: step
+        text: >-
+          יהי $K\ge0$ עם $|f(x)|\le K$ לכל $x\in(0,1)$. $g$ רציפה ב-$(0,1)$, כמכפלה של רציפות (משפט 5.1.6 (ב)).
+      - kind: step
+        text: >-
+          לכל $x\in(0,1)$: $0<1-x<1$, ולכן $|g(x)|=x(1-x)|f(x)|\le Kx$. כיוון ש-$Kx\to0$ כש-$x\to0^+$, לפי כלל
+          הסנדוויץ' בצורה החד-צדדית (טענה 4.6.2 (ג) עם משפט 4.5.5, על $-Kx\le g(x)\le Kx$) $\lim_{x\to0^+}g(x)=0$.
+      - kind: step
+        text: >-
+          באותו נימוק עם $0<x<1$: $|g(x)|\le K(1-x)$, ו-$K(1-x)\to0$ כש-$x\to1^-$, ולכן $\lim_{x\to1^-}g(x)=0$.
+      - kind: theorem
+        text: >-
+          שני הגבולות החד-צדדיים קיימים, ולפי משפט 5.7.9 (א) $g$ רציפה במידה שווה ב-$(0,1)$.
+      - kind: step
+        text: >-
+          **ההנחה נחוצה.** $f(x)=\frac1{x^2}$ רציפה ב-$(0,1)$ ואינה חסומה. אז $g(x)=\frac{1-x}x$, ו-$g\left(\frac1{n+1}\right)=n$,
+          ולכן $g$ אינה חסומה ב-$(0,1)$, ולפי מסקנה 5.7.9ב אינה רציפה בו במידה שווה.
+      - kind: check
+        text: >-
+          עם $f=\sin\frac1x$ (רציפה וחסומה, ואינה רציפה במידה שווה, טענה 5.7.5 (ד)) מתקבלת $g=x(1-x)\sin\frac1x$, שרציפה
+          במידה שווה: בדיוק המקרה "גם כש-$f$ עצמה אינה כזו".
+      - kind: result
+        text: '$g$ רציפה במידה שווה ב-$(0,1)$; בלי חסימות של $f$ הטענה נכשלת.'
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (HTML edition), Section 3.4'
+      year: 2026
+      problem: 'Exercise 3.4.7'
+      url: 'https://www.jirka.org/ra/html/sec_unifcont.html#sec_unifcont-6-7'
+      verified: '2026-11-27'
+      adapted: true
+
+  - id: W-5.7-c2
+    stars: 1
+    objectives: [OBJ-5.7-2, OBJ-5.7-3]
+    prompt: >-
+      תהי $f:\mathbb{R}\to\mathbb{R}$ רציפה ומחזורית עם מחזור $P>0$, כלומר $f(x+P)=f(x)$ לכל $x\in\mathbb{R}$. הוכיחו
+      ש-$f$ רציפה במידה שווה ב-$\mathbb{R}$.
+    answer: >-
+      קנטור ב-$[0,2P]$ נותן $\delta_1$; עם $\delta=\min(\delta_1,P)$ מזיזים כל זוג קרוב בכפולה של $P$ אל תוך $[0,2P]$.
+    solution:
+      - kind: idea
+        text: >-
+          כל מה ש-$f$ עושה, היא עושה כבר בקטע אחד באורך מחזור. זוג נקודות קרובות אפשר להזיז יחד, באותה כפולה של $P$,
+          לתוך קטע סגור וחסום קבוע, $[0,2P]$, ושם משפט קנטור נותן $\delta$ אחד. צריך $[0,2P]$ ולא $[0,P]$, כי הזוג יכול
+          לחצות את $P$.
+      - kind: step
+        text: >-
+          **1.** $f(x+kP)=f(x)$ לכל $x$ ולכל $k\in\mathbb{Z}$. ל-$k\ge0$ באינדוקציה על $k$:
+          $f(x+(k+1)P)=f\big((x+kP)+P\big)=f(x+kP)=f(x)$. ל-$k<0$: לפי המקרה $|k|$, $f(x)=f\big((x+kP)+|k|P\big)=f(x+kP)$.
+      - kind: theorem
+        text: >-
+          **2.** $f$ רציפה בקטע הסגור והחסום $[0,2P]$. יהי $\varepsilon>0$; לפי משפט קנטור יש $\delta_1>0$ כך ש-$|u-v|<\delta_1$
+          גורר $|f(u)-f(v)|<\varepsilon$ לכל $u,v\in[0,2P]$.
+      - kind: step
+        text: >-
+          **3.** נגדיר $\delta=\min(\delta_1,P)$, ויהיו $x\le y$ עם $y-x<\delta$. יהי $k=\left\lfloor\frac xP\right\rfloor$ (משפט 1.6.4),
+          כך ש-$kP\le x<(k+1)P$. נגדיר $u=x-kP$ ו-$v=y-kP$. אז $0\le u<P$, ו-$u\le v=u+(y-x)<P+P=2P$: שתיהן ב-$[0,2P]$.
+      - kind: step
+        text: >-
+          **4.** $|u-v|=|x-y|<\delta_1$, ולכן לפי שלב 2 ושלב 1: $|f(x)-f(y)|=|f(u)-f(v)|<\varepsilon$. ה-$\delta$ לא תלוי
+          ב-$x$ ו-$y$, ולכן $f$ רציפה במידה שווה ב-$\mathbb{R}$.
+      - kind: check
+        text: >-
+          $\sin x$ (עם $P=2\pi$) רציפה במידה שווה, כפי שראינו גם מטענה 5.7.6 (ב). ו-$\sin\left(x^2\right)$ אינה מחזורית, ולכן
+          תרגיל 6 אינו סותר את הטענה.
+      - kind: result
+        text: 'פונקציה רציפה ומחזורית רציפה במידה שווה על כל הישר.'
+    source:
+      name: 'Jiří Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (HTML edition), Section 3.4'
+      year: 2026
+      problem: 'Exercise 3.4.15'
+      url: 'https://www.jirka.org/ra/html/sec_unifcont.html#sec_unifcont-6-15'
+      verified: '2026-11-27'
+      adapted: true

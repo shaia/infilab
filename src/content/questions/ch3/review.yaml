@@ -1,6 +1,5 @@
 # Chapter 3 — review questions over the whole chapter, easy to hard. Each names the lesson to go back to.
-# Q-3-review-16 touches the enrichment lesson 3.11 only because lint requires every lesson of a beyondSyllabus chapter
-# to be touched; drop it if the chapter stops being beyondSyllabus.
+# Q-3-review-16 touches the enrichment lesson 3.11.
 # Keys recomputed in screens/tools/recompute-ch3.py.
 chapter: 3
 questions:
@@ -405,3 +404,60 @@ questions:
         misconception: MC-c3-pseries-boundary
     hints:
       - 'חזרו לשיעור 3.11 (מכפלה וטור) ולשיעור 3.5 (הטור של p).'
+
+  - id: Q-3-review-17
+    type: numeric
+    objectives: [OBJ-3.1-1]
+    level: basic
+    prompt: >-
+      חשבו את $\liminf_{n\to\infty} a_n$ עבור $a_n = (-1)^n-\frac1n$.
+    answer: -1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. האיברים הזוגיים $1-\frac1n\to1$ והאי-זוגיים $-1-\frac1n\to-1$, ולכן הגבולות החלקיים $\pm1$, והקטן
+      שבהם $-1$.
+    wrongFeedback: >-
+      פצלו לאיברים זוגיים ואי-זוגיים, וקחו את הקטן מבין הגבולות החלקיים.
+    commonWrong:
+      - value: -2
+        feedback: >-
+          $-2 = a_1$ הוא האינפימום של כל האיברים. הגבול התחתון תלוי רק בזנבות, ואיבר בודד בהתחלה לא משנה אותו.
+        misconception: MC-limsup-is-sup
+      - value: 1
+        feedback: >-
+          $1$ הוא הגבול **העליון**. השאלה שואלת על התחתון.
+    hints:
+      - 'חזרו לשיעור 3.1: הגבול התחתון הוא הגבול החלקי הקטן ביותר.'
+
+  - id: Q-3-review-18
+    type: twotier
+    objectives: [OBJ-3.1-3, OBJ-2.9-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      בשיעור 3.1 הוכחנו שלסדרה חסומה הגבול העליון הוא גבול חלקי, בעזרת הגדרת הסופרמום ומשפט ההתכנסות של
+      סדרה מונוטונית. האם מזה נובע משפט בולצאנו-ויירשטראס?
+    choices:
+      - text: כן
+        correct: true
+        feedback: >-
+          נכון. זו הוכחה נוספת של בולצאנו-ויירשטראס (שיעור 2.9 נתן שתיים: בחציה ובפסגות), שגם מראה איזה גבול חלקי מקבלים: הגדול ביותר.
+      - text: לא, כי לסדרה חסומה שמתבדרת אין גבול עליון
+        feedback: >-
+          לכל סדרה חסומה יש גבול עליון ממשי: סדרת הסופרמומים של הזנבות יורדת וחסומה.
+        misconception: MC-limsup-may-not-exist
+    reasons:
+      - text: 'הגבול העליון של סדרה חסומה הוא מספר ממשי ויש תת-סדרה ששואפת אליו: זו בדיוק התת-סדרה המתכנסת שהמשפט מבטיח'
+        correct: true
+        feedback: >-
+          בדיוק. וההוכחה לא מעגלית: היא השתמשה בשלמות (דרך המשפט על סדרות מונוטוניות), לא בבולצאנו-ויירשטראס.
+      - text: 'כל סדרה חסומה שואפת לגבול העליון שלה'
+        feedback: >-
+          לא: $(-1)^n$ חסומה ואינה מתכנסת. רק תת-סדרה שואפת לגבול העליון.
+        misconception: MC-limit-infinitely-often
+      - text: 'הגבול העליון שווה לסופרמום של הסדרה, ולכן יש איבר ששווה לו'
+        feedback: >-
+          הגבול העליון אינו הסופרמום: ב-$\frac1n$ הסופרמום $1$ והגבול העליון $0$.
+        misconception: MC-limsup-is-sup
+    hints:
+      - 'חזרו לשיעור 3.1: הגבול העליון כגבול חלקי; ולשיעור 2.9: בולצאנו-ויירשטראס.'

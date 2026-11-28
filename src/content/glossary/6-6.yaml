@@ -13,11 +13,3 @@
     אם $f,g$ רציפות ב-$[a,b]$ וגזירות ב-$(a,b)$, קיימת $c\in(a,b)$ כך ש-$\bigl(f(b)-f(a)\bigr)g'(c)=\bigl(g(b)-g(a)\bigr)f'(c)$.
     לגרנז' הוא המקרה $g(x)=x$.
   lesson: '6.6'
-- id: lipschitz
-  term: תנאי ליפשיץ
-  en: Lipschitz condition
-  definition: >-
-    $f$ מקיימת תנאי ליפשיץ בקבוצה $A$ אם קיים $M\ge0$ כך ש-$|f(x)-f(y)|\le M|x-y|$ לכל $x,y\in A$. פונקציה
-    גזירה בקטע עם $|f'|\le M$ מקיימת אותו עם הקבוע $M$.
-  reject: [ליפשיטץ, ליפשיטס]
-  lesson: '6.6'

@@ -1,62 +1,9 @@
 # Chapter 7 — review questions over the whole chapter, easy to hard. Each names the lesson to go back to.
 chapter: 7
 questions:
-  - id: Q-7-review-01
-    type: numeric
-    objectives: [OBJ-3.1-1]
-    level: basic
-    prompt: >-
-      חשבו את $\liminf_{n\to\infty} a_n$ עבור $a_n = (-1)^n-\frac1n$.
-    answer: -1
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. האיברים הזוגיים $1-\frac1n\to1$ והאי-זוגיים $-1-\frac1n\to-1$, ולכן הגבולות החלקיים $\pm1$, והקטן
-      שבהם $-1$.
-    wrongFeedback: >-
-      פצלו לאיברים זוגיים ואי-זוגיים, וקחו את הקטן מבין הגבולות החלקיים.
-    commonWrong:
-      - value: -2
-        feedback: >-
-          $-2 = a_1$ הוא האינפימום של כל האיברים. הגבול התחתון תלוי רק בזנבות, ואיבר בודד בהתחלה לא משנה אותו.
-        misconception: MC-limsup-is-sup
-      - value: 1
-        feedback: >-
-          $1$ הוא הגבול **העליון**. השאלה שואלת על התחתון.
-    hints:
-      - 'חזרו לשיעור 3.1: הגבול התחתון הוא הגבול החלקי הקטן ביותר.'
-
-  - id: Q-7-review-02
-    type: mc
-    objectives: [OBJ-7.1-2, OBJ-7.1-3]
-    level: basic
-    qualitative: true
-    prompt: >-
-      איזו מהפונקציות הבאות רציפה במידה שווה בקטע $(0,1)$?
-    choices:
-      - text: '$x\sin\frac1x$'
-        correct: true
-        feedback: >-
-          נכון. $\left|x\sin\frac1x\right|\le x\to0$, ולכן אפשר להגדיר אותה $0$ ב-$0$ ו-$\sin 1$ ב-$1$ ולקבל
-          פונקציה רציפה ב-$[0,1]$. לפי קנטור היא רציפה שם במידה שווה, ובפרט ב-$(0,1)$.
-      - text: '$\frac1x$'
-        feedback: >-
-          $\frac1n$ ו-$\frac1{n+1}$ קרובות כרצוננו, וההפרש בערכים $1$. היא רציפה בקטע חסום, וזה לא מספיק.
-        misconception: MC-continuous-implies-uc
-      - text: '$\sin\frac1x$'
-        feedback: >-
-          ליד $0$ היא מתנודדת בין $-1$ ל-$1$ בקטעים קצרים יותר ויותר, ואין לה גבול ב-$0$: אי אפשר להאריך אותה
-          ברציפות.
-        misconception: MC-continuous-implies-uc
-      - text: '$\frac{1}{1-x}$'
-        feedback: >-
-          כמו $\frac1x$, רק בקצה השני: היא לא חסומה ליד $1$, ונקודות קרובות ליד $1$ נותנות ערכים רחוקים.
-        misconception: MC-continuous-implies-uc
-    hints:
-      - 'חזרו לשיעור 7.1: מתי פונקציה רציפה בקטע פתוח ניתנת להרחבה רציפה לקטע הסגור.'
-
   - id: Q-7-review-03
     type: numeric
-    objectives: [OBJ-7.2-1, OBJ-7.3-3]
+    objectives: [OBJ-6.11-1, OBJ-7.1-3]
     level: basic
     prompt: >-
       חשבו את $\lim_{x\to0}\frac{e^x-1-x}{x^2}$, בכלל לופיטל או בטיילור.
@@ -77,11 +24,11 @@ questions:
           פיתוח עד סדר $1$, $e^x = 1+x+o(x)$, נותן במונה רק $o(x)$, ומחלוקה ב-$x^2$ לא נשאר מידע.
         misconception: MC-taylor-order-too-low
     hints:
-      - 'חזרו לשיעור 7.3: חישוב גבולות בעזרת טיילור. (או לשיעור 7.2: לופיטל פעמיים.)'
+      - 'חזרו לשיעור 7.1: חישוב גבולות בעזרת טיילור. (או לשיעור 6.11: לופיטל פעמיים.)'
 
   - id: Q-7-review-04
     type: mc
-    objectives: [OBJ-7.3-1, OBJ-6.3-3]
+    objectives: [OBJ-7.1-1, OBJ-6.3-3]
     level: basic
     prompt: >-
       מהו פולינום טיילור מסדר $3$ של $\ln x$ סביב $a=1$?
@@ -104,124 +51,11 @@ questions:
           האיבר החופשי הוא $\ln 1 = 0$.
         misconception: MC-taylor-pattern-guess
     hints:
-      - 'חזרו לשיעור 7.3: פולינום טיילור סביב נקודה כלשהי.'
-
-  - id: Q-7-review-05
-    type: twotier
-    objectives: [OBJ-7.2-3, OBJ-4.5-2, OBJ-6.1-1]
-    qualitative: true
-    level: mid
-    prompt: >-
-      "הוכחה" ש-$\lim_{x\to0}\frac{\sin x}{x} = 1$: זו צורה של אפס חלקי אפס, ולפי כלל לופיטל
-      $\lim_{x\to0}\frac{\cos x}{1} = 1$. האם זו הוכחה תקפה בקורס?
-    choices:
-      - text: לא
-        correct: true
-        feedback: >-
-          נכון. החישוב נכון, אבל כהוכחה הוא מעגלי.
-      - text: כן
-        feedback: >-
-          כל ההנחות של הכלל מתקיימות, אבל כדי לדעת ש-$(\sin x)' = \cos x$ השתמשנו כבר בגבול שרוצים להוכיח.
-        misconception: MC-lhopital-circular
-    reasons:
-      - text: 'הנגזרת של סינוס ב-$0$ היא בהגדרה $\lim_{h\to0}\frac{\sin h}{h}$, ולכן הכלל מניח את מה שמוכיחים'
-        correct: true
-        feedback: >-
-          בדיוק. ההוכחה התקפה היא הגאומטרית של שיעור 4.5, עם $\sin x < x < \tan x$ וסנדוויץ'.
-      - text: 'הכלל לא חל, כי הצורה אינה אפס חלקי אפס'
-        feedback: >-
-          הצורה כן אפס חלקי אפס: $\sin x\to0$ ו-$x\to0$. הבעיה אינה בהנחות אלא במעגליות.
-        misconception: MC-lhopital-no-indeterminate
-      - text: 'הכלל לא חל, כי $\frac{\cos x}{1}$ לא מוגדרת ב-$0$'
-        feedback: >-
-          היא מוגדרת ורציפה ב-$0$. ובכל מקרה הכלל צריך רק את הגבול של מנת הנגזרות, לא ערך בנקודה.
-        misconception: MC-lhopital-needs-value-at-point
-    hints:
-      - 'חזרו לשיעור 7.2: ההנחות של כלל לופיטל, ומה צריך לדעת כבר כדי לגזור.'
-
-  - id: Q-7-review-06
-    type: numeric
-    objectives: [OBJ-3.1-1, OBJ-2.7-3, OBJ-5.6-3]
-    level: mid
-    prompt: >-
-      חשבו את $\limsup_{n\to\infty}\left(1+\frac{(-1)^n}{n}\right)^n$ (עד שלוש ספרות אחרי הנקודה).
-    answer: 2.718282
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $e$. לאיברים הזוגיים $\left(1+\frac1n\right)^n\to e$, ולאי-זוגיים $\left(1-\frac1n\right)^n\to\frac1e$.
-      הגבולות החלקיים $e$ ו-$\frac1e$, והגדול שבהם $e$.
-    wrongFeedback: >-
-      פצלו לזוגיים ולאי-זוגיים. כל תת-סדרה היא צורה של אחד בחזקת אינסוף, שאת הגבול שלה מכירים מפרקים 2 ו-4.
-    commonWrong:
-      - value: 1
-        feedback: >-
-          אחד בחזקת אינסוף אינו אחד: $\left(1+\frac1n\right)^n\to e$.
-        misconception: MC-one-power-infinity-is-one
-      - value: 0.367879
-        feedback: >-
-          $\frac1e$ הוא הגבול של האיברים האי-זוגיים, כלומר הגבול **התחתון**.
-    hints:
-      - 'חזרו לשיעור 3.1: הגבול העליון הוא הגבול החלקי הגדול ביותר; ולשיעור 2.7: המספר e.'
-
-  - id: Q-7-review-07
-    type: twotier
-    objectives: [OBJ-7.1-3, OBJ-7.2-2]
-    level: mid
-    prompt: >-
-      האם $f(x) = x\ln x$ רציפה במידה שווה בקטע $(0,1]$?
-    choices:
-      - text: כן
-        correct: true
-        feedback: >-
-          נכון. אף שהנגזרת $\ln x+1$ אינה חסומה ליד $0$.
-      - text: לא, כי $\ln x$ אינה מוגדרת ב-$0$ והקטע אינו סגור
-        feedback: >-
-          זה אומר רק שמשפט קנטור לא חל ישירות. הגבול של $x\ln x$ ב-$0$ קיים, ולכן אפשר לסגור את הקטע.
-        misconception: MC-cantor-converse
-    reasons:
-      - text: 'לפי לופיטל $\lim_{x\to0^+}\frac{\ln x}{1/x} = \lim_{x\to0^+}(-x) = 0$; מגדירים $f(0)=0$, מקבלים פונקציה רציפה ב-$[0,1]$, ומשתמשים בקנטור'
-        correct: true
-        feedback: >-
-          בדיוק: לופיטל נותן את הגבול בקצה, והגבול מאפשר להאריך לקטע סגור.
-      - text: 'הנגזרת $\ln x+1$ אינה חסומה, ולכן $f$ אינה ליפשיץ ואינה רציפה במידה שווה'
-        feedback: >-
-          "אינה ליפשיץ" נכון, אבל רציפות במידה שווה אינה דורשת ליפשיץ: גם $\sqrt x$ אינה ליפשיץ ב-$[0,1]$
-          ורציפה בו במידה שווה.
-        misconception: MC-uc-implies-lipschitz
-    hints:
-      - 'חזרו לשיעור 7.1: הארכה לקטע סגור ומשפט קנטור; ולשיעור 7.2: אפס כפול אינסוף.'
-
-  - id: Q-7-review-08
-    type: twotier
-    objectives: [OBJ-7.1-2, OBJ-6.6-3]
-    level: mid
-    prompt: >-
-      האם $\arctan x$ רציפה במידה שווה על כל הישר $\mathbb{R}$?
-    choices:
-      - text: כן
-        correct: true
-        feedback: >-
-          נכון, אף שהתחום אינו חסום.
-      - text: לא, כי $\mathbb{R}$ אינו קטע סגור וחסום
-        feedback: >-
-          זה אומר רק שקנטור לא חל. יש דרכים אחרות להוכיח רציפות במידה שווה.
-        misconception: MC-cantor-converse
-    reasons:
-      - text: '$|(\arctan)''(x)| = \frac{1}{1+x^2}\le1$, ולפי לגרנז'' $|\arctan x-\arctan y|\le|x-y|$; ליפשיץ גורר רציפות במידה שווה'
-        correct: true
-        feedback: >-
-          בדיוק. $\delta = \varepsilon$ מתאים לכל הנקודות.
-      - text: 'לפי קנטור היא רציפה במידה שווה בכל קטע $[-n,n]$, ולכן על כל $\mathbb{R}$'
-        feedback: >-
-          זה לא נובע: $x^2$ רציפה במידה שווה בכל $[-n,n]$, ואינה רציפה במידה שווה על $\mathbb{R}$. ה-$\delta$
-          של $[-n,n]$ יכול לקטון כש-$n$ גדל.
-        misconception: MC-uc-is-pointwise
-    hints:
-      - 'חזרו לשיעור 7.1: ליפשיץ גורר רציפות במידה שווה; ולשיעור 6.6: נגזרת חסומה גוררת ליפשיץ.'
+      - 'חזרו לשיעור 7.1: פולינום טיילור סביב נקודה כלשהי.'
 
   - id: Q-7-review-09
     type: numeric
-    objectives: [OBJ-7.3-1, OBJ-7.4-2]
+    objectives: [OBJ-7.1-1, OBJ-7.2-2]
     level: mid
     prompt: >-
       מקרבים $\sqrt{1.1}\approx 1.05$ בעזרת $T_1(x) = 1+\frac x2$ של $f(x) = \sqrt{1+x}$ סביב $0$. מהו החסם
@@ -243,11 +77,11 @@ questions:
           $0.05 = \frac{0.1}{2}$ הוא האיבר האחרון של $T_1$, לא השארית. השארית מסדר $2$: $0.1^2$.
         misconception: MC-remainder-wrong-order
     hints:
-      - 'חזרו לשיעור 7.4: צורת לגרנז'' של השארית וחסימת הנגזרת על הקטע.'
+      - 'חזרו לשיעור 7.2: צורת לגרנז'' של השארית וחסימת הנגזרת על הקטע.'
 
   - id: Q-7-review-10
     type: mc
-    objectives: [OBJ-7.3-2, OBJ-7.4-3]
+    objectives: [OBJ-7.1-2, OBJ-7.2-3]
     level: mid
     prompt: >-
       $f(x) = x\sin x - x^2$. מהו $f^{(4)}(0)$, ומה הנקודה $0$?
@@ -270,11 +104,11 @@ questions:
           $f'''(0)=0$ רק אומר שממשיכים. אי-קיצון נובע מנגזרת ראשונה שאינה אפס מסדר **אי-זוגי**.
         misconception: MC-odd-order-extremum
     hints:
-      - 'חזרו לשיעור 7.3: יחידות פולינום טיילור; ולשיעור 7.4: סיווג קיצון בנגזרות גבוהות.'
+      - 'חזרו לשיעור 7.1: יחידות פולינום טיילור; ולשיעור 7.2: סיווג קיצון בנגזרות גבוהות.'
 
   - id: Q-7-review-11
     type: numeric
-    objectives: [OBJ-7.3-3, OBJ-7.2-1]
+    objectives: [OBJ-7.1-3, OBJ-6.11-1]
     level: exam
     prompt: >-
       חשבו את $\lim_{x\to0}\frac{e^x\sin x - x - x^2}{x^3}$.
@@ -294,88 +128,180 @@ questions:
         feedback: >-
           חסר האיבר $\frac{x^2}{2}\cdot x$ של המכפלה: המקדם של $x^3$ הוא $\frac12-\frac16$.
     hints:
-      - 'חזרו לשיעור 7.3: פיתוח של מכפלה, עד הסדר של המכנה.'
+      - 'חזרו לשיעור 7.1: פיתוח של מכפלה, עד הסדר של המכנה.'
 
-  - id: Q-7-review-12
-    type: twotier
-    objectives: [OBJ-3.1-3, OBJ-2.9-3]
-    qualitative: true
-    level: exam
+  - id: Q-7-review-15
+    type: numeric
+    objectives: [OBJ-7.1-2]
+    level: basic
     prompt: >-
-      בשיעור 3.1 הוכחנו שלסדרה חסומה הגבול העליון הוא גבול חלקי, בעזרת הגדרת הסופרמום ומשפט ההתכנסות של
-      סדרה מונוטונית. האם מזה נובע משפט בולצאנו-ויירשטראס?
+      $f$ גזירה פעמיים ב-$0$, ו-$f(x) = 3-x+4x^2+o(x^2)$ כש-$x\to0$. מהו $f''(0)$?
+    answer: 8
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפי מסקנה 7.1.5א (קריאת נגזרות) המקדם של $x^2$ הוא $\frac{f''(0)}{2!}$, ולכן $f''(0) = 2!\cdot4 = 8$.
+      ההנחה ש-$f$ גזירה פעמיים נחוצה: הפיתוח לבדו לא מבטיח ש-$f''(0)$ קיימת.
+    wrongFeedback: >-
+      לפי משפט היחידות, $3-x+4x^2$ הוא פולינום טיילור מסדר $2$ של $f$, והמקדם של $x^2$ בו הוא $\frac{f''(0)}{2!}$.
+    commonWrong:
+      - value: 4
+        feedback: >-
+          $4$ הוא המקדם של $x^2$, כלומר $\frac{f''(0)}{2!}$. הנגזרת היא המקדם כפול $2!$.
+        misconception: MC-taylor-forget-factorial
+      - value: 2
+        feedback: >-
+          חילקתם ב-$2!$ במקום לכפול: $\frac{f''(0)}{2} = 4$ נותן $f''(0) = 8$.
+        misconception: MC-taylor-forget-factorial
+    hints:
+      - 'חזרו לשיעור 7.1: יחידות פולינום טיילור וקריאת נגזרות מפיתוח.'
+
+  - id: Q-7-review-16
+    type: mc
+    objectives: [OBJ-7.2-1, OBJ-6.6-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f$ גזירה בקטע פתוח שמכיל את הקטע הסגור שבין $a$ ל-$x$, ו-$x\ne a$. מה אומרת צורת לגרנז' של השארית (משפט
+      7.2.1) כש-$n=0$?
+    choices:
+      - text: '$f(x) = f(a)+f''(c)(x-a)$ עבור נקודה $c$ ממש בין $a$ ל-$x$: זה משפט לגרנז'''
+        correct: true
+        feedback: >-
+          נכון. $T_0(x) = f(a)$, והשארית $R_0(x) = \frac{f'(c)}{1!}(x-a)$. זה משפט הערך הממוצע (משפט 6.6.1), ומשפט
+          7.2.1 מכליל אותו לכל סדר.
+      - text: '$f(x) = f(a)+f''(a)(x-a)$'
+        feedback: >-
+          זה $T_1(x)$, המשיק, ולא $f(x)$. הנגזרת בשארית מחושבת ב-$c$, לא במרכז: עם $f(x) = x^2$, $a=0$ ו-$x=1$, משמאל
+          $1$ ומימין $0$.
+        misconception: MC-remainder-c-at-center
+      - text: '$f(x) = f(a)+\frac{f''''(c)}{2}(x-a)^2$ עבור נקודה $c$ ממש בין $a$ ל-$x$'
+        feedback: >-
+          ב-$R_0$ הכול מסדר $1$: $f'(c)$, $1!$ ו-$(x-a)^1$. והשוויון הזה שגוי: עם $f(x) = x$, $a=0$ ו-$x=1$, משמאל $1$
+          ומימין $0$.
+        misconception: MC-remainder-wrong-order
+      - text: '$f(x) = f(a)+f''(c)(x-a)$ עם נקודה $c$ אחת שמתאימה לכל $x$'
+        feedback: >-
+          לכל $x$ נקודה משלו: עבור $f(x) = x^2$ ו-$a=0$, השוויון $x^2 = 2c\,x$ נותן $c = \frac x2$, שתלויה ב-$x$.
+        misconception: MC-remainder-c-fixed
+    hints:
+      - 'חזרו לשיעור 7.2: צורת לגרנז'' של השארית; ולשיעור 6.6: משפט לגרנז''.'
+
+  - id: Q-7-review-17
+    type: numeric
+    objectives: [OBJ-7.1-3]
+    level: mid
+    prompt: >-
+      חשבו בעזרת פיתוחי טיילור את $\lim_{x\to0}\frac{\sin x-x\cos x}{x^3}$. כתבו את התשובה כשבר.
+    answer: 0.3333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac13$. $\sin x = x-\frac{x^3}{6}+o(x^3)$, ולפי טענה 7.1.2 (ג) $x\cos x = x-\frac{x^3}{2}+o(x^3)$.
+      המונה $\left(\frac12-\frac16\right)x^3+o(x^3) = \frac{x^3}{3}+o(x^3)$.
+    wrongFeedback: >-
+      פתחו כך שבמונה יופיעו כל האיברים עד $x^3$. הפיתוח של $\cos x$ מוכפל ב-$x$, ולכן מספיק לפתח אותו עד $x^2$,
+      אבל לא פחות.
+    commonWrong:
+      - value: -0.1666666667
+        feedback: >-
+          החלפתם את $\cos x$ ב-$1$, וחסר האיבר $-\frac{x^3}{2}$ של $x\cos x$. $-\frac16$ הוא הגבול של
+          $\frac{\sin x-x}{x^3}$.
+        misconception: MC-taylor-order-too-low
+      - value: 0.8333333333
+        feedback: >-
+          המקדם של $x^2$ בפיתוח של $\cos x$ הוא $-\frac{1}{2!}$, לא $-1$.
+        misconception: MC-taylor-forget-factorial
+    hints:
+      - 'חזרו לשיעור 7.1: גבולות בעזרת פיתוחים, ומכפלה של פיתוח בחזקה של x.'
+
+  - id: Q-7-review-18
+    type: twotier
+    objectives: [OBJ-7.2-2, OBJ-7.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      פולינום טיילור מסדר $2$ של $e^x$ סביב $0$ נותן $T_2(0.1) = 1+0.1+0.005 = 1.105$. האם $e^{0.1}>1.105$?
     choices:
       - text: כן
         correct: true
         feedback: >-
-          נכון. זו הוכחה נוספת של בולצאנו-ויירשטראס (שיעור 2.9 נתן שתיים: בחציה ובפסגות), שגם מראה איזה גבול חלקי מקבלים: הגדול ביותר.
-      - text: לא, כי לסדרה חסומה שמתבדרת אין גבול עליון
+          נכון. במספרים $e^{0.1}\approx1.1051709$, אבל אפשר לדעת זאת גם בלי מחשבון.
+      - text: לא, $e^{0.1}<1.105$
         feedback: >-
-          לכל סדרה חסומה יש גבול עליון ממשי: סדרת הסופרמומים של הזנבות יורדת וחסומה.
-        misconception: MC-limsup-may-not-exist
+          המחשבון נותן $e^{0.1}\approx1.1051709>1.105$. ולשארית כאן יש סימן ידוע לכל $c$ אפשרית: ראו את הנימוק.
+        misconception: MC-remainder-sign-assumed
     reasons:
-      - text: 'הגבול העליון של סדרה חסומה הוא מספר ממשי ויש תת-סדרה ששואפת אליו: זו בדיוק התת-סדרה המתכנסת שהמשפט מבטיח'
+      - text: 'לפי צורת לגרנז'' $e^{0.1}-T_2(0.1) = \frac{e^c}{3!}\cdot0.1^3$ עבור $c$ כלשהי ב-$(0,\,0.1)$, ו-$e^c>0$'
         correct: true
         feedback: >-
-          בדיוק. וההוכחה לא מעגלית: היא השתמשה בשלמות (דרך המשפט על סדרות מונוטוניות), לא בבולצאנו-ויירשטראס.
-      - text: 'כל סדרה חסומה שואפת לגבול העליון שלה'
+          בדיוק (מסקנה 7.2.2 (ב)). ואותה נוסחה נותנת גם חסם: $1<e^c<e^{0.1}$, ולכן ההפרש בין
+          $\frac{0.001}{6}\approx1.67\cdot10^{-4}$ לבערך $1.84\cdot10^{-4}$. ההפרש האמיתי כ-$1.71\cdot10^{-4}$.
+      - text: 'כי $T_3(0.1) = 1.105+\frac{0.1^3}{6}>T_2(0.1)$, ופולינום מסדר גבוה יותר קרוב יותר ל-$e^{0.1}$'
         feedback: >-
-          לא: $(-1)^n$ חסומה ואינה מתכנסת. רק תת-סדרה שואפת לגבול העליון.
-        misconception: MC-limit-infinitely-often
-      - text: 'הגבול העליון שווה לסופרמום של הסדרה, ולכן יש איבר ששווה לו'
+          השוואה בין שני קירובים לא אומרת באיזה צד של $e^{0.1}$ הם נמצאים, וסדר גבוה יותר לא חייב לתת קירוב טוב יותר
+          (טענה 7.2.6א). האיבר הבא של $T_3$ אינו השארית; את הצד קובע הסימן של השארית.
+        misconception: MC-remainder-c-at-center
+      - text: 'כי $e^x-T_2(x) = o(x^2)$, ו-o קטן הוא חיובי'
         feedback: >-
-          הגבול העליון אינו הסופרמום: ב-$\frac1n$ הסופרמום $1$ והגבול העליון $0$.
-        misconception: MC-limsup-is-sup
+          o קטן אומר רק שהמנה $\frac{e^x-T_2(x)}{x^2}$ שואפת ל-$0$ כש-$x\to0$. הוא לא נותן לא סימן ולא מספר בנקודה
+          $x = 0.1$.
+        misconception: MC-peano-global
     hints:
-      - 'חזרו לשיעור 3.1: הגבול העליון כגבול חלקי; ולשיעור 2.9: בולצאנו-ויירשטראס.'
+      - 'חזרו לשיעור 7.2: הסימן של השארית בצורת לגרנז'' (מסקנה 7.2.2 (ב)).'
 
-  - id: Q-7-review-13
+  - id: Q-7-review-19
+    type: numeric
+    objectives: [OBJ-7.1-2, OBJ-7.1-1]
+    level: exam
+    prompt: >-
+      חשבו את $f^{(6)}(0)$ עבור $f(x) = x^2e^{x^2}$, בלי לגזור שש פעמים.
+    answer: 360
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $360$. הצבה של $u = x^2$ בפיתוח $e^u = 1+u+\frac{u^2}{2}+o(u^2)$ (טענה 7.1.2 (ד)) נותנת
+      $e^{x^2} = 1+x^2+\frac{x^4}{2}+o(x^4)$, ולכן $f(x) = x^2+x^4+\frac{x^6}{2}+o(x^6)$. $f$ גזירה כל מספר של
+      פעמים, ולפי מסקנה 7.1.5א $f^{(6)}(0) = 6!\cdot\frac12 = 360$.
+    wrongFeedback: >-
+      הציבו $x^2$ בפיתוח של $e^u$, כפלו ב-$x^2$, ומצאו את המקדם של $x^6$. הנגזרת היא המקדם כפול $6!$.
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          $\frac12$ הוא המקדם של $x^6$. הנגזרת היא המקדם כפול $6! = 720$.
+        misconception: MC-taylor-forget-factorial
+      - value: 120
+        feedback: >-
+          $120 = 6!\cdot\frac{1}{3!}$: לקחתם את המקדם של $x^6$ ב-$e^{x^2}$ עצמה ושכחתם את הכפל ב-$x^2$, שמזיז כל
+          חזקה בשתיים.
+        misconception: MC-taylor-pattern-guess
+      - value: 720
+        feedback: >-
+          המקדם של $u^2$ בפיתוח של $e^u$ הוא $\frac{1}{2!}$, לא $1$.
+        misconception: MC-taylor-forget-factorial
+    hints:
+      - 'חזרו לשיעור 7.1: הצבה בפיתוח (טענה 7.1.2 (ד)) וקריאת נגזרות מפיתוח (מסקנה 7.1.5א).'
+
+  - id: Q-7-review-20
     type: mc
-    objectives: [OBJ-7.1-3, OBJ-6.1-3, OBJ-6.6-3]
+    objectives: [OBJ-7.2-3, OBJ-6.8-1]
     qualitative: true
     level: exam
     prompt: >-
-      $f$ גזירה בכל נקודה של $[0,1]$ (בקצוות חד-צדדית). מה תמיד נכון?
+      לכל $b\in\mathbb{R}$ תהי $f_b(x) = e^x-1-x-bx^2$. לאילו ערכים של $b$ הנקודה $0$ היא נקודת קיצון מקומי של
+      $f_b$?
     choices:
-      - text: '$f$ רציפה במידה שווה ב-$[0,1]$, אבל לא בהכרח מקיימת תנאי ליפשיץ'
+      - text: 'לכל $b\ne\frac12$; כש-$b=\frac12$ אין קיצון'
         correct: true
         feedback: >-
-          נכון. גזירה גוררת רציפה (שיעור 6.1), וקנטור נותן רציפות במידה שווה. אבל $f(x) = x^2\sin\frac{1}{x^2}$,
-          $f(0)=0$, גזירה בכל $[0,1]$, והנגזרת $2x\sin\frac{1}{x^2}-\frac{2}{x}\cos\frac{1}{x^2}$ אינה חסומה
-          ליד $0$; לכן מנות ההפרשים אינן חסומות, ואין קבוע ליפשיץ.
-      - text: '$f$ מקיימת תנאי ליפשיץ, כי היא גזירה בקטע סגור'
+          נכון. $f_b'(0) = 0$ ו-$f_b''(0) = 1-2b$. כש-$b<\frac12$ מינימום מקומי ממש, כש-$b>\frac12$ מקסימום מקומי ממש
+          (מבחן הנגזרת השנייה). כש-$b=\frac12$, $f_b'''(0) = e^0 = 1\ne0$: סדר אי-זוגי, ולפי משפט 7.2.5 (ב) אין קיצון.
+          ואכן $f_{1/2}(x) = \frac{x^3}{6}+o(x^3)$ מחליפה סימן ב-$0$.
+      - text: 'לכל $b$: גם כש-$b=\frac12$ ממשיכים לנגזרת הראשונה שאינה אפס, והיא חיובית, ולכן מינימום'
         feedback: >-
-          ליפשיץ נובע מנגזרת **חסומה**, וגזירות לא מבטיחה זאת: $x^2\sin\frac1{x^2}$ היא דוגמה נגדית.
-        misconception: MC-continuous-implies-lipschitz
-      - text: '$f$ לא בהכרח רציפה במידה שווה, כי הנגזרת יכולה להיות לא חסומה'
+          הנגזרת הראשונה שאינה אפס היא מסדר $3$, אי-זוגי. סדר אי-זוגי שולל קיצון גם כשהנגזרת חיובית, כמו $x^3$
+          ב-$0$.
+        misconception: MC-odd-order-extremum
+      - text: 'לכל $b\ne\frac12$; על $b=\frac12$ אי אפשר לדעת, כי מבחן הנגזרת השנייה לא מכריע'
         feedback: >-
-          רציפות במידה שווה לא דורשת נגזרת חסומה: $f$ רציפה בקטע סגור, וזה מספיק לפי קנטור.
-        misconception: MC-uc-implies-lipschitz
+          כשמבחן הנגזרת השנייה לא מכריע ממשיכים לנגזרת הבאה: $f_{1/2}'''(0) = 1$, ומשפט 7.2.5 מכריע שאין קיצון.
+        misconception: MC-second-test-inconclusive-final
     hints:
-      - 'חזרו לשיעור 7.1: משפט קנטור, וההבדל בין רציפות במידה שווה לליפשיץ.'
-
-  - id: Q-7-review-14
-    type: numeric
-    objectives: [OBJ-3.1-1, OBJ-7.2-2]
-    level: exam
-    prompt: >-
-      $a_n = n\left(2^{1/n}-1\right)$ ל-$n$ זוגי, ו-$a_n = n\left(3^{1/n}-1\right)$ ל-$n$ אי-זוגי. חשבו את
-      $\limsup a_n$ (עד שלוש ספרות אחרי הנקודה).
-    answer: 1.098612
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\ln 3$. לכל $b>0$: $\lim_{x\to\infty}x\left(b^{1/x}-1\right) = \lim_{t\to0^+}\frac{b^t-1}{t}$, אפס חלקי
-      אפס, ולפי לופיטל $\frac{b^t\ln b}{1}\to\ln b$. לפי היינה התת-סדרות שואפות ל-$\ln2$ ול-$\ln3$, וכל איבר
-      שייך לאחת מהן. הגדול מהגבולות החלקיים $\ln3\approx1.0986$.
-    wrongFeedback: >-
-      חשבו לכל תת-סדרה את הגבול בעזרת פונקציה של $x$ (הציבו $t = \frac1x$ ולופיטל), ואז קחו את הגדול.
-    commonWrong:
-      - value: 0.693147
-        feedback: >-
-          $\ln 2$ הוא הגבול של האיברים הזוגיים, הגבול התחתון.
-      - value: 0
-        feedback: >-
-          $b^{1/n}-1\to0$ ו-$n\to\infty$: אינסוף כפול אפס היא צורה לא מוגדרת, לא אפס.
-        misconception: MC-indeterminate-form-value
-    hints:
-      - 'חזרו לשיעור 7.2: אפס כפול אינסוף ולופיטל לסדרות דרך פונקציה; ולשיעור 3.1: הגבול העליון.'
+      - 'חזרו לשיעור 7.2: סיווג קיצון בנגזרות מסדר גבוה (משפט 7.2.5); ולשיעור 6.8: מבחן הנגזרת השנייה.'

@@ -1,14 +1,14 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        the functions the figure `UniformDelta` shows (lesson 7.1, uniform continuity), each f : D → ℝ on an
+ * System:        the functions the figure `UniformDelta` shows (lesson 5.7, uniform continuity), each f : D → ℝ on an
  *                interval D, and for a tolerance ε > 0 and a point x₀ ∈ D the **largest δ that works at x₀**:
  *                  δ(x₀) = sup{ δ > 0 : for all y ∈ D, |y − x₀| < δ ⇒ |f(y) − f(x₀)| < ε }.
  *                With the bad set B(x₀) = { y ∈ D : |f(y) − f(x₀)| ≥ ε }, a δ works at x₀ exactly when no point of B
  *                is closer than δ, so δ(x₀) = dist(x₀, B(x₀)) and the sup is attained (δ(x₀) itself works). When B is
  *                empty every δ works; the module then returns ∞ (`delta: Infinity`), and the figure caps the drawing
  *                at the length of D (any δ ≥ |D| reaches every point of D).
- *                f is uniformly continuous on D (הגדרה 7.1.1) iff for every ε the infimum of δ(x₀) over D is
+ *                f is uniformly continuous on D (הגדרה 5.7.1) iff for every ε the infimum of δ(x₀) over D is
  *                positive; one common δ works iff δ ≤ inf δ(x₀).
  *                Presets: sq1 x² on [0, 1] · sqR x² on [0, R] · recip 1/x on (0, 1] · sqrt √x on [0, 4] ·
  *                sinrecip sin(1/x) on (0, 1] · sin sin x on [0, 2π].
@@ -59,7 +59,7 @@ export interface UdPreset {
   x0Range: (R: number) => [number, number];
   f: (x: number) => number;
   yWin: (R: number) => [number, number];
-  /** proved in the lesson (7.1.5, 7.1.8): uniformly continuous on D */
+  /** proved in the lesson (5.7.5, 5.7.8): uniformly continuous on D */
   uc: boolean;
   /** bad pairs (xₙ, yₙ) with xₙ − yₙ → 0 and |f(xₙ) − f(yₙ)| ≥ the preset's gap; null when the pair leaves D */
   pair?: (n: number, R: number) => [number, number] | null;
@@ -175,7 +175,7 @@ export function infDelta(id: UdId, eps: number, R = 1): { value: number; at: num
   }
 }
 
-/** a common δ works on all of D (הגדרה 7.1.1 for this ε) iff δ ≤ inf δ(x₀); with inf 0 not attained, no δ works */
+/** a common δ works on all of D (הגדרה 5.7.1 for this ε) iff δ ≤ inf δ(x₀); with inf 0 not attained, no δ works */
 export const commonDeltaWorks = (id: UdId, eps: number, delta: number, R = 1): boolean => {
   const inf = infDelta(id, eps, R);
   return delta > 0 && delta <= inf.value && (inf.value > 0 || inf.at !== null);

@@ -1,18 +1,9 @@
 # Terms first defined in lesson 7.2.
-- id: lhopital-rule
-  term: כלל לופיטל
-  en: L'Hôpital's rule
+- id: lagrange-remainder
+  term: שארית לגרנז'
+  en: Lagrange form of the remainder
+  symbol: 'R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}'
   definition: >-
-    אם $f,g$ גזירות בסביבה מנוקבת של $a$, $g'\ne0$ שם, שתיהן שואפות לאפס (או $|g|\to\infty$), והגבול
-    $\lim_{x\to a}\frac{f'(x)}{g'(x)} = L$ קיים, אז גם $\lim_{x\to a}\frac{f(x)}{g(x)} = L$. נכון גם
-    לגבולות חד-צדדיים, באינסוף, ועם $L=\pm\infty$.
-  reject: [לופיטאל, לופיתל, ל'הופיטל, להופיטל]
-  lesson: '7.2'
-- id: parametric-curve
-  term: עקומה פרמטרית
-  en: parametric curve
-  definition: >-
-    לשתי פונקציות $f,g$ על קטע $I$, אוסף הנקודות $\bigl(g(t),f(t)\bigr)$ במישור כש-$t$ עובר על $I$: נקודה שזזה
-    כשהפרמטר $t$ גדל. משפט הערך הממוצע של קושי אומר שבנקודה כלשהי בין $t=a$ ל-$t=b$ כיוון המשיק,
-    $\bigl(g'(c),f'(c)\bigr)$, מקביל למיתר בין שתי נקודות הקצה.
+    אם $f$ גזירה $n+1$ פעמים בקטע פתוח שמכיל את הקטע הסגור שבין $a$ ל-$x$, אז $f(x) = T_n(x) + R_n(x)$, כאשר
+    $R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$ עבור נקודה $c$ ממש בין $a$ ל-$x$, שתלויה ב-$x$ (משפט 7.2.1).
   lesson: '7.2'

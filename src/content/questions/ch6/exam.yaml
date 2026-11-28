@@ -383,3 +383,126 @@ questions:
             feedback: >-
               $f$ גזירה בכל מקום עם $f'=2$, והפתרון היחיד של $2x=x$ הוא $0$. היא מקיימת את הטענה, ולכן לא מפריכה דבר.
             misconception: MC-counterexample-wrong-shape
+
+  - id: Q-6-exam-4
+    type: exam
+    title: רציפות במידה שווה ומשפט קנטור
+    prompt: >-
+      לכל $\alpha\ge0$ נגדיר בקטע $(0,1]$ את הפונקציה $f_\alpha(x) = x^\alpha\sin\frac1x$.
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-5.7-3, OBJ-5.7-2]
+        prompt: >-
+          הוכיחו שלכל $\alpha>0$ הפונקציה $f_\alpha$ רציפה במידה שווה בקטע $(0,1]$.
+        solution:
+          - kind: given
+            text: '$\alpha>0$ ו-$f_\alpha(x) = x^\alpha\sin\frac1x$ לכל $x\in(0,1]$.'
+          - kind: goal
+            text: '$f_\alpha$ רציפה במידה שווה ב-$(0,1]$.'
+          - kind: idea
+            text: >-
+              הקטע אינו סגור, ולכן קנטור לא חל ישירות. נאריך את $f_\alpha$ לפונקציה רציפה בקטע הסגור $[0,1]$,
+              נשתמש בקנטור, ונחזור לקטע המקורי.
+          - kind: definition
+            text: 'נגדיר $g(x) = f_\alpha(x)$ לכל $x\in(0,1]$, ו-$g(0) = 0$.'
+          - kind: step
+            text: >-
+              $g$ רציפה בכל נקודה של $(0,1]$: על $(0,1]$ היא מכפלה של $x^\alpha$ (רציפה ל-$x>0$, טענה 5.6.6 (ב))
+              ושל ההרכבה של $\sin$ עם $\frac1x$ (רציפות, שיעור 5.1); ולכל $x_0\in(0,1]$ הצמצום ל-$(0,1]$ מספיק
+              (טענה 5.1.1א (ב), עם $r = x_0$).
+          - kind: step
+            text: >-
+              $g$ רציפה מימין ב-$0$: $|g(x)-g(0)| = x^\alpha\left|\sin\frac1x\right| \le x^\alpha \to 0$ כש-$x\to0^+$,
+              כי $\alpha>0$ (טענה 5.6.6 (ד)). לפי כלל הסנדוויץ' $g(x)\to0 = g(0)$.
+          - kind: theorem
+            text: >-
+              $g$ רציפה בקטע הסגור והחסום $[0,1]$, ולכן לפי משפט קנטור היא רציפה בו במידה שווה.
+          - kind: step
+            text: >-
+              יהי $\varepsilon>0$ ויהי $\delta$ המתאים ל-$g$ ב-$[0,1]$. לכל $x,y\in(0,1]$ עם $|x-y|<\delta$:
+              $|f_\alpha(x)-f_\alpha(y)| = |g(x)-g(y)|<\varepsilon$. אותו $\delta$ מתאים ל-$f_\alpha$.
+          - kind: result
+            text: 'לכל $\alpha>0$ הפונקציה $f_\alpha$ רציפה במידה שווה ב-$(0,1]$.'
+        rubric:
+          - text: מאריכים את הפונקציה לנקודה 0 ומסבירים שזה נעשה כדי לקבל קטע סגור
+            weight: 2
+          - text: מוכיחים רציפות ב-0 בעזרת החסם על ערכה המוחלט ו-α חיובי
+            weight: 3
+          - text: מצטטים את משפט קנטור עם שתי ההנחות שלו (קטע סגור וחסום, רציפות בכולו)
+            weight: 3
+          - text: מסבירים למה אותה דלתא עובדת גם בקטע (0,1]
+            weight: 2
+
+      - label: ב
+        points: 9
+        type: open
+        objectives: [OBJ-5.7-2, OBJ-5.7-1]
+        prompt: >-
+          הוכיחו ש-$f_0(x) = \sin\frac1x$ **אינה** רציפה במידה שווה בקטע $(0,1]$.
+        solution:
+          - kind: goal
+            text: >-
+              השלילה של ההגדרה: קיים $\varepsilon_0>0$ כך שלכל $\delta>0$ יש $x,y\in(0,1]$ עם $|x-y|<\delta$
+              ו-$|f_0(x)-f_0(y)|\ge\varepsilon_0$.
+          - kind: idea
+            text: >-
+              ליד $0$ הפונקציה מגיעה לערך $1$ ולערך $0$ בנקודות קרובות כרצוננו. נבנה שתי סדרות של נקודות כאלה.
+          - kind: definition
+            text: >-
+              לכל $n\in\mathbb{N}$: $x_n = \frac{1}{2\pi n+\frac\pi2}$ ו-$y_n = \frac{1}{2\pi n}$. שתיהן בקטע $(0,1]$,
+              כי $2\pi n > 1$.
+          - kind: computation
+            text: >-
+              $f_0(x_n) = \sin\left(2\pi n+\frac\pi2\right) = 1$ ו-$f_0(y_n) = \sin(2\pi n) = 0$, ולכן
+              $|f_0(x_n)-f_0(y_n)| = 1$ לכל $n$.
+          - kind: computation
+            text: '$0<x_n<y_n$, ולכן $|x_n-y_n| < y_n = \frac{1}{2\pi n}$.'
+          - kind: step
+            text: >-
+              ניקח $\varepsilon_0 = 1$. יהי $\delta>0$. לפי תכונת ארכימדס יש $n$ עם $\frac{1}{2\pi n}<\delta$, ואז
+              $|x_n-y_n|<\delta$ ו-$|f_0(x_n)-f_0(y_n)| = 1\ge\varepsilon_0$.
+          - kind: result
+            text: '$f_0$ אינה רציפה במידה שווה ב-$(0,1]$.'
+        rubric:
+          - text: כותבים נכון את השלילה של רציפות במידה שווה (אפסילון אחד, לכל דלתא, זוג נקודות)
+            weight: 2
+          - text: בוחרים שתי סדרות בתחום שהמרחק ביניהן שואף לאפס, ומוכיחים זאת
+            weight: 3
+          - text: מחשבים את ערכי הפונקציה ומראים שההפרש אינו קטן מאפסילון אחד קבוע
+            weight: 3
+          - text: מסבירים שהזוג נמצא לכל דלתא, ולא רק לדלתא אחת
+            weight: 1
+
+      - label: ג
+        points: 6
+        type: twotier
+        standalone: false
+        objectives: [OBJ-5.7-2, OBJ-6.6-3]
+        prompt: >-
+          האם $f_1(x) = x\sin\frac1x$ רציפה במידה שווה בקרן $(0,\infty)$?
+        choices:
+          - text: כן
+            correct: true
+            feedback: >-
+              נכון. הקרן אינה חסומה, אבל אפשר לפצל אותה לחלק חסום ליד $0$ ולחלק שבו הנגזרת חסומה.
+          - text: לא, כי הקרן אינה חסומה ולכן משפט קנטור לא חל
+            feedback: >-
+              קנטור הוא תנאי מספיק. כשהוא לא חל צריך טיעון אחר, וכאן יש כזה.
+            misconception: MC-cantor-converse
+        reasons:
+          - text: 'ב-$(0,2]$ הטיעון של סעיף א נותן $\delta_1$; ב-$[1,\infty)$ מתקיים $|f_1''(x)| = \left|\sin\frac1x-\frac1x\cos\frac1x\right|\le2$, ליפשיץ נותן $\delta_2$; ו-$\delta = \min(\delta_1,\delta_2,1)$ מתאים לכל הקרן'
+            correct: true
+            feedback: >-
+              בדיוק. שתי נקודות שהמרחק ביניהן קטן מ-$1$ נמצאות שתיהן ב-$(0,2]$ או שתיהן ב-$[1,\infty)$, ולכן אחד
+              משני ה-$\delta$-ים חל עליהן.
+          - text: 'לפי סעיף א היא רציפה במידה שווה בכל קטע $(0,n]$, ולכן בכל הקרן'
+            feedback: >-
+              זה לא מספיק: $x^2$ רציפה במידה שווה בכל $(0,n]$ ולא בקרן. ה-$\delta$ של $(0,n]$ יכול לקטון כש-$n$
+              גדל; צריך $\delta$ אחד לכל הקרן.
+            misconception: MC-uc-is-pointwise
+          - text: '$f_1$ רציפה וחסומה בקרן, ולכן רציפה בה במידה שווה'
+            feedback: >-
+              רציפה וחסומה אינה מספיקה: $\sin\left(x^2\right)$ רציפה וחסומה על הישר ואינה רציפה בו במידה שווה.
+            misconception: MC-continuous-implies-uc

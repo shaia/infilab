@@ -1,5 +1,5 @@
 /**
- * The bookkeeping behind UniformDelta (lesson 7.1), filed by accuracy category: the closed forms of δ(x₀) against a
+ * The bookkeeping behind UniformDelta (lesson 5.7), filed by accuracy category: the closed forms of δ(x₀) against a
  * brute-force search, the exact infimum of δ(x₀) over the domain against a grid, the bad pairs of the non-uniformly
  * continuous presets, and the numbers the lesson and its bank quote. Every number is computed here, never copied.
  *
@@ -67,7 +67,7 @@ describe('exact identities: the closed forms of δ(x₀) agree with a brute-forc
     }
   });
 
-  it('1/x at x₀: δ(x₀) = εx₀²/(1 + εx₀), below x₀² when ε = 1 (bank Q-7.1-pointwise)', () => {
+  it('1/x at x₀: δ(x₀) = εx₀²/(1 + εx₀), below x₀² when ε = 1 (bank Q-5.7-pointwise)', () => {
     for (const eps of EPS_LADDER) {
       for (const x0 of [0.1, 0.3, 0.7, 1]) {
         expect(relativeError(deltaAt('recip', eps, x0).delta, (eps * x0 * x0) / (1 + eps * x0))).toBeLessThan(1e-12);
@@ -103,7 +103,7 @@ describe('analytic limits: the infimum of δ(x₀) over the domain', () => {
     }
   });
 
-  it('√x on [0, 4]: inf = ε², 0.01 at ε = 0.1 (bank Q-7.1-sqrt-delta)', () => {
+  it('√x on [0, 4]: inf = ε², 0.01 at ε = 0.1 (bank Q-5.7-sqrt-delta)', () => {
     expect(infDelta('sqrt', 0.1).value).toBeCloseTo(0.01, 15);
     expect(deltaAt('sqrt', 0.1, 0).delta).toBeCloseTo(0.01, 15);
   });

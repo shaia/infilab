@@ -399,3 +399,93 @@ questions:
         misconception: MC-ivt-unique-root
     hints:
       - 'חזרו לשיעור 5.6 (המעריכית עולה ממש) ולשיעור 5.3 (קיום פתרון).'
+
+  - id: Q-5-review-15
+    type: mc
+    objectives: [OBJ-5.7-2, OBJ-5.7-3]
+    level: basic
+    qualitative: true
+    prompt: >-
+      איזו מהפונקציות הבאות רציפה במידה שווה בקטע $(0,1)$?
+    choices:
+      - text: '$x\sin\frac1x$'
+        correct: true
+        feedback: >-
+          נכון. $\left|x\sin\frac1x\right|\le x\to0$, ולכן אפשר להגדיר אותה $0$ ב-$0$ ו-$\sin 1$ ב-$1$ ולקבל
+          פונקציה רציפה ב-$[0,1]$. לפי קנטור היא רציפה שם במידה שווה, ובפרט ב-$(0,1)$.
+      - text: '$\frac1x$'
+        feedback: >-
+          $\frac1n$ ו-$\frac1{n+1}$ קרובות כרצוננו, וההפרש בערכים $1$. היא רציפה בקטע חסום, וזה לא מספיק.
+        misconception: MC-continuous-implies-uc
+      - text: '$\sin\frac1x$'
+        feedback: >-
+          ליד $0$ היא מתנודדת בין $-1$ ל-$1$ בקטעים קצרים יותר ויותר, ואין לה גבול ב-$0$: אי אפשר להאריך אותה
+          ברציפות.
+        misconception: MC-continuous-implies-uc
+      - text: '$\frac{1}{1-x}$'
+        feedback: >-
+          כמו $\frac1x$, רק בקצה השני: היא לא חסומה ליד $1$, ונקודות קרובות ליד $1$ נותנות ערכים רחוקים.
+        misconception: MC-continuous-implies-uc
+    hints:
+      - 'חזרו לשיעור 5.7: מתי פונקציה רציפה בקטע פתוח ניתנת להרחבה רציפה לקטע הסגור.'
+
+  - id: Q-5-review-16
+    type: numeric
+    objectives: [OBJ-3.1-1, OBJ-2.7-3, OBJ-5.6-3]
+    level: mid
+    prompt: >-
+      חשבו את $\limsup_{n\to\infty}\left(1+\frac{(-1)^n}{n}\right)^n$ (עד שלוש ספרות אחרי הנקודה).
+    answer: 2.718282
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $e$. לאיברים הזוגיים $\left(1+\frac1n\right)^n\to e$, ולאי-זוגיים $\left(1-\frac1n\right)^n\to\frac1e$.
+      הגבולות החלקיים $e$ ו-$\frac1e$, והגדול שבהם $e$.
+    wrongFeedback: >-
+      פצלו לזוגיים ולאי-זוגיים. כל תת-סדרה היא צורה של אחד בחזקת אינסוף, שאת הגבול שלה מכירים משיעור 2.7 וממשפט 5.6.8 (א).
+    commonWrong:
+      - value: 1
+        feedback: >-
+          אחד בחזקת אינסוף אינו אחד: $\left(1+\frac1n\right)^n\to e$.
+        misconception: MC-one-power-infinity-is-one
+      - value: 0.367879
+        feedback: >-
+          $\frac1e$ הוא הגבול של האיברים האי-זוגיים, כלומר הגבול **התחתון**.
+    hints:
+      - 'חזרו לשיעור 3.1: הגבול העליון הוא הגבול החלקי הגדול ביותר; ולשיעורים 2.7 ו-5.6: המספר e וגבולות מהצורה אחד בחזקת אינסוף.'
+
+  - id: Q-5-review-17
+    type: twotier
+    objectives: [OBJ-5.7-2, OBJ-5.6-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      האם $\ln x$ רציפה במידה שווה בקרן $[1,\infty)$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: >-
+          נכון, אף שהקרן אינה חסומה ו-$\ln x$ אינה חסומה בה. (בקטע $(0,1]$, לעומת זאת, היא אינה רציפה במידה שווה:
+          שם היא אינה חסומה בקטע חסום, ולפי מסקנה 5.7.9ב זה לא ייתכן.)
+      - text: לא, כי $\ln x$ אינה חסומה בקרן, והקרן אינה קטע סגור וחסום
+        feedback: >-
+          קנטור לא חל, וזה לא אומר דבר. גם $f(x) = x$ אינה חסומה בקרן, ורציפה בה במידה שווה עם $\delta = \varepsilon$.
+          ומסקנה 5.7.9ב מדברת רק על קטע **חסום**.
+        misconception: MC-cantor-converse
+    reasons:
+      - text: 'לכל $x\ge y\ge1$: $0\le\ln x-\ln y = \ln\frac xy\le\frac xy-1 = \frac{x-y}{y}\le x-y$, כלומר תנאי ליפשיץ עם $M=1$'
+        correct: true
+        feedback: >-
+          בדיוק. האי-שוויון $\ln u\le u-1$ הוא משפט 5.6.8 (ג), עם $u = \frac xy$, ו-$y\ge1$ נותן את האחרון. לפי טענה
+          5.7.6 (א), $\delta = \varepsilon$ מתאים לכל הנקודות.
+      - text: 'לפי קנטור היא רציפה במידה שווה בכל קטע $[1,n]$, ולכן בכל הקרן'
+        feedback: >-
+          זה לא נובע: $x^2$ רציפה במידה שווה בכל $[1,n]$, ואינה רציפה במידה שווה בקרן. ה-$\delta$ של $[1,n]$ יכול
+          לקטון כש-$n$ גדל.
+        misconception: MC-uc-is-pointwise
+      - text: '$\ln x$ רציפה בכל נקודה של הקרן, וזה מספיק כי היא עולה'
+        feedback: >-
+          רציפות ומונוטוניות לא מספיקות: $x^2$ רציפה ועולה בקרן $[1,\infty)$, ואינה רציפה בה במידה שווה: הזוגות $n+\frac1n$
+          ו-$n$ של טענה 5.7.5 (ב) נמצאים בקרן.
+        misconception: MC-continuous-implies-uc
+    hints:
+      - 'חזרו לשיעור 5.7: תנאי ליפשיץ גורר רציפות במידה שווה; ולשיעור 5.6: $\ln u\le u-1$.'

@@ -1,5 +1,5 @@
 /**
- * UniformDelta: lesson 7.1's figure, uniform continuity (הגדרה 7.1.1). Two panels sharing the x-axis.
+ * UniformDelta: lesson 5.7's figure, uniform continuity (הגדרה 5.7.1). Two panels sharing the x-axis.
  *
  * Upper panel: the graph of f on its domain D; at a point x₀ the ε-band around f(x₀) (horizontal, warm) and the
  * δ(x₀)-band around x₀ (vertical, cool), where δ(x₀) is the LARGEST δ that works at x₀; the nearest bad points (where
@@ -15,7 +15,7 @@
  *
  * Use:   <Spread figure={UniformDelta} figureProps={{ preset: 'sq1', presets: ['sq1', 'sqR', 'recip'], eps: 0.2, x0: 0.5,
  *                                                     delta: 0.05, tasks: ['one-delta', 'shrink-R', 'bad-pair'] }}>
- *        <Step fig="fig-7-1a" set={{ preset: 'sqR', R: 3, eps: 0.2 }}>
+ *        <Step fig="fig-5-7a" set={{ preset: 'sqR', R: 3, eps: 0.2 }}>
  *
  * PROPS (all optional except `id`, which the .astro wrapper takes from the Spread)
  *   preset    'sq1' (x² on [0, 1]) | 'sqR' (x² on [0, R]) | 'recip' (1/x on (0, 1]) | 'sqrt' (√x on [0, 4])

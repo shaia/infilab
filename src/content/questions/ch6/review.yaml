@@ -420,3 +420,143 @@ questions:
         misconception: MC-mvt-c-midpoint
     hints:
       - 'חזרו לשיעור 6.6 (משפט לגרנז'') ולשיעור 6.7 (משפט דרבו).'
+
+  - id: Q-6-review-16
+    type: twotier
+    objectives: [OBJ-6.11-3, OBJ-4.5-2, OBJ-6.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      "הוכחה" ש-$\lim_{x\to0}\frac{\sin x}{x} = 1$: זו צורה של אפס חלקי אפס, ולפי כלל לופיטל
+      $\lim_{x\to0}\frac{\cos x}{1} = 1$. האם זו הוכחה תקפה בקורס?
+    choices:
+      - text: לא
+        correct: true
+        feedback: >-
+          נכון. החישוב נכון, אבל כהוכחה הוא מעגלי.
+      - text: כן
+        feedback: >-
+          כל ההנחות של הכלל מתקיימות, אבל כדי לדעת ש-$(\sin x)' = \cos x$ השתמשנו כבר בגבול שרוצים להוכיח.
+        misconception: MC-lhopital-circular
+    reasons:
+      - text: 'הנגזרת של סינוס ב-$0$ היא בהגדרה $\lim_{h\to0}\frac{\sin h}{h}$, ולכן הכלל מניח את מה שמוכיחים'
+        correct: true
+        feedback: >-
+          בדיוק. ההוכחה התקפה היא הגאומטרית של שיעור 4.5, עם $\sin x < x < \tan x$ וסנדוויץ'.
+      - text: 'הכלל לא חל, כי הצורה אינה אפס חלקי אפס'
+        feedback: >-
+          הצורה כן אפס חלקי אפס: $\sin x\to0$ ו-$x\to0$. הבעיה אינה בהנחות אלא במעגליות.
+        misconception: MC-lhopital-no-indeterminate
+      - text: 'הכלל לא חל, כי $\frac{\cos x}{1}$ לא מוגדרת ב-$0$'
+        feedback: >-
+          היא מוגדרת ורציפה ב-$0$. ובכל מקרה הכלל צריך רק את הגבול של מנת הנגזרות, לא ערך בנקודה.
+        misconception: MC-lhopital-needs-value-at-point
+    hints:
+      - 'חזרו לשיעור 6.11: ההנחות של כלל לופיטל, ומה צריך לדעת כבר כדי לגזור.'
+
+  - id: Q-6-review-17
+    type: twotier
+    objectives: [OBJ-5.7-3, OBJ-6.11-2]
+    level: mid
+    prompt: >-
+      האם $f(x) = x\ln x$ רציפה במידה שווה בקטע $(0,1]$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: >-
+          נכון. אף שהנגזרת $\ln x+1$ אינה חסומה ליד $0$.
+      - text: לא, כי $\ln x$ אינה מוגדרת ב-$0$ והקטע אינו סגור
+        feedback: >-
+          זה אומר רק שמשפט קנטור לא חל ישירות. הגבול של $x\ln x$ ב-$0$ קיים, ולכן אפשר לסגור את הקטע.
+        misconception: MC-cantor-converse
+    reasons:
+      - text: 'לפי לופיטל $\lim_{x\to0^+}\frac{\ln x}{1/x} = \lim_{x\to0^+}(-x) = 0$; מגדירים $f(0)=0$, מקבלים פונקציה רציפה ב-$[0,1]$, ומשתמשים בקנטור'
+        correct: true
+        feedback: >-
+          בדיוק: לופיטל נותן את הגבול בקצה, והגבול מאפשר להאריך לקטע סגור.
+      - text: 'הנגזרת $\ln x+1$ אינה חסומה, ולכן $f$ אינה ליפשיץ ואינה רציפה במידה שווה'
+        feedback: >-
+          "אינה ליפשיץ" נכון, אבל רציפות במידה שווה אינה דורשת ליפשיץ: גם $\sqrt x$ אינה ליפשיץ ב-$[0,1]$
+          ורציפה בו במידה שווה.
+        misconception: MC-uc-implies-lipschitz
+    hints:
+      - 'חזרו לשיעור 5.7: הארכה לקטע סגור ומשפט קנטור; ולשיעור 6.11: אפס כפול אינסוף.'
+
+  - id: Q-6-review-18
+    type: twotier
+    objectives: [OBJ-5.7-2, OBJ-6.6-3]
+    level: mid
+    prompt: >-
+      האם $\arctan x$ רציפה במידה שווה על כל הישר $\mathbb{R}$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: >-
+          נכון, אף שהתחום אינו חסום.
+      - text: לא, כי $\mathbb{R}$ אינו קטע סגור וחסום
+        feedback: >-
+          זה אומר רק שקנטור לא חל. יש דרכים אחרות להוכיח רציפות במידה שווה.
+        misconception: MC-cantor-converse
+    reasons:
+      - text: '$|(\arctan)''(x)| = \frac{1}{1+x^2}\le1$, ולפי לגרנז'' $|\arctan x-\arctan y|\le|x-y|$; ליפשיץ גורר רציפות במידה שווה'
+        correct: true
+        feedback: >-
+          בדיוק. $\delta = \varepsilon$ מתאים לכל הנקודות.
+      - text: 'לפי קנטור היא רציפה במידה שווה בכל קטע $[-n,n]$, ולכן על כל $\mathbb{R}$'
+        feedback: >-
+          זה לא נובע: $x^2$ רציפה במידה שווה בכל $[-n,n]$, ואינה רציפה במידה שווה על $\mathbb{R}$. ה-$\delta$
+          של $[-n,n]$ יכול לקטון כש-$n$ גדל.
+        misconception: MC-uc-is-pointwise
+    hints:
+      - 'חזרו לשיעור 5.7: ליפשיץ גורר רציפות במידה שווה; ולשיעור 6.6: נגזרת חסומה גוררת ליפשיץ.'
+
+  - id: Q-6-review-19
+    type: mc
+    objectives: [OBJ-5.7-3, OBJ-6.1-3, OBJ-6.6-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $f$ גזירה בכל נקודה של $[0,1]$ (בקצוות חד-צדדית). מה תמיד נכון?
+    choices:
+      - text: '$f$ רציפה במידה שווה ב-$[0,1]$, אבל לא בהכרח מקיימת תנאי ליפשיץ'
+        correct: true
+        feedback: >-
+          נכון. גזירה גוררת רציפה (שיעור 6.1), וקנטור נותן רציפות במידה שווה. אבל $f(x) = x^2\sin\frac{1}{x^2}$,
+          $f(0)=0$, גזירה בכל $[0,1]$, והנגזרת $2x\sin\frac{1}{x^2}-\frac{2}{x}\cos\frac{1}{x^2}$ אינה חסומה
+          ליד $0$; לכן מנות ההפרשים אינן חסומות, ואין קבוע ליפשיץ.
+      - text: '$f$ מקיימת תנאי ליפשיץ, כי היא גזירה בקטע סגור'
+        feedback: >-
+          ליפשיץ נובע מנגזרת **חסומה**, וגזירות לא מבטיחה זאת: $x^2\sin\frac1{x^2}$ היא דוגמה נגדית.
+        misconception: MC-continuous-implies-lipschitz
+      - text: '$f$ לא בהכרח רציפה במידה שווה, כי הנגזרת יכולה להיות לא חסומה'
+        feedback: >-
+          רציפות במידה שווה לא דורשת נגזרת חסומה: $f$ רציפה בקטע סגור, וזה מספיק לפי קנטור.
+        misconception: MC-uc-implies-lipschitz
+    hints:
+      - 'חזרו לשיעור 5.7: משפט קנטור, וההבדל בין רציפות במידה שווה לליפשיץ.'
+
+  - id: Q-6-review-20
+    type: numeric
+    objectives: [OBJ-3.1-1, OBJ-6.11-2]
+    level: exam
+    prompt: >-
+      $a_n = n\left(2^{1/n}-1\right)$ ל-$n$ זוגי, ו-$a_n = n\left(3^{1/n}-1\right)$ ל-$n$ אי-זוגי. חשבו את
+      $\limsup a_n$ (עד שלוש ספרות אחרי הנקודה).
+    answer: 1.098612
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\ln 3$. לכל $b>0$: $\lim_{x\to\infty}x\left(b^{1/x}-1\right) = \lim_{t\to0^+}\frac{b^t-1}{t}$, אפס חלקי
+      אפס, ולפי לופיטל $\frac{b^t\ln b}{1}\to\ln b$. לפי היינה התת-סדרות שואפות ל-$\ln2$ ול-$\ln3$, וכל איבר
+      שייך לאחת מהן. הגדול מהגבולות החלקיים $\ln3\approx1.0986$.
+    wrongFeedback: >-
+      חשבו לכל תת-סדרה את הגבול בעזרת פונקציה של $x$ (הציבו $t = \frac1x$ ולופיטל), ואז קחו את הגדול.
+    commonWrong:
+      - value: 0.693147
+        feedback: >-
+          $\ln 2$ הוא הגבול של האיברים הזוגיים, הגבול התחתון.
+      - value: 0
+        feedback: >-
+          $b^{1/n}-1\to0$ ו-$n\to\infty$: אינסוף כפול אפס היא צורה לא מוגדרת, לא אפס.
+        misconception: MC-indeterminate-form-value
+    hints:
+      - 'חזרו לשיעור 6.11: אפס כפול אינסוף ולופיטל לסדרות דרך פונקציה; ולשיעור 3.1: הגבול העליון.'

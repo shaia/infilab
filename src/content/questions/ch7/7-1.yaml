@@ -1,514 +1,385 @@
-# Lesson 7.1 — uniform continuity.
+# Lesson 7.1 — the Taylor polynomial.
 # Objectives (src/course.ts):
-#   OBJ-7.1-1  define uniform continuity and explain how it differs from continuity at every point
-#   OBJ-7.1-2  prove that a function is or is not uniformly continuous, e.g. x² on ℝ
-#   OBJ-7.1-3  state and prove Cantor's theorem: continuous on a closed interval ⇒ uniformly continuous there
+#   OBJ-7.1-1  define the Taylor polynomial and compute it for the elementary functions
+#   OBJ-7.1-2  prove that it is the unique polynomial approximating f to order n
+#   OBJ-7.1-3  use Taylor polynomials to compute limits
 chapter: 7
 questions:
-  - id: Q-7.1-def
+  - id: Q-7.1-sin3
     type: mc
     objectives: [OBJ-7.1-1]
-    qualitative: true
     level: basic
     prompt: >-
-      איזה מהניסוחים הבאים הוא ההגדרה של "$f$ רציפה במידה שווה בקבוצה $D$"?
+      מהו פולינום טיילור מסדר $3$ של $\sin x$ סביב $0$?
     choices:
-      - text: '$\forall \varepsilon>0\ \exists \delta>0\ \forall x,y\in D:\ |x-y|<\delta \Rightarrow |f(x)-f(y)|<\varepsilon$'
+      - text: '$x-\frac{x^3}{6}$'
         correct: true
         feedback: >-
-          נכון. $\delta$ נבחר אחרי $\varepsilon$ ולפני הנקודות, ולכן אותו $\delta$ חייב להתאים לכל זוג נקודות
-          בתחום.
-      - text: '$\forall x\in D\ \forall \varepsilon>0\ \exists \delta>0\ \forall y\in D:\ |x-y|<\delta \Rightarrow |f(x)-f(y)|<\varepsilon$'
+          נכון. $\sin 0 = 0$, $\sin'(0) = \cos 0 = 1$, $\sin''(0) = -\sin 0 = 0$, $\sin'''(0) = -\cos 0 = -1$,
+          ולכן $T_3(x) = x + \frac{-1}{3!}x^3$.
+      - text: '$x-x^3$'
         feedback: >-
-          זו רציפות בכל נקודה של $D$: כאן $\delta$ נבחר אחרי $x$, ולכן רשאי להיות תלוי בו. $x^2$ על
-          $\mathbb{R}$ מקיימת את זה ואינה רציפה במידה שווה.
-        misconception: MC-uc-is-pointwise
-      - text: '$\exists \delta>0\ \forall \varepsilon>0\ \forall x,y\in D:\ |x-y|<\delta \Rightarrow |f(x)-f(y)|<\varepsilon$'
+          המקדם של $x^3$ הוא $\frac{\sin'''(0)}{3!} = -\frac16$, לא $\sin'''(0) = -1$. שכחתם לחלק בעצרת.
+        misconception: MC-taylor-forget-factorial
+      - text: '$x-\frac{x^3}{3}$'
         feedback: >-
-          כאן $\delta$ קודם ל-$\varepsilon$, ולכן $|f(x)-f(y)|$ קטן מכל מספר חיובי, כלומר $f(x)=f(y)$ לכל שתי
-          נקודות שמרחקן קטן מ-$\delta$. בקטע זו פונקציה קבועה.
-        misconception: MC-cont-delta-before-epsilon
-      - text: '$\forall \varepsilon>0\ \exists \delta>0\ \forall x,y\in D:\ |f(x)-f(y)|<\varepsilon \Rightarrow |x-y|<\delta$'
+          המכנה $3$ מגיע מתבנית של פיתוח אחר (כמו $\ln(1+x)$). כאן המקדם הוא $\frac{-1}{3!} = -\frac16$.
+        misconception: MC-taylor-pattern-guess
+      - text: '$x+\frac{x^3}{6}$'
         feedback: >-
-          הגרירה הפוכה. ההגדרה אומרת שנקודות קרובות נותנות ערכים קרובים. פונקציה קבועה רציפה במידה שווה, אבל
-          לא מקיימת את הניסוח הזה על $\mathbb{R}$: כל שתי נקודות נותנות ערכים שווים, גם רחוקות.
-        misconception: MC-cont-implication-reversed
+          הנגזרת השלישית של סינוס היא $-\cos x$, ולכן $\sin'''(0) = -1$ והמקדם שלילי.
+        misconception: MC-taylor-pattern-guess
 
-  - id: Q-7.1-pointwise
+  - id: Q-7.1-even
     type: twotier
     objectives: [OBJ-7.1-1]
     qualitative: true
     level: basic
     prompt: >-
-      $f$ רציפה בכל נקודה של הקטע $(0,1)$. האם $f$ בהכרח רציפה במידה שווה ב-$(0,1)$?
+      $f(x) = x\sin x+x^4$ היא פונקציה זוגית, כי $x\sin x$ היא מכפלה של שתי פונקציות אי-זוגיות. האם בפולינום טיילור
+      מסדר $5$ שלה סביב $0$ יכול להופיע $x^3$ עם מקדם שונה מאפס?
     choices:
       - text: לא
         correct: true
         feedback: >-
-          נכון. $f(x) = \frac1x$ רציפה בכל נקודה של $(0,1)$ ואינה רציפה בו במידה שווה. הכיוון השני כן נכון:
-          רציפה במידה שווה גוררת רציפה בכל נקודה.
+          נכון. כל החזקות האי-זוגיות נעלמות: $T_5(x) = x^2+\left(1-\frac16\right)x^4 = x^2+\frac56x^4$.
       - text: כן
         feedback: >-
-          הקטע $(0,1)$ חסום אבל אינו סגור, ומשפט קנטור לא חל. ב-$\frac1x$, ככל שמתקרבים ל-$0$ צריך $\delta$
-          קטן יותר, ואין $\delta$ אחד שמתאים לכל הנקודות.
-        misconception: MC-continuous-implies-uc
+          המקדם של $x^3$ הוא $\frac{f'''(0)}{3!}$, ו-$f'''(x) = -3\sin x-x\cos x+24x$ מתאפסת ב-$0$. ב-$x\sin x$
+          יש גורם אי-זוגי, אבל המכפלה זוגית, והזוגיות של $f$ היא שקובעת.
+        misconception: MC-taylor-pattern-guess
     reasons:
-      - text: 'ברציפות בנקודה $\delta$ תלוי ב-$x$, ואם $\inf$ של ה-$\delta$-ים על פני הנקודות הוא $0$, אין $\delta$ משותף'
+      - text: 'הנגזרת של פונקציה זוגית היא אי-זוגית ולהפך, ולכן כל נגזרת מסדר אי-זוגי של $f$ אי-זוגית, ומתאפסת ב-$0$'
         correct: true
         feedback: >-
-          בדיוק. עבור $\frac1x$ ליד $x$, ה-$\delta$ הגדול ביותר שמתאים ל-$\varepsilon=1$ קטן מ-$x^2$, ושואף
-          לאפס כש-$x\to0$.
-      - text: 'בקטע חסום יש רק "מעט" נקודות, ולכן אפשר לקחת את ה-$\delta$ הקטן ביותר'
+          בדיוק. $f$ גזירה כמה פעמים שרוצים על כל הישר, ולכן כל נגזרת שלה מוגדרת ליד $0$ ואפשר לדבר על הזוגיות
+          שלה. פונקציה אי-זוגית $h$ מקיימת $h(0) = -h(0)$, כלומר $h(0)=0$. לכן $f^{(k)}(0) = 0$ לכל $k$ אי-זוגי.
+      - text: 'בפיתוח של סינוס הסימנים מתחלפים, ולכן כל איבר שני נעלם'
         feedback: >-
-          בכל קטע יש אינסוף נקודות, ולאוסף אינסופי של מספרים חיוביים אין בהכרח מינימום חיובי: האינפימום יכול
-          להיות $0$.
-        misconception: MC-continuous-implies-uc
-      - text: רציפות במידה שווה היא רק ניסוח אחר של רציפות בכל נקודה
-        feedback: >-
-          ההבדל הוא סדר הכמתים: ברציפות במידה שווה $\delta$ נבחר לפני הנקודות.
-        misconception: MC-uc-is-pointwise
+          סימנים מתחלפים אינם איברים שנעלמים: ב-$\sin x$ עצמה כל המקדמים האי-זוגיים שונים מאפס. הסיבה היא הזוגיות
+          של $f$: הנגזרות שלה מסדר אי-זוגי מתאפסות ב-$0$.
+        misconception: MC-taylor-pattern-guess
 
-  - id: Q-7.1-negation
+  - id: Q-7.1-sqrt4
+    type: numeric
+    objectives: [OBJ-7.1-1]
+    level: mid
+    prompt: >-
+      מהו המקדם של $(x-4)^2$ בפולינום טיילור מסדר $2$ של $f(x) = \frac{1}{\sqrt x} = x^{-1/2}$ סביב $a=4$? כתבו
+      תשובה מדויקת, למשל כשבר.
+    answer: 0.01171875
+    tolerance: 0.0001
+    correctFeedback: >-
+      נכון, $\frac{3}{256}$. $f'(x) = -\frac12 x^{-3/2}$ ו-$f''(x) = \frac34 x^{-5/2}$. כיוון ש-$4^{5/2} = 32$,
+      $f''(4) = \frac34\cdot\frac1{32} = \frac3{128}$, והמקדם $\frac{f''(4)}{2!} = \frac{3}{256}$. כל הפולינום:
+      $T_2(x) = \frac12-\frac{x-4}{16}+\frac{3(x-4)^2}{256}$.
+    wrongFeedback: >-
+      גזרו פעמיים (טענה 6.4.3 (ה)), הציבו $x=4$ (שימו לב ש-$4^{5/2} = 32$) וחלקו ב-$2!$.
+    commonWrong:
+      - value: 0.0234375
+        feedback: >-
+          זו $f''(4) = \frac3{128}$ עצמה. המקדם הוא $\frac{f''(4)}{2!}$.
+        misconception: MC-taylor-forget-factorial
+      - value: 0.046875
+        feedback: >-
+          $\frac{3}{64}$ מתקבל מ-$4^{3/2} = 8$ במקום $4^{5/2} = 32$: בגזירה השנייה המעריך יורד מ-$-\frac32$
+          ל-$-\frac52$.
+      - value: -0.01171875
+        feedback: >-
+          הסימן: $f''(x) = \left(-\frac12\right)\left(-\frac32\right)x^{-5/2}$, מכפלה של שני שליליים, ולכן חיובית.
+
+  - id: Q-7.1-ln
     type: mc
     objectives: [OBJ-7.1-1]
-    qualitative: true
-    level: basic
-    prompt: >-
-      מה פירוש הטענה "$f$ **אינה** רציפה במידה שווה ב-$D$"?
-    choices:
-      - text: '$\exists \varepsilon>0\ \forall \delta>0\ \exists x,y\in D:\ |x-y|<\delta \ \wedge\ |f(x)-f(y)|\ge\varepsilon$'
-        correct: true
-        feedback: >-
-          נכון. יש $\varepsilon$ אחד כך שלכל $\delta$, קטן ככל שיהיה, יש זוג נקודות קרובות מ-$\delta$ שהערכים
-          שלהן רחוקים לפחות $\varepsilon$.
-      - text: '$\forall \varepsilon>0\ \forall \delta>0\ \exists x,y\in D:\ |x-y|<\delta \ \wedge\ |f(x)-f(y)|\ge\varepsilon$'
-        feedback: >-
-          את הכמת הראשון שכחו להפוך. הטענה הזו דורשת ערכים רחוקים זה מזה כרצוננו, ו-$\frac1x$ על $(0,1)$
-          כן מקיימת אותה, אבל $\sin\frac1x$, שערכיה בין $-1$ ל-$1$, לא, ובכל זאת אינה רציפה במידה שווה.
-        misconception: MC-negation-partial
-      - text: '$\exists x\in D$ שבה $f$ אינה רציפה'
-        feedback: >-
-          זו שלילת רציפות בכל נקודה, טענה חזקה יותר. $x^2$ רציפה בכל נקודה של $\mathbb{R}$, ובכל זאת אינה
-          רציפה במידה שווה.
-        misconception: MC-uc-is-pointwise
-      - text: '$\exists \varepsilon>0\ \forall \delta>0\ \exists x,y\in D:\ |x-y|\ge\delta \ \wedge\ |f(x)-f(y)|\ge\varepsilon$'
-        feedback: >-
-          כאן שללו גם את $|x-y|<\delta$, אבל בשלילה של גרירה התנאי נשאר והמסקנה נשללת. הטענה הזו מתקיימת
-          כמעט לכל פונקציה לא קבועה, למשל ל-$f(x)=x$ על $\mathbb{R}$, שרציפה במידה שווה.
-        misconception: MC-negation-partial
-    explanation: >-
-      בשלילה, $p \Rightarrow q$ הופך ל-"$p$ וגם לא $q$": הנקודות **קרובות**, והערכים **רחוקים**.
-
-  - id: Q-7.1-glue-at-1
-    type: twotier
-    objectives: [OBJ-7.1-1, OBJ-7.1-3]
-    qualitative: true
     level: mid
     prompt: >-
-      $f$ מוגדרת בקטע $(0,2)$, רציפה במידה שווה ב-$(0,1)$ וגם ב-$(1,2)$, ורציפה בנקודה $1$. האם $f$ בהכרח
-      רציפה במידה שווה ב-$(0,2)$?
+      מהו פולינום טיילור מסדר $3$ של $f(x)=\ln(1-x)$ סביב $0$?
     choices:
-      - text: כן
+      - text: '$-x-\frac{x^2}{2}-\frac{x^3}{3}$'
         correct: true
         feedback: >-
-          נכון. החלקים הבעייתיים הם הקצוות הפתוחים $0$ ו-$2$, ושם ההנחה נותנת רציפות במידה שווה. סביב $1$ עוזר
-          משפט קנטור, ושלושת החלקים מודבקים לפי טענה 7.1.7 (ב).
-      - text: 'לא בהכרח: $(0,2)$ אינו קטע סגור, ולכן משפט קנטור לא חל'
+          נכון. לפי כלל השרשרת $f'(x) = -\frac{1}{1-x}$, $f''(x) = -\frac{1}{(1-x)^2}$, $f'''(x) = -\frac{2}{(1-x)^3}$, ולכן
+          $f'(0)=-1$, $f''(0)=-1$, $f'''(0)=-2$ והמקדמים $-1$, $-\frac12$, $-\frac26=-\frac13$. זה גם הפיתוח של
+          $\ln(1+u)$ עם $u=-x$: כל החזקות של $-x$ מסדר אי-זוגי שליליות.
+      - text: '$-x+\frac{x^2}{2}-\frac{x^3}{3}$'
         feedback: >-
-          כשקנטור לא חל הוא לא אומר כלום: הוא תנאי מספיק. כאן משתמשים בקנטור רק על קטע סגור באמצע,
-          $\left[\frac12,\frac32\right]$, וליד הקצוות הפתוחים $0$ ו-$2$ ההנחות עצמן נותנות רציפות במידה שווה.
-        misconception: MC-cantor-converse
-    reasons:
-      - text: 'קנטור נותן רציפות במידה שווה ב-$\left[\frac12,\frac32\right]$, והדבקה של שלושה קטעים חופפים נותנת את $(0,2)$'
-        correct: true
+          העתקתם את הסימנים המתחלפים של $\ln(1+x)$. כאן $f''(0) = -1$, ולכן המקדם של $x^2$ הוא $-\frac12$: כל הנגזרות
+          ב-$0$ שליליות.
+        misconception: MC-taylor-pattern-guess
+      - text: '$-x-\frac{x^2}{2!}-\frac{x^3}{3!}$'
         feedback: >-
-          בדיוק. **1.** $f$ רציפה ב-$\left[\frac12,\frac32\right]$: ב-$1$ לפי ההנחה; בנקודה $p\in(0,1)$ הצמצום ל-$(0,1)$
-          רציף לפי טענה 7.1.2, ולכן $f$ רציפה ב-$p$ (טענה 5.1.1א (ב), עם $r=\min(p,1-p)$); וכך גם ב-$(1,2)$. לפי
-          משפט קנטור $f$ רציפה במידה שווה ב-$\left[\frac12,\frac32\right]$.
+          העתקתם את תבנית הפיתוח של $e^x$. המקדם של $x^3$ הוא $\frac{f'''(0)}{3!} = \frac{-2}{6} = -\frac13$: ה-$2$
+          שבנגזרת מצטמצם עם העצרת.
+        misconception: MC-taylor-pattern-guess
+      - text: '$-x-x^2-2x^3$'
+        feedback: >-
+          אלה הנגזרות עצמן, $f'(0)=-1$, $f''(0)=-1$, $f'''(0)=-2$. המקדם הוא $\frac{f^{(k)}(0)}{k!}$.
+        misconception: MC-taylor-forget-factorial
 
-          **2.** $(0,1)\cap\left[\frac12,\frac32\right]=\left[\frac12,1\right)$ מכיל את $\left[\frac12,\frac34\right]$,
-          ולפי טענה 7.1.7 (ב) $f$ רציפה במידה שווה ב-$\left(0,\frac32\right)$.
-
-          **3.** $\left(0,\frac32\right)\cap(1,2)=\left(1,\frac32\right)$ מכיל את $\left[\frac54,\frac43\right]$, ושוב לפי
-          7.1.7 (ב) $f$ רציפה במידה שווה ב-$(0,2)$.
-      - text: '$f$ רציפה בכל נקודה של הקטע החסום $(0,2)$, וזה מספיק'
-        feedback: >-
-          זה לא מספיק: $\frac1x$ רציפה בכל נקודה של הקטע החסום $(0,2)$ ואינה רציפה בו במידה שווה (טענה 7.1.5 (ג)
-          וטענה 7.1.7 (א)). מה שעושה את העבודה ליד הקצוות הפתוחים $0$ ו-$2$ הוא ההנחה שעל $(0,1)$ ועל $(1,2)$.
-        misconception: MC-continuous-implies-uc
-      - text: 'רציפה במידה שווה בכל אחד משני הקטעים, ולכן באיחוד שלהם; הרציפות ב-$1$ לא נחוצה'
-        feedback: >-
-          הרציפות ב-$1$ נחוצה. $f=0$ ב-$(0,1]$ ו-$f=1$ ב-$(1,2)$ קבועה בכל אחד מהקטעים $(0,1)$ ו-$(1,2)$, ולכן רציפה
-          בהם במידה שווה. אבל היא אינה רציפה ב-$1$: $x_n=1+\frac1{n+1}\to1$ ו-$f(x_n)=1\ne0=f(1)$. לפי טענה 7.1.2
-          היא אינה רציפה במידה שווה ב-$(0,2)$. החיתוך $(0,1)\cap(1,2)$ ריק, וטענה 7.1.7 (ב) לא חלה עליו.
-        misconception: MC-uc-glue-any-union
-
-  - id: Q-7.1-square-pair
-    type: mc
-    objectives: [OBJ-7.1-2]
-    level: basic
-    prompt: >-
-      רוצים להוכיח ש-$f(x)=x^2$ אינה רציפה במידה שווה ב-$\mathbb{R}$ בעזרת זוג סדרות. איזה זוג מוכיח זאת?
-    choices:
-      - text: '$x_n = n+\frac1n$, $y_n = n$'
-        correct: true
-        feedback: >-
-          נכון. $x_n-y_n = \frac1n\to0$, ו-$x_n^2-y_n^2 = 2+\frac{1}{n^2} \ge 2$. לכן עם $\varepsilon=2$, לכל
-          $\delta$ יש זוג נקודות קרובות מ-$\delta$ שהערכים שלהן רחוקים לפחות $2$.
-      - text: '$x_n = n+1$, $y_n = n$'
-        feedback: >-
-          ההפרש בערכים $2n+1$ אכן גדול, אבל המרחק בין הנקודות קבוע, $1$, ולא שואף לאפס. זוג כזה יש גם
-          לפונקציה $2x$, שרציפה במידה שווה.
-        misconception: MC-uc-pairs-not-close
-      - text: '$x_n = \frac1n$, $y_n = 0$'
-        feedback: >-
-          המרחק שואף לאפס, אבל גם $x_n^2-y_n^2 = \frac{1}{n^2}\to0$. ליד $0$ הפונקציה $x^2$ מתנהגת יפה; הבעיה
-          היא באינסוף.
-        misconception: MC-uc-pairs-not-close
-      - text: '$x_n = \sqrt{n}+\frac1n$, $y_n = \sqrt{n}$'
-        feedback: >-
-          המרחק $\frac1n\to0$, אבל $x_n^2-y_n^2 = \frac{2}{\sqrt n}+\frac{1}{n^2}\to 0$: הנקודות לא רצות
-          לאינסוף מהר מספיק ביחס למרחק ביניהן. צריך גם הפרש בערכים שנשאר רחוק מאפס.
-        misconception: MC-uc-pairs-not-close
-    hints:
-      - בדקו לכל זוג שני דברים, המרחק בין הנקודות וההפרש בין הערכים.
-
-  - id: Q-7.1-sqrt-delta
+  - id: Q-7.1-binom
     type: numeric
-    objectives: [OBJ-7.1-2]
-    level: basic
-    prompt: >-
-      ידוע ש-$|\sqrt x-\sqrt y| \le \sqrt{|x-y|}$ לכל $x,y\ge0$. עבור $f(x)=\sqrt x$ על $[0,\infty)$
-      ו-$\varepsilon = 0.1$, מהו ה-$\delta$ **הגדול ביותר** כך שלכל $x,y\ge 0$ עם $|x-y|<\delta$ מתקיים
-      $|\sqrt x-\sqrt y|<\varepsilon$?
-    answer: 0.01
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\delta = \varepsilon^2 = 0.01$. אם $|x-y|<\varepsilon^2$ אז $|\sqrt x-\sqrt y| \le \sqrt{|x-y|} < \varepsilon$.
-      ואם $\delta > 0.01$, הזוג $x = 0.01$, $y = 0$ קרוב מ-$\delta$ ונותן הפרש $0.1$ בדיוק, לא קטן ממש. אותו
-      $\delta$ מתאים לכל הנקודות, ולכן $\sqrt x$ רציפה במידה שווה.
-    wrongFeedback: >-
-      דרשו $\sqrt{|x-y|}<\varepsilon$ ובודדו את $|x-y|$. אחר כך בדקו שאין $\delta$ גדול יותר, בזוג שאחת
-      הנקודות בו היא $0$.
-    commonWrong:
-      - value: 0.1
-        feedback: >-
-          $\delta = \varepsilon$ לא מספיק: $x = 0.09$, $y=0$ קרובים מ-$0.1$, ו-$\sqrt{0.09} = 0.3$.
-      - value: 0.316
-        feedback: >-
-          זה $\sqrt{\varepsilon}$. מ-$\sqrt{|x-y|}<\varepsilon$ מקבלים $|x-y|<\varepsilon^2$, בריבוע ולא בשורש.
-
-  - id: Q-7.1-recip-delta
-    type: numeric
-    objectives: [OBJ-7.1-2]
+    objectives: [OBJ-7.1-1]
     level: mid
     prompt: >-
-      $f(x)=\frac1x$ על הקרן $[1,\infty)$, ו-$\varepsilon=0.2$. מהו ה-$\delta$ **הגדול ביותר** כך שלכל $x,y\ge1$
-      עם $|x-y|<\delta$ מתקיים $\left|\frac1x-\frac1y\right|<\varepsilon$?
-    answer: 0.25
-    tolerance: 0.001
+      מהו המקדם של $x^2$ בפולינום טיילור מסדר $2$ של $\sqrt[3]{1+x} = (1+x)^{1/3}$ סביב $0$? כתבו תשובה מדויקת,
+      למשל כשבר.
+    answer: -0.1111111111
+    tolerance: 0.0001
     correctFeedback: >-
-      נכון, $\delta=\frac{\varepsilon}{1-\varepsilon}=0.25$. יהיו $1\le x<y<x+\delta$. הפונקציה $\frac1t$ יורדת, ולכן
-      $\frac1x-\frac1y<\frac1x-\frac1{x+\delta}=\frac{\delta}{x(x+\delta)}$, ו-$x(x+\delta)\ge1+\delta$ כי $x\ge1$.
-      לכן הפער קטן מ-$\frac{0.25}{1.25}=0.2$. ואם $\delta>0.25$, הזוג $x=1$, $y=1+t$ עם $0.25<t<\delta$ נותן
-      $\frac{t}{1+t}>0.2$. הזוג הגרוע ביותר נמצא בקצה התלול, $x=1$.
+      נכון, $-\frac19$. עבור $(1+x)^\alpha$: $T_2 = 1+\alpha x+\frac{\alpha(\alpha-1)}{2}x^2$, ועם $\alpha=\frac13$
+      המקדם $\frac{\frac13\cdot\left(-\frac23\right)}{2} = -\frac19$.
     wrongFeedback: >-
-      הגרף תלול ביותר בקצה $x=1$, ולכן הזוג הגרוע ביותר הוא $x=1$, $y=1+\delta$. פתרו $1-\frac1{1+\delta}=\varepsilon$,
-      והוכיחו שבכל מקום אחר בקרן הפער קטן יותר.
+      הנגזרת השנייה של $(1+x)^\alpha$ היא $\alpha(\alpha-1)(1+x)^{\alpha-2}$. הציבו $x=0$ וחלקו ב-$2!$.
     commonWrong:
-      - value: 0.2
+      - value: -0.2222222222
         feedback: >-
-          זה ה-$\delta$ של תנאי ליפשיץ עם $M=1$, $\delta=\frac{\varepsilon}{M}$. הוא מתאים, אבל אינו הגדול ביותר:
-          תנאי ליפשיץ נותן $\delta$ שעובד, לא בהכרח את הגדול ביותר. למשל $x=1$, $y=1.24$ קרובים מ-$0.25$, והפער
-          $1-\frac1{1.24}\approx0.1935$ קטן מ-$0.2$.
-      - value: 0.166667
+          $-\frac29 = \alpha(\alpha-1)$ היא הנגזרת השנייה ב-$0$. המקדם הוא חצי ממנה.
+        misconception: MC-taylor-forget-factorial
+      - value: 0.1111111111
         feedback: >-
-          זה $\frac{\varepsilon}{1+\varepsilon}$, שמתקבל מהזוג $1-\delta$ ו-$1$, כלומר מנקודה **משמאל** ל-$1$. אבל
-          $1-\delta$ אינה בתחום $[1,\infty)$. בודקים רק זוגות בתחום, והזוג הגרוע ביותר הוא $1$ ו-$1+\delta$.
+          $\alpha-1 = \frac13-1 = -\frac23$ שלילי, ולכן $\alpha(\alpha-1) = \frac13\cdot\left(-\frac23\right)$ שלילי.
 
-  - id: Q-7.1-ln-uc
-    type: mc
-    objectives: [OBJ-7.1-2]
-    qualitative: true
-    level: mid
-    prompt: >-
-      באילו מהתחומים $(0,1]$ ו-$[1,\infty)$ הפונקציה $\ln x$ רציפה במידה שווה?
-    choices:
-      - text: 'רק ב-$[1,\infty)$'
-        correct: true
-        feedback: >-
-          נכון. ב-$[1,\infty)$: יהיו $1\le x\le y$. לפי חוקי הלוגריתם (משפט 5.6.5) ולפי $\ln u\le u-1$ (משפט 5.6.8
-          (ג)) עם $u=\frac yx$,
-
-          $$0\le\ln y-\ln x=\ln\frac yx\le\frac yx-1=\frac{y-x}x\le y-x .$$
-
-          זה תנאי ליפשיץ עם $M=1$, ו-$\delta=\varepsilon$ מתאים. ב-$(0,1]$: הנקודות $e^{-n}$ נמצאות בקטע ו-$\ln e^{-n}=-n$, ולכן $\ln x$ אינה חסומה שם, ולפי מסקנה
-          7.1.9ב אינה רציפה שם במידה שווה.
-      - text: 'רק ב-$(0,1]$'
-        feedback: >-
-          $(0,1]$ אמנם חסום, אבל רציפות בקטע חסום אינה מספיקה: $\ln e^{-n}=-n$, כלומר $\ln x$ אינה חסומה שם, ולפי
-          מסקנה 7.1.9ב פונקציה רציפה במידה שווה בקטע חסום הייתה חסומה. ודווקא ב-$[1,\infty)$, הלא חסום, יש תנאי
-          ליפשיץ עם $M=1$.
-        misconception: MC-continuous-implies-uc
-      - text: 'בשניהם'
-        feedback: >-
-          ב-$[1,\infty)$ כן, אבל ב-$(0,1]$ לא: שם $\ln x$ אינה חסומה ($\ln e^{-n}=-n$), ולפי מסקנה 7.1.9ב היא אינה
-          רציפה במידה שווה. רציפות בכל נקודה של קטע חסום אינה מספיקה.
-        misconception: MC-continuous-implies-uc
-      - text: 'באף אחד: $[1,\infty)$ אינו חסום ו-$(0,1]$ אינו סגור, ולכן משפט קנטור לא חל'
-        feedback: >-
-          כשקנטור לא חל הוא לא אומר כלום: זה תנאי מספיק. ב-$[1,\infty)$ יש תנאי ליפשיץ, $|\ln x-\ln y|\le|x-y|$, ולכן
-          $\ln x$ רציפה שם במידה שווה.
-        misconception: MC-cantor-converse
-
-  - id: Q-7.1-which-uc
+  - id: Q-7.1-little-o
     type: multi
     objectives: [OBJ-7.1-2]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
-      אילו מהפונקציות הבאות רציפות במידה שווה בתחום הנתון? סמנו את כולן.
+      אילו מהפונקציות הבאות הן $o(x^2)$ כש-$x\to0$? סמנו את כולן.
     choices:
-      - text: '$x^2$ על $[0,1]$'
+      - text: '$x\sin^2x$'
+        correct: true
+        feedback: 'נכון: $\frac{x\sin^2x}{x^2} = \sin x\cdot\frac{\sin x}{x}\to0\cdot1=0$.'
+      - text: '$x^3\sin\frac1x$ (עם הערך $0$ ב-$0$)'
         correct: true
         feedback: >-
-          נכון. $|x^2-y^2| = |x+y|\,|x-y| \le 2|x-y|$, ולכן $\delta = \frac{\varepsilon}{2}$ מתאים. (וגם קנטור.)
-      - text: '$\sqrt x$ על $[0,\infty)$'
+          נכון: $\frac{x^3\sin(1/x)}{x^2} = x\sin\frac1x\to0$, אפסה כפול חסומה. לסינוס עצמו אין גבול, וזה לא
+          מפריע.
+      - text: '$\ln(1+x^3)$'
         correct: true
         feedback: >-
-          נכון. $|\sqrt x - \sqrt y| \le \sqrt{|x-y|}$, ולכן $\delta = \varepsilon^2$ מתאים לכל הנקודות, אף
-          שהשיפוע ליד $0$ אינו חסום.
-      - text: '$\sin x$ על $\mathbb{R}$'
-        correct: true
+          נכון: $\frac{\ln(1+x^3)}{x^2} = x\cdot\frac{\ln(1+x^3)}{x^3}\to0\cdot1=0$ (הגבול
+          $\frac{\ln(1+u)}{u}\to1$ עם $u=x^3\ne0$).
+      - text: '$x^2\sin\frac1x$ (עם הערך $0$ ב-$0$)'
         feedback: >-
-          נכון. לפי טענה 4.2.9, $|\sin x-\sin y| \le |x-y|$: זה תנאי ליפשיץ עם הקבוע $1$, ו-$\delta=\varepsilon$
-          מתאים, אף שהתחום אינו חסום.
-      - text: '$x^2$ על $\mathbb{R}$'
+          המנה היא $\sin\frac1x$: היא חסומה, אבל אינה שואפת ל-$0$ (אין לה גבול בכלל). $o(x^2)$ דורש שהמנה תשאף
+          ל-$0$; חסימות של המנה אינה מספיקה.
+        misconception: MC-little-o-is-big-o
+      - text: '$1-\cos x$'
         feedback: >-
-          לא. $x_n = n+\frac1n$, $y_n = n$ קרובים כרצוננו, ו-$x_n^2-y_n^2 > 2$. הפונקציה תלולה יותר ויותר.
-        misconception: MC-uc-is-pointwise
-      - text: '$\frac1x$ על $(0,1)$'
-        feedback: >-
-          לא. $x_n=\frac1n$, $y_n = \frac{1}{n+1}$: המרחק $\frac{1}{n(n+1)}\to0$ והפרש הערכים $1$. רציפה בקטע
-          חסום אינה מספיקה.
-        misconception: MC-continuous-implies-uc
-      - text: '$\sin\frac1x$ על $(0,1)$'
-        feedback: >-
-          לא. הפונקציה מתנודדת בין $-1$ ל-$1$ בקטעים שהולכים וקטנים ליד $0$, ולכן יש נקודות קרובות כרצוננו
-          שבאחת הערך $1$ ובשנייה $0$.
-        misconception: MC-continuous-implies-uc
+          $\frac{1-\cos x}{x^2}\to\frac12$, לא $0$. ליד $0$ הפונקציה מתנהגת כמו $\frac{x^2}{2}$, באותו סדר גודל
+          של $x^2$, ולכן אינה זניחה לעומתו.
+        misconception: MC-little-o-is-big-o
 
-  - id: Q-7.1-lipschitz
+  - id: Q-7.1-extra-term
     type: twotier
     objectives: [OBJ-7.1-2]
     qualitative: true
-    level: basic
+    level: exam
     prompt: >-
-      $f$ מקיימת $|f(x)-f(y)| \le 5|x-y|$ לכל $x,y\in\mathbb{R}$ (תנאי ליפשיץ). האם $f$ רציפה במידה שווה
-      ב-$\mathbb{R}$?
+      $P(x) = 1-\frac{x^2}{2}+5x^3$ מקיים $\cos x - P(x) = o(x^2)$ כש-$x\to0$. האם $P$ הוא פולינום טיילור מסדר
+      $2$ של $\cos x$ סביב $0$?
     choices:
+      - text: לא
+        correct: true
+        feedback: >-
+          נכון. $T_2(x) = 1-\frac{x^2}{2}$, ו-$P$ שונה ממנו.
       - text: כן
-        correct: true
         feedback: >-
-          נכון. ליפשיץ גורר רציפות במידה שווה, על כל תחום, חסום או לא.
-      - text: לא בהכרח, כי התחום אינו חסום
-        feedback: >-
-          חסימות התחום היא הנחה של משפט קנטור, אבל כאן לא צריך את קנטור: תנאי ליפשיץ נותן את $\delta$ ישירות.
-        misconception: MC-cantor-converse
+          משפט היחידות מדבר על פולינומים ממעלה $2$ לכל היותר, ו-$P$ ממעלה $3$.
+        misconception: MC-taylor-uniqueness-any-degree
     reasons:
-      - text: '$\delta = \frac{\varepsilon}{5}$ מתאים לכל $x,y$: אם $|x-y|<\delta$ אז $|f(x)-f(y)| \le 5|x-y| < \varepsilon$'
+      - text: 'היחידות היא רק בין פולינומים ממעלה $\le 2$, ו-$5x^3$ הוא בעצמו $o(x^2)$, כך שאפשר להוסיף אותו בלי לקלקל את הקירוב'
         correct: true
         feedback: >-
-          בדיוק. ה-$\delta$ תלוי רק ב-$\varepsilon$ ובקבוע $5$, לא בנקודות.
-      - text: 'לפי לגרנז'' יש $c$ עם $f''(c) = 5$, ולכן $f$ גזירה ורציפה'
+          בדיוק. לכן $\cos x - P(x) = \left(\cos x - T_2(x)\right) - 5x^3 = o(x^2)$. ההגבלה על המעלה היא חלק
+          מהמשפט, והמקדם הגדול $5$ לא משנה דבר: $\frac{5x^3}{x^2} = 5x\to0$.
+      - text: 'הקירוב $\cos x - P(x) = o(x^2)$ אינו נכון, כי $5x^3$ אינו זניח'
         feedback: >-
-          תנאי ליפשיץ אינו גורר גזירות: $5|x|$ מקיימת אותו ואינה גזירה ב-$0$. וגם רציפות בכל נקודה לא
-          מספיקה כאן.
-        misconception: MC-lipschitz-implies-differentiable
-      - text: 'פונקציה רציפה בכל נקודה של $\mathbb{R}$ רציפה בו במידה שווה'
+          $\frac{5x^3}{x^2} = 5x\to 0$, ולכן $5x^3 = o(x^2)$ והקירוב נכון. גודל המקדם לא קובע זניחות; החזקה
+          קובעת. הבעיה היא במעלה של $P$.
+        misconception: MC-little-o-is-big-o
+      - text: 'כל פולינום שמקרב את $\cos x$ עד $o(x^2)$ הוא פולינום טיילור, ולכן זה כן $T_2$'
         feedback: >-
-          לא: $x^2$. התכונה שעושה את העבודה כאן היא ליפשיץ, לא רציפות.
-        misconception: MC-continuous-implies-uc
+          זה בדיוק המשפט בלי ההנחה על המעלה, והדוגמה הזו מראה שבלעדיה הוא לא נכון.
+        misconception: MC-taylor-uniqueness-any-degree
 
-  - id: Q-7.1-sin-exp-pair
-    type: mc
+  - id: Q-7.1-read-deriv
+    type: numeric
+    objectives: [OBJ-7.1-2]
+    level: mid
+    prompt: >-
+      תהי $f(x) = \frac{1}{1-x^2}$ על $(-1,1)$. הציבו $u = -x^2$ בפיתוח $\frac1{1+u} = 1-u+u^2+o(u^2)$, ובעזרת
+      משפט היחידות מצאו את $f^{(4)}(0)$ בלי לגזור.
+    answer: 24
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. ההצבה נותנת $f(x) = 1+x^2+x^4+o(x^4)$ (טענה 7.1.2 (ד), עם $|u| = |x|^2$). $f$ גזירה ארבע פעמים, ו-$1+x^2+x^4$
+      ממעלה $\le 4$, ולכן לפי משפט היחידות 7.1.5 זה $T_4$, ולפי מסקנה 7.1.5א (קריאת נגזרות) המקדם $1$ של $x^4$ הוא
+      $\frac{f^{(4)}(0)}{4!}$: $f^{(4)}(0) = 24$.
+    wrongFeedback: >-
+      כתבו את הפיתוח עד $x^4$. המקדם של $x^4$ בפולינום טיילור הוא $\frac{f^{(4)}(0)}{4!}$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $1$ הוא המקדם של $x^4$. הנגזרת היא המקדם כפול $4! = 24$.
+        misconception: MC-taylor-forget-factorial
+      - value: -24
+        feedback: >-
+          הסימן: $u^2 = (-x^2)^2 = x^4$, חיובי, ולכן המקדם של $x^4$ הוא $+1$.
+      - value: 2
+        feedback: >-
+          $2 = f''(0)$, מהמקדם $1$ של $x^2$ כפול $2!$. השאלה היא על הנגזרת הרביעית.
+
+  - id: Q-7.1-unique-proof
+    type: rank
     objectives: [OBJ-7.1-2]
     level: exam
     prompt: >-
-      רוצים להוכיח ש-$f(x)=\sin\left(e^x\right)$ אינה רציפה במידה שווה ב-$\mathbb{R}$, בעזרת משפט 7.1.4 (ב). איזה
-      זוג סדרות, ועם איזה $\varepsilon_0$, מוכיח זאת?
-    choices:
-      - text: '$x_n=\ln\left(2\pi n+\frac\pi2\right)$, $y_n=\ln(2\pi n)$, עם $\varepsilon_0=1$'
-        correct: true
-        feedback: >-
-          נכון. $e^{x_n}=2\pi n+\frac\pi2$ ו-$e^{y_n}=2\pi n$, ולכן $f(x_n)=1$ ו-$f(y_n)=0$: פער $1$ לכל $n$. והמרחק:
-          לפי חוקי הלוגריתם, $x_n-y_n=\ln\left(1+\frac1{4n}\right)$, ולפי $\ln u\le u-1$ (משפט 5.6.8 (ג)) הוא בין
-          $0$ ל-$\frac1{4n}$, ולכן שואף ל-$0$ (טענה 2.2.13). ככל ש-$x$ גדל, $e^x$ עובר מחזור שלם של הסינוס בקטע
-          קצר יותר ויותר.
-      - text: '$x_n=\ln(\pi n)$, $y_n=\ln\big(\pi(n+1)\big)$, עם $\varepsilon_0=1$'
-        feedback: >-
-          המרחק $\ln\left(1+\frac1n\right)$ אכן שואף ל-$0$, אבל $f(x_n)=\sin(\pi n)=0$ וגם $f(y_n)=0$: הערכים לא
-          רחוקים. הזוג מקיים רק חצי מהתנאי.
-        misconception: MC-uc-pairs-not-close
-      - text: '$x_n=2\pi n+\frac\pi2$, $y_n=2\pi n$, עם $\varepsilon_0=1$'
-        feedback: >-
-          זה הזוג שמתאים לסינוס של $x$, אבל כאן הסינוס מופעל על $e^x$, ולכן $f(x_n)$ אינו $1$. וחשוב יותר: המרחק בין
-          הנקודות קבוע, $\frac\pi2$, ולא שואף ל-$0$, ולכן הזוג לא אומר דבר על רציפות במידה שווה.
-        misconception: MC-uc-pairs-not-close
-      - text: '$x_n=\ln\left(2\pi n+\frac\pi2\right)$, $y_n=\ln(2\pi n)$, עם $\varepsilon_0=2$'
-        feedback: >-
-          הזוג נכון, אבל פער הערכים הוא $|1-0|=1$, ולא לפחות $2$. משפט 7.1.4 (ב) דורש
-          $|f(x_n)-f(y_n)|\ge\varepsilon_0$ לכל $n$, ולכן צריך $\varepsilon_0\le1$.
-        misconception: MC-uc-pairs-not-close
-
-  - id: Q-7.1-reciprocal
-    type: twotier
-    objectives: [OBJ-7.1-3]
-    qualitative: true
-    level: mid
-    prompt: >-
-      בעבודת בית נכתב: "$\frac1x$ אינה רציפה במידה שווה ב-$(0,1]$, כי הקטע אינו סגור ולכן משפט קנטור לא חל".
-      האם המסקנה נכונה, והאם הנימוק נכון?
-    choices:
-      - text: המסקנה נכונה, הנימוק שגוי
-        correct: true
-        feedback: >-
-          נכון. $\frac1x$ באמת אינה רציפה במידה שווה שם, אבל "המשפט לא חל" אינו הוכחה של דבר: משפט קנטור הוא
-          תנאי מספיק, ו-$x\sin\frac1x$ רציפה במידה שווה ב-$(0,1]$ אף שגם שם הוא לא חל.
-      - text: המסקנה והנימוק נכונים
-        feedback: >-
-          משפט קנטור הוא תנאי מספיק. $x\sin\frac1x$ רציפה במידה שווה ב-$(0,1]$, אף שגם שם הקטע אינו סגור.
-        misconception: MC-cantor-converse
-      - text: המסקנה שגויה
-        feedback: >-
-          $\frac1x$ אינה רציפה במידה שווה ב-$(0,1]$: זוג הסדרות $\frac1n$, $\frac{1}{n+1}$ מראה זאת.
-        misconception: MC-continuous-implies-uc
-    reasons:
-      - text: 'הוכחה נכונה: $x_n=\frac1n$, $y_n=\frac{1}{n+1}$ מקיימות $x_n-y_n\to0$ ו-$|f(x_n)-f(y_n)| = 1$'
-        correct: true
-        feedback: >-
-          בדיוק. זו ההוכחה שחסרה לסטודנט: זוג נקודות קרובות כרצוננו עם ערכים במרחק $1$.
-      - text: 'הוכחה נכונה: $\frac1x$ אינה רציפה ב-$0$'
-        feedback: >-
-          $0$ אינו בתחום, ולכן אין משמעות לרציפות שם. הבעיה היא ההתנהגות ליד $0$, ואותה מראים בזוג סדרות.
-        misconception: MC-cantor-converse
-      - text: 'הוכחה נכונה: $\frac1x$ אינה מקיימת תנאי ליפשיץ ב-$(0,1]$'
-        feedback: >-
-          זה נכון, אבל אינו מוכיח דבר: גם $\sqrt x$ אינה מקיימת תנאי ליפשיץ ב-$(0,1]$, והיא רציפה בו במידה שווה.
-        misconception: MC-uc-implies-lipschitz
-
-  - id: Q-7.1-which-hyp
-    type: mc
-    objectives: [OBJ-7.1-3]
-    qualitative: true
-    level: basic
-    prompt: >-
-      $x^2$ רציפה ב-$[0,\infty)$ ואינה רציפה בו במידה שווה. משפט קנטור דורש קטע $[a,b]$: חסום, ומכיל את שתי
-      נקודות הקצה שלו. מה מהדרישות האלה חסר ב-$[0,\infty)$?
-    choices:
-      - text: התחום אינו חסום
-        correct: true
-        feedback: >-
-          נכון. ל-$[0,\infty)$ יש נקודת קצה אחת, $0$, והיא בתחום. מה שחסר הוא חסימות: אין $b$ ממשי כך ש-$[0,\infty)=[0,b]$.
-      - text: התחום אינו מכיל את נקודת הקצה שלו
-        feedback: >-
-          $[0,\infty)$ מכיל את נקודת הקצה $0$, וכל סדרה בו שמתכנסת, מתכנסת לנקודה בו (מסקנה 2.5.2 (א)). ($\infty$
-          אינו מספר ולכן אינו נקודת קצה.) החסר הוא חסימות: בלי חסימות אין בולצאנו-ויירשטראס, והסדרות בהוכחה יכולות
-          לברוח לאינסוף.
-        misconception: MC-cantor-closed-enough
-      - text: הנגזרת אינה חסומה
-        feedback: >-
-          משפט קנטור לא מזכיר נגזרות בכלל. $\sqrt x$ ב-$[0,1]$ רציפה במידה שווה, אף שהנגזרת שלה אינה חסומה
-          שם.
-        misconception: MC-uc-implies-lipschitz
-
-  - id: Q-7.1-extend
-    type: twotier
-    objectives: [OBJ-7.1-3]
-    level: mid
-    prompt: >-
-      $f$ רציפה ב-$[0,1)$, ויש לה גבול סופי $\lim_{x\to1^-} f(x) = L$. האם $f$ רציפה במידה שווה ב-$[0,1)$?
-    choices:
-      - text: כן
-        correct: true
-        feedback: >-
-          נכון. הקטע אינו סגור, אבל הגבול הסופי בקצה החסר מאפשר לסגור אותו.
-      - text: לא בהכרח, כי הקטע אינו סגור
-        feedback: >-
-          הקטע אינו סגור, אבל אפשר לסגור אותו: הגבול הסופי ב-$1$ מאפשר להגדיר $f(1)=L$ ולקבל פונקציה רציפה
-          ב-$[0,1]$.
-        misconception: MC-cantor-converse
-    reasons:
-      - text: 'מגדירים $g = f$ ב-$[0,1)$ ו-$g(1) = L$; $g$ רציפה ב-$[0,1]$, לפי קנטור רציפה בו במידה שווה, ולכן גם $f$ ב-$[0,1)$'
-        correct: true
-        feedback: >-
-          בדיוק. רציפות במידה שווה עוברת לכל תת-קבוצה: אותו $\delta$ מתאים לזוגות שבתת-הקבוצה.
-      - text: פונקציה רציפה עם גבול סופי בקצה היא תמיד ליפשיץ
-        feedback: >-
-          לא: $\sqrt{1-x}$ רציפה ב-$[0,1)$ עם גבול $0$ ב-$1$, והשיפועים שלה ליד $1$ אינם חסומים. ובכל זאת
-          היא רציפה במידה שווה.
-        misconception: MC-uc-implies-lipschitz
-      - text: כל פונקציה רציפה בקטע חסום רציפה בו במידה שווה
-        feedback: >-
-          לא: $\frac{1}{1-x}$ רציפה ב-$[0,1)$ ואינה רציפה בו במידה שווה. כאן מה שעושה את העבודה הוא הגבול
-          הסופי ב-$1$.
-        misconception: MC-continuous-implies-uc
-
-  - id: Q-7.1-cantor-proof
-    type: rank
-    objectives: [OBJ-7.1-3]
-    level: mid
-    prompt: >-
-      הוכחת משפט קנטור: אם $f$ רציפה ב-$[a,b]$ אז היא רציפה בו במידה שווה.
+      הוכחת היחידות: אם $P,Q$ פולינומים ממעלה $n$ לכל היותר, ו-$f-P$ וגם $f-Q$ הם $o\left((x-a)^n\right)$
+      כש-$x\to a$, אז $P = Q$.
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
-      - id: assume
-        label: 'נניח בשלילה ש-$f$ אינה רציפה במידה שווה: קיים $\varepsilon_0>0$ כך שלכל $\delta>0$ יש $x,y\in[a,b]$ עם $|x-y|<\delta$ ו-$|f(x)-f(y)|\ge\varepsilon_0$.'
-      - id: seq
-        label: 'עם $\delta = \frac1n$ מקבלים לכל $n$ נקודות $x_n,y_n\in[a,b]$ עם $|x_n-y_n|<\frac1n$ ו-$|f(x_n)-f(y_n)|\ge\varepsilon_0$.'
-      - id: bw
-        label: '$x_n$ חסומה, ולפי בולצאנו-ויירשטראס יש תת-סדרה $x_{n_k}\to c$; הקטע סגור, ולכן $c\in[a,b]$.'
-      - id: same
-        label: '$|y_{n_k}-c| \le |y_{n_k}-x_{n_k}| + |x_{n_k}-c| < \frac{1}{n_k} + |x_{n_k}-c|$, ולכן גם $y_{n_k}\to c$.'
-      - id: heine
-        label: '$f$ רציפה ב-$c$, ולפי היינה $f(x_{n_k})-f(y_{n_k}) \to f(c)-f(c) = 0$.'
-      - id: contra
-        label: 'זו סתירה ל-$|f(x_{n_k})-f(y_{n_k})|\ge\varepsilon_0$ לכל $k$.'
-    order: [assume, seq, bw, same, heine, contra]
+      - id: diff
+        label: '$R = P-Q = (f-Q)-(f-P)$ הוא פולינום ממעלה $\le n$, ו-$R(x) = o\left((x-a)^n\right)$.'
+      - id: write
+        label: 'כותבים $R(x) = \sum_{k=0}^{n} c_k (x-a)^k$, ונניח בשלילה ש-$R\ne0$.'
+      - id: first
+        label: 'יהי $i\le n$ האינדקס הקטן ביותר עם $c_i\ne0$.'
+      - id: limit
+        label: '$\frac{R(x)}{(x-a)^i} = c_i + c_{i+1}(x-a)+\dots+c_n(x-a)^{n-i} \to c_i$ כש-$x\to a$.'
+      - id: zero
+        label: 'מצד שני $\frac{R(x)}{(x-a)^i} = \frac{R(x)}{(x-a)^n}\cdot(x-a)^{n-i}\to 0$, ולכן $c_i=0$: סתירה.'
+    order: [diff, write, first, limit, zero]
     correctFeedback: >-
-      נכון. שימו לב איפה כל הנחה נכנסת: חסימות הקטע בבולצאנו-ויירשטראס, סגירות הקטע כדי ש-$c$ יהיה בו,
-      ורציפות $f$ ב-$c$.
+      נכון. המעלה $\le n$ נכנסת בשלב האחרון: היא מבטיחה $i\le n$, כך ש-$(x-a)^{n-i}$ חסום ליד $a$.
     wrongFeedback: >-
-      התחילו מהשלילה של ההגדרה, הפכו אותה לשתי סדרות, ורק אז השתמשו בבולצאנו-ויירשטראס וברציפות.
+      קודם מעבירים לפולינום אחד $R$ שהוא $o\left((x-a)^n\right)$, ואז מראים שהמקדם הראשון שלו שאינו אפס חייב
+      להיות אפס.
 
-  - id: Q-7.1-closed-used
-    type: twotier
+  - id: Q-7.1-ln-lim
+    type: numeric
+    objectives: [OBJ-7.1-3]
+    level: basic
+    prompt: >-
+      חשבו בעזרת פיתוח טיילור את $\lim_{x\to0}\frac{x-\ln(1+x)}{x^2}$. כתבו את התשובה כשבר.
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac12$. $\ln(1+x) = x-\frac{x^2}{2}+o(x^2)$, ולכן המונה $\frac{x^2}{2}+o(x^2)$, ואחרי חלוקה
+      ב-$x^2$ נשאר $\frac12 + \frac{o(x^2)}{x^2}\to\frac12$.
+    wrongFeedback: >-
+      פתחו את $\ln(1+x)$ עד החזקה $x^2$ (כמו המכנה), ושימו לב לסימן אחרי ההחסרה.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          עם $\ln(1+x) \approx x$ המונה נראה כמו אפס, אבל $\ln(1+x) = x+o(x)$ נותן במונה רק $o(x)$, ומחלוקה
+          ב-$x^2$ לא נשאר מידע. צריך את האיבר של $x^2$.
+        misconception: MC-taylor-order-too-low
+      - value: -0.5
+        feedback: >-
+          הסימן: המונה הוא $x-\left(x-\frac{x^2}{2}\right) = +\frac{x^2}{2}$. מחסרים את כל הפיתוח, כולל האיבר השלילי.
+
+  - id: Q-7.1-order
+    type: mc
     objectives: [OBJ-7.1-3]
     qualitative: true
+    level: mid
+    prompt: >-
+      בחישוב $\lim_{x\to0}\frac{\cos x - 1 + \frac{x^2}{2}}{x^4}$ בטיילור, מהו הסדר הנמוך ביותר שמספיק לפתח אליו את
+      $\cos x$?
+    choices:
+      - text: 'סדר $4$: $\cos x = 1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)$'
+        correct: true
+        feedback: >-
+          נכון. אחרי ש-$1-\frac{x^2}{2}$ מתבטל, האיבר הראשון שנשאר במונה צריך להופיע במפורש, והשארית צריכה להיות
+          $o(x^4)$, כמו המכנה. הגבול $\frac1{24}$.
+      - text: 'סדר $2$: $\cos x = 1-\frac{x^2}{2}+o(x^2)$'
+        feedback: >-
+          אז המונה הוא $o(x^2)$, ו-$\frac{o(x^2)}{x^4}$ יכול להיות כל דבר (למשל $\frac{x^3}{x^4}$ אינה חסומה,
+          ו-$\frac{x^5}{x^4}\to0$). השארית בולעת את התשובה.
+        misconception: MC-taylor-order-too-low
+      - text: 'סדר $3$: $\cos x = 1-\frac{x^2}{2}+o(x^3)$'
+        feedback: >-
+          בקוסינוס $T_3 = T_2$, ולכן סדר $3$ לא מוסיף אף איבר מפורש: הוא רק משפר את השארית ל-$o(x^3)$. המונה יוצא
+          $o(x^3)$, ועדיין אי אפשר לחלק ב-$x^4$.
+        misconception: MC-taylor-order-too-low
+
+  - id: Q-7.1-cos-binom
+    type: numeric
+    objectives: [OBJ-7.1-3]
     level: exam
     prompt: >-
-      בהוכחת משפט קנטור מקבלים תת-סדרה $x_{n_k}\to c$. נניח שהקטע היה $(0,1]$ במקום $[0,1]$. באיזה שלב ההוכחה
-      נשברת?
-    choices:
-      - text: 'ייתכן ש-$c = 0$, ואז $f$ אינה מוגדרת ב-$c$ ואין רציפות להשתמש בה'
-        correct: true
+      חשבו את $\lim_{x\to0}\frac{1}{x^4}\left(\cos x - \frac{1}{\sqrt{1+x^2}}\right)$. כתבו את התשובה כשבר.
+    answer: -0.3333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $-\frac13$. $\cos x = 1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)$. לפי טענה 7.1.6 (ה) עם $\alpha=-\frac12$,
+      $(1+u)^{-1/2} = 1-\frac u2+\frac38u^2+o(u^2)$, וההצבה $u=x^2$ (שונה מ-$0$ כש-$x\ne0$, $|u| = |x|^2$) נותנת
+      $\frac{1}{\sqrt{1+x^2}} = 1-\frac{x^2}{2}+\frac{3x^4}{8}+o(x^4)$. ההפרש
+      $\left(\frac1{24}-\frac9{24}\right)x^4+o(x^4) = -\frac{x^4}{3}+o(x^4)$.
+    wrongFeedback: >-
+      שני הפיתוחים מסכימים עד $x^2$, ולכן צריך את שניהם עד $x^4$. לפיתוח של $\frac{1}{\sqrt{1+x^2}}$ הציבו $u=x^2$
+      בפיתוח של $(1+u)^{-1/2}$.
+    commonWrong:
+      - value: 0
         feedback: >-
-          נכון. זה בדיוק מה שקורה ב-$\frac1x$: הסדרות הבעייתיות מתקרבות ל-$0$, הנקודה שהוצאה מהקטע.
-      - text: 'בולצאנו-ויירשטראס לא חל, כי הקטע אינו סגור'
+          עד סדר $2$ שני הפיתוחים זהים, $1-\frac{x^2}{2}$, אבל ההפרש $o(x^2)$ אינו מספיק לחלוקה ב-$x^4$.
+        misconception: MC-taylor-order-too-low
+      - value: 0.4166666667
         feedback: >-
-          בולצאנו-ויירשטראס דורש רק סדרה **חסומה**, ו-$x_n\in(0,1]$ חסומה. תת-סדרה מתכנסת קיימת; הבעיה היא
-          איפה הגבול שלה.
-        misconception: MC-cantor-closed-enough
-      - text: 'ההוכחה לא נשברת: גם $(0,1]$ מספיק'
+          המקדם $\binom{-1/2}{2} = \frac{\left(-\frac12\right)\left(-\frac32\right)}{2} = +\frac38$: מכפלה של שני
+          שליליים. עם $-\frac38$ מקבלים $\frac1{24}+\frac38 = \frac{5}{12}$.
+      - value: -0.7083333333
         feedback: >-
-          $\frac1x$ רציפה ב-$(0,1]$ ואינה רציפה בו במידה שווה, ולכן ההוכחה חייבת להישבר איפשהו.
-        misconception: MC-continuous-implies-uc
-    reasons:
-      - text: 'השלב "$f$ רציפה ב-$c$" דורש $c$ בתחום, וזה מה שהסגירות מבטיחה'
-        correct: true
+          $\frac34 = \left(-\frac12\right)\left(-\frac32\right)$ הוא הנגזרת השנייה של $(1+u)^{-1/2}$ ב-$0$. המקדם של
+          $u^2$ הוא חצי ממנה, $\frac38$; בלי החילוק ב-$2!$ מקבלים $\frac1{24}-\frac34 = -\frac{17}{24}$.
+        misconception: MC-taylor-forget-factorial
+
+  - id: Q-7.1-ln-diff
+    type: numeric
+    objectives: [OBJ-7.1-3]
+    level: exam
+    prompt: >-
+      חשבו את $\lim_{x\to0}\left(\frac{1}{x}-\frac{1}{\ln(1+x)}\right)$. כתבו את התשובה כשבר.
+    answer: -0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $-\frac12$. במכנה משותף $\frac{\ln(1+x)-x}{x\ln(1+x)}$. המונה: $\ln(1+x)-x = -\frac{x^2}{2}+o(x^2)$.
+      המכנה: $x\ln(1+x) = x\left(x+o(x)\right) = x^2+o(x^2)$ (טענה 7.1.2 (ג)). לפי טענה 7.1.7 עם $p=2$,
+      $A=-\frac12$, $B=1$, הגבול $-\frac12$.
+    wrongFeedback: >-
+      העבירו למכנה משותף. המונה והמכנה מתחילים שניהם ב-$x^2$: פתחו כל אחד עד $x^2$ עם שארית $o(x^2)$.
+    commonWrong:
+      - value: 0
         feedback: >-
-          בדיוק. סגירות: הגבול של סדרה בקטע נמצא בקטע. חסימות: יש תת-סדרה מתכנסת. רציפות: הערכים מתקרבים.
-      - text: 'השלב "$y_{n_k}\to c$" דורש קטע סגור'
+          אינסוף פחות אינסוף אינו אפס, אף ש-$\ln(1+x)$ "קרוב ל-$x$". אחרי מכנה משותף זו צורה של אפס חלקי אפס,
+          והערך נקבע מהאיבר של $x^2$.
+        misconception: MC-indeterminate-form-value
+      - value: 0.5
         feedback: >-
-          השלב הזה הוא רק אי-שוויון המשולש, $|y_{n_k}-c| \le \frac{1}{n_k} + |x_{n_k}-c|$, ואינו תלוי בקטע.
-        misconception: MC-cantor-closed-enough
+          הסימן: המונה הוא $\ln(1+x)-x$, לא $x-\ln(1+x)$, כי $\frac1x-\frac1{\ln(1+x)} = \frac{\ln(1+x)-x}{x\ln(1+x)}$.
+
+  - id: Q-7.1-product
+    type: numeric
+    objectives: [OBJ-7.1-3]
+    level: mid
+    prompt: >-
+      חשבו בעזרת מכפלה של פיתוחים את $\lim_{x\to0}\frac{e^x\ln(1+x)-x-\frac{x^2}{2}}{x^3}$. כתבו את התשובה כשבר.
+    answer: 0.3333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac13$. עד $o(x^3)$:
+      $e^x\ln(1+x) = \left(1+x+\frac{x^2}{2}+o(x^2)\right)\left(x-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3)\right)$. ל-$x^3$
+      יש שלושה מקורות: $1\cdot\frac{x^3}{3}$, $x\cdot\left(-\frac{x^2}{2}\right)$ ו-$\frac{x^2}{2}\cdot x$, ולכן המקדם
+      $\frac13-\frac12+\frac12 = \frac13$. המכפלה היא $x+\frac{x^2}{2}+\frac{x^3}{3}+o(x^3)$.
+    wrongFeedback: >-
+      כפלו את שני הפיתוחים עד $x^3$, וחפשו את כל הזוגות של איברים שהחזקות שלהם מסתכמות ב-$3$.
+    commonWrong:
+      - value: 0.8333333333
+        feedback: >-
+          חסר המקור $x\cdot\left(-\frac{x^2}{2}\right)$: המקדם של $x^3$ הוא $\frac13-\frac12+\frac12$, לא $\frac13+\frac12$.
+      - value: -0.1666666667
+        feedback: >-
+          חסר המקור $\frac{x^2}{2}\cdot x$, מהאיבר הריבועי של $e^x$: עם פיתוח של $e^x$ רק עד $x$ מאבדים אותו.
+        misconception: MC-taylor-order-too-low
